@@ -1,0 +1,446 @@
+{
+ "note": "Names whose label (Measured, any kind of set-aside) rests on a macOS arm64 R-order default: with METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 all set together the lanes in records/setaside-evidence-17dec/maconly/optout-flips.tsv fail a case the default passes. LIMIT: the opt-out run covers the 15 lanes rerun in E2 (as aw bt fits gl mh pc pd pf pl ps ri rp rt us wp5); the 129 groups read from older records (the influence, rc, plots, ln, oe, ma, escalc, helpers, pb, dm and regrid-joint lanes) were not run with the defaults off, so a name whose only R-order-dependent group is among them is not listed (list: records/setaside-evidence-17dec/maconly/no-optout-coverage.json).",
+ "names": {
+  "rma_mv": {
+   "paths": [
+    "rma_mv"
+   ],
+   "groups": [
+    "fits_mv"
+   ]
+  },
+  "RmaLs": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "rtype_rma_ls_fresh"
+   ]
+  },
+  "RmaMv": {
+   "paths": [
+    "rma_mv"
+   ],
+   "groups": [
+    "rtype_rma_mv_fresh"
+   ]
+  },
+  "RmaGlmm": {
+   "paths": [
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "rtype_rma_glmm_fresh"
+   ]
+  },
+  "forest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "plotdat_forest"
+   ]
+  },
+  "funnel": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "plotdat_funnel"
+   ]
+  },
+  "radial": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "plotdat_radial"
+   ]
+  },
+  "labbe": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "plotdat_labbe"
+   ]
+  },
+  "trimfill": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_trimfill"
+   ]
+  },
+  "selmodel": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "fits_selmodel",
+    "fits_sel_print",
+    "argsweep_selmodel_fresh"
+   ]
+  },
+  "anova": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "fits_uni_m_anova",
+    "fits_ls_m_anova",
+    "pc_anova_fresh",
+    "argsweep_anova_fresh"
+   ]
+  },
+  "blup": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "ri_blup_fresh"
+   ]
+  },
+  "ranef": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "meth_ranef",
+    "ri_ranef_fresh"
+   ]
+  },
+  "confint": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "profmat_confint",
+    "argsweep_confint_fresh",
+    "pc_confint_fresh"
+   ]
+  },
+  "permutest_ls": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "fits_permutest_ls",
+    "biasall_permutest_ls"
+   ]
+  },
+  "leave1out": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_leave1out"
+   ]
+  },
+  "cumul": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_cumul"
+   ]
+  },
+  "rstandard": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "ri_rstandard_fresh"
+   ]
+  },
+  "hatvalues": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "ri_hatvalues_fresh"
+   ]
+  },
+  "hettest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_hettest"
+   ]
+  },
+  "vif": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_vif"
+   ]
+  },
+  "profile_rma_ls": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "profile_ls",
+    "fits_ls_m_profile",
+    "profmat_profile_rma_ls"
+   ]
+  },
+  "profile_selmodel": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "profile_sel",
+    "profmat_profile_selmodel"
+   ]
+  },
+  "coef": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "pc_coef_fresh"
+   ]
+  },
+  "fitstats": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "pc_fitstats_fresh"
+   ]
+  },
+  "weights": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "ri_weights_fresh"
+   ]
+  },
+  "fitted": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "ri_fitted_fresh"
+   ]
+  },
+  "logLik": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "pc_logLik_fresh"
+   ]
+  },
+  "AIC": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "pc_AIC_fresh"
+   ]
+  },
+  "se": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "wp5_se_rma",
+    "asdfse_se"
+   ]
+  },
+  "se_rma": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "wp5_se_rma",
+    "asdfse_se_rma"
+   ]
+  },
+  "update_rma": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "usa_update_fresh"
+   ]
+  },
+  "as_data_frame_list_rma": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_data_frame_list_rma"
+   ]
+  },
+  "as_matrix_list_rma": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_matrix_list_rma"
+   ]
+  },
+  "vcov_mat": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_vcov_mat"
+   ]
+  },
+  "format_vcovmat": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_format_vcovmat"
+   ]
+  },
+  "as_data_frame_anova": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_data_frame_anova"
+   ]
+  },
+  "as_data_frame_confint": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_data_frame_confint"
+   ]
+  },
+  "as_data_frame_list_confint": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_data_frame_list_confint"
+   ]
+  },
+  "as_data_frame": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_data_frame"
+   ]
+  },
+  "as_matrix": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "asdfse_as_matrix"
+   ]
+  },
+  "ranef_mv": {
+   "paths": [
+    "rma_mv"
+   ],
+   "groups": [
+    "meth_mv_ranef",
+    "ri_ranef_mv_fresh"
+   ]
+  },
+  "dfbetas_mv": {
+   "paths": [
+    "rma_mv"
+   ],
+   "groups": [
+    "ri_dfbetas_mv_fresh"
+   ]
+  },
+  "render_fsn": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_fsn"
+   ]
+  },
+  "render_regtest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_regtest"
+   ]
+  },
+  "render_hc": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_hc"
+   ]
+  },
+  "render_hettest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_hettest"
+   ]
+  },
+  "render_vif": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_vif"
+   ]
+  },
+  "render_bias_result": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_render_bias_result"
+   ]
+  },
+  "render_permutest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "printers_selperm_render_permutest_fresh",
+    "biasall_render_permutest"
+   ]
+  },
+  "render_profile": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "profmat_render_profile"
+   ]
+  },
+  "render_selmodel": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "printers_selperm_render_selmodel_fresh"
+   ]
+  },
+  "update": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "usa_update_fresh"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1556 @@
+{
+ "RmaLs": {
+  "cases": {
+   "rtype_rma_ls_fresh": [
+    {
+     "case": "a/l_1/el/alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/va",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/se.alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/zval.alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/pval.alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/ci.lb.alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/ci.ub.alpha",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/QS",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "a/l_1/el/QSp",
+     "rule": "R1",
+     "record": "record-e2-rt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "anova": {
+  "cases": {
+   "pc_anova_fresh": [
+    {
+     "case": "l_1/anova/att2",
+     "rule": "R1",
+     "record": "record-e2-pc.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pc.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "l_1/anova/Z",
+     "rule": "R1",
+     "record": "record-e2-pc.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pc.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "l_3/anova/att2",
+     "rule": "R1",
+     "record": "record-e2-pc.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pc.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_uni_m_anova": [
+    {
+     "case": "anova/att-ls",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_ls_m_anova": [
+    {
+     "case": "lsanova/bcg-att",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "argsweep_anova_fresh": [
+    {
+     "case": "anova.rma/ls/att",
+     "rule": "R1",
+     "record": "record-e2-aw.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-aw.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "anova.rma/ls/Z",
+     "rule": "R1",
+     "record": "record-e2-aw.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-aw.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_data_frame": {
+  "cases": {
+   "asdfse_as_data_frame": [
+    {
+     "case": "ls10_wp5/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_wp5/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_a/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_a/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA_excl/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA_excl/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/anova/btt=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_data_frame_anova": {
+  "cases": {
+   "asdfse_as_data_frame_anova": [
+    {
+     "case": "ls10_wp5/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/anova/btt=2/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/anova/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_data_frame_confint": {
+  "cases": {
+   "asdfse_as_data_frame_confint": [
+    {
+     "case": "ls16_a/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA_excl/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_data_frame_list_confint": {
+  "cases": {
+   "asdfse_as_data_frame_list_confint": [
+    {
+     "case": "ls16NA/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16NA_excl/confint/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_data_frame_list_rma": {
+  "cases": {
+   "asdfse_as_data_frame_list_rma": [
+    {
+     "case": "sel_beta/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.data.frame",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "as_matrix_list_rma": {
+  "cases": {
+   "asdfse_as_matrix_list_rma": [
+    {
+     "case": "sel_beta/predict/default/as.matrix",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.matrix",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.matrix",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "blup": {
+  "cases": {
+   "ri_blup_fresh": [
+    {
+     "case": "ueqv_FE/blup/default/print",
+     "rule": "R3",
+     "record": "record-e2-ri.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-ri.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_c/blup/default",
+     "rule": "R1",
+     "record": "record-e2-ri.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-ri.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "coef": {
+  "cases": {
+   "pc_coef_fresh": [
+    {
+     "case": "l_t/coef",
+     "rule": "R1",
+     "record": "record-e2-pc.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pc.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "cumul": {
+  "cases": {
+   "biasall_cumul": [
+    {
+     "case": "u_DL/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL/cumul/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_slab/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_slab/cumul/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_slab/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_wts/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_wts/cumul/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "u_DL_wts/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uNA_DL/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uNA_DL_excl/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk2_DL/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk2_DL/cumul/order=year/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uzh_DL/cumul/order=year/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uzh_REML/cumul/order=year/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ueqv_DL/cumul/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ueqv_DL/cumul/order=year/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "leave1out": {
+  "cases": {
+   "biasall_leave1out": [
+    {
+     "case": "u_DL_wts/leave1out/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk3_REML/leave1out/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk3_REML/leave1out/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ueqv_DL/leave1out/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ueqv_DL/leave1out/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "profile_rma_ls": {
+  "cases": {
+   "profmat_profile_rma_ls": [
+    {
+     "case": "pls/hom-scale-x/alpha=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/alpha=2",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-mods-scale/alpha=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-mods-scale/alpha=2",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc-ML/alpha=2",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/all-steps5",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/direct-call",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_ls_m_profile": [
+    {
+     "case": "lsprofile/bcg-alpha1",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "profile_ls": [
+    {
+     "case": "profile|ls/bcg-scale-ablat/alpha=2",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=1",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=2",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "render_hc": {
+  "cases": {
+   "biasall_render_hc": [
+    {
+     "case": "uk2_DL/hc/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk2_DL/hc/transf=exp/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "se": {
+  "cases": {
+   "asdfse_se": [
+    {
+     "case": "ls10_wp5/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_wp5/se/type=alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/se/type=alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/se/type=alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/se/type=alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/se/type=alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/se/type=beta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/se/type=delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/se/type=beta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/se/type=delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/se/default",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/se/type=beta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/se/type=delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "wp5_se_rma": [
+    {
+     "case": "se/rma/ls",
+     "rule": "R1",
+     "record": "record-e2-wp5.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-wp5.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "se/rma/ls-type-alpha",
+     "rule": "R1",
+     "record": "record-e2-wp5.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-wp5.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "vcov_mat": {
+  "cases": {
+   "asdfse_vcov_mat": [
+    {
+     "case": "ls10_wp5/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_wp5/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls10_slab/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_ML/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsk3/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lszh/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/vcov/fitted",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_beta/vcov/delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/vcov/fitted",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel_power_m1/vcov/delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/vcov/fitted",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "selNA_logistic/vcov/delta",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_b/vcov/fixed",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls16_b/vcov/alpha",
+     "rule": "R1",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "format_vcovmat": {
+  "cases": {
+   "asdfse_format_vcovmat": [
+    {
+     "case": "uk2_REML/vprint/obs/default",
+     "rule": "R3",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uk2_REML/vprint/obs/block12",
+     "rule": "R3",
+     "record": "record-e2-as.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-as.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "plot_profile": {
+  "cases": {
+   "profmat_plot_profile": [
+    {
+     "case": "pls/hom-scale-x/alpha=1/plot-default",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "pls/hom-scale-x/alpha=1/plot-cline",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "profile": {
+  "cases": {
+   "profmat_profile": [
+    {
+     "case": "pls/hom-scale-x/alpha=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "rma": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "record": "record-e2-mh.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-mh.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "rma_uni": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "record": "record-e2-mh.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-mh.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "vcov": {
+  "cases": {
+   "meth_vcov": [
+    {
+     "case": "u-ML-ls|vcov",
+     "rule": "R1",
+     "record": "record-e2-mh.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-mh.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "fits_ls_m_vcov": [
+    {
+     "case": "lsvcov/bcg",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "lsvcov/bcg-alpha",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "selmodel": {
+  "cases": {
+   "fits_selmodel": [
+    {
+     "case": "sel/bcg/negexp/plain",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/bcg/logistic/plain",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/hackshaw/negexp/plain",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/hackshaw/halfnorm/alternative=less",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/hackshaw/negexp/alternative=less",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/molloy/negexp/plain",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "sel/molloy/logistic/alternative=two.sided",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "profile_selmodel": {
+  "cases": {
+   "profile_sel": [
+    {
+     "case": "profile|sel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "profile|sel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "profile|sel/hack-negexp/delta=1",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "profile|sel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "record": "record-e2-rp.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-rp.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ],
+   "profmat_profile_selmodel": [
+    {
+     "case": "psel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-negexp/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-negexp/delta=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-power/tau2=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-halfnorm/all-steps4",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "psel/hack-negexp/delta=1",
+     "rule": "R1",
+     "record": "record-e2-pf.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-pf.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "permutest_ls": {
+  "cases": {
+   "fits_permutest_ls": [
+    {
+     "case": "lspermutest/bcg-mod/permci",
+     "rule": "R1",
+     "record": "record-e2-fits.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-fits.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ }
+}

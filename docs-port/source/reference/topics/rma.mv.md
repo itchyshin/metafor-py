@@ -9,7 +9,7 @@ orphan: true
 # `rma.mv`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis via Multivariate/Multilevel Linear (Mixed-Effects) Models</p><p class="small">R help page <a href="rma.mv.html"><code>rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mv.html"><code>rma_mv</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Meta-Analysis via Multivariate/Multilevel Linear (Mixed-Effects) Models</p><p class="small">R help page <a href="rma.mv.html"><code>rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mv.html"><code>rma_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

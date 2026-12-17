@@ -5,7 +5,7 @@
 # `reporter_rmd`
 
 ```{raw} html
-<p class="rd-title sig-summary">Dynamically Generated Analysis Reports for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.reporter_rmd(</span><span class="sig-l">    x, dir_=&quot;&lt;DIR&gt;&quot;, filename=&quot;rep&quot;, format=&quot;html_document&quot;, digits=None,</span><span class="sig-l">    forest=None, funnel=None, footnotes=False, object_name=None, call=&quot;&quot;,</span><span class="sig-l">    r_version=&quot;4.6.0&quot;, metafor_version=&quot;5.3.4&quot;</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/mf_options.py#L1956-L2212">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Dynamically Generated Analysis Reports for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.reporter_rmd(</span><span class="sig-l">    x, dir_=&quot;&lt;DIR&gt;&quot;, filename=&quot;rep&quot;, format=&quot;html_document&quot;, digits=None,</span><span class="sig-l">    forest=None, funnel=None, footnotes=False, object_name=None, call=&quot;&quot;,</span><span class="sig-l">    r_version=&quot;4.6.0&quot;, metafor_version=&quot;5.3.4&quot;</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/mf_options.py#L1959-L2215">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

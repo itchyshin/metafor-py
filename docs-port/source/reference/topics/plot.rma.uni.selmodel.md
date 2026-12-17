@@ -9,7 +9,7 @@ orphan: true
 # `plot.rma.uni.selmodel`
 
 ```{raw} html
-<p class="rd-title">Plot Method for Selection Model Objects</p><p class="small">R help page <a href="plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.rma.uni.selmodel</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li></ul>
+<p class="rd-title">Plot Method for Selection Model Objects</p><p class="small">R help page <a href="plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.rma.uni.selmodel</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html

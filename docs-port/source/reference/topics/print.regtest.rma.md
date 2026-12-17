@@ -9,7 +9,7 @@ orphan: true
 # `print.regtest.rma`
 
 ```{raw} html
-<p class="rd-title">Print Method for &#x27;regtest&#x27; Objects</p><p class="small">R help page <a href="print.regtest.rma.html"><code>print.regtest.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.regtest.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>print.regtest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../render_regtest.html"><code>render_regtest</code></a> <span class="badge ok" title="Measured, 9 cases set aside">Measured, 9 cases set aside</span></li></ul>
+<p class="rd-title">Print Method for &#x27;regtest&#x27; Objects</p><p class="small">R help page <a href="print.regtest.rma.html"><code>print.regtest.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.regtest.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>print.regtest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../render_regtest.html"><code>render_regtest</code></a> <span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></li></ul>
 ```
 
 ```{raw} html

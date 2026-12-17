@@ -5,7 +5,7 @@
 # `render_gosh`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print Method for &#x27;gosh.rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_gosh(x, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L285-L312">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print Method for &#x27;gosh.rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_gosh(x, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L288-L315">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

@@ -9,7 +9,7 @@ orphan: true
 # `hettest`
 
 ```{raw} html
-<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li></ul>
+<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

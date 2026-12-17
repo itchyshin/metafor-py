@@ -1,0 +1,146 @@
+{
+ "render_regtest": {
+  "cases": {
+   "biasall_render_regtest": [
+    {
+     "case": "VZY/regtest/vi/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uzy_FE/regtest/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uzy_FE/regtest/predictor=vi/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uzy_REML/regtest/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    }
+   ]
+  }
+ },
+ "vif": {
+  "cases": {
+   "biasall_vif": [
+    {
+     "case": "ls_c/vif/reestimate=True",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "ls_c/vif/sim=10,seed=42/dist",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "lsNA_c/vif/table=True",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "lsNA_c/vif/sim=10,seed=42/dist",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    }
+   ]
+  }
+ },
+ "render_fsn": {
+  "cases": {
+   "biasall_render_fsn": [
+    {
+     "case": "VK2/fsn/vi,type=General,method=DL/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uk2_DL/fsn/default/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uk2_DL/fsn/type=General/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uk2_DL/fsn/type=Orwin/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uk2_DL/fsn/type=Rosenberg/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    }
+   ]
+  }
+ },
+ "render_hettest": {
+  "cases": {
+   "biasall_render_hettest": [
+    {
+     "case": "uk2_REML/hettest/boot=False,test=wald/print",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    },
+    {
+     "case": "uk2_REML/hettest/boot=False/print",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its overlay file, unedited."
+    }
+   ]
+  }
+ },
+ "trimfill": {
+  "cases": {
+   "biasall_trimfill": [
+    {
+     "case": "uk2_DL/trimfill/side=right,estimator=R0/print",
+     "rule": "R3",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in its overlay file, unedited."
+    }
+   ]
+  }
+ },
+ "hettest": {
+  "cases": {
+   "biasall_hettest": [
+    {
+     "case": "uk2_REML/hettest/boot=False",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its files (setaside_wire.json and the overlay), unedited."
+    },
+    {
+     "case": "uk2_REML/hettest/boot=False,test=wald",
+     "rule": "R1",
+     "record": "record-e2-bt.json",
+     "note": "Retired on 17 December 2026 (E2): in the rerun of 17 December 2026 on the integrated source (record record-e2-bt.json), after the rma.ls repair (S1/S2 of the rmals lane: every rma.ls fit in the call order of R), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in its files (setaside_wire.json and the overlay), unedited."
+    }
+   ]
+  }
+ }
+}

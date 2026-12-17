@@ -9,7 +9,7 @@ orphan: true
 # `cumul`
 
 ```{raw} html
-<p class="rd-title">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="cumul.html"><code>cumul</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cumul</code>, <code>cumul.rma.uni</code>, <code>cumul.rma.mh</code>, <code>cumul.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cumul.html"><code>cumul</code></a> <span class="badge ok" title="Measured, 17 cases set aside">Measured, 17 cases set aside</span></li></ul>
+<p class="rd-title">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="cumul.html"><code>cumul</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cumul</code>, <code>cumul.rma.uni</code>, <code>cumul.rma.mh</code>, <code>cumul.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cumul.html"><code>cumul</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

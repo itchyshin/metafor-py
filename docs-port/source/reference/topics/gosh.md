@@ -9,7 +9,7 @@ orphan: true
 # `gosh`
 
 ```{raw} html
-<p class="rd-title">GOSH Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="gosh.html"><code>gosh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/gosh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>gosh</code>, <code>gosh.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../gosh.html"><code>gosh</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">GOSH Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="gosh.html"><code>gosh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/gosh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>gosh</code>, <code>gosh.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../gosh.html"><code>gosh</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

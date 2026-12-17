@@ -9,7 +9,7 @@ orphan: true
 # `vif`
 
 ```{raw} html
-<p class="rd-title">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vif.html"><code>vif</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vif</code>, <code>vif.rma</code>, <code>print.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vif.html"><code>vif</code></a> <span class="badge ok" title="Measured, 12 cases set aside">Measured, 12 cases set aside</span></li><li><a href="../render_vif.html"><code>render_vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vif.html"><code>vif</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vif</code>, <code>vif.rma</code>, <code>print.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vif.html"><code>vif</code></a> <span class="badge ok" title="Measured, 8 cases set aside">Measured, 8 cases set aside</span></li><li><a href="../render_vif.html"><code>render_vif</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

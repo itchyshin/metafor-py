@@ -1,0 +1,16 @@
+[
+ {
+  "id": "csel/bcg-beta/all",
+  "outcome": "FAIL",
+  "fails": [
+   "@c:random[1][2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05; R jitter moves R by inf)"
+  ]
+ },
+ {
+  "id": "csel/bcg-beta/all/print",
+  "outcome": "FAIL",
+  "fails": [
+   "text: 1 of 10 lines differ (R 10 lines, Python 10); first at line 7: R 'delta.1   1.4925 0.6114 3.7695' | Python 'delta.1   1.4925 0.6114 3.7694'"
+  ]
+ }
+]

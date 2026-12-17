@@ -102,7 +102,11 @@ for f in pages:
         nogpl.append(str(f.relative_to(ROOT)) + " (copyright footer)")
 PK = _json.loads((HERE / "shared" / "pkgdown-0031b3e.json").read_text())
 want_h2 = [s["title"] for s in PK["sections"]] + ["Python-side types and helpers"]
-import gen  # noqa: E402
+try:
+    import gen  # noqa: E402
+except BaseException as _genx:      # E2 (17 December 2026): a wiring file or module that gen.py needs is missing or broken: one clean claim line, no traceback
+    print(f"  CLAIM gen.py cannot be imported ({type(_genx).__name__}: {str(_genx)[:300]}): a file it needs is missing or invalid")
+    sys.exit(1)
 want_h2 = [w for w in want_h2 if any(gen.section_of(n) == w and not _insp0.isclass(getattr(mp, n)) for n in names)]   # a section with no Python name is not shown
 ids = [_re.sub(r"[^a-z0-9]+", "-", w.lower()) for w in want_h2]
 badsec = [i for i in ids if f'id="{i}"' not in idx]
@@ -331,6 +335,9 @@ for n in names:
     if idx_label[n] != head:
         label_problems.append(f"{n}: reference page says {head!r} but the Reference index says {idx_label[n]!r}")
     for k in gen.ASSIGN[n][1]:
+        if ver_label.get(k) is None:      # E2 (17 December 2026): a group with no Verification row (the pages were built from other wiring files than the ones read now) is a problem to report, not a crash
+            label_problems.append(f"{n}: the Verification page has no row for group {k}")
+            continue
         # a name of noise_wire.json (R-noise names, rule of 12 December 2026) may read Measured while the group rows that cover it read weaker; its page says so
         if ver_label.get(k) != head and not (n in gen.WIRED_NAMES and SP_.key_of_display(head) == "mk" and SP_.ORDER[SP_.key_of_display(ver_label.get(k))] < SP_.ORDER["measured"]
                                              and "The group result above is unchanged" in t) \
@@ -567,7 +574,7 @@ _MERGE_D_SRC = "src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py"
 _MERGE_D_PINS = {_MERGE_D_SRC: "e109bab7fddbff3ad3a493c3547d3c7776239456", "tests/port/oracle_ranef_names": "3152b92e24cbbdf782a4308290d576ca234be9d3",
                  "tests/port/test_ranef_mv_rnames_live.py": "686f8b2e97dd6c01f746178191c9eaa5c4cb1720", "tests/port/test_forest_dots_na_live_r.py": "35484e8f90d97166e85210c73f8604411268560a"}
 _MERGE_D_HUNK_SHA = "872ad4c4539443e8b9441d233edb76f63573d0cc2a3d9a9c3e6a69c122fd0528"
-_MERGE_D_GIT = lambda *a: _sp.run(["git", "-C", str(gen.HERE.parent), *a], capture_output=True, text=True)
+_MERGE_D_GIT = lambda *a: __import__("subprocess").run(["git", "-C", str(gen.HERE.parent), *a], capture_output=True, text=True)
 
 
 def _merge_d_ok(f_, _oid=None):
@@ -578,6 +585,29 @@ def _merge_d_ok(f_, _oid=None):
             _st = _MERGE_D_GIT("status", "--porcelain", "--", _p)
             return _h == _pin and _st.returncode == 0 and not _st.stdout.strip()
     return False
+# E2 (17 December 2026): the src/tests of the integrated package differ from the commits at which the vif, forest, L1 and anova figures were measured by the commits of py-dfo, py-nlopt, py-l8 and E1.  The allowance is PINNED:
+# the changed lines of `git diff -U0 <measured commit> HEAD -- src tests` must hash to the value in e2_srcdiff_pins_17dec.json (itself pinned by SHA-256 in e2_pins_17dec.json), and the worktree of src and tests must be clean.
+# This says the source is the pinned one; it does NOT say the port values are unchanged.  What was re-run at the integrated source is listed in NOTES.md of py-e2-16dec (lanes fits, pc, aw, pf, rp, ps, rt, us, ri, as, wp5, mh,
+# pd, gl, infl bias part); the plots lane (forest f.mods2, labbe) and the L1 confint_selmodel groups were not re-run, so those entries rest on the pinned diff and on the R evidence only.
+_E2_SRCDIFF_FILE = gen.HERE / "e2_srcdiff_pins_17dec.json"
+
+
+def _e2_srcdiff_hash(_base, _head="HEAD"):
+    _d = _MERGE_D_GIT("diff", "-U0", _base, _head, "--", "src", "tests")
+    return _hl.sha256(_d.stdout.encode("utf-8")).hexdigest() if _d.returncode == 0 else None
+
+
+def _e2_diff_ok(_base, _pins=None, _hash=None):
+    """True iff the changed lines of src and tests against _base are exactly the pinned ones and the worktree of src and tests is clean.  _pins/_hash: hooks for the negative controls."""
+    try:
+        _p = _pins if _pins is not None else _json.loads(_E2_SRCDIFF_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    _h = _hash if _hash is not None else _e2_srcdiff_hash(_base)
+    _st = _MERGE_D_GIT("status", "--porcelain", "--", "src", "tests")
+    return bool(_h) and _p.get(_base) == _h and _st.returncode == 0 and not _st.stdout.strip()
+
+
 _SUP_BASE_SHA = "c071a55dddf093e4cbba8523367cdfd645e9dea7af6f93992d3949157f037573"      # git show e231a4a7:docs-port/setaside_wire.json | shasum -a 256
 _SUP_BASE_BYTES = (gen.HERE / "setaside_wire.json").read_bytes()
 if _hl.sha256(_SUP_BASE_BYTES).hexdigest() != _SUP_BASE_SHA:
@@ -634,7 +664,8 @@ def _sup_problems(_n, _k, _c, _it, _old):
 
 
 _sup_real = 0
-for (_n, _k, _c), _old in sorted(gen.SETASIDE_SUPERSEDED.items()):
+_sup_live = {_x: _y for _x, _y in gen.SETASIDE_SUPERSEDED.items() if _x not in gen.SETASIDE_RETIRED}      # 17 December 2026 (E2): a superseding note whose case now matches is retired (setaside_retired_e2_17dec.json) and no longer on the page
+for (_n, _k, _c), _old in sorted(_sup_live.items()):
     _it = next(x for x in gen.SETASIDE_WIRE[_n]["cases"][_k] if x["case"] == _c)
     _spp = _sup_problems(_n, _k, _c, _it, _old)
     _sup_real += len(_spp)
@@ -643,7 +674,7 @@ for (_n, _k, _c), _old in sorted(gen.SETASIDE_SUPERSEDED.items()):
     _li = {_html.unescape(m_.group(1)): _html.unescape(m_.group(2)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">(.*?)</li>', _pg, _re.S)}
     if gen.local_commits(_it["note"]) not in _li.get(_c, "") or gen.local_commits(_old["note"]) in _li.get(_c, "") or gen.local_commits(_old["evidence"]) in _li.get(_c, ""):     # pages name commits as local commits (gen.local_commits)
         claim_problems.append(f"{_n}/{_k}/{_c}: the page must print the superseding note and evidence and not the earlier ones")
-_sup_items = sorted(gen.SETASIDE_SUPERSEDED.items())
+_sup_items = sorted(_sup_live.items())
 _sup_ctl = []
 for _slab, _sfn in (("changed figure", lambda _t: _re.sub(r"\d\.\d{4}|(\d+) of 20", "9.9999", _t, count=1)),
                   ("changed element count", lambda _t: _re.sub(r"the failing element|both failing elements|all \d+ failing elements|at \d+ element", lambda m: "all 9 failing elements" if m.group(0).startswith(("the", "both", "all")) else "at 9 element", _t, count=1)),
@@ -657,7 +688,7 @@ for _slab, _sfn in (("changed figure", lambda _t: _re.sub(r"\d\.\d{4}|(\d+) of 2
     if _shit != len(_sup_items):
         claim_problems.append(f"negative control failed: '{_slab}' rejected for {_shit} of {len(_sup_items)} superseding notes")
 print(f"negative controls (superseding notes): {_sup_ctl}; real notes -> {_sup_real} problem(s)")
-print(f"superseding set-aside entries: {len(gen.SETASIDE_SUPERSEDED)}")
+print(f"superseding set-aside entries: {len(gen.SETASIDE_SUPERSEDED)} on file, {len(_sup_live)} live ({len(gen.SETASIDE_SUPERSEDED) - len(_sup_live)} retired in E2)")
 _gitroot = gen.HERE.parent
 _chk = lambda *a: _sp.run(["git", "-C", str(_gitroot), *a], capture_output=True, text=True)
 # 15 December 2026 (docs-wire-py-15dec): src changed after 36fd8e7f (commits up to d85341f4: trimfill, rma_mv R order, glmm exact arithmetic).  The port side of the 7 anova
@@ -666,7 +697,9 @@ _chk = lambda *a: _sp.run(["git", "-C", str(_gitroot), *a], capture_output=True,
 # together with the identity file below listing all 7 cases as identical.
 _ANOVA_ID = gen.HERE / "records" / "setaside-evidence-15dec" / "anova-port-d85341f4" / "anova-identity-d85341f4.json"
 _ANOVA_CASES = {"fits:anova/att-ls", "fits:lsanova/bcg-att", "pc:l_1/anova/att2", "pc:l_1/anova/Z", "pc:l_3/anova/att2", "aw:anova.rma/ls/att", "aw:anova.rma/ls/Z"}
-if _chk("cat-file", "-e", "36fd8e7f^{commit}").returncode != 0 or _chk("rev-parse", "HEAD").returncode != 0:
+if not _sup_live:
+    print("src/tests unchanged since 36fd8e7f: SKIPPED (E2: every superseding anova note is retired, so no anova figure rests on that commit)")
+elif _chk("cat-file", "-e", "36fd8e7f^{commit}").returncode != 0 or _chk("rev-parse", "HEAD").returncode != 0:
     print("src/tests unchanged since 36fd8e7f: SKIPPED (this checkout has no commit 36fd8e7f or no git history)")
 else:
     _shead = _chk("rev-parse", "HEAD").stdout.strip()
@@ -729,14 +762,14 @@ def _ret_problems(_n, _k, _it):
         _ps.append(f"retired {_n}/{_k}/{_it['case']}: the case still fails")
     _rf = gen.FR.DIR / _it["record"]
     _rj = _json.loads(_rf.read_text(encoding="utf-8")) if _rf.exists() else {}
-    _fl = {"to_matched": list((_rj.get("rerun_15dec_flips") or {}).get("to_matched") or []) + list((_rj.get("rerun_16dec_flips") or {}).get("to_matched") or [])}
+    _fl = {"to_matched": list((_rj.get("rerun_15dec_flips") or {}).get("to_matched") or []) + list((_rj.get("rerun_16dec_flips") or {}).get("to_matched") or []) + list((_rj.get("rerun_17dec_flips") or {}).get("to_matched") or [])}
     if _it["case"] not in (_fl.get("to_matched") or []) or (_it["record"] != gen.FR._F.get(_fr.get("file_id")) and gen._RETIRE_REC_ALIAS.get(_it["record"]) != gen.FR._F.get(_fr.get("file_id"))):
         _ps.append(f"retired {_n}/{_k}/{_it['case']}: the record read now does not show the case changed to matched in its 15 December rerun")
     return _ps
 
 
 _ret = {}
-for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json", gen.HERE / "setaside_retired_merge_c_16dec.json"):
+for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json", gen.HERE / "setaside_retired_merge_c_16dec.json", gen.HERE / "setaside_retired_e2_17dec.json"):
     for _rn, _rw in (gen._jload(_RET_FILE) if _RET_FILE.exists() else {}).items():
         for _rk, _ri in _rw["cases"].items():
             _ret.setdefault(_rn, {"cases": {}})["cases"].setdefault(_rk, []).extend(_ri)
@@ -828,22 +861,22 @@ for _n, _w in sorted(_add_json.items()):
     _listed = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">', _pg)}
     for _k, _its in _w["cases"].items():
         for _it in _its:
+            if (_n, _k, _it["case"]) in gen.SETASIDE_RETIRED_E2:      # E2: retired because the case now matches (setaside_retired_overlay_e2_17dec.json, checked below)
+                continue
             _add_n += 1
             claim_problems += _add_problems(_n, _k, _it)
             if _it["case"] not in _listed:
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under R1")
             if _html.escape(gen.local_commits(_it["note"]), quote=False) not in _pg and gen.local_commits(_it["note"]) not in _html.unescape(_pg):
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
-    if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED if _a == _n):
+    if sum(1 for _kk, _xs in _w["cases"].items() for _x in _xs if (_n, _kk, _x["case"]) not in gen.SETASIDE_RETIRED_E2) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED if _a == _n):
         claim_problems.append(f"added {_n}: gen.py did not take every entry")
 _NA_ROWS = [k_ for k_, v_ in _ADD_ROWS.items() if v_[_SUP_VERD].startswith("NA-POSITION")]
 if _NA_ROWS != [("biasall_vif", "lsNA_c/vif/sim=10,seed=42/dist")]:
     claim_problems.append(f"the NA clause is extended by the user's ruling of 16 December 2026 to exactly one vif case (lsNA_c/vif/sim=10,seed=42/dist); the evidence table has: {_NA_ROWS}")
 _ADD_CTL = []
 if _add_json:
-    _n0 = sorted(_add_json)[0]
-    _k0 = sorted(_add_json[_n0]["cases"])[0]
-    _it0 = dict(_add_json[_n0]["cases"][_k0][0])
+    _n0, _k0, _it0 = next((_a, _b, dict(_x)) for _a in sorted(_add_json) for _b in sorted(_add_json[_a]["cases"]) for _x in _add_json[_a]["cases"][_b] if (_a, _b, _x["case"]) not in gen.SETASIDE_RETIRED_E2)
     _num = _re.search(r"smallest move/gap ([0-9.]+)", _it0["note"])
     _ADD_CTL.append(("changed figure", bool(_add_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(1), "9.9999"))) if _num else True)))
     _ADD_CTL.append(("added sentence", bool(_add_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly noise.")))))
@@ -861,7 +894,7 @@ _ADD_DIFF = _sp.run(["git", "diff", "--name-only", _ADD_BASE, "HEAD", "--", "src
 # the only source change since d85341f4 is the print path of vif for rma.ls fits (16 December 2026, owner ruling: copy R's 1-digit p column) and its tests; it does not touch any number the entries rest on
 _ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/")   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
 _ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not (f_.startswith(_ADD_ALLOWED) or _merge_d_ok(f_))] if _ADD_DIFF.returncode == 0 else []
-if _ADD_EXTRA:
+if _ADD_EXTRA and not _e2_diff_ok(_ADD_BASE):
     claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit beyond the vif print path: {_ADD_EXTRA[:5]}")
 print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else ('only the vif print path (' + str(len(_ADD_DIFF.stdout.split())) + ' files)') if not _ADD_EXTRA else 'BEYOND the vif print path'}")
 # Added entry of forest (setaside_add_f16_17dec.json, merge d, 17 December 2026): case f.mods2 of the group plots_forest, set aside under the EXISTING rule R1 on a 20-seed run of live R 5.3-4 against the merged
@@ -969,7 +1002,7 @@ if _f16_json:
 if not _f16_json or not all(x[1] for x in _F16_CTL):
     claim_problems.append(f"negative control (forest entry): not every bad entry was rejected: {_F16_CTL}")
 _F16_DIFF = _sp.run(["git", "diff", "--name-only", _F16_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
-if _F16_DIFF.returncode == 0 and _F16_DIFF.stdout.strip():
+if _F16_DIFF.returncode == 0 and _F16_DIFF.stdout.strip() and not _e2_diff_ok(_F16_BASE):
     claim_problems.append(f"forest entry measured at {_F16_BASE}, but src/tests differ at the build commit: {_F16_DIFF.stdout.split()[:5]}")
 print(f"added set-aside entry (forest f.mods2, 17 December): {_f16_n}; negative controls rejected: {sum(x[1] for x in _F16_CTL)} of {len(_F16_CTL)}; src/tests diff vs {_F16_BASE}: {'skipped (commit missing)' if _F16_DIFF.returncode else 'empty' if not _F16_DIFF.stdout.strip() else 'NOT EMPTY'}")
 # CM.EL set-asides under rule R2 (setaside_cmel_16dec.json, owner ruling of 16 December 2026): pinned bytes, independent recomputation of the guard, listing on the page, negative controls.
@@ -1086,12 +1119,13 @@ _L1_WIRED = {"trimfill", "render_fsn", "render_regtest", "hettest", "render_hett
 _L1_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_L1_TSV.open(encoding="utf-8"), delimiter="\t")} if _L1_TSV.exists() else {}
 
 
-def _l1_problems(_n, _k, _it, _rows=None):
+def _l1_problems(_n, _k, _it, _rows=None, _assume_failing=False):
+    """_assume_failing (E2, 17 December 2026): the negative controls feed entries whose case matches now (retired); they must still be rejected for the figure, the rule or the row, not for being a passing case"""
     _ps = []
     _rows = _L1_ROWS if _rows is None else _rows
     _c = _it["case"]
     _fi = (gen.FRESH.get(_k) or {}).get("failed_ids") or []
-    if _c not in _fi:
+    if _c not in _fi and not _assume_failing:
         _ps.append(f"{_n}/{_k}/{_c}: not a failing case of the record")
     _r = _rows.get((_k, _c))
     if _r is None:
@@ -1133,15 +1167,17 @@ for _n, _w in sorted(_l1_json.items()):
     _listed = {_html.unescape(m_.group(2)): m_.group(1) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="([^"]+)" data-case="([^"]+)">', _pg)}
     for _k, _its in _w["cases"].items():
         for _it in _its:
+            if (_n, _k, _it["case"]) in gen.SETASIDE_RETIRED_E2:      # E2: retired because the case now matches
+                continue
             _l1_n += 1
             claim_problems += _l1_problems(_n, _k, _it)
             if _listed.get(_it["case"]) != _it["rule"]:
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under {_it['rule']}")
             if _html.escape(gen.local_commits(_it["note"]), quote=False) not in _pg and gen.local_commits(_it["note"]) not in _html.unescape(_pg):
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
-    if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED_L1 if _a == _n):
+    if sum(1 for _kk, _xs in _w["cases"].items() for _x in _xs if (_n, _kk, _x["case"]) not in gen.SETASIDE_RETIRED_E2) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED_L1 if _a == _n):
         claim_problems.append(f"added {_n}: gen.py did not take every entry")
-if set(gen.SETASIDE_SUPERSEDED_L1) != _L1_SUPERSEDE:
+if set(gen.SETASIDE_SUPERSEDED_L1) | {_x for _x in gen.SETASIDE_RETIRED_E2 if _x[2] in {_y[2] for _y in _L1_SUPERSEDE}} != _L1_SUPERSEDE:
     claim_problems.append(f"L1 entries replace entries of setaside_wire.json for {sorted(gen.SETASIDE_SUPERSEDED_L1)}; only the two hettest cases (hold released on 16 December 2026) may be replaced")
 if set(gen.HELD_NAMES):
     claim_problems.append(f"held names: {sorted(gen.HELD_NAMES)}; the hold on hettest is released (owner's ruling of 16 December 2026) and no other name is held")
@@ -1151,19 +1187,20 @@ if _l1_json and all((_k, _it["case"]) in _L1_ROWS for _w in _l1_json.values() fo
     for _n, _w in _l1_json.items():
         for _k, _its in _w["cases"].items():
             for _it in _its:
-                _byk.setdefault(_L1_ROWS[(_k, _it["case"])]["kind"], (_n, _k, _it))
+                _byk.setdefault(_L1_ROWS[(_k, _it["case"])]["kind"], (_n, _k, _it))      # E2: retired entries serve as control material too (_assume_failing)
     _n0, _k0, _it0 = _byk["R3-TOKEN"]
     _num = _re.search(r"in (\d+)( to \d+)? of the 20 seeds", _it0["note"])
-    _L1_CTL.append(("changed figure", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(0), "in 20 of the 20 seeds"))))))
-    _L1_CTL.append(("added sentence", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly a flip.")))))
+    _L1_CTL.append(("unchanged entry accepted (case assumed failing)", not _l1_problems(_n0, _k0, _it0, None, True)))
+    _L1_CTL.append(("changed figure", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(0), "in 20 of the 20 seeds")), None, True))))
+    _L1_CTL.append(("added sentence", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly a flip."), None, True))))
     _L1_CTL.append(("case not failing", bool(_l1_problems(_n0, _k0, dict(_it0, case="uk2_DL/noSuchCase/print")))))
     _rb = {k_: dict(v_) for k_, v_ in _L1_ROWS.items()}
     _rb[(_k0, _it0["case"])]["value_case_outcome"] = "FAIL"
-    _L1_CTL.append(("R3 row whose value case fails", bool(_l1_problems(_n0, _k0, _it0, _rb))))
+    _L1_CTL.append(("R3 row whose value case fails", bool(_l1_problems(_n0, _k0, _it0, _rb, True))))
     _rb = {k_: dict(v_) for k_, v_ in _L1_ROWS.items()}
     _rb[(_k0, _it0["case"])]["seeds_lo"] = "0"
     _rb[(_k0, _it0["case"])]["seeds_hi"] = "0"
-    _L1_CTL.append(("R3 row that R never prints", bool(_l1_problems(_n0, _k0, _it0, _rb))))
+    _L1_CTL.append(("R3 row that R never prints", bool(_l1_problems(_n0, _k0, _it0, _rb, True))))
 if not _l1_json or not all(x[1] for x in _L1_CTL):
     claim_problems.append(f"negative control (L1 entries): not every bad entry was rejected: {_L1_CTL}")
 _L1_BASE = "cb36cd69"
@@ -1174,7 +1211,7 @@ _L1_LATER = [_sp.run(["git", "show", "--name-only", "--format=", _c, "--", "src"
 if _L1_DIFF.returncode == 0 and all(_x.returncode == 0 for _x in _L1_LATER):
     _L1_EXTRA = sorted(set(_L1_DIFF.stdout.split()) - set(_L1_LATER[0].stdout.split()) - set(_L1_LATER[1].stdout.split()))
     _L1_EXTRA = [f_ for f_ in _L1_EXTRA if not _merge_d_ok(f_)]      # merge d: the ranef_mv column names and the live-R tests (pinned, see _merge_d_ok)
-    if _L1_EXTRA:
+    if _L1_EXTRA and not _e2_diff_ok(_L1_BASE):
         claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit beyond the two later commits d4133665 and d6415bd8: {_L1_EXTRA[:5]}")
 print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode or any(_x.returncode for _x in _L1_LATER) else 'only the files of d4133665 and d6415bd8' if not _L1_EXTRA else 'EXTRA FILES'}")
 # L1 entries withdrawn at the merged package (l1_withdrawn_merge_c_16dec.json): the cases pass there, so they are no longer cases to set aside.  Both files pinned; every row recomputed.
@@ -1394,8 +1431,11 @@ for n in names:
         claim_problems.append(f"{n}: no own-groups note")
     if n not in gen.OWN_GROUP_NAMES and 'id="own-groups-note"' in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
         claim_problems.append(f"{n}: carries an own-groups note but is not in OWN_GROUP_NAMES")
-_oc_name = sorted(gen.OWN_GROUP_NAMES)[0]
-_oc_bump = gen.ASSIGN[_oc_name][1][0]
+if not gen.OWN_GROUP_NAMES:      # E2 (17 December 2026): the list is empty (every merged group matched); the per-name rule keeps its code, and its controls are taken on the names the rule held before
+    _oc_name, _oc_bump = "se_default", gen.ASSIGN["se_default"][1][0]
+else:
+    _oc_name = sorted(gen.OWN_GROUP_NAMES)[0]
+    _oc_bump = gen.ASSIGN[_oc_name][1][0]
 _oc_hit = (_own_all_matched("se"), _own_all_matched(_oc_name, _bump=_oc_bump))
 _oc_clean = _own_all_matched(_oc_name)
 print(f"negative control (per-name rule): se -> {_oc_hit[0]}; {_oc_name} with one failing case injected in {_oc_bump} -> {_oc_hit[1]}; {_oc_name} real -> {_oc_clean}")
@@ -1403,7 +1443,12 @@ if _oc_hit != (False, False) or not _oc_clean:
     claim_problems.append(f"negative control failed (per-name rule): se {_oc_hit[0]}, injected {_oc_hit[1]}, real {_oc_clean}")
 # negative control of the guard: a failing case of the name's OWN R function injected into a merged group must be rejected; the same injected case with another function must not
 for _ogn in sorted(gen.OWN_GROUP_NAMES):
-    _ogkk = next(k for k in _merged_groups(_ogn) if k not in gen.ASSIGN[_ogn][1] and gen.FRESH[k]["failed_ids"])
+    _ogkk = next((k for k in _merged_groups(_ogn) if k not in gen.ASSIGN[_ogn][1] and gen.FRESH[k]["failed_ids"]), None)      # a merged group that has a failing case now (17 December 2026, E2: the reruns left some names without one)
+    if _ogkk is None:
+        _ogkk = next((k for k in _merged_groups(_ogn) if k not in gen.ASSIGN[_ogn][1]), None)
+        if _ogkk is None:
+            print(f"negative control (guard): {_ogn} has no merged group that is not its own: skipped")
+            continue
     _ogof = _own_fn(_ogn)
     _ogr = (_own_all_matched(_ogn), _own_all_matched(_ogn, _inject=[(_ogkk, "INJECTED-case", _ogof)]), _own_all_matched(_ogn, _inject=[(_ogkk, "INJECTED-case", "some.other.function")]))
     print(f"negative control (guard): {_ogn} real -> {_ogr[0]}; failing case of {_ogof} injected in merged group {_ogkk} -> {_ogr[1]}; failing case of another function injected -> {_ogr[2]}")
@@ -1450,8 +1495,8 @@ for _w in ("do not name the BLAS", "1e-10", "uncentred", "ill-conditioned", "ord
         claim_problems.append(f"BLAS_NOTE: carries the retired or unsupported wording {_w!r}")
 # the records that name R's BLAS (libBLAS.dylib) are exactly the four GLMM records (the sentence says "most records do not name it")
 _ogblas = sorted(f.name for f in (gen.FR.DIR).glob("record-*.json") if "BLAS libBLAS.dylib" in f.read_text(encoding="utf-8"))
-if set(_ogblas) != {"record-glmm-links-py-fresh.json", "record-glmm-links-py-fresh-r2.json", "record-r12-gl.json", "record-r14-gl.json", "record-r7-gl.json"}:     # record-r7-gl.json added 15 December 2026
-    claim_problems.append(f"BLAS statement: the records that name R's BLAS are not exactly the five GLMM link records: {_ogblas}")
+if set(_ogblas) != {"record-glmm-links-py-fresh.json", "record-glmm-links-py-fresh-r2.json", "record-r12-gl.json", "record-r14-gl.json", "record-r7-gl.json", "record-e2-gl.json"}:     # record-r7-gl.json added 15 December 2026; record-e2-gl.json (the rerun of 17 December 2026, E2: the glmm links lane names R's BLAS in the same words) added 17 December 2026
+    claim_problems.append(f"BLAS statement: the records that name R's BLAS are not exactly the six GLMM link records: {_ogblas}")
 # the Python-stack counts of the BLAS paragraph, recomputed here from the record files by this script's own code (the brief expects 141 / 108 / 8 / 5 / 28)
 _pe = {"records": 0, "py313": 0, "scipy313": 0, "py314": 0, "none": 0}
 for _f in sorted((gen.FR.DIR).glob("record-*.json")):
@@ -1461,9 +1506,9 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (162, 125, 25, 9, 28):     # 17 December 2026 (merge d: record-r7d-fits.json of py-ranef-16dec, Python 3.13.2 with SciPy 1.16.2, one more record on that stack)
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (178, 135, 27, 12, 31):     # E2, 17 December 2026: 16 new record-e2-<key>.json files (the rerun of 17 December on the integrated source: 10 state Python 3.13.2 and NumPy 2.3.3, 2 of them also SciPy 1.16.2; 3 state Python 3.14.8; 3 state no stack), on top of 162 / 125 / 25 / 9 / 28 of merge d; recomputed by this script from the files     # 17 December 2026 (merge d: record-r7d-fits.json of py-ranef-16dec, Python 3.13.2 with SciPy 1.16.2, one more record on that stack)
        # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 162 / 125 / 25 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 178 / 135 / 27 / 12 / 31 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:
@@ -1504,6 +1549,40 @@ _mac_ctl = [("vif page has the notice", "vif" in gen.MAC_ONLY_NAMES and _mac_has
 if not all(x[1] for x in _mac_ctl):
     claim_problems.append(f"Mac-only notice: vif is missing or the negative control failed: {_mac_ctl}")
 print(f"Mac-only notice listed names: {len(gen.MAC_ONLY_NAMES)}; vif listed and printed; negative control (page without notice rejected): {_mac_ctl[1][1]}")
+# 17 December 2026 (E2, defect of merge d): the headline line "Measured on macOS arm64 only." must stay in every built page that carries a Mac-only notice (the pages of the listed names
+# and Verification, and every other built page that has the notice id).  The old test looked only for the id.  Negative controls: the same page text with the headline removed, with the
+# headline reworded, and with the notice emptied is rejected; the unedited text is accepted.
+_MAC_HEAD = "<strong>Measured on macOS arm64 only.</strong>"
+
+
+def _mac_headline_ok(html: str) -> bool:
+    """True when every element with id="mac-only-note" in the page opens with the headline (and has a body after it)."""
+    parts = html.split('id="mac-only-note"')
+    if len(parts) < 2:
+        return False
+    for tail in parts[1:]:
+        m = _re.match(r'>\s*(?:<p>)?\s*' + _re.escape(_MAC_HEAD) + r'\s+\S', tail) or _re.match(r'>\s*<p>\s*' + _re.escape(_MAC_HEAD) + r'\s+\S', tail)
+        if not m:
+            return False
+    return True
+
+
+_mac_pages = sorted(p_ for p_ in ROOT.rglob("*.html") if 'id="mac-only-note"' in p_.read_text(encoding="utf-8"))
+_mac_head_bad = [str(p_.relative_to(ROOT)) for p_ in _mac_pages if not _mac_headline_ok(p_.read_text(encoding="utf-8"))]
+for _b in _mac_head_bad:
+    claim_problems.append(f"{_b}: the Mac-only notice has no headline line 'Measured on macOS arm64 only.'")
+_mac_names_missing_head = [_n for _n in gen.MAC_ONLY_NAMES if (ROOT / "reference" / f"{stem[_n]}.html") not in _mac_pages]
+for _n in _mac_names_missing_head:
+    claim_problems.append(f"reference/{_n}: a listed name has no Mac-only notice with the headline")
+_mac_sample = (ROOT / "reference" / f"{stem['vif']}.html").read_text(encoding="utf-8")
+_mac_neg = [("unedited page accepted", _mac_headline_ok(_mac_sample)),
+            ("headline removed is rejected", not _mac_headline_ok(_mac_sample.replace(_MAC_HEAD + " ", ""))),
+            ("headline reworded is rejected", not _mac_headline_ok(_mac_sample.replace(_MAC_HEAD, "<strong>Measured on Mac.</strong>"))),
+            ("notice emptied is rejected", not _mac_headline_ok(_re.sub(r'(id="mac-only-note"><p>' + _re.escape(_MAC_HEAD) + r')[^<]*', r"\1", _mac_sample))),
+            ("page with no notice is rejected", not _mac_headline_ok("<html></html>"))]
+if not all(x[1] for x in _mac_neg):
+    claim_problems.append(f"Mac-only headline check: a control failed: {_mac_neg}")
+print(f"Mac-only headline check: {len(_mac_pages)} pages carry the notice, {len(_mac_head_bad)} without the headline; negative controls {sum(x[1] for x in _mac_neg)} of {len(_mac_neg)}")
 for _g, _m in gen.FR._MV_OF.items():
     for _k in gen.ASSIGN[_g][1]:
         if _k.startswith(("meth_mv_", "fits_mv_m_")):
@@ -1611,6 +1690,11 @@ if not all(_ro_ctl):
     claim_problems.append(f"negative control (R-order wording): {_ro_ctl}")
 print(f"R-order wording: pages with the old 'only ... use' phrasing: {len(_ro_hits)}; negative controls rejected: {sum(_ro_ctl)} of {len(_ro_ctl)}")
 
+# E2 (17 December 2026): the checks of the new wiring files of py-e2-16dec (check_e2.py; same namespace).  A failure inside it is reported as a claim problem, never as a traceback.
+try:
+    exec(compile((gen.HERE / "check_e2.py").read_text(encoding="utf-8"), "check_e2.py", "exec"))
+except Exception as _e2x:      # pragma: no cover
+    claim_problems.append(f"check_e2.py stopped at {__import__('traceback').extract_tb(_e2x.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_e2x.__traceback__)[-1].lineno}: {type(_e2x).__name__}: {_e2x}")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)
@@ -2091,5 +2175,9 @@ for b in bad[:30]:
 for lst, nm in ((nopage, "no page"), (noidx, "not in index"), (nolabel, "no label")):
     if lst:
         print(nm, lst)
+_exit_lists = {"other_pages": other_pages, "_bad_links": _bad_links, "bad": bad, "nopage": nopage, "noidx": noidx, "nolabel": nolabel, "nocross": nocross, "badnav": badnav, "nogpl": nogpl, "badsec": badsec, "ex_problems": ex_problems,
+               "portpages": portpages, "jargon_pages": jargon_pages, "jargon_all": jargon_all, "import_problems": import_problems, "defn_problems": defn_problems, "extra_problems": extra_problems, "plot_problems": plot_problems,
+               "label_problems": label_problems, "claim_problems": claim_problems, "rd_problems": rd_problems, "lane_hits": lane_hits, "guide_problems": guide_problems, "sitemap_problems": sitemap_problems, "badge_problems": badge_problems}
+print("exit status lists that are not empty:", [k_ for k_, v_ in _exit_lists.items() if v_] or "none")
 sys.exit(1 if (other_pages or _bad_links or bad or nopage or noidx or nolabel or nocross or badnav or nogpl or badsec or ex_problems or portpages or jargon_pages or jargon_all or import_problems or defn_problems or extra_problems or plot_problems or label_problems or claim_problems or rd_problems or lane_hits or guide_problems or sitemap_problems or badge_problems) else 0)
 

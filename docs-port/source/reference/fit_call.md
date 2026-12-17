@@ -5,7 +5,7 @@
 # `fit_call`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fit_call(fn, *args, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L531-L552">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fit_call(fn, *args, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L563-L584">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

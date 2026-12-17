@@ -108,7 +108,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 ```{raw} html
 <p>regtest is an Egger-type regression test for funnel-plot asymmetry, a possible sign of publication bias. It returns an object indexed by R&#x27;s element names; here we print two of its entries.</p><pre class="code">rt = mp.regtest(fit)
-print({&quot;zval&quot;: rt[&quot;zval&quot;], &quot;pval&quot;: rt[&quot;pval&quot;]})</pre><p class="small">Output:</p><pre class="out">{&#x27;zval&#x27;: -2.6253338304098444, &#x27;pval&#x27;: 0.008656405009877388}</pre><p class="note"><strong>Reading this.</strong> Funnel-plot asymmetry (small studies with weak results missing) can be a sign of publication bias. A small p-value suggests asymmetry; here p = 0.0087, so these invented data look asymmetric. A test like this can only point to a possible problem; it cannot prove bias, and with six studies it has little power.</p>
+print({&quot;zval&quot;: rt[&quot;zval&quot;], &quot;pval&quot;: rt[&quot;pval&quot;]})</pre><p class="small">Output:</p><pre class="out">{&#x27;zval&#x27;: -2.6253338304098426, &#x27;pval&#x27;: 0.008656405009877435}</pre><p class="note"><strong>Reading this.</strong> Funnel-plot asymmetry (small studies with weak results missing) can be a sign of publication bias. A small p-value suggests asymmetry; here p = 0.0087, so these invented data look asymmetric. A test like this can only point to a possible problem; it cannot prove bias, and with six studies it has little power.</p>
 ```
 
 ## A forest plot layout

@@ -9,7 +9,7 @@ orphan: true
 # `ranef`
 
 ```{raw} html
-<p class="rd-title">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="ranef.html"><code>ranef</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranef.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranef</code>, <code>ranef.rma.uni</code>, <code>ranef.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranef.html"><code>ranef</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../ranef_mv.html"><code>ranef_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="ranef.html"><code>ranef</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranef.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranef</code>, <code>ranef.rma.uni</code>, <code>ranef.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranef.html"><code>ranef</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../ranef_mv.html"><code>ranef_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

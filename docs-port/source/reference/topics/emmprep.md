@@ -9,7 +9,7 @@ orphan: true
 # `emmprep`
 
 ```{raw} html
-<p class="rd-title">Create a Reference Grid for the &#x27;emmeans&#x27; Function</p><p class="small">R help page <a href="emmprep.html"><code>emmprep</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/emmprep.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>emmprep</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../emmprep.html"><code>emmprep</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Create a Reference Grid for the &#x27;emmeans&#x27; Function</p><p class="small">R help page <a href="emmprep.html"><code>emmprep</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/emmprep.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>emmprep</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../emmprep.html"><code>emmprep</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
