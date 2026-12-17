@@ -890,6 +890,42 @@ class MVLik:
             return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
                                   nfree=len(fr), optimizer="nlm", engine="nlm", convergence=res["code"],
                                   iterations=res["iterations"])
+        if optimizer in ("hjk", "nmk", "mads"):
+            # R: dfoptim::<optimizer>(par=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv,
+            # control=optcontrol) followed by .chkconv(): hjk and nmk must return convergence 0; mads must return a final
+            # mesh size ("convergence") of at most optcontrol$tol, which .chkopt() sets to 1e-6 (and trace to FALSE)
+            # when absent.  The routines are the translation of dfoptim 2023.1.0 (_dfoptim.py) on R's whole vector (see
+            # nlminb above).  An error inside the call (an unknown control name, for example) is R's try-error; R's
+            # warnings are suppressed there (suppressWarnings) unless verbose.  hjk() draws from R's global random
+            # number stream (sample.int), mads() seeds it itself (control$seed, 1138).
+            from . import _dfoptim
+            from ._rhelp import r_as_character_num as _r_as_character_num
+
+            start, pos = self._r_start(par0)
+            optcontrol = dict(optcontrol or {})
+            if optimizer == "mads":
+                optcontrol.setdefault("trace", False)
+                optcontrol.setdefault("tol", 1e-06)
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", _dfoptim.DfoptimWarning)
+                    res = getattr(_dfoptim, optimizer)(
+                        start, lambda z: self.negll(embed(np.asarray(z, dtype=float)[pos][fr])), control=optcontrol)
+            except (RuntimeError, ArithmeticError, np.linalg.LinAlgError, ValueError):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.") from None
+            if optimizer == "mads":
+                bad = res["convergence"] > optcontrol["tol"]
+            else:
+                bad = res["convergence"] != 0
+            if bad:
+                raise ValueError("Optimizer (dfoptim::%s) did not achieve convergence (convergence = %s)."
+                                 % (optimizer, _r_as_character_num(res["convergence"])))
+            x = np.asarray(res["par"], dtype=float)[pos][fr]
+            no_grad = self.vccon is not None or self.nearpd
+            return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
+                                  nfree=len(fr), optimizer=optimizer, engine="dfoptim::%s" % optimizer,
+                                  convergence=res["convergence"], feval=res["feval"])
         from scipy import optimize
         if optimizer == "optim":
             if optmethod == "Nelder-Mead":
