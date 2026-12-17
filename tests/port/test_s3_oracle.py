@@ -379,7 +379,7 @@ def test_fixed_sigma2_partial():
 def test_unsupported_options_raise():
     # rma_mv follows R: sparse, cvvc, GEN/GDIAG, SP* structures, and since 2026-11-30 optbeta, beta, vccon, lambda1
     # and lambda2 (tests/port/test_mv_options.py); what is still not available is checked here
-    for kw in (dict(control={"optimizer": "hjk"}),):
+    for kw in (dict(control={"optimizer": "BBoptim"}),):  # hjk, nmk, mads are ported (_dfoptim.py)
         try:
             rma_mv("yi", "vi", random="~ 1 | district", data=D1, **kw)
         except NotImplementedError:
