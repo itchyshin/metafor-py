@@ -345,7 +345,7 @@ Gosh.print = _print_method
 
 def _fitstats_lines(rows, cols, columns):
     from .tr_print_permutest_gosh_profile_selmodel import format_real   # R: formatReal (fixed or scientific)
-    cells = [format_real([float(v) for v in cv]) for cv in columns]
+    cells = [format_real([float(v) for v in cv], nan_text="NA") for cv in columns]
     rw = max(len(r) for r in rows)
     widths = [max([len(c)] + [len(v) for v in cv]) for c, cv in zip(cols, cells)]
     lines = [" " * rw + "".join(" " + c.rjust(w) for c, w in zip(cols, widths))]
