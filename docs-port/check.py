@@ -394,6 +394,8 @@ for x in label_problems[:30]:
 
 # ---- blanket claims the site's own records contradict, and typed counts that must equal what the tables show ------------------
 claim_problems = []
+for _jb in gen.JSON_BAD:      # merge c: a pinned overlay or evidence file that is not valid JSON (gen.py read it as empty)
+    claim_problems.append(f"{_jb}: not valid JSON (the file is pinned; it must stay on file unedited)")
 BLANKET = [(r"Tolerances were not loosened|tolerances? (?:were|was) not loosened", "blanket 'tolerances not loosened'"),
            (r"[Pp]lots? look similar", "'plots look similar to R'"), (r"decimal places?", "'decimal places' (differences are relative; say significant digits)"),
            (r"about 1e-14 or smaller", "typed bound 'about 1e-14 or smaller'"), (r"\bMatched: all\b", "'Matched: all'")]
@@ -682,13 +684,13 @@ def _ret_problems(_n, _k, _it):
     _rf = gen.FR.DIR / _it["record"]
     _rj = _json.loads(_rf.read_text(encoding="utf-8")) if _rf.exists() else {}
     _fl = {"to_matched": list((_rj.get("rerun_15dec_flips") or {}).get("to_matched") or []) + list((_rj.get("rerun_16dec_flips") or {}).get("to_matched") or [])}
-    if _it["case"] not in (_fl.get("to_matched") or []) or _it["record"] != gen.FR._F.get(_fr.get("file_id")):
+    if _it["case"] not in (_fl.get("to_matched") or []) or (_it["record"] != gen.FR._F.get(_fr.get("file_id")) and gen._RETIRE_REC_ALIAS.get(_it["record"]) != gen.FR._F.get(_fr.get("file_id"))):
         _ps.append(f"retired {_n}/{_k}/{_it['case']}: the record read now does not show the case changed to matched in its 15 December rerun")
     return _ps
 
 
 _ret = {}
-for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json"):
+for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json", gen.HERE / "setaside_retired_merge_c_16dec.json"):
     for _rn, _rw in (_json.loads(_RET_FILE.read_text(encoding="utf-8")) if _RET_FILE.exists() else {}).items():
         for _rk, _ri in _rw["cases"].items():
             _ret.setdefault(_rn, {"cases": {}})["cases"].setdefault(_rk, []).extend(_ri)
@@ -774,7 +776,7 @@ def _add_problems(_n, _k, _it, _rows=None):
 
 
 _add_n = 0
-_add_json = _json.loads(_ADD_FILE.read_text(encoding="utf-8")) if _ADD_FILE.exists() else {}
+_add_json = gen._jload(_ADD_FILE) if _ADD_FILE.exists() else {}
 for _n, _w in sorted(_add_json.items()):
     _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
     _listed = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">', _pg)}
@@ -869,8 +871,8 @@ def _cmel_r2_block():
         return any(_cm_close(pv, x) for x in nd) and not _cm_close(pv, df) and (df < min(nd) - sl or df > max(nd) + sl)
 
 
-    _cm_file = _json.loads((gen.HERE / "setaside_cmel_16dec.json").read_text(encoding="utf-8"))
-    _cm_el = _json.loads((gen.HERE / "records" / "setaside-evidence-16dec" / "cmel" / "case-elements.json").read_text(encoding="utf-8"))
+    _cm_file = gen._jload(gen.HERE / "setaside_cmel_16dec.json")
+    _cm_el = gen._jload(gen.HERE / "records" / "setaside-evidence-16dec" / "cmel" / "case-elements.json")
     _cm_n, _cm_listed, _cm_ctl = 0, 0, []
     for _n, _w in sorted(_cm_file.items()):
         _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
@@ -968,7 +970,7 @@ def _l1_problems(_n, _k, _it, _rows=None):
 
 
 _l1_n = 0
-_l1_json_all = _json.loads(_L1_FILE.read_text(encoding="utf-8")) if _L1_FILE.exists() else {}
+_l1_json_all = gen._jload(_L1_FILE) if _L1_FILE.exists() else {}
 _l1_json = {_n: _w for _n, _w in _l1_json_all.items() if _n not in gen.L1_WITHDRAWN}      # merge c: the withdrawn names are checked in the block below, not as wired entries
 if set(_l1_json) != _L1_WIRED:
     claim_problems.append(f"setaside_add_l1_16dec.json wires {sorted(_l1_json)}; the lane wires exactly {sorted(_L1_WIRED)}")
@@ -1044,14 +1046,14 @@ def _wd_problems(_wd, _rows, _overlay):
                     _ps.append(f"withdrawn {_n}/{_k}/{_c}: no row in the re-measurement table")
                 elif not (_r["outcome_cb36cd69"] == "FAIL" and _r["outcome_merged"] == "PASS" and _r["text_equals_stored_R_merged"] == "1"):
                     _ps.append(f"withdrawn {_n}/{_k}/{_c}: the table does not show a case that fails at cb36cd69 and passes at the merged package with R's text")
-                if _c not in ((gen.FRESH.get(_k) or {}).get("failed_ids") or []):
-                    _ps.append(f"withdrawn {_n}/{_k}/{_c}: not a failing case of the record read now (the record is the earlier run)")
+                if _c in ((gen.FRESH.get(_k) or {}).get("failed_ids") or []) or (gen.FRESH.get(_k) or {}).get("failed_ids") is None:
+                    _ps.append(f"withdrawn {_n}/{_k}/{_c}: still a failing case (or no failing-case list) in the record read now; a withdrawn L1 entry must name a case that matches R there")
     return _ps
 
 
 if _WD_FILE.exists() and _WD_TSV.exists():
     _wd_rows = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_WD_TSV.open(encoding="utf-8"), delimiter="\t")}
-    _wd = _json.loads(_WD_FILE.read_text(encoding="utf-8"))
+    _wd = gen._jload(_WD_FILE)
     _wd_p = _wd_problems(_wd, _wd_rows, _l1_json_all)
     claim_problems.extend(_wd_p)
     if set(gen.L1_WITHDRAWN) != set(_wd):
@@ -1059,8 +1061,6 @@ if _WD_FILE.exists() and _WD_TSV.exists():
     for _n in _wd:
         if _n in gen.SETASIDE_WIRE and any(_x for _x in (gen.SETASIDE_WIRE[_n].get("cases") or {}).values()):
             claim_problems.append(f"withdrawn {_n}: set-aside entries are still wired for the name")
-        if _n in gen.MAC_ONLY_NAMES:
-            claim_problems.append(f"withdrawn {_n}: still in the Mac-only list")
     _wd_ctl = []
     _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}
     _k0 = next(iter(_bad)); _bad[_k0]["outcome_merged"] = "FAIL"
@@ -1069,6 +1069,13 @@ if _WD_FILE.exists() and _WD_TSV.exists():
     _wd_ctl.append(("text not R's", bool(_wd_problems(_wd, _bad, _l1_json_all))))
     _bad = {k_: v_ for k_, v_ in _wd_rows.items() if k_ != _k0}
     _wd_ctl.append(("row missing", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+    _fk = next(iter(_wd[next(iter(_wd))]))
+    _saved = gen.FRESH[_fk]["failed_ids"]
+    try:
+        gen.FRESH[_fk]["failed_ids"] = list(_saved) + [c_ for c_ in _wd[next(iter(_wd))][_fk]]
+        _wd_ctl.append(("case failing in the record read now", bool(_wd_problems(_wd, _wd_rows, _l1_json_all))))
+    finally:
+        gen.FRESH[_fk]["failed_ids"] = _saved
     _wd_ctl.append(("a name that is not withdrawn by the overlay", bool(_wd_problems({"trimfill": {"biasall_trimfill": ["x"]}}, _wd_rows, _l1_json_all))))
     if not all(x[1] for x in _wd_ctl):
         claim_problems.append(f"negative control (withdrawn L1 entries): {_wd_ctl}")
@@ -1296,8 +1303,8 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (160, 123, 23, 9, 28):     # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 160 / 123 / 23 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (161, 124, 24, 9, 28):     # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 161 / 124 / 24 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:

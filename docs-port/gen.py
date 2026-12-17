@@ -1155,6 +1155,17 @@ SETASIDE_RULES = {
                                        "(at least: default, bobyqa with a tight rhoend, Nelder_Mead tight, nloptwrap), and R's spread exceeds the gap"),
 }
 # METAFOR_SETASIDE_WIRE names another file of the same form (tests only: the wiring can be tried without editing the shared file)
+JSON_BAD: list = []      # merge c (16 December 2026): pinned overlay or evidence files that are not valid JSON; check.py reports each as a claim problem (no traceback); the file then counts as empty
+
+
+def _jload(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        JSON_BAD.append(path.name)
+        return {}
+
+
 SETASIDE_WIRE = json.loads(Path(os.environ.get("METAFOR_SETASIDE_WIRE") or (HERE / "setaside_wire.json")).read_text(encoding="utf-8"))
 for _n, _w in SETASIDE_WIRE.items():
     if _n not in ASSIGN or not isinstance(_w, dict) or set(_w) != {"cases"} or not isinstance(_w["cases"], dict) or not _w["cases"]:
@@ -1187,11 +1198,13 @@ if SETASIDE_SUPERSEDE_FILE.exists():
 # d85341f4).  A case that matches is no longer a failing case, so there is nothing to set aside: the entry is dropped from the name-level wiring and the page no longer lists it.
 # setaside_wire.json is NOT edited (check.py pins its SHA-256); the retired entries stay on file there.  The build stops unless each retired entry names an existing entry of the same
 # case and rule, the group's failing case ids are known and do not hold the case, and the record's own flip list (rerun_15dec_flips) shows the case changed to matched in that rerun.
-_RETIRE_FILES = ((HERE / "setaside_retired_d85341f4.json", "rerun_15dec_flips"), (HERE / "setaside_retired_r21_16dec.json", "rerun_16dec_flips"))     # 16 December 2026 (py-r21-16dec): the second file retires the four REML_mods entries whose case now matches
+_RETIRE_FILES = ((HERE / "setaside_retired_d85341f4.json", "rerun_15dec_flips"), (HERE / "setaside_retired_r21_16dec.json", "rerun_16dec_flips"), (HERE / "setaside_retired_merge_c_16dec.json", "rerun_16dec_flips"))     # 16 December 2026 (py-r21-16dec): the second file retires the four REML_mods entries whose case now matches
+# merge c (16 December 2026): the resid-influence record of 15 December (record-r7-ri.json) is superseded by record-r7c-ri.json, which keeps its rerun_15dec_flips; a retired entry that names the superseded record is read against the successor
+_RETIRE_REC_ALIAS = {"record-r7-ri.json": "record-r7c-ri.json"}
 SETASIDE_RETIRED: dict = {}         # (name, group, case) -> the entry on file in setaside_wire.json, kept for check.py
 for SETASIDE_RETIRE_FILE, _FLIPKEY in _RETIRE_FILES:
     if SETASIDE_RETIRE_FILE.exists():
-        for _n, _w in json.loads(SETASIDE_RETIRE_FILE.read_text(encoding="utf-8")).items():
+        for _n, _w in _jload(SETASIDE_RETIRE_FILE).items():
             for _k, _items in _w["cases"].items():
                 for _it in _items:
                     _on = [x for x in (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k) or []) if x["case"] == _it.get("case")]
@@ -1201,7 +1214,7 @@ for SETASIDE_RETIRE_FILE, _FLIPKEY in _RETIRE_FILES:
                     _flips = (json.loads((FR.DIR / FR._F[_fid]).read_text(encoding="utf-8")).get(_FLIPKEY) or {}) if _fid in FR._F else {}
                     if (set(_it) != {"case", "rule", "record", "note"} or len(_on) != 1 or _on[0]["rule"] != _it["rule"] or (_n, _k, _it["case"]) in SETASIDE_RETIRED
                             or (_n, _k, _it["case"]) in SETASIDE_SUPERSEDED or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None
-                            or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or _it["record"] != FR._F.get(_fid)
+                            or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or (_it["record"] != FR._F.get(_fid) and _RETIRE_REC_ALIAS.get(_it["record"]) != FR._F.get(_fid))
                             or _it["case"] not in (_flips.get("to_matched") or []) or not (isinstance(_it["note"], str) and _it["note"].strip())):
                         raise SystemExit(f"{SETASIDE_RETIRE_FILE.name}: {_n}/{_k}: a retired entry must name one existing setaside_wire.json entry (same case and rule), the record read now, "
                                          f"and a case that is not failing there and changed to matched in its 15 December rerun: {_it!r}")
@@ -1218,7 +1231,7 @@ for SETASIDE_RETIRE_FILE, _FLIPKEY in _RETIRE_FILES:
 SETASIDE_ADD_FILE = HERE / "setaside_add_vif_16dec.json"
 SETASIDE_ADDED: dict = {}           # (name, group, case) -> entry, kept for check.py
 if SETASIDE_ADD_FILE.exists():
-    for _n, _w in json.loads(SETASIDE_ADD_FILE.read_text(encoding="utf-8")).items():
+    for _n, _w in _jload(SETASIDE_ADD_FILE).items():
         if _n not in ASSIGN or set(_w) != {"cases"} or _n in SETASIDE_WIRE:
             raise SystemExit(f"{SETASIDE_ADD_FILE.name}: {_n!r} must be an exported name with no entries on file in setaside_wire.json")
         for _k, _items in _w["cases"].items():
@@ -1243,7 +1256,7 @@ if SETASIDE_CMEL_FILE.exists():
     CMEL_MISSING = [_f for _f in ("cmel-r2-evidence-R.tsv", "cmel-r2-evidence-port.tsv") if not (_cm.DIR / _f).is_file()]
 if SETASIDE_CMEL_FILE.exists() and not CMEL_MISSING:
     import re as _re_cm
-    for _n, _w in json.loads(SETASIDE_CMEL_FILE.read_text(encoding="utf-8")).items():
+    for _n, _w in _jload(SETASIDE_CMEL_FILE).items():
         if _n not in ASSIGN or set(_w) != {"cases"} or not _w["cases"]:
             raise SystemExit(f"{SETASIDE_CMEL_FILE.name}: {_n!r} is not an exported name with a non-empty 'cases' map")
         for _k, _items in _w["cases"].items():
@@ -1268,9 +1281,9 @@ SETASIDE_SUPERSEDED_L1: dict = {}   # (name, group, case) -> the earlier entry o
 # dfbetas (R3, the printed sign of zero) were measured at cb36cd69; with the scoped R-order arithmetic of d6415bd8 in the package the three cases print R's text (evidence file
 # records/setaside-evidence-16dec/merge-c/remeasure-merged-16dec.tsv).  The overlay file itself is not edited; check.py pins both files and recomputes the withdrawal.
 L1_WITHDRAWN_FILE = HERE / "l1_withdrawn_merge_c_16dec.json"
-L1_WITHDRAWN: dict = json.loads(L1_WITHDRAWN_FILE.read_text(encoding="utf-8")) if L1_WITHDRAWN_FILE.exists() else {}      # name -> {group: [case, ...]}
+L1_WITHDRAWN: dict = _jload(L1_WITHDRAWN_FILE) if L1_WITHDRAWN_FILE.exists() else {}      # name -> {group: [case, ...]}
 if SETASIDE_ADD_L1_FILE.exists():
-    for _n, _w in json.loads(SETASIDE_ADD_L1_FILE.read_text(encoding="utf-8")).items():
+    for _n, _w in _jload(SETASIDE_ADD_L1_FILE).items():
         if _n in L1_WITHDRAWN:      # withdrawn after the re-measurement at the merged package: every entry of the name must be listed, none is wired
             if {_k: sorted(x["case"] for x in _v) for _k, _v in _w["cases"].items()} != {_k: sorted(_v) for _k, _v in L1_WITHDRAWN[_n].items()}:
                 raise SystemExit(f"{L1_WITHDRAWN_FILE.name}: {_n}: the withdrawn cases are not exactly the cases of the overlay entry")
@@ -3363,10 +3376,10 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "influence", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.   # merge c (16 December 2026): dfbetas is not in the list (its L1 entries are withdrawn, it stays Partly matches R); influence is added: its set-aside count of 3 (5 before) rests on the influence comparison with the scoped R-order arithmetic on macOS arm64 (MAC_ONLY_R21_NOTE)
-MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv", "influence")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "influence", "dfbetas", "rstandard", "rstudent", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.   # merge c (16 December 2026): influence, dfbetas, rstandard and rstudent are added (second round of merge c): their labels rest on the influence comparison (record-r7c-infl) or the resid-influence comparison (record-r7c-ri) with the scoped R-order arithmetic on macOS arm64 (MAC_ONLY_R21_NOTE); the L1 entries of dfbetas stay withdrawn
+MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv", "influence", "dfbetas", "rstandard", "rstudent")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
 MAC_ONLY_R21_NOTE = ("Measured on macOS arm64 only. The comparison of 16 December 2026 behind this label was run on macOS arm64, where NumPy and SciPy use Apple's Accelerate for BLAS. "
-                     "For a plain rma.uni fit, rstandard, rstudent, cooks_distance and influence compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system and used by no other function). "
+                     "For a plain rma.uni fit, rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas) compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system). "
                      "The model with the uncentred moderator year (REML_mods) has a badly conditioned X'WX, so its match to R at relative 1e-10 depends on the last bits of the BLAS; it was measured with Accelerate only, "
                      "with the R model inputs read at full precision (17 digits) by a new copy of the influence runner (user ruling of 16 December 2026). On another BLAS (for example OpenBLAS on Linux) this comparison was not run.")
 MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 and 16 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
