@@ -137,13 +137,13 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="cooks_distance.html"><code>cooks_distance</code></a></td><td>cooks.distance.rma.mv, cooks.distance.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="hatvalues.html"><code>hatvalues</code></a></td><td>hatvalues.rma.mv, hatvalues.rma.uni</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></td></tr>
+<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="leave1out.html"><code>leave1out</code></a></td><td>leave1out, leave1out.rma.mh, leave1out.rma.peto, ...</td><td><span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></td></tr>
-<tr><td><a href="rstandard.html"><code>rstandard</code></a></td><td>rstandard.rma.mh, rstandard.rma.mv, rstandard.rma.peto, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="rstudent.html"><code>rstudent</code></a></td><td>rstudent.rma.mh, rstudent.rma.mv, rstudent.rma.peto, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="rstandard.html"><code>rstandard</code></a></td><td>rstandard.rma.mh, rstandard.rma.mv, rstandard.rma.peto, ...</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
+<tr><td><a href="rstudent.html"><code>rstudent</code></a></td><td>rstudent.rma.mh, rstudent.rma.mv, rstudent.rma.peto, ...</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="weights.html"><code>weights</code></a></td><td>weights.rma.glmm, weights.rma.mh, weights.rma.mv, ...</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="dfbetas.html"><code>dfbetas</code></a></td><td>dfbetas.rma.mv, dfbetas.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="dfbetas.html"><code>dfbetas</code></a></td><td>dfbetas.rma.mv, dfbetas.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="vif.html"><code>vif</code></a></td><td>vif, vif.rma</td><td><span class="badge ok" title="Measured, 12 cases set aside">Measured, 12 cases set aside</span></td></tr>
 </tbody></table>
 ```
