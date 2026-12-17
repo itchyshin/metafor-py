@@ -871,6 +871,25 @@ class MVLik:
             return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
                                   nfree=len(fr), optimizer="ucminf", engine="ucminf", convergence=res["convergence"],
                                   message=res["message"], info=res["info"])
+        if optimizer == "nlm":
+            # R: nlm(p=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv, <name=value of optcontrol>)
+            # with no convergence check in .chkconv(); par <- estimate, value <- minimum.  The routine is the translation
+            # of nlm() (_nlm.py: optif9 of R's uncmin.c and the interface of optimize.c) on R's whole vector (see nlminb
+            # above).  A control name nlm() does not know goes on to .ll.rma.mv() in R and is its try-error.
+            from . import _nlm
+
+            start, pos = self._r_start(par0)
+            try:
+                kw = _nlm_args(optcontrol)
+                res = _nlm.nlm(lambda z: self.negll(embed(np.asarray(z, dtype=float)[pos][fr])), start, **kw)
+            except (RuntimeError, ArithmeticError, np.linalg.LinAlgError, ValueError):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.") from None
+            x = np.asarray(res["estimate"], dtype=float)[pos][fr]
+            no_grad = self.vccon is not None or self.nearpd
+            return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
+                                  nfree=len(fr), optimizer="nlm", engine="nlm", convergence=res["code"],
+                                  iterations=res["iterations"])
         from scipy import optimize
         if optimizer == "optim":
             if optmethod == "Nelder-Mead":
@@ -896,10 +915,6 @@ class MVLik:
                             ok = np.isfinite(res.fun)
                             break
                 engine = "scipy %s (analytic gradient)" % optmethod
-        elif optimizer == "nlm":
-            res = optimize.minimize(fun, x0, jac=jac, method="BFGS", options=dict(gtol=1e-9, maxiter=10000))
-            x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
-            engine = "scipy BFGS (stand-in for nlm)"
         elif optimizer == "optimParallel":
             res = optimize.minimize(fun, x0, jac=jac, method="L-BFGS-B",
                                     options=dict(ftol=1e-15, gtol=1e-10, maxiter=10000, maxfun=100000))
@@ -922,6 +937,32 @@ class MVLik:
         if not ok:
             raise ValueError("Optimizer (%s) did not achieve convergence." % optimizer)
         return embed(x), dict(converged=True, gnorm=gn, nfree=len(fr), optimizer=optimizer, engine=engine)
+
+
+_NLM_ARGS = {"hessian": bool, "typsize": None, "fscale": float, "print.level": int, "ndigit": int, "gradtol": float,
+             "stepmax": float, "steptol": float, "iterlim": int, "check.analyticals": bool}
+
+
+def _nlm_args(optcontrol):
+    """R pastes the entries of optcontrol into the call as name=value (numbers with 15 significant digits) and nlm()
+    takes those it has as arguments; any other name is passed on to the objective, which does not know it (an error)."""
+    out = {}
+    for k, v in dict(optcontrol or {}).items():
+        name = str(k).replace("_", ".")
+        if name not in _NLM_ARGS:
+            raise ValueError("unused argument (%s = %s)" % (k, v))
+        if np.ndim(v) != 0:
+            raise NotImplementedError("optimizer 'nlm': a vector-valued control argument ('%s') is not implemented." % k)
+        if isinstance(v, (bool, np.bool_)):
+            v = bool(v)
+        elif isinstance(v, (int, np.integer)):
+            v = int(v)
+        else:
+            v = float("%.15g" % float(v))  # as.character() of a double
+        if name == "check.analyticals":
+            continue  # no gradient attribute: nothing to check
+        out[name.replace(".", "_")] = v
+    return out
 
 
 def _simplex(fun, x0):
