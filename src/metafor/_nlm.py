@@ -35,6 +35,7 @@ import numpy as np
 from scipy.linalg import blas as _B
 
 from ._fma import fma as _fma_impl
+from ._warn import MetaforWarning
 
 __all__ = ["nlm"]
 
@@ -129,9 +130,9 @@ def _as_value(s):
     v = float(a.ravel()[0])
     if not math.isfinite(v):
         if v == -math.inf:
-            warnings.warn("-Inf replaced by maximally negative value", RuntimeWarning, stacklevel=3)
+            warnings.warn("-Inf replaced by maximally negative value", MetaforWarning, stacklevel=3)
             return -DBL_MAX
-        warnings.warn("%s replaced by maximum positive value" % ("NA/NaN" if v != v else "Inf"), RuntimeWarning,
+        warnings.warn("%s replaced by maximum positive value" % ("NA/NaN" if v != v else "Inf"), MetaforWarning,
                       stacklevel=3)
         return DBL_MAX
     return v
