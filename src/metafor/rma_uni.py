@@ -50,6 +50,7 @@ class NotImplementedInPort(NotImplementedError):
 # small helpers (R: .tr, .diag, .invcalc, .is.intercept, .chkpd, .level, .set.btt, ...)
 # ---------------------------------------------------------------------------
 
+_LS_R = [False]   # rma.ls fits in R's arithmetic (D-287 S1): on only inside _ls_r_scope(); the plain path and the scoped influence functions never see it
 _R_ORDER = [False]   # opt-in: R's LINPACK .invcalc and BLAS call order (see _rlinalg); on only inside _r_linalg_scope()
 
 
@@ -510,7 +511,7 @@ class RmaLs(RmaUni):
 # ---------------------------------------------------------------------------
 
 def _ls_tau2(alpha, Z, link):
-    if _R_ORDER[0]:   # R: exp(c(Z %*% alpha)), libm exp
+    if _LS_R[0]:   # R: exp(c(Z %*% alpha)), libm exp
         za = _rl.mm(np.asarray(Z, float), np.asarray(alpha, float).reshape(-1, 1))[:, 0]
         if link != "log":
             return za
@@ -602,7 +603,7 @@ def _seqsum(a):
 def _ll_ls(par, yi, vi, X, Z, reml, REMLf, link, tau2_min=0.0, tau2_max=np.inf, beta=None):
     """-1 * (restricted) log-likelihood (R: .ll.rma.ls); beta is profiled out unless it is given (optbeta=TRUE)."""
     k, p = X.shape
-    if _R_ORDER[0]:
+    if _LS_R[0]:
         return _ll_ls_r(par, yi, vi, X, Z, reml, REMLf, link, tau2_min, tau2_max, beta)
     tau2 = _ls_tau2(par, Z, link)
     if np.any(np.isnan(tau2)) or np.any(tau2 < tau2_min) or np.any(tau2 > tau2_max) or np.any(tau2 < 0):
@@ -1578,15 +1579,20 @@ def _ls_r_scope():
     """The scope of an rma.ls fit in R's arithmetic: R's call order (_r_linalg_scope), nlminb's ddot/dnrm2 of vecLib (_nlminb_blas) and, where
     vecLib is there (macOS arm64), R's memory alignment of the work matrices of qr() / qr.coef() (_rlinalg.r_alloc_alignment)."""
     from . import _mv_optim as _mvo
-    with _r_linalg_scope(), _mvo._nlminb_blas(), _rl.r_alloc_alignment(_mvo._rl._lib is not None):
-        yield
+    saved = _LS_R[0]
+    _LS_R[0] = True
+    try:
+        with _r_linalg_scope(), _mvo._nlminb_blas(), _rl.r_alloc_alignment(_mvo._rl._lib is not None):
+            yield
+    finally:
+        _LS_R[0] = saved
 
 
 @functools.wraps(_rma_uni_plain)
 def rma_uni(*a, **kw):   # noqa: F811
     """rma.ls fits (scale given) run in R's arithmetic where the R-order switch is on: macOS arm64 with Accelerate by default
     (METAFOR_MV_RLINALG=0 opts out, =1 opts in elsewhere; the switch of rma_mv, see _mv_optim); every other call is the plain function."""
-    if (kw.get("scale") is not None or (len(a) > 5 and a[5] is not None)) and not _R_ORDER[0]:
+    if (kw.get("scale") is not None or (len(a) > 5 and a[5] is not None)) and not _LS_R[0]:
         from . import _mv_optim as _mvo
         if _mvo._R_LINALG:
             with _ls_r_scope():
@@ -2337,7 +2343,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     if (not Z_int_only) and Z_int_incl and con["scaleZ"] and free[0] and np.all(np.isinf(np.atleast_1d(con["alpha_min"]))) \
             and np.all(np.isinf(np.atleast_1d(con["alpha_max"]))) and not optbeta:
         is_d = np.array([_is_dummy(Z[:, j]) for j in range(q)])
-        if _R_ORDER[0]:
+        if _LS_R[0]:
             meanZ, sdZ, Zs_cols = _ls_scale_cols_r(Z[:, 1:], is_d[1:])
         else:
             meanZ = Z[:, 1:].mean(axis=0)
@@ -2348,7 +2354,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
         for j in range(1, q):
             mZ[j, j] = 1.0 if is_d[j] else 1 / sdZ[j - 1]
         Zs = Z.copy()
-        if _R_ORDER[0]:
+        if _LS_R[0]:
             Zs[:, 1:] = Zs_cols
         else:
             for j in range(1, q):
@@ -2367,14 +2373,14 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             fit = rma_uni(yi, vi, mods=_cols_dict(X), intercept=False, method="HE", skipr2=True)
-            if _R_ORDER[0]:
+            if _LS_R[0]:
                 resid, sei = _rstandard_marginal_r(fit)
             else:
                 from .uni_methods import rstandard
                 tmp = rstandard(fit)
                 resid, sei = tmp["resid"], tmp["se"]
             if link == "log":
-                _lg = np.array([_rlog(v_) for v_ in resid ** 2]) if _R_ORDER[0] else np.log(resid ** 2)
+                _lg = np.array([_rlog(v_) for v_ in resid ** 2]) if _LS_R[0] else np.log(resid ** 2)
                 fit0 = rma_uni(_lg, 4 / resid ** 2 * sei ** 2, mods=_cols_dict(Z), intercept=False, method="FE")
             else:
                 fit0 = rma_uni(resid ** 2, sei ** 2, mods=_cols_dict(Z), intercept=False, method="FE")
@@ -2595,7 +2601,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     vcovmat = np.full((npb + q + npo, npb + q + npo), np.nan)
     if H is not None:
         try:
-            if _R_ORDER[0]:   # R: chol2inv(chol(H[hest, hest])) through R's own LAPACK (DPOTRF, DPOTRI)
+            if _LS_R[0]:   # R: chol2inv(chol(H[hest, hest])) through R's own LAPACK (DPOTRF, DPOTRI)
                 from . import _mvlinalg as _mvl
                 try:
                     iH = _mvl.chol2inv(_mvl.chol(H))
@@ -2629,10 +2635,10 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     va = vcovmat
     alpha = alpha_s
     if mZ is not None:
-        alpha = _rl.mm(mZ, alpha_s.reshape(-1, 1))[:, 0] if _R_ORDER[0] else mZ @ alpha_s
+        alpha = _rl.mm(mZ, alpha_s.reshape(-1, 1))[:, 0] if _LS_R[0] else mZ @ alpha_s
         va[~free, :] = 0.0   # R: va[!hest,] <- 0 and va[,!hest] <- 0 before scaling back (NA again just below), so
         va[:, ~free] = 0.0   # a fixed coefficient does not turn the variances of the estimated ones into NA
-        va = _rl.mm(_rl.mm(mZ, va), mZ.T) if _R_ORDER[0] else mZ @ va @ mZ.T
+        va = _rl.mm(_rl.mm(mZ, va), mZ.T) if _LS_R[0] else mZ @ va @ mZ.T
         Z = Zsave
     va[~free, :] = np.nan
     va[:, ~free] = np.nan
@@ -2661,7 +2667,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     return dict(alpha=alpha, va=va, se_alpha=se_alpha, zval_alpha=zval_alpha, pval_alpha=pval_alpha,
                 ci_lb_alpha=alpha - crit_alpha * se_alpha, ci_ub_alpha=alpha + crit_alpha * se_alpha,
                 q=q, free=free, att=att_, m_alpha=m_alpha, ddf_alpha=ddf_alpha, QS=QS, QSdf=QSdf, QSp=QSp,
-                Z=Z, Z_int_incl=Z_int_incl, Z_int_only=Z_int_only, znames=znames, H=(H_all if (_R_ORDER[0] and H_all is not None) else H), tau2=tau2,
+                Z=Z, Z_int_incl=Z_int_incl, Z_int_only=Z_int_only, znames=znames, H=(H_all if (_LS_R[0] and H_all is not None) else H), tau2=tau2,
                 coef_na_Z=coef_na_Z, beta=beta_s, vb=vb_opt, vcovmat=vcov_full, beta_free=beta_free,
                 optvalue=optvalue, omega2=omega2, omega2_free=omega2_free, se_omega2=se_omega2,
                 ci_lb_omega2=ci_lb_omega2, ci_ub_omega2=ci_ub_omega2)

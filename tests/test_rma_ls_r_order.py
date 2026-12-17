@@ -70,7 +70,7 @@ def test_objective_bit_exact(cid):
     Z = _mat(c, "Z", q)
     yi, vi = _h(c["yi"]), _h(c["vi"])
     bad = []
-    with ru._r_linalg_scope():
+    with ru._ls_r_scope():
         for pt in c["pts"]:
             v = ru._ll_ls(_h(pt["par"]), yi, vi, X, Z, bool(pt["reml"]), True, "log")
             if v != _h(pt["val"])[0]:
@@ -87,7 +87,7 @@ def test_scale_step(cid):
     Z = _mat(c, "Z", q)
     cols = Z[:, 1:]
     is_d = np.array([ru._is_dummy(Z[:, j]) for j in range(1, q)])
-    with ru._r_linalg_scope():
+    with ru._ls_r_scope():
         meanZ, sdZ, Zs = ru._ls_scale_cols_r(cols, is_d)
     assert np.array_equal(meanZ, _h(c["meanZ"]))
     assert np.array_equal(sdZ, _h(c["sdZ"]))
@@ -189,3 +189,17 @@ def test_qr_p2_bit_exact():
         W = np.diag(1 / (d["vi"] + tau2))
         assert np.array_equal(rl.invcalc(X, W, k).ravel(order="F"), _h(_Q["st"]))
         assert ru._ll_ls(a, d["yi"], d["vi"], X, Z, True, True, "log") == _h(_Q["ll"])[0]
+
+
+def test_influence_scope_leaves_the_ls_path_alone():
+    """The scoped R-order path of the influence functions (_r_linalg_scope, on every system) does not switch the rma.ls objective: inside it _ll_ls is the earlier NumPy path
+    (so nothing changes off macOS arm64, or with METAFOR_MV_RLINALG=0)."""
+    c = _O["bcg_ablatc_REML"]
+    X = _mat(c, "X", c["ncolX"][0])
+    Z = _mat(c, "Z", c["ncolZ"][0])
+    yi, vi = _h(c["yi"]), _h(c["vi"])
+    pts = [_h(pt["par"]) for pt in c["pts"][:20]]
+    outside = [ru._ll_ls(a, yi, vi, X, Z, True, True, "log") for a in pts]
+    with ru._r_linalg_scope():
+        inside = [ru._ll_ls(a, yi, vi, X, Z, True, True, "log") for a in pts]
+    assert outside == inside and not ru._LS_R[0]
