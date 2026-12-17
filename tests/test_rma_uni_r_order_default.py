@@ -102,3 +102,25 @@ def test_rma_ls_nlminb_keeps_the_full_scope_and_other_optimisers_use_r_order_onl
     finally:
         ru._ls_r_scope = orig
     assert n_nlminb >= 1 and n_optim == 0
+
+
+@MAC
+def test_rma_ls_randhet_stays_on_the_earlier_arithmetic_as_in_the_rmals_ref():
+    """rma.ls with randhet (the case ls-randhet of tests/port/test_rma_uni.py: bcg, scale = ~ablat; its integrated likelihood is noisy and the
+    fit matches R only on the earlier arithmetic) gives the same bits with the switch on as with it off, and no R-order routine runs,
+    not even in the nested start fit."""
+    import os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "port"))
+    import oracle_common as C
+    O = C.load("rma")
+    case = [c for c in O["cases"] if c["id"] == "ls-randhet"][0]
+    dd, kw = C.build_args(case["spec"], O["meta"]["data"])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        with _count_invcalc() as c:
+            on = mf.rma_uni(data=dd, **kw)
+        with mvo.r_order_linalg(False):
+            off = mf.rma_uni(data=dd, **kw)
+    assert len(c) == 0
+    for q in ("beta", "alpha", "omega2", "tau2"):
+        assert [float(v).hex() for v in np.ravel(getattr(on, q))] == [float(v).hex() for v in np.ravel(getattr(off, q))], q
