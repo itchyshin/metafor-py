@@ -2003,7 +2003,7 @@ _LOCAL_COMMIT = re.compile(r"(?<!local )(?<![\w-])((?:git )?commit) (?!0031b3e)(
 def local_commits(text: str) -> str:
     """16 December 2026: the source code is not published, so no commit named on a page is a public one; each reads as a local commit (0031b3e is the pinned commit of R metafor itself, which is public)."""
     # 16 December 2026: the folder of the CM.EL rerun has the name of a local branch; pages show a neutral folder name instead (the folder and the records keep their names)
-    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text).replace("py-cmel-16dec", "cm-el-rerun-16dec")
+    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text).replace("py-cmel-16dec", "cm-el-rerun-16dec").replace("rstandard, rstudent, cooks_distance and influence", "rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas)")      # merge c: dfbetas and the other functions built on influence use the scoped R-order arithmetic too
 
 
 def write(path: Path, text: str):

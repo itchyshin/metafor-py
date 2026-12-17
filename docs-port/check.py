@@ -1441,6 +1441,20 @@ for _n in ("hatvalues", "cumul"):
         claim_problems.append(f"reference/{_n}: attributes the 689 / 692 suite totals to rma.mv hatvalues")
 if "matched influence group (reports of 689" in _allt.get("limitations.html", ""):
     claim_problems.append("limitations: attributes the 689 / 692 suite totals to rma.mv hatvalues")
+# merge c (16 December 2026): no page may say that the scoped R-order arithmetic is used by only rstandard, rstudent, cooks_distance and influence (dfbetas and the other functions built on influence use it too)
+_RO_BAD = _re.compile(r"only\s+rstandard,\s+rstudent,\s+cooks_distance\s+and\s+influence|rstandard,\s+rstudent,\s+cooks_distance\s+and\s+influence\b|used\s+by\s+no\s+other\s+function")
+_ro_hits = []
+for _pf in sorted(ROOT.rglob("*.html")):
+    _tx = " ".join(_html.unescape(_re.sub(r"<[^>]+>", " ", _pf.read_text(encoding="utf-8"))).split())
+    if _RO_BAD.search(_tx):
+        _ro_hits.append(_pf.name)
+_ro_ctl = [bool(_RO_BAD.search(s_)) for s_ in ("a path that only rstandard, rstudent, cooks_distance and influence use", "that rstandard, rstudent, cooks_distance and influence use", "used by no other function")] + [not _RO_BAD.search("rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas) use")]
+if _ro_hits:
+    claim_problems.append(f"R-order arithmetic: {len(_ro_hits)} page(s) say it is used by only some functions of the influence family ({_ro_hits[:5]}); dfbetas and the functions built on influence use it too")
+if not all(_ro_ctl):
+    claim_problems.append(f"negative control (R-order wording): {_ro_ctl}")
+print(f"R-order wording: pages with the old 'only ... use' phrasing: {len(_ro_hits)}; negative controls rejected: {sum(_ro_ctl)} of {len(_ro_ctl)}")
+
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)
@@ -1922,3 +1936,4 @@ for lst, nm in ((nopage, "no page"), (noidx, "not in index"), (nolabel, "no labe
     if lst:
         print(nm, lst)
 sys.exit(1 if (other_pages or _bad_links or bad or nopage or noidx or nolabel or nocross or badnav or nogpl or badsec or ex_problems or portpages or jargon_pages or jargon_all or import_problems or defn_problems or extra_problems or plot_problems or label_problems or claim_problems or rd_problems or lane_hits or guide_problems or sitemap_problems or badge_problems) else 0)
+
