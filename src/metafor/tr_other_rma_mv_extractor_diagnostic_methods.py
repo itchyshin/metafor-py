@@ -100,14 +100,28 @@ class _RanefList(dict):
         return self.format()[:-1]
 
 
+class _RanefFrame(ListRma):
+    """One table of ``ranef()`` for an :func:`rma_mv` fit (R: a data frame with columns ``intrcpt``, ``se``,
+    ``pi.lb``, ``pi.ub``). Attribute access keeps the port's spelling (``fr.pi_lb``; ``fr["pi.lb"]`` works too) and so
+    does ``keys()`` (the convention of every ListRma, which the lane harnesses of the resid-influence comparison
+    read); ``to_dict()``, the data-frame view, returns the column names as R prints them (``pi.lb``, ``pi.ub``)."""
+    _R_NAMES = {"pi_lb": "pi.lb", "pi_ub": "pi.ub"}
+
+    def to_dict(self):
+        return {self._R_NAMES.get(k, k): v for k, v in self.__dict__.items()}
+
+
+_RanefFrame.__name__ = _RanefFrame.__qualname__ = "ListRma"   # the type name stays "ListRma" as before (code that dispatches on the type name sees no change)
+
+
 def _re_frame(pred, se, lb, ub, rownames):
-    return ListRma(intrcpt=pred, se=se, pi_lb=lb, pi_ub=ub, rownames=list(rownames))
+    return _RanefFrame(intrcpt=pred, se=se, pi_lb=lb, pi_ub=ub, rownames=list(rownames))
 
 
 def _rows(fr, idx):
     idx = np.asarray(idx, dtype=int)
-    return ListRma(intrcpt=fr.intrcpt[idx], se=fr.se[idx], pi_lb=fr.pi_lb[idx], pi_ub=fr.pi_ub[idx],
-                   rownames=[fr.rownames[i] for i in idx])
+    return _RanefFrame(intrcpt=fr.intrcpt[idx], se=fr.se[idx], pi_lb=fr.pi_lb[idx], pi_ub=fr.pi_ub[idx],
+                        rownames=[fr.rownames[i] for i in idx])
 
 
 def _gh_term(x, which, ei, W, I, Hmat, crit_z, level):
@@ -244,7 +258,7 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
                 vals = [np.asarray(transf(v), dtype=float) for v in vals]
             else:
                 vals = [np.asarray(transf(v, targs), dtype=float) for v in vals]
-            out[nm] = ListRma(intrcpt=vals[0], pi_lb=vals[1], pi_ub=vals[2], rownames=fr.rownames)
+            out[nm] = _RanefFrame(intrcpt=vals[0], pi_lb=vals[1], pi_ub=vals[2], rownames=fr.rownames)
     if not out:
         return None
     if vcov:
