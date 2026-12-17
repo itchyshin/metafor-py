@@ -8,6 +8,7 @@
 """Graphical display of study influence on heterogeneity statistics (GOSH plot)."""
 
 import sys
+import threading
 import time as _time
 import warnings
 from ._print import r_formals as _r_formals
@@ -27,6 +28,9 @@ from .r_graphics_funs import rgb_unit
 from .plot_trace import Trace, coladj, setlab
 
 _RES_COLS = ("k", "QE", "I2", "H2", "tau2", "tau")
+
+
+_SCOPE_LOCK = threading.Lock()
 
 
 class Gosh(dict):
@@ -76,7 +80,7 @@ def _fit_subset(x, mask, model, kind, fast):
             tau2_fix = bool(getattr(x, "tau2_fix", False))
             # R refits every subset with rma.uni(); its matrix arithmetic (LINPACK .invcalc, BLAS call order) is what
             # decides the last digits of QE for an ill-conditioned subset (uncentred moderator), so the refit uses it
-            with _r_linalg_scope():
+            with _SCOPE_LOCK, _r_linalg_scope():     # the scope is one module flag: a thread executor (cl=) must not leave it half way
                 res = rma_uni(np.asarray(x.yi, float), np.asarray(x.vi, float), weights=getattr(x, "weights", None),
                               mods=np.asarray(x.X, float), intercept=False, method=x.method, weighted=x.weighted,
                               test=x.test, level=x.level, control=x.control,
