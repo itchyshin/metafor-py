@@ -9,7 +9,7 @@ orphan: true
 # `forest`
 
 ```{raw} html
-<p class="rd-title">Forest Plots</p><p class="small">R help page <a href="forest.html"><code>forest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/forest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>forest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../forest.html"><code>forest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Forest Plots</p><p class="small">R help page <a href="forest.html"><code>forest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/forest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>forest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../forest.html"><code>forest</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></li></ul>
 ```
 
 ```{raw} html

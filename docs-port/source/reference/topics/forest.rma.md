@@ -9,7 +9,7 @@ orphan: true
 # `forest.rma`
 
 ```{raw} html
-<p class="rd-title">Forest Plots (Method for &#x27;rma&#x27; Objects)</p><p class="small">R help page <a href="forest.rma.html"><code>forest.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/forest.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>forest.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../forest.html"><code>forest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="forest.html"><code>forest</code></a>)</span></li></ul>
+<p class="rd-title">Forest Plots (Method for &#x27;rma&#x27; Objects)</p><p class="small">R help page <a href="forest.rma.html"><code>forest.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/forest.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>forest.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../forest.html"><code>forest</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span> <span class="small">(its main page is the help page <a href="forest.html"><code>forest</code></a>)</span></li></ul>
 ```
 
 ```{raw} html

@@ -55,7 +55,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 ```{raw} html
 <p>Functions for creating various types of plots and figures.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="forest.html"><code>forest</code></a></td><td>forest, forest.cumul.rma, forest.default, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="forest.html"><code>forest</code></a></td><td>forest, forest.cumul.rma, forest.default, ...</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="funnel.html"><code>funnel</code></a></td><td>funnel, funnel.default, funnel.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="radial.html"><code>radial</code></a></td><td>radial, radial.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="labbe.html"><code>labbe</code></a></td><td>labbe, labbe.rma</td><td><span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></td></tr>
@@ -293,7 +293,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="render_rma_mv.html"><code>render_rma_mv</code></a></td><td>print.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></td><td>print.summary.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="abbreviate.html"><code>abbreviate</code></a></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="ranef_mv.html"><code>ranef_mv</code></a></td><td>ranef.rma.mv</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="ranef_mv.html"><code>ranef_mv</code></a></td><td>ranef.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="weights_mv.html"><code>weights_mv</code></a></td><td>weights.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="residuals_mv.html"><code>residuals_mv</code></a></td><td>residuals.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="anova_mv.html"><code>anova_mv</code></a></td><td>anova.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>

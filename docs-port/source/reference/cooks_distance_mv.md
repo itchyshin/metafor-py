@@ -5,7 +5,7 @@
 # `cooks_distance_mv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cooks_distance_mv(</span><span class="sig-l">    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,</span><span class="sig-l">    parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L635-L641">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cooks_distance_mv(</span><span class="sig-l">    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,</span><span class="sig-l">    parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L649-L655">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
