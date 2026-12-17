@@ -942,7 +942,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
                 xn = list(getattr(x, "X_names", None) or [])
                 mods = (dict(zip(xn, Xm.T)) if len(xn) == Xm.shape[1] and len(set(xn)) == len(xn)
                         else _cols_dict(Xm))
-                x = rma_uni(np.asarray(x.yi, float), x.vi, weights=x.weights, mods=mods,
+                # attr(x$yi, "measure") is carried over the same way: the refit keeps measure = "RR" (not "GEN")
+                x = rma_uni(np.asarray(x.yi, float), x.vi, weights=x.weights, mods=mods, measure=x.measure,
                             intercept=False, method="ML", weighted=x.weighted, test=x.test, level=x.level,
                             tau2=(float(np.ravel(x.tau2)[0]) if x.tau2_fix else None), control=x.control, skipr2=True,
                             ni=x.ni)
