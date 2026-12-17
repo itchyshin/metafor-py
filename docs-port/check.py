@@ -559,8 +559,25 @@ import hashlib as _hl
 # merge d (17 December 2026): the source and test files that differ at the build commit from the commits the older set-aside evidence was measured at, because of py-ranef-16dec (the columns of the ranef_mv tables are named
 # as R names them in to_dict(); no value changes; tests/port/oracle_ranef_names, test_ranef_mv_rnames_live.py) and py-forest-16dec (a new live-R test of forest; no source change).  None of the three touches an anova,
 # vif, L1 (bias-test, pf, plots-lane) or CM.EL figure: the lanes that carry them were re-run at the merged package with identical outcomes (py-ranef-16dec/lane-others: wp5, ri, mh identical).
-_MERGE_D_ALLOWED = ("src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py", "tests/port/oracle_ranef_names/", "tests/port/test_ranef_mv_rnames_live.py", "tests/port/test_forest_dots_na_live_r.py")
+# Follow-up (17 December 2026): the allowance is PINNED, not a list of paths.  A path counts as allowed only while its content at HEAD is the exact git object pinned here (blob id for a file, tree id for a folder) and
+# the worktree copy has no uncommitted change; the source file in addition must differ from the older commits by exactly the pinned changed lines (SHA-256 of its "+" and "-" lines, identical against 36fd8e7f,
+# d85341f4, cb36cd69, d4133665 and d6415bd8).  Any other edit of one of these files, committed or not, makes the three guards below (anova identity, vif, L1) report a claim problem again.
 import subprocess as _sp
+_MERGE_D_SRC = "src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py"
+_MERGE_D_PINS = {_MERGE_D_SRC: "e109bab7fddbff3ad3a493c3547d3c7776239456", "tests/port/oracle_ranef_names": "3152b92e24cbbdf782a4308290d576ca234be9d3",
+                 "tests/port/test_ranef_mv_rnames_live.py": "686f8b2e97dd6c01f746178191c9eaa5c4cb1720", "tests/port/test_forest_dots_na_live_r.py": "35484e8f90d97166e85210c73f8604411268560a"}
+_MERGE_D_HUNK_SHA = "872ad4c4539443e8b9441d233edb76f63573d0cc2a3d9a9c3e6a69c122fd0528"
+_MERGE_D_GIT = lambda *a: _sp.run(["git", "-C", str(gen.HERE.parent), *a], capture_output=True, text=True)
+
+
+def _merge_d_ok(f_, _oid=None):
+    """True iff f_ is one of the pinned merge-d paths AND its pinned git object is what HEAD holds (and the worktree copy is unchanged).  _oid (a test hook for the negative control) replaces the object id read from HEAD."""
+    for _p, _pin in _MERGE_D_PINS.items():
+        if f_ == _p or f_.startswith(_p + "/"):
+            _h = _oid if _oid is not None else _MERGE_D_GIT("rev-parse", f"HEAD:{_p}").stdout.strip()
+            _st = _MERGE_D_GIT("status", "--porcelain", "--", _p)
+            return _h == _pin and _st.returncode == 0 and not _st.stdout.strip()
+    return False
 _SUP_BASE_SHA = "c071a55dddf093e4cbba8523367cdfd645e9dea7af6f93992d3949157f037573"      # git show e231a4a7:docs-port/setaside_wire.json | shasum -a 256
 _SUP_BASE_BYTES = (gen.HERE / "setaside_wire.json").read_bytes()
 if _hl.sha256(_SUP_BASE_BYTES).hexdigest() != _SUP_BASE_SHA:
@@ -656,12 +673,12 @@ else:
     _sdd = _chk("diff", "--stat", "36fd8e7f", _shead, "--", "src", "tests")
     print(f"git diff 36fd8e7f {_shead[:8]} -- src tests: {'empty' if _sdd.returncode == 0 and not _sdd.stdout.strip() else 'NOT EMPTY'}")
     if _sdd.returncode != 0 or _sdd.stdout.strip():
-        _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + _MERGE_D_ALLOWED     # 16 December 2026: the print path of vif for rma.ls fits (and its tests) cannot change an anova value
+        _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/")     # 16 December 2026: the print path of vif for rma.ls fits (and its tests) cannot change an anova value
         _ok_ref = None
         for _ref, _idf in (("d6415bd8", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d6415bd8" / "anova-identity-d6415bd8.json"), ("d4133665", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d4133665" / "anova-identity-d4133665.json"), ("d85341f4", _ANOVA_ID)):
             _sdd2 = _chk("diff", "--stat", _ref, _shead, "--", "src", "tests") if _chk("cat-file", "-e", f"{_ref}^{{commit}}").returncode == 0 else None
             _sdd2n = _chk("diff", "--name-only", _ref, _shead, "--", "src", "tests") if _sdd2 is not None else None
-            _sdd2_only_vp = _sdd2n is not None and _sdd2n.returncode == 0 and all(f_.startswith(_vp_allowed) for f_ in _sdd2n.stdout.split())
+            _sdd2_only_vp = _sdd2n is not None and _sdd2n.returncode == 0 and all(f_.startswith(_vp_allowed) or _merge_d_ok(f_) for f_ in _sdd2n.stdout.split())
             _idj = _json.loads(_idf.read_text(encoding="utf-8")) if _idf.exists() else {}
             _id_ok = set(_idj) == _ANOVA_CASES and all(v.get("identical") is True for v in _idj.values())
             print(f"git diff {_ref} {_shead[:8]} -- src tests: {'empty' if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() else ('only the vif print path' if _sdd2_only_vp else 'NOT EMPTY or commit absent')}; "
@@ -671,6 +688,31 @@ else:
                 break
         if _ok_ref is None:
             claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}, and the identity of the anova port values is not shown for it: rerun the anova evidence")
+# Pinned merge-d allowance (follow-up of 17 December 2026): the changed lines of the source file against an older commit must be exactly the pinned ones; negative controls: an edited source file, an edited test file and a path
+# that is not pinned must each be refused by _merge_d_ok (the edit is simulated by the git object id of the edited content, so nothing on disk changes; an uncommitted edit of the real file is refused through git status).
+_md_ctl = []
+if _chk("cat-file", "-e", "d85341f4^{commit}").returncode == 0 and _chk("rev-parse", "HEAD").returncode == 0:
+    import hashlib as _hl2
+    _md_d = _MERGE_D_GIT("diff", "-U0", "d85341f4", "HEAD", "--", _MERGE_D_SRC)
+    _md_lines = [l_ for l_ in _md_d.stdout.splitlines() if l_[:1] in "+-" and not l_.startswith(("+++", "---"))]
+    _md_sha = _hl2.sha256(("\n".join(_md_lines) + "\n").encode()).hexdigest()
+    if _md_d.returncode != 0 or _md_sha != _MERGE_D_HUNK_SHA:
+        claim_problems.append(f"{_MERGE_D_SRC}: the lines changed against d85341f4 are not the pinned change (SHA-256 {_md_sha[:12]}, pinned {_MERGE_D_HUNK_SHA[:12]})")
+    for _p in _MERGE_D_PINS:
+        if not _merge_d_ok(_p + ("/x" if _p.endswith("ranef_names") else "")):
+            claim_problems.append(f"{_p}: not the content pinned for merge d (git object at HEAD) or has uncommitted changes")
+    _src_txt = (gen.HERE.parent / _MERGE_D_SRC).read_text(encoding="utf-8")
+    def _oid_of(t_):
+        return _sp.run(["git", "hash-object", "--stdin"], input=t_, capture_output=True, text=True, cwd=str(gen.HERE.parent)).stdout.strip()
+    _md_ctl.append(("edited source file", not _merge_d_ok(_MERGE_D_SRC, _oid=_oid_of(_src_txt + "\n# edit\n"))))
+    _md_ctl.append(("edited source file, one character changed in the pinned change", not _merge_d_ok(_MERGE_D_SRC, _oid=_oid_of(_src_txt.replace("pi.lb", "pi.lx", 1)))))
+    _md_ctl.append(("edited live-R test", not _merge_d_ok("tests/port/test_ranef_mv_rnames_live.py", _oid=_oid_of("changed"))))
+    _md_ctl.append(("path that is not pinned", not _merge_d_ok("src/metafor/rma_mv.py")))
+    if not all(x[1] for x in _md_ctl):
+        claim_problems.append(f"negative control (pinned merge-d allowance): not every edit was refused: {_md_ctl}")
+    print(f"pinned merge-d allowance: changed lines of {_MERGE_D_SRC} vs d85341f4 = pinned ({_md_sha[:12]}); negative controls refused: {sum(x[1] for x in _md_ctl)} of {len(_md_ctl)}")
+else:
+    print("pinned merge-d allowance: SKIPPED (no git history or no commit d85341f4)")
 # Retired set-aside entries (setaside_retired_d85341f4.json, 15 December 2026): recomputed here from the pinned setaside_wire.json bytes (not gen's pruned copy), FRESH and the record file:
 # each retired entry is an entry on file (same case and rule), its case is not among the group's failing ids (which are known and complete), the record read now lists it as changed
 # to matched in its 15 December rerun, and the name's page does not list it as set aside.  Negative control: retiring a case that still fails (one per name that still has one) is rejected.
@@ -817,8 +859,8 @@ if not _add_json or not all(x[1] for x in _ADD_CTL):
 _ADD_BASE = "d85341f4"
 _ADD_DIFF = _sp.run(["git", "diff", "--name-only", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
 # the only source change since d85341f4 is the print path of vif for rma.ls fits (16 December 2026, owner ruling: copy R's 1-digit p column) and its tests; it does not touch any number the entries rest on
-_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/") + _MERGE_D_ALLOWED   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
-_ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not f_.startswith(_ADD_ALLOWED)] if _ADD_DIFF.returncode == 0 else []
+_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/")   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
+_ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not (f_.startswith(_ADD_ALLOWED) or _merge_d_ok(f_))] if _ADD_DIFF.returncode == 0 else []
 if _ADD_EXTRA:
     claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit beyond the vif print path: {_ADD_EXTRA[:5]}")
 print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else ('only the vif print path (' + str(len(_ADD_DIFF.stdout.split())) + ' files)') if not _ADD_EXTRA else 'BEYOND the vif print path'}")
@@ -1131,7 +1173,7 @@ _L1_DIFF = _sp.run(["git", "diff", "--name-only", _L1_BASE, "HEAD", "--", "src",
 _L1_LATER = [_sp.run(["git", "show", "--name-only", "--format=", _c, "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True) for _c in ("d4133665", "d6415bd8")]
 if _L1_DIFF.returncode == 0 and all(_x.returncode == 0 for _x in _L1_LATER):
     _L1_EXTRA = sorted(set(_L1_DIFF.stdout.split()) - set(_L1_LATER[0].stdout.split()) - set(_L1_LATER[1].stdout.split()))
-    _L1_EXTRA = [f_ for f_ in _L1_EXTRA if not f_.startswith(_MERGE_D_ALLOWED)]      # merge d: the ranef_mv column names and the live-R tests (see _MERGE_D_ALLOWED)
+    _L1_EXTRA = [f_ for f_ in _L1_EXTRA if not _merge_d_ok(f_)]      # merge d: the ranef_mv column names and the live-R tests (pinned, see _merge_d_ok)
     if _L1_EXTRA:
         claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit beyond the two later commits d4133665 and d6415bd8: {_L1_EXTRA[:5]}")
 print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode or any(_x.returncode for _x in _L1_LATER) else 'only the files of d4133665 and d6415bd8' if not _L1_EXTRA else 'EXTRA FILES'}")

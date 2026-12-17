@@ -117,11 +117,12 @@ NAME_CAVEAT = {
     "hatvalues": "For rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components. "
                  "The 27 November records disagreed about rma.mv hatvalues; they no longer stand behind this name.",
     "ranef": "For an rma_mv fit, ranef hands the fit to ranef_mv, so the rma_mv cases of the comparisons are counted for ranef_mv (see that page); "
-             "there the returned tables read as R's data frames do (column names pi.lb and pi.ub in the data-frame view and in printed text), while keys() keeps the underscore spelling. "
+             "there the returned tables read as R's data frames do (column names pi.lb and pi.ub in printed text, as before, and since 16 December 2026 also in the data-frame view, to_dict()), while keys() keeps the underscore spelling. "
              "The same underscore spelling is still the only one for the tables of ranef on an rma_uni fit, which were not changed.",
     "ranef_mv": "ranef(fit) on an rma_mv fit calls this function, so the rma_mv cases of ranef in the methods, fits, resid-influence and WP5 comparisons are counted here. "
-                "R returns a list of data frames; here each table is a list-type result object. Since 16 December 2026 its to_dict() (the data-frame view) and its printed text use R's column names "
-                "(intrcpt, se, pi.lb, pi.ub); the two cases of the fits comparison that failed on the spelling (mvranef/kon, mvranef/berkey) now match R (largest difference 7.2e-16). "
+                "R returns a list of data frames; here each table is a list-type result object. Its printed text already used R's column names (intrcpt, se, pi.lb, pi.ub) before 16 December 2026; the only change since then is that to_dict() (the data-frame view) uses them too (it had spelled pi_lb and pi_ub). "
+                "The two cases of the fits comparison that failed on that spelling (mvranef/kon, mvranef/berkey) now match R (largest difference 7.2e-16); that rerun is the one of 16 December 2026 at git commit 6c4b8e49, "
+                "run on miniconda Python 3.13.2 (NumPy 2.3.3, SciPy 1.16.2, Accelerate, macOS arm64), while this site and its checks were built on Python " + sys.version.split()[0] + " (NumPy " + np.__version__ + "). "
                 "keys() keeps the spelling with underscores (pi_lb, pi_ub), as every list-type result of the package does; fr.pi_lb and fr['pi.lb'] both work. "
                 "The label rests on both readings: the fits comparison reads the data-frame view (to_dict, R's names), and the resid-influence comparison reads keys() with R's names mapped to underscores "
                 "(its 41 ranef_mv cases pass on that spelling; renaming keys() made 20 of them fail, because that comparison maps R's names to underscores). "
