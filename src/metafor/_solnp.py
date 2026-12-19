@@ -13,6 +13,13 @@ first gradient loop of ``.subnp`` (PYFIX18).  Linear algebra uses numpy: ``chol`
 bits; on the problems checked they agree to about 1e-8 or better in the parameters (see
 tests/port/test_pyfix17_stepcon.py and test_pyfix18.py).  R's own solnp results change with the BLAS R is linked to
 (vecLib or the reference BLAS) wherever the objective is flat; see COMPATIBILITY.md.
+
+Since 19 December 2026 the linear algebra of ``.subnp`` is done in R's own arithmetic where the package's R-order switch is on
+(``_mv_optim._R_LINALG``: macOS arm64 with Accelerate by default, ``METAFOR_MV_RLINALG=0`` opts out) and inside
+``rma_uni._r_linalg_scope()``: ``%*%`` left to right through the BLAS R loads, ``chol()`` and ``solve()`` as reference LAPACK does them
+(with ``solve()``'s reciprocal-condition check), ``qr.solve()`` through LINPACK ``dqrdc2`` / ``dqrcf``, ``.vnorm`` with R's ``sum()`` and
+``^``.  There the iterates are R's (vecLib) bit for bit on the cases traced (tests/port/test_solnp_r_order.py); everywhere else the numpy
+arithmetic described above runs unchanged.
 """
 
 import math
@@ -52,6 +59,103 @@ def _qr_solve(A, b):
     return x
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# R's own arithmetic for the linear algebra of .subnp (19 December 2026): used where the package's R-order switch is on
+# (_mv_optim._R_LINALG: macOS arm64 with Accelerate by default) and inside rma_uni._r_linalg_scope(); the numpy
+# arithmetic above and below is unchanged everywhere else.
+# ---------------------------------------------------------------------------------------------------------------
+
+def _r_order():
+    from . import _mv_optim as _mvo
+    from .rma_uni import _R_ORDER
+    return bool(_R_ORDER[0] or _mvo._R_LINALG)
+
+
+def _col(v):
+    return np.asarray(v, float).reshape(-1, 1)
+
+
+def _rmm(*ms):
+    """R: m1 %*% m2 %*% ... left to right (1-d arrays are column vectors)."""
+    from . import _mvlinalg as _ml
+    out = np.asarray(ms[0], float)
+    if out.ndim == 1:
+        out = out.reshape(-1, 1)
+    for m in ms[1:]:
+        m = np.asarray(m, float)
+        out = _ml.mm(out, m.reshape(-1, 1) if m.ndim == 1 else m)
+    return out
+
+
+def _rt(a):
+    """R: t(a) (a 1-d array is a column vector, its transpose a 1 x n matrix)."""
+    a = np.asarray(a, float)
+    return np.ascontiguousarray(a.reshape(1, -1) if a.ndim == 1 else a.T)
+
+
+def _rvnorm(x):
+    """Rsolnp .vnorm: sum((x)^2)^(1/2) with R's sum() and R's ^ (libm pow)."""
+    s = 0.0
+    for v in np.ravel(np.asarray(x, float)).tolist():
+        s += v * v
+    return math.pow(s, 0.5)
+
+
+def _r_chol(M):
+    """R: chol(M) (upper factor, reference LAPACK DPOTRF)."""
+    from . import _mvlinalg as _ml
+    try:
+        return _ml.chol(M)
+    except _ml.RLinAlgError:
+        raise np.linalg.LinAlgError
+
+
+def _r_solve(A, B=None):
+    """R: solve(A) / solve(A, B) (DGESV; error when exactly singular or when the reciprocal condition number is below
+    .Machine$double.eps, as La_solve checks)."""
+    from . import _mvlinalg as _ml
+    from scipy.linalg import lapack, lu_factor
+    A = np.asarray(A, float)
+    if not np.all(np.isfinite(A)):
+        raise np.linalg.LinAlgError
+    try:
+        out = _ml.solve(A, np.eye(A.shape[0]) if B is None else _col(B))
+    except _ml.RLinAlgError:
+        raise np.linalg.LinAlgError
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        lu, _ = lu_factor(A)
+    rc = lapack.dgecon(lu, np.linalg.norm(A, 1), norm="1")[0]
+    if rc < _EPS:
+        raise np.linalg.LinAlgError
+    return out
+
+
+def _r_qr_solve(A, b):
+    """R: qr.solve(A, b): qr() = LINPACK dqrdc2 (tol 1e-7), rank check, qr.coef() = dqrcf."""
+    from . import _rlinalg as _rl
+    from . import _mvlinalg as _ml
+    A = np.atleast_2d(np.asarray(A, float))
+    b = np.asarray(b, float).reshape(A.shape[0], -1)
+    if not np.all(np.isfinite(A)) or not np.all(np.isfinite(b)):
+        raise _SolveError("NA/NaN/Inf in foreign function call")
+    n, pc = A.shape
+    if pc > n:
+        raise _SolveError("singular matrix 'a' in solve")
+    with _rl.r_alloc_alignment(_ml._lib is not None):
+        qr = _rl._ralloc(A)
+        qraux, jpvt, rank = _rl.dqrdc2(qr, 1e-7)
+        if rank != min(n, pc):
+            raise _SolveError("singular matrix 'a' in solve")
+        try:
+            coef = _rl.dqrcf(qr, qraux, rank, _rl._ralloc(b))
+        except ValueError:
+            raise _SolveError("exact singularity in 'qr.coef'")
+    res = np.zeros((pc, b.shape[1]))
+    res[jpvt[:rank], :] = coef
+    return res
+
+
 def solnp_ctrl(control):
     ctl = dict(rho=1.0, outer_iter=400, inner_iter=800, delta=1e-07, tol=1e-08, trace=1)
     if control:
@@ -68,6 +172,7 @@ def solnp(pars, fun, eqfun=None, eqB=None, ineqfun=None, ineqLB=None, ineqUB=Non
 
     Returns dict(pars, convergence, values, lagrange, hessian, ineqx0, nfuneval, outer_iter)."""
     pars = np.asarray(pars, float).copy()
+    _vnorm = _rvnorm if _r_order() else globals()["_vnorm"]
     st = dict(nfn=0, errors=0)
     np_ = len(pars)
     ind = [0] * 11            # R's ind[1..11] -> ind[0..10]
@@ -245,6 +350,8 @@ def solnp(pars, fun, eqfun=None, eqB=None, ineqfun=None, ineqLB=None, ineqUB=Non
 def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf, st):
     rho, maxit, delta, tol = ctrl
     maxit = int(maxit)
+    ro = _r_order()   # R's own arithmetic for the linear algebra (see _rmm, _r_chol, _r_solve, _r_qr_solve)
+    _vnorm = _rvnorm if ro else globals()["_vnorm"]
     neq, nineq, np_ = ind[7], ind[4], ind[0]
     ch = 1
     alp = [0.0, 0.0, 0.0]
@@ -311,13 +418,16 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
             p0[nineq + i] = p0[nineq + i] - delta
         if ind[3]:
             constraint[neq:neq + nineq] = constraint[neq:neq + nineq] - p0[:nineq]
-        b = a @ p0 - constraint
+        b = (_rmm(a, p0)[:, 0] if ro else a @ p0) - constraint
         ch = -1
         alp[0] = tol - float(np.max(np.abs(constraint)))
         if alp[0] <= 0:
             ch = 1
             if not ind[10]:
-                p0 = p0 - a.T @ np.linalg.solve(a @ a.T, constraint)
+                if ro:
+                    p0 = p0 - _rmm(_rt(a), _r_solve(_rmm(a, _rt(a)), constraint))[:, 0]
+                else:
+                    p0 = p0 - a.T @ np.linalg.solve(a @ a.T, constraint)
                 alp[0] = 1
         if alp[0] <= 0:
             p0 = np.r_[p0, 1.0]
@@ -335,12 +445,15 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
                 if not ind[9]:
                     dx[mm:npic] = max(np.max(dx[:mm]), 100.0)
                 try:
-                    y = _qr_solve((a * dx[None, :]).T, dx * cx).ravel()
+                    if ro:
+                        y = _r_qr_solve(_rt(_rmm(a, np.diag(dx))), dx * cx).ravel()
+                    else:
+                        y = _qr_solve((a * dx[None, :]).T, dx * cx).ravel()
                 except _SolveError:
                     r = fail(p0[:npic], 0.0)
                     r["lambda"] = r.pop("lambda_")
                     return r
-                v = dx * (dx * (cx - a.T @ y))
+                v = dx * (dx * (cx - (_rmm(_rt(a), y)[:, 0] if ro else a.T @ y)))
                 if v[npic] > 0:
                     z = p0[npic] / v[npic]
                     for i in range(mm):
@@ -359,7 +472,7 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
                     go = 0.0
                     minit = 10
             a = a[:, :npic].copy()
-            b = a @ p0[:npic]
+            b = _rmm(a, p0[:npic])[:, 0] if ro else a @ p0[:npic]
     p = p0[:npic].copy()
     y = 0.0
     if ch > 0:
@@ -369,13 +482,22 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
     if ind[3]:
         ob[neq + 1:nc + 1] = ob[neq + 1:nc + 1] - p[:nineq]
     if nc > 0:
-        ob[1:nc + 1] = ob[1:nc + 1] - a @ p + b
-        j = ob[0] - float(yy @ ob[1:nc + 1]) + rho * _vnorm(ob[1:nc + 1]) ** 2
+        if ro:
+            ob[1:nc + 1] = ob[1:nc + 1] - _rmm(a, p)[:, 0] + b
+            vn = _vnorm(ob[1:nc + 1])
+            j = ob[0] - float(_rmm(_rt(yy), ob[1:nc + 1])[0, 0]) + rho * (vn * vn)
+        else:
+            ob[1:nc + 1] = ob[1:nc + 1] - a @ p + b
+            j = ob[0] - float(yy @ ob[1:nc + 1]) + rho * _vnorm(ob[1:nc + 1]) ** 2
 
     def aug(obv, x):
         obv = obv.copy()
         if ind[3]:
             obv[neq + 1:nc + 1] = obv[neq + 1:nc + 1] - x[:nineq]
+        if nc > 0 and ro:
+            obv[1:nc + 1] = obv[1:nc + 1] - _rmm(a, x)[:, 0] + b
+            vn = _vnorm(obv[1:nc + 1])
+            return obv, obv[0] - float(_rmm(_rt(yy), obv[1:nc + 1])[0, 0]) + rho * (vn * vn)
         if nc > 0:
             obv[1:nc + 1] = obv[1:nc + 1] - a @ x + b
             return obv, obv[0] - float(yy @ obv[1:nc + 1]) + rho * _vnorm(obv[1:nc + 1]) ** 2
@@ -399,10 +521,14 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
         if minit > 1:
             yg = g - yg
             sx = p - sx
-            sc[0] = float(sx @ hessv @ sx)
-            sc[1] = float(sx @ yg)
+            if ro:
+                sc[0] = float(_rmm(_rt(sx), hessv, sx)[0, 0])
+                sc[1] = float(_rmm(_rt(sx), yg)[0, 0])
+            else:
+                sc[0] = float(sx @ hessv @ sx)
+                sc[1] = float(sx @ yg)
             if sc[0] * sc[1] > 0:
-                sx = hessv @ sx
+                sx = _rmm(hessv, sx)[:, 0] if ro else hessv @ sx
                 hessv = hessv - np.outer(sx, sx) / sc[0] + np.outer(yg, yg) / sc[1]
         dx = 0.01 * np.ones(npic)
         if ind[10]:
@@ -419,28 +545,34 @@ def _subnp(pars, yy, ob, hessv, lam, vscale, ctrl, ind, pb, safefunx, eqf, ineqf
                 M = hessv + lam * np.diag(dx * dx)
                 if not np.all(np.isfinite(M)):
                     raise np.linalg.LinAlgError
-                cz = np.linalg.cholesky(M).T          # R: chol() returns the upper factor
+                cz = _r_chol(M) if ro else np.linalg.cholesky(M).T          # R: chol() returns the upper factor
             except np.linalg.LinAlgError:
                 r = fail(p, y)
                 r["lambda"] = r.pop("lambda_")
                 return r
             try:
-                cz = np.linalg.solve(cz, np.eye(npic))
+                cz = _r_solve(cz) if ro else np.linalg.solve(cz, np.eye(npic))
             except np.linalg.LinAlgError:
                 r = fail(p, y)
                 r["lambda"] = r.pop("lambda_")
                 return r
-            ygz = cz.T @ g
+            ygz = _rmm(_rt(cz), g)[:, 0] if ro else cz.T @ g
             if nc == 0:
-                u = -cz @ ygz
+                u = -(_rmm(cz, ygz)[:, 0]) if ro else -cz @ ygz
             else:
                 try:
-                    y = _qr_solve(cz.T @ a.T, ygz).ravel()
+                    if ro:
+                        y = _r_qr_solve(_rmm(_rt(cz), _rt(a)), ygz).ravel()
+                    else:
+                        y = _qr_solve(cz.T @ a.T, ygz).ravel()
                 except _SolveError:
                     r = fail(p, y)
                     r["lambda"] = r.pop("lambda_")
                     return r
-                u = -cz @ (ygz - (cz.T @ a.T) @ y)
+                if ro:
+                    u = -(_rmm(cz, ygz - _rmm(_rmm(_rt(cz), _rt(a)), y)[:, 0])[:, 0])
+                else:
+                    u = -cz @ (ygz - (cz.T @ a.T) @ y)
             p0 = u[:npic] + p
             if not ind[10]:
                 go = 1.0
