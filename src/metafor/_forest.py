@@ -242,6 +242,8 @@ def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, p
     from scipy import stats
     from .plot_trace import NA, rseq
     from .r_graphics_funs import color_ramp, rgb_255
+    from ._nmath_dt import dnorm_vec as _dnorm_vec, dt_vec as _dt_vec
+    from ._nmath_gamma import qnorm as _qnorm
 
     kind = transf_kind(transf)
     if pdo is None and pdist != "norm" and pddf <= 1:
@@ -253,14 +255,16 @@ def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, p
         q_lo, q_hi = 0.0001, 0.9999
 
     def dens(v):
+        # R's own dnorm() / dt() (nmath), not scipy's: the shade colours at the two ends of the range are decided
+        # by the last bits of the density (see _nmath_dt)
         if pdist == "norm":
-            return stats.norm.pdf(v, loc=pred0, scale=pse)
-        return stats.t.pdf((v - pred0) / pse, df=pddf) / pse
+            return _dnorm_vec(v, pred0, pse)
+        return _dt_vec((np.asarray(v, float) - pred0) / pse, pddf) / pse
 
     if pdo is None:
         if predlim is None or predstyle == "shade":
             if pdist == "norm":
-                c1, c2 = stats.norm.ppf([q_lo, q_hi], loc=pred0, scale=pse)
+                c1, c2 = (_qnorm(q, pred0, pse, True, False) for q in (q_lo, q_hi))
             else:
                 c1, c2 = _qt_exact([q_lo, q_hi], pddf) * pse + pred0
             xs = rseq(c1, c2, x_len)
