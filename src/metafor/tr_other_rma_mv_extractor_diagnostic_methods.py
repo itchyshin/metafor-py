@@ -495,19 +495,17 @@ def _is_nested(Xf, Xr):
 
 
 def _refit_ml(mod):
-    """R: update(model, method="ML") for an rma.mv fit (same data, terms and fixed components)."""
-    vf = mod.vc_fix
-    fix = lambda f, v: _infl._vc_or_nan(f, v)
-    data = _infl._mv_data(mod)
+    """R: update(model, method="ML") for an rma.mv fit (same data, terms, R/Rscale, dist and fixed components)."""
+    from .bias_tests import _mv_refit_kwargs
+    kw = _mv_refit_kwargs(mod)
+    kw["method"] = "ML"
+    if mod.vccon is not None:
+        kw["vccon"] = mod.vccon
+    if mod.optbeta:
+        kw["optbeta"] = True
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return rma_mv(mod.yi, mod.V, W=mod.W, mods=mod.X, intercept=False, random=mod.random, struct=mod.struct,
-                      data=data, method="ML", test=mod.test, dfs=mod.dfs, level=mod.level,
-                      sigma2=fix(vf["sigma2"], mod.sigma2) if mod.withS else None,
-                      tau2=fix(vf["tau2"], mod.tau2) if mod.withG else None,
-                      rho=fix(vf["rho"], mod.rho) if mod.withG else None,
-                      gamma2=fix(vf["gamma2"], mod.gamma2) if mod.withH else None,
-                      phi=fix(vf["phi"], mod.phi) if mod.withH else None, control=mod.control)
+        return rma_mv(mod.yi, mod.V, mods=mod.X, **kw)
 
 
 def _anova_models_mv(object, object2, test, df, refit, digits):

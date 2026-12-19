@@ -69,3 +69,18 @@ def test_refits_keep_second_term_components():
     close(vals(mf.cooks_distance(f, cluster=d["study"], reestimate=False)),
           "0.218544473429782 0.0480979050029159 0.0710646336059605 0.463749485299223 0.131889755990823 "
           "0.0783334757604056 0.0618405438859124 0.164512777120698 0.24787800215076 0.157036057423162")
+
+
+def test_anova_ml_refit_keeps_R_matrix():
+    yi = [1.41, 1.22, 1.05, 0.72, 0.63, 0.91, 0.05, 0.2, -0.42, -0.47, 0.16, 0.3, 0.75, 0.92, 1.5, 1.21]
+    vi = [0.04, 0.09, 0.02, 0.11, 0.05, 0.07, 0.03, 0.12, 0.06, 0.04, 0.08, 0.02, 0.1, 0.05, 0.03, 0.07]
+    d = dict(yi=np.array(yi), vi=np.array(vi), sp=np.array([s for s in "abcdefgh" for _ in range(2)], dtype=object),
+             obs=np.arange(1, 17),
+             x1=np.array([0.3, -1, 0.5, 1.2, -0.4, 0.8, 0.1, -0.9, 1.5, 0.2, -0.6, 0.7, -1.2, 0.4, 0.9, -0.1]))
+    i = np.arange(8)
+    kw = dict(random=["~ 1 | sp", "~ 1 | obs"], R={"sp": (0.8 ** np.abs(i[:, None] - i[None, :]), list("abcdefgh"))},
+              data=d)
+    f = mf.rma_mv("yi", "vi", mods="~ x1", **kw)
+    f0 = mf.rma_mv("yi", "vi", **kw)
+    a = mf.anova(f, f0, refit=True)
+    close([a["LRT"], a["pval"]], "0.540220409911484 0.462341395798707")
