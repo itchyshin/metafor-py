@@ -1070,7 +1070,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         ni = _getsubset(ni, subset)
     k = len(yi)
     if len(set(slab.tolist())) != len(slab):
-        slab = np.array(r_make_unique([str(s) for s in slab]))
+        slab = np.array(r_make_unique(slab.tolist()))
 
     # ---- NAs ----
     yi_f, vi_f, weights_f, mods_f, Z_f = yi, vi, weights, modsM, Zm
@@ -1704,6 +1704,11 @@ def _var_digits(digits):
     if d.dtype.kind in "OUS":
         return 4
     return int(d[0]) if len(d) == 1 else int(d[5]) if len(d) > 5 else 4
+
+
+def _rsqrt(x):
+    """R: sqrt(), NaN (not an error) for a negative or NaN argument."""
+    return math.sqrt(x) if x >= 0 else math.nan
 
 
 def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, weights, ymci, Ymc, verbose=False,

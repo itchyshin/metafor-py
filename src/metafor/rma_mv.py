@@ -49,6 +49,7 @@ from ._warn import warn as _mfwarn
 from ._print import get_digits as _get_digits
 from ._print import set_digits as _set_digits
 from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from .rma_util import r_make_unique
 from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level, _chk_test_type, _chk_digits,
                       _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
 
@@ -857,6 +858,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             slab_arr = slab_arr[subset_idx]
         if len(slab_arr) != k:
             raise ValueError("Length of the 'slab' argument (%d) does not correspond to the size of the dataset (%d)." % (len(slab_arr), k))
+    if len(set(slab_arr.tolist())) != len(slab_arr):   # R: .make.unique(slab)
+        slab_arr = np.array(r_make_unique(slab_arr.tolist()))
 
     # S terms: codes after subsetting
     s_codes, s_names, s_na, s_labels = [], [], [], []
@@ -1750,8 +1753,13 @@ def _ddf_calc(dfs, X, k, p, mf_s, mf_g, mf_h):
         ddf = np.full(p, float(k - p))
     else:  # contain
         s_cols = list(mf_s or [])
-        g_cols = [mf_g["inner"], mf_g["outer"]] if mf_g is not None else []
-        h_cols = [mf_h["inner"], mf_h["outer"]] if mf_h is not None else []
+        # R: cbind(inner = apply(mf.g, 1, paste), outer): the first factor is the inner x outer combination
+        def _gh(mf_):
+            if mf_ is None:
+                return []
+            both = np.unique(np.column_stack([mf_["inner"], mf_["outer"]]), axis=0, return_inverse=True)[1]
+            return [np.ravel(both), mf_["outer"]]
+        g_cols, h_cols = _gh(mf_g), _gh(mf_h)
         s_ddf = np.full(p, float(k))
         g_ddf = np.full(p, float(k))
         h_ddf = np.full(p, float(k))
