@@ -1070,7 +1070,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         ni = _getsubset(ni, subset)
     k = len(yi)
     if len(set(slab.tolist())) != len(slab):
-        slab = np.array(r_make_unique([str(s) for s in slab]))
+        slab = np.array(r_make_unique(slab.tolist()))
 
     # ---- NAs ----
     yi_f, vi_f, weights_f, mods_f, Z_f = yi, vi, weights, modsM, Zm

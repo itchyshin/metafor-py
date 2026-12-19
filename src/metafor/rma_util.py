@@ -37,7 +37,8 @@ def r_make_unique(x):
     """R: ``.make.unique()``: every member of a duplicated group is numbered a.1, a.2, ... (not just repeats)."""
     if x is None:
         return None
-    x = [("NA" if (v is None or (isinstance(v, float) and v != v)) else str(v)) for v in x]
+    x = [("NA" if (v is None or (isinstance(v, float) and v != v)) else
+          str(int(v)) if (isinstance(v, float) and v.is_integer() and abs(v) < 1e5) else str(v)) for v in x]
     out = list(x)
     seen = []
     for v in x:

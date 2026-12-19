@@ -49,6 +49,7 @@ from ._warn import warn as _mfwarn
 from ._print import get_digits as _get_digits
 from ._print import set_digits as _set_digits
 from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from .rma_util import r_make_unique
 from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level, _chk_test_type, _chk_digits,
                       _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
 
@@ -857,6 +858,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             slab_arr = slab_arr[subset_idx]
         if len(slab_arr) != k:
             raise ValueError("Length of the 'slab' argument (%d) does not correspond to the size of the dataset (%d)." % (len(slab_arr), k))
+    if len(set(slab_arr.tolist())) != len(slab_arr):   # R: .make.unique(slab)
+        slab_arr = np.array(r_make_unique(slab_arr.tolist()))
 
     # S terms: codes after subsetting
     s_codes, s_names, s_na, s_labels = [], [], [], []

@@ -315,7 +315,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         slab_v = [slab_v[i] for i in sub_idx]
         ids = ids[sub_idx]
     if len(set(map(str, slab_v))) != len(slab_v):
-        slab_v = r_make_unique([str(s) for s in slab_v])
+        slab_v = r_make_unique(list(slab_v))
 
     # ---- drop00 and NAs in the table data (and corresponding mods) ---------------------------------------------
     if measure in ("OR", "RR", "RD"):

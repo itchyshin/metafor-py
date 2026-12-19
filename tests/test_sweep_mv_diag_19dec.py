@@ -94,3 +94,15 @@ def test_dfs_contain_counts_inner_outer_combinations():
     f = mf.rma_mv("yi", "vi", mods="~ x1 + arm", random="~ arm | study", struct="HCS", test="t", dfs="contain", data=d)
     assert list(f.ddf) == [5, 5, 13]
     close(list(f.pval) + [f.QMp], "0.0277298225235033 0.248643453875944 0.798432992813212 0.46205182002695")
+
+
+@pytest.mark.parametrize("cast", [int, float])
+def test_duplicated_slab_is_made_unique(cast):
+    s = np.array([cast(v) for v in (1, 1, 2, 2, 3, 3)])
+    d = dict(yi=np.array([0.1, 0.3, 0.2, 0.5, 0.4, 0.6]), vi=np.full(6, 0.02), s=s)
+    want = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2"]   # R: .make.unique(); as.character(2) is "2"
+    f = mf.rma_mv("yi", "vi", random="~ 1 | s", data=d, slab=s)
+    assert [str(v) for v in f.slab] == want
+    assert list(mf.weights_mv(f)) == want
+    close(list(mf.residuals(f).values()), "-0.25 -0.05 -0.15 0.15 0.05 0.25")
+    assert [str(v) for v in mf.rma_uni("yi", "vi", data=d, slab=s).slab] == want
