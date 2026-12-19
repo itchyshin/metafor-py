@@ -15,6 +15,13 @@ now agree with that oracle at the tolerance of the comparison lanes, |port - R| 
 refit that supplies the start values (rma_uni, k = 160) differs from R's by 5 ulp in tau^2, so solnp starts 1 ulp away from R's start and
 ends elsewhere (ll 6.3705826 against R 6.3706449).
 
+Older tests on the same cases: test_pyfix17_stepcon.py::test_stepcon[bcg_mod/2] failed before this change and passes with it.  Four tests of
+test_pyfix18.py (test_stepcon_reaches_profile_optimum_where_r_stops_early[mcd/two], [cur/less] and
+test_stepcon_refit_lands_on_reference_blas_r_value[leh/3], [bang/3]) state that the port ends somewhere else than R with vecLib; they failed
+before this change as well (base of this change, same machine; the cause was not examined here) and still fail: the port now ends where R with
+vecLib ends (cur/less, leh/3, bang/3) or, for mcd/two, at a log-likelihood within 4e-9 relative of R with the reference BLAS.  They are left as
+they are.
+
 The R arithmetic is on where the R-order switch of the package is on (macOS arm64 with Accelerate by default) and inside
 rma_uni._r_linalg_scope(); elsewhere the earlier numpy arithmetic runs unchanged and the R-value tests skip.
 """
