@@ -399,6 +399,330 @@ def _satterthwaite(P):
     return 2 * E ** 2 / V
 
 
+# ---------------------------------------------------------------- the clubSandwich computations in R's call order
+
+def _r_order():
+    """True where the clubSandwich computations run in R's own arithmetic: inside rma_uni._r_linalg_scope(), or where the R-order switch of
+    the package is on (_mv_optim._R_LINALG: macOS arm64 with Accelerate by default, METAFOR_MV_RLINALG=0 opts out, =1 opts in elsewhere)."""
+    from . import _mv_optim as _mvo
+    from .rma_uni import _R_ORDER
+    return bool(_R_ORDER[0] or _mvo._R_LINALG)
+
+
+def _cs_class():
+    return _CSR if _r_order() else _CS
+
+
+def _mm(*ms):
+    """R: m1 %*% m2 %*% ... (left to right; dgemv / dgemm as R's matprod chooses)."""
+    from . import _mvlinalg as _ml
+    out = ms[0]
+    for m in ms[1:]:
+        out = _ml.mm(out, m)
+    return out
+
+
+def _t(a):
+    return np.ascontiguousarray(np.asarray(a, dtype=float).T)
+
+
+def _rchol(A):
+    """R: chol(A) (reference LAPACK DPOTRF on the upper triangle)."""
+    from . import _mvlinalg as _ml
+    try:
+        return _ml.chol(A)
+    except _ml.RLinAlgError as e:
+        raise np.linalg.LinAlgError(str(e))
+
+
+def _rchol2inv_chol(A):
+    from . import _mvlinalg as _ml
+    try:
+        return _ml.chol2inv(_ml.chol(A))
+    except _ml.RLinAlgError as e:
+        raise np.linalg.LinAlgError(str(e))
+
+
+def _rsum(x):
+    """R: sum(x), accumulated left to right in R's (column-major) element order."""
+    s = 0.0
+    for v in np.ravel(np.asarray(x, dtype=float), order="F").tolist():
+        s += v
+    return s
+
+
+def _radd(ms):
+    """R: Reduce("+", list)."""
+    out = ms[0]
+    for m in ms[1:]:
+        out = out + m
+    return out
+
+
+def _reigen_sym(x):
+    """R: eigen(x, symmetric = TRUE): La_rs = LAPACK dsyevr(jobv 'V', range 'A', uplo 'L', abstol 0) with the optimal workspace, values and
+    vectors then reversed (decreasing order).  R calls its own reference LAPACK; here it is the LAPACK SciPy links (Accelerate on macOS), the
+    same routine: equal to R to the last bit for the small matrices tried, to a few ulp of the largest eigenvalue otherwise."""
+    from scipy.linalg import lapack
+    a = np.asfortranarray(np.asarray(x, dtype=float))
+    n = a.shape[0]
+    if not np.all(np.isfinite(a)):
+        raise ValueError("infinite or missing values in 'x'")
+    lw, liw, info = lapack.dsyevr_lwork(n, lower=1)
+    w, z, m, isuppz, info = lapack.dsyevr(a, compute_v=1, range="A", lower=1, abstol=0.0, lwork=int(lw), liwork=int(liw))
+    if info != 0:
+        raise np.linalg.LinAlgError("error code %d from Lapack routine 'dsyevr'" % info)
+    return w[::-1].copy(), np.ascontiguousarray(z[:, ::-1])
+
+
+def _rpow(x, p):
+    """R: x^p for doubles (R_pow: x * x for p == 2, libm pow otherwise; NaN where pow has no real value)."""
+    if p == 2:
+        return x * x
+    try:
+        return math.pow(x, p)
+    except (ValueError, OverflowError, ZeroDivisionError):
+        return float(np.float_power(x, p)) if x >= 0 else float("nan")
+
+
+def _rmatrix_power(x, p, tol=-12):
+    """clubSandwich:::matrix_power in R's call order: vectors %*% (ifelse(values > 10^tol, values^p, 0) * t(vectors))."""
+    val, vec = _reigen_sym(x)
+    thr = math.pow(10.0, tol)
+    val_p = np.array([_rpow(v, p) if v > thr else 0.0 for v in val.tolist()])
+    return _mm(vec, val_p[:, None] * _t(vec))
+
+
+class _CSR(_CS):
+    """_CS with every step in R's call order (clubSandwich 0.6.0 vcov_CR, CR2, CR3, bread, get_GH): products left to right through the BLAS
+    R loads, chol() / chol2inv() / solve() as reference LAPACK does them, eigen() through dsyevr, mean() and sum() as R accumulates them."""
+
+    def __init__(self, F, cluster, type_):
+        from . import _mvlinalg as _ml
+        self.F = F
+        X = np.asarray(F["X"], dtype=float)
+        k, p = X.shape
+        self.levels = _factor_levels(cluster)
+        J = len(self.levels)
+        if J < 2:
+            raise RobustError("Cluster-robust variance estimation will not work when the data only includes a single cluster.")
+        idx = [np.array([c == lv for c in cluster]) for lv in self.levels]
+        self.idx = idx
+        self.J, self.N, self.p = J, k, p
+        self.X_list = [X[s, :] for s in idx]
+        # weightMatrix()
+        if F["class"] == "rma.uni":
+            vi = np.asarray(F["vi"], dtype=float)
+            tau2 = float(np.atleast_1d(F["tau2"])[0])
+            if F["weighted"]:
+                wi = 1 / (vi + tau2) if F.get("weights") is None else np.asarray(F["weights"], dtype=float)
+            else:
+                wi = np.ones(k)
+            self.wi_raw = wi
+            w_scale = _ml.rmean(wi)
+            wn = wi / w_scale
+            self.W_list = [np.diag(wn[s]) for s in idx]
+            self.w_scale = w_scale
+            self.inverse_var = F.get("weights") is None and bool(F["weighted"])
+            target = [np.diag((vi + tau2)[s]) for s in idx]
+        else:
+            M = np.asarray(F["M"], dtype=float)
+            target = [M[np.ix_(s, s)] for s in idx]
+            if F.get("W") is None:
+                self.W_list = [_rchol2inv_chol(v) for v in target]
+            else:
+                Wf = np.asarray(F["W"], dtype=float)
+                self.W_list = [Wf[np.ix_(s, s)] for s in idx]
+            self.w_scale = 1.0
+            self.inverse_var = F.get("W") is None
+        self.XW_list = [_mm(_t(x), w) for x, w in zip(self.X_list, self.W_list)]
+        if self.inverse_var:
+            self.Theta_list = [_rchol2inv_chol(w) for w in self.W_list]
+        else:
+            self.Theta_list = target
+        self.type = type_
+        if type_ == "CR2":
+            UWU = _radd([_mm(uw, u) for uw, u in zip(self.XW_list, self.X_list)])
+            M_U = _rmatrix_power(UWU, -1)
+            self.UWU, self.M_U = UWU, M_U
+            self.adjustments = self._CR2(M_U)
+        elif type_ == "CR3":
+            XWX = _radd([_mm(xw, x) for xw, x in zip(self.XW_list, self.X_list)])
+            Mi = _rchol2inv_chol(XWX)
+            IH = [np.eye(x.shape[0]) - _mm(x, Mi, xw) for x, xw in zip(self.X_list, self.XW_list)]
+            self.adjustments = [self._solve(a) for a in IH]
+        elif type_ == "CR0":
+            self.adjustments = None
+        elif type_ == "CR1":
+            self.adjustments = math.sqrt(J / (J - 1))
+        elif type_ == "CR1p":
+            self.adjustments = math.sqrt(J / (J - p))
+        elif type_ == "CR1S":
+            self.adjustments = math.sqrt(J * (k - 1) / ((J - 1) * (k - p)))
+        self.E_list = self._adjust(self.XW_list)
+        ei = np.asarray(F["yi"], dtype=float) - _mm(X, np.asarray(F["beta"], dtype=float).reshape(-1, 1))[:, 0]
+        ei[np.abs(ei) < 100 * _EPS] = 0.0   # residuals.rma
+        self.res_list = [ei[s] for s in idx]
+        comps = np.column_stack([_mm(e, r.reshape(-1, 1))[:, 0] for e, r in zip(self.E_list, self.res_list)])
+        v_scale = float(k)
+        meat = _ml.tcrossprod1(comps) * (self.w_scale * self.w_scale) / v_scale
+        self.bread = self._bread()
+        self.v_scale = v_scale
+        self.vcov = _mm(self.bread, meat, self.bread) / v_scale
+
+    @staticmethod
+    def _solve(a):
+        """R: solve(a) (DGESV on the identity), with the checks and messages of _solve_r."""
+        from . import _mvlinalg as _ml
+        _solve_r(a)   # singular / computationally singular: the same errors as before
+        return _ml.solve(a, np.eye(a.shape[0]))
+
+    def _adjust(self, est):
+        t, a = self.type, self.adjustments
+        if t == "CR0":
+            return list(est)
+        if t in ("CR1", "CR1p", "CR1S"):
+            return [e * a for e in est]
+        return [_mm(e, aj) for e, aj in zip(est, a)]
+
+    def _CR2(self, M_U):
+        Theta_chol = [_rchol(th) for th in self.Theta_list]
+        U_list, UW_list = self.X_list, self.XW_list
+        if self.inverse_var:
+            IH = [np.eye(u.shape[0]) - _mm(u, M_U, uw) for u, uw in zip(U_list, UW_list)]
+            G_list = [_mm(a, ih, b, _t(a)) for a, b, ih in zip(Theta_chol, self.Theta_list, IH)]
+        else:
+            H_jj = [_mm(u, M_U, uw) for u, uw in zip(U_list, UW_list)]
+            uwTwu = _radd([_mm(uw, th, _t(uw)) for uw, th in zip(UW_list, self.Theta_list)])
+            MUWTWUM = _mm(M_U, uwTwu, M_U)
+            G_list = [_mm(v, th - _mm(h, th) - _mm(th, _t(h)) + _mm(u, MUWTWUM, _t(u)), _t(v))
+                      for th, h, u, v in zip(self.Theta_list, H_jj, U_list, Theta_chol)]
+        self.G_list = G_list
+        return [_mm(_t(v), _rmatrix_power(g, -0.5), v) for v, g in zip(Theta_chol, G_list)]
+
+    def _bread(self):
+        from . import _mvlinalg as _ml
+        F = self.F
+        X = np.asarray(F["X"], dtype=float)
+        k = X.shape[0]
+        if F["class"] == "rma.uni":
+            if F["weighted"]:
+                XWX = _ml.crossprod(X, self.wi_raw[:, None] * X)
+            else:
+                XWX = _ml.crossprod(X)
+            return _rchol2inv_chol(XWX) * k
+        if F.get("W") is None:
+            s2w = F.get("s2w")
+            s2w = 1.0 if s2w is None else float(s2w)
+            return k * np.asarray(F["vb"], dtype=float) / s2w
+        Wf = np.asarray(F["W"], dtype=float)
+        return _rchol2inv_chol(_mm(_t(X), Wf, X)) * k
+
+    def GH(self):
+        M = self.bread / self.v_scale
+        E_list = self.E_list
+        U_list = self.X_list
+        UW_list = self.XW_list
+        p = self.p
+        J = self.J
+        M_U = self.w_scale * M
+        M_U_ct = _t(_rchol(M_U))
+        ME_list = [_mm(M, e) for e in E_list]
+        G_list = [_mm(me, _t(_rchol(th))) for me, th in zip(ME_list, self.Theta_list)]
+        if self.inverse_var:
+            H = np.stack([_mm(me, u, M_U_ct) for me, u in zip(ME_list, U_list)], axis=2)  # p x u x J
+        else:
+            u_ = U_list[0].shape[1]
+            H = np.empty((3, p, u_, J))
+            MEU = [_mm(me, u) for me, u in zip(ME_list, U_list)]
+            for j in range(J):
+                H[0, :, :, j] = _mm(MEU[j], M_U_ct)
+            TWU = [_mm(t, w, u) for t, w, u in zip(self.Theta_list, self.W_list, U_list)]
+            for j in range(J):
+                H[1, :, :, j] = _mm(ME_list[j], TWU[j], M_U_ct)
+            S = _radd([_mm(uw, twu) for uw, twu in zip(UW_list, TWU)])
+            Omega_ct = _t(_rchol(_mm(M_U, S, M_U)))
+            for j in range(J):
+                H[2, :, :, j] = _mm(MEU[j], Omega_ct)
+        return G_list, H
+
+
+def _rP_array(G_list, H):
+    """_P_array in R's call order (crossprod() of one matrix is dsyrk, of two is dgemm; rowSums() and diag<- as R does them)."""
+    from . import _mvlinalg as _ml
+    from . import _rlinalg as _rl
+    if H.ndim == 3:
+        p, u, J = H.shape
+        P = np.empty((J, J, p))
+        for i in range(p):
+            P[:, :, i] = -_ml.crossprod(H[i, :, :])
+    else:
+        _, p, u, J = H.shape
+        P = np.empty((J, J, p))
+        for i in range(p):
+            if u == 1:
+                uf = _rl.tcrossprod(H[0, i].reshape(-1, 1), H[1, i].reshape(-1, 1))
+                P[:, :, i] = _ml.tcrossprod1(H[2, i].reshape(-1, 1)) - uf - uf.T
+            else:
+                uf = _ml.crossprod(H[0, i], H[1, i])
+                P[:, :, i] = _ml.crossprod(H[2, i]) - uf - uf.T
+    for i in range(p):
+        P[:, :, i][np.diag_indices(J)] += np.array([_rsum(g[i, :] * g[i, :]) for g in G_list])
+    return P
+
+
+def _rP_array_all(G_list, H):
+    """_P_array_all in R's call order."""
+    from . import _mvlinalg as _ml
+    from . import _rlinalg as _rl
+    if H.ndim == 3:
+        q, u, J = H.shape
+        P = np.full((q, q, J, J), np.nan)
+        for i in range(q):
+            for j in range(i, q):
+                if u == 1:
+                    tmp = -_rl.tcrossprod(H[i].reshape(-1, 1), H[j].reshape(-1, 1))
+                else:
+                    tmp = -_ml.crossprod(H[i], H[j])
+                tmp[np.diag_indices(J)] += np.array([_rsum(g[i, :] * g[j, :]) for g in G_list])
+                P[i, j] = tmp
+                if j > i:
+                    P[j, i] = tmp.T
+    else:
+        _, q, u, J = H.shape
+        if u == 1:  # R: crossprod() of dropped vectors gives 1 x 1; diag<- then fails
+            raise RobustError("replacement diagonal has wrong length")
+        P = np.full((q, q, J, J), np.nan)
+        for i in range(q):
+            for j in range(i, q):
+                tmp = _ml.crossprod(H[2, i], H[2, j]) - _ml.crossprod(H[0, i], H[1, j]) - _ml.crossprod(H[1, i], H[0, j])
+                tmp[np.diag_indices(J)] += np.array([_rsum(g[i, :] * g[j, :]) for g in G_list])
+                P[i, j] = tmp
+                if j > i:
+                    P[j, i] = tmp.T
+    return P
+
+
+def _rsatterthwaite(P):
+    """Satterthwaite_df in R's call order: 2 * sum(diag(x))^2 / (2 * sum(x^2))."""
+    V = 2 * np.array([_rsum(P[:, :, i] * P[:, :, i]) for i in range(P.shape[2])])
+    E = np.array([_rsum(np.diag(P[:, :, i])) for i in range(P.shape[2])])
+    return 2 * (E * E) / V
+
+
+def _p_array(cs):
+    return (_rP_array if isinstance(cs, _CSR) else _P_array)(*cs.GH())
+
+
+def _sattdf(cs, P):
+    return (_rsatterthwaite if isinstance(cs, _CSR) else _satterthwaite)(P)
+
+
+def _colmajor(A, mask):
+    """R: A[mask] for arrays (elements in column-major order)."""
+    return np.ravel(A, order="F")[np.ravel(mask, order="F")]
+
+
 def _uniroot_r(f, lower, upper, tol=_EPS ** 0.25, maxiter=1000):
     """R's uniroot(f, c(lower, upper))$root.  R truncates f(lower), f(upper) to +-DBL_MAX before calling
     zeroin2 (this version in _optim.uniroot passes them unchanged, which matters when f(upper) is Inf)."""
@@ -459,7 +783,21 @@ def _wald_testing(C, beta, cs, test):
     J = cs.J
     p = cs.p
     vcov = cs.vcov
-    if test in ("HTA", "HTB", "HTZ", "EDF", "EDT"):
+    ro = isinstance(cs, _CSR)   # R's call order (see _CSR)
+    if ro and test in ("HTA", "HTB", "HTZ", "EDF", "EDT"):
+        G_list = [_mm(C, g) for g in G_list]
+        if H.ndim == 3:
+            H = np.stack([_mm(C, H[:, :, j]) for j in range(H.shape[2])], axis=2)
+        else:
+            Hn = np.empty((3, q, H.shape[2], H.shape[3]))
+            for i in range(3):
+                for j in range(H.shape[3]):
+                    Hn[i, :, :, j] = _mm(C, H[i, :, :, j])
+            H = Hn
+        P = _rP_array_all(G_list, H)
+        Omega = np.array([[_rsum(np.diag(P[a, b])) for b in range(q)] for a in range(q)])
+        Om = _rmatrix_power(Omega, -0.5)
+    elif test in ("HTA", "HTB", "HTZ", "EDF", "EDT"):
         G_list = [C @ g for g in G_list]
         if H.ndim == 3:
             H = np.stack([C @ H[:, :, j] for j in range(H.shape[2])], axis=2)
@@ -473,11 +811,16 @@ def _wald_testing(C, beta, cs, test):
         Omega = np.array([[np.trace(P[a, b]) for b in range(q)] for a in range(q)])
         Om = _matrix_power(Omega, -0.5)
     try:
-        inv_v = _chol2inv_chol(C @ vcov @ C.T)
+        inv_v = _rchol2inv_chol(_mm(C, vcov, _t(C))) if ro else _chol2inv_chol(C @ vcov @ C.T)
     except np.linalg.LinAlgError:
         raise RobustError("Variance-covariance matrix of the contrast is not positive definite. The test cannot be computed.")
     Cb = C @ beta
-    Q = float(Cb @ inv_v @ Cb)
+    if ro:
+        Cb = _mm(C, beta.reshape(-1, 1))
+        Q = float(_mm(_t(Cb), inv_v, Cb)[0, 0])
+        Cb = Cb[:, 0]
+    else:
+        Q = float(Cb @ inv_v @ Cb)
     if test == "chi-sq":
         return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": np.inf, "p_val": float(stats.chi2.sf(Q, q))}
     if test == "Naive-F":
@@ -485,7 +828,15 @@ def _wald_testing(C, beta, cs, test):
     if test == "Naive-Fp":
         return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": J - p, "p_val": _pf_upper(Q / q, q, J - p)}
     # B_jk[s, t, j, k] = (Om P[,,j,k] Om)[s, t]
-    B = np.einsum("sa,abjk,bt->stjk", Om, P, Om)
+    if ro:
+        B = np.empty(P.shape)
+        for j in range(P.shape[2]):
+            for kk in range(P.shape[3]):
+                B[:, :, j, kk] = _mm(Om, P[:, :, j, kk], Om)
+        _S = _rsum
+    else:
+        B = np.einsum("sa,abjk,bt->stjk", Om, P, Om)
+        _S = np.sum
     if test in ("HTA", "HTB"):
         Cov = np.full((q, q, q, q), np.nan)
         for s in range(q):
@@ -493,13 +844,13 @@ def _wald_testing(C, beta, cs, test):
                 for u in range(s + 1):
                     vmax = t if u == s else u
                     for v in range(vmax + 1):
-                        temp = np.sum(B[s, v] * B[t, u]) + np.sum(B[s, u] * B[t, v])
+                        temp = _S(B[s, v] * B[t, u]) + _S(B[s, u] * B[t, v])
                         for a, b, c, d in ((s, t, u, v), (s, t, v, u), (t, s, u, v), (t, s, v, u),
                                            (u, v, s, t), (u, v, t, s), (v, u, s, t), (v, u, t, s)):
                             Cov[a, b, c, d] = temp
         Var = np.array([[Cov[s, t, s, t] for t in range(q)] for s in range(q)])
         if test == "HTA":
-            nu = 2 * np.sum(Var) / np.sum(Cov ** 2)
+            nu = 2 * _S(Var) / _S(Cov * Cov if ro else Cov ** 2)
         else:
             lower_arr = np.zeros((q, q, q, q), dtype=bool)
             for s in range(q):
@@ -509,15 +860,15 @@ def _wald_testing(C, beta, cs, test):
                         for v in range(vmax + 1):
                             lower_arr[s, t, u, v] = True
             low = np.tril(np.ones((q, q), dtype=bool))
-            nu = 2 * np.sum(Var[low]) / np.sum(Cov[lower_arr] ** 2)
+            nu = 2 * _S(Var.T[low.T] if ro else Var[low]) / _S(_colmajor(Cov, lower_arr) ** 2 if ro else Cov[lower_arr] ** 2)
         return _hotelling(Q, q, nu)
     if test == "HTZ":
         Var = np.empty((q, q))
         for s in range(q):
             for t in range(s + 1):
-                temp = np.sum(B[s, t] * B[t, s]) + np.sum(B[s, s] * B[t, t])
+                temp = _S(B[s, t] * B[t, s]) + _S(B[s, s] * B[t, t])
                 Var[s, t] = Var[t, s] = temp
-        nu = q * (q + 1) / np.sum(Var)
+        nu = q * (q + 1) / _S(Var)
         return _hotelling(Q, q, nu)
     # EDF / EDT
     A = Om @ C @ vcov @ C.T @ Om.T
@@ -641,7 +992,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
                     raise RobustError("vcovCR.rma.mv() does not work with fixed correlation matrices in the R argument.")
                 if not _nested_ok(cluster, F.get("nest_factors") or []):
                     raise RobustError("Random effects are not nested within clustering variable.")
-            cs = _CS(F, cluster, vt)
+            cs = _cs_class()(F, cluster, vt)
         except (RobustError, np.linalg.LinAlgError, ValueError):
             raise RobustError("Could not obtain the cluster-robust variance-covariance matrix (use verbose=TRUE for more details).")
         vb = cs.vcov
@@ -651,7 +1002,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
             tstat = beta / SE
             P = None
             if ct in ("Satterthwaite", "saddlepoint"):
-                P = _P_array(*cs.GH())
+                P = _p_array(cs)
             coef = {"beta": beta.copy(), "SE": SE, "null_value": np.zeros(p), "tstat": tstat}
             if ct == "z":
                 coef["df_z"] = np.full(p, np.inf)
@@ -663,7 +1014,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
                 coef["df_tp"] = np.full(p, J - float(p))
                 coef["p_tp"] = _pt2(tstat, J - p)
             elif ct == "Satterthwaite":
-                coef["df_Satt"] = _satterthwaite(P)
+                coef["df_Satt"] = _sattdf(cs, P)
                 coef["p_Satt"] = _pt2(tstat, coef["df_Satt"])
             else:
                 sp = [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in range(p)]
@@ -674,8 +1025,8 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
         try:
             clevel = 1 - level
             if cft == "Satterthwaite":
-                P2 = P if P is not None else _P_array(*cs.GH())
-                dfc = _satterthwaite(P2)
+                P2 = P if P is not None else _p_array(cs)
+                dfc = _sattdf(cs, P2)
             else:
                 dfc = np.full(p, {"z": np.inf, "naive-t": J - 1.0, "naive-tp": J - float(p)}[cft])
             crit = _qt(1 - (1 - clevel) / 2, dfc)
