@@ -50,7 +50,7 @@ regplot(res.mod, mod=&quot;ablat&quot;, xlab=&quot;Absolute Latitude&quot;, ylab
 dev.off()
 </code></pre></div></div>
 <h2 id="parity-note">Parity note</h2>
-<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
+<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (local commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
 <p>Known differences between the two figures:</p><ul><li>The y label is Risk Ratio (log scale) in both, set in each script. The tick at 1 reads 1 in Python and 1.0 in R.</li><li>The moderator is chosen differently. R takes the name (mod=&quot;ablat&quot;). Python counts the intercept as column 1, so its script uses mod=2; mod=1 would draw the intercept as a flat line with no bubbles.</li></ul>
 <p class="small">R is the reference. The Python figure is drawn from a recorded list of R graphics calls, so fonts and marker sizes differ a little from R. Axis limits and ticks are set in every script, so shape differences are not caused by automatic choices. Looking alike is not a test; the recorded comparisons are on the <a href="../../verification.html">Verification</a> page.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../../reference/regplot.html"><code>regplot</code></a></li><li><a href="../../reference/points_regplot.html"><code>points_regplot</code></a></li></ul>

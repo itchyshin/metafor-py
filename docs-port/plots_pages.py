@@ -261,7 +261,7 @@ def _versions():
     pyl = {l.split()[0]: l for l in v["py"] if l.split()}
     return dict(
         r=r.replace("metafor ", "R metafor ").split(",")[0],
-        py=("Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build" + (f" (commit {commit.group(1)})" if commit else "")),
+        py=("Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build" + (f" (local commit {commit.group(1)})" if commit else "")),
     )
 
 

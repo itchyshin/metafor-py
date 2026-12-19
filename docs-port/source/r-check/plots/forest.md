@@ -49,7 +49,7 @@ forest(res, atransf=exp, at=log(c(0.05,0.25,1,4)), xlim=c(-16,6), xlab=&quot;Ris
 dev.off()
 </code></pre></div></div>
 <h2 id="parity-note">Parity note</h2>
-<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
+<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (local commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
 <p>Known differences between the two figures:</p><ul><li>Both scripts set the x label to Risk Ratio and the last header to Risk Ratio [95% CI], and the figures show these. Without those arguments the default in Python is Observed Outcome (x label) and Estimate [95% CI] (header).</li><li>R draws the column headers in bold, Python in a plain weight, and Python uses smaller type for the row text.</li></ul>
 <p class="small">R is the reference. The Python figure is drawn from a recorded list of R graphics calls, so fonts and marker sizes differ a little from R. Axis limits and ticks are set in every script, so shape differences are not caused by automatic choices. Looking alike is not a test; the recorded comparisons are on the <a href="../../verification.html">Verification</a> page.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../../reference/forest.html"><code>forest</code></a></li><li><a href="../../reference/addpoly.html"><code>addpoly</code></a></li></ul>

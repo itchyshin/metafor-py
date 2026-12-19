@@ -2952,7 +2952,54 @@ def build() -> dict:
             for r in out.values():
                 if _F[r["file_id"]] == f:
                     r["count_issues"] = r["count_issues"] + ["the record's totals do not add up (" + detail + ")"]
+    fits_mv_override(out)
     return out
+
+
+# E2b (19 December 2026): record-e2-fits.json says one R library for the whole comparison and "stored R results unchanged", but the 14 optimiser rows of its group "mv" (mv/kon/optimizer=*) come from a NEW run of
+# live R on 17 December 2026 with an R library that has dfoptim.  The record is not edited: the override file fits_mv_override_19dec.json states it, with the evidence file of the 14 rows, and
+# the text of the group follows the override (check_e2b.py pins both files, recomputes this text and checks the page of rma_mv).  FITS_MV_BAD names why the override could not be used (the old text then stays).
+FITS_MV_OVERRIDE_FILE = Path(__file__).resolve().parent / "fits_mv_override_19dec.json"
+FITS_MV_OLD_NOTE = "Optimisers hjk, nmk and mads need the R package dfoptim, which is not installed, so R's error text there is a missing-package message."
+FITS_MV_BAD = ""
+
+
+def fits_mv_override_text():
+    """(note sentence, who clause) of the 14 optimiser rows, from the override file and its evidence file; raises ValueError when they do not agree with each other."""
+    ov = json.loads(FITS_MV_OVERRIDE_FILE.read_text(encoding="utf-8"))
+    ev = json.loads((HERE / ov["evidence"]).read_text(encoding="utf-8"))
+    rows = {r["id"]: r for r in ev["rows"]}
+    if ov.get("record") != "record-e2-fits.json" or ov.get("group") != "fits_mv" or sorted(ov["rows"]) != sorted(rows) or len(rows) != 14:
+        raise ValueError("the override does not name the 14 optimiser rows of the evidence file")
+    if not all(r["outcome"] == "PASS" for r in rows.values()):
+        raise ValueError("an optimiser row of the evidence file did not match")
+    rerr = sorted(i.split("=", 1)[1] for i, r in rows.items() if r["r_error"])
+    if any(o in rerr for o in ("hjk", "nmk", "mads")) or any(bool(r["r_error"]) != bool(r["py_error"]) for r in rows.values()):
+        raise ValueError("R stops in a dfoptim row, or an error on one side only")
+    m = ev["r_meta"]
+    note = (f"The 14 optimiser cases of this group (mv/kon/optimizer=...) do not use the stored R results of 3 December 2026: for them R was run again on 17 December 2026 ({m['R'].replace('R version ', 'R ').split(' (')[0]}, metafor {m['metafor']}) "
+            f"with an R library that also holds dfoptim {m['dfoptim']} (and nloptr {m['nloptr']}, ucminf {m['ucminf']}), because the library of the stored results lacks dfoptim and R stopped there for hjk, nmk and mads with a missing-package message. "
+            f"In the new run R fits with hjk, nmk and mads, and all 14 cases match (same comparison script and tolerances)"
+            + (f"; in {len(rerr)} of them ({', '.join(rerr)}) R stops and the package stops with the same message" if rerr else "") + ". The other 150 of the 164 cases of the group use the stored R results.")
+    who = ("; for the 14 optimiser cases the R side is a new run of live R of 17 December 2026 with a library that has dfoptim, not the stored R results")
+    return note, who
+
+
+def fits_mv_override(out: dict) -> None:
+    global FITS_MV_BAD
+    if "fits_mv" not in out or "fits" not in _R9_LANE:
+        return
+    try:
+        note, who = fits_mv_override_text()
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        FITS_MV_BAD = f"{type(ex).__name__}: {ex}"
+        return
+    e = out["fits_mv"]
+    if FITS_MV_OLD_NOTE not in (e.get("note") or "") or not e.get("who") or e.get("cases") != 164:
+        FITS_MV_BAD = "the text of the group fits_mv is not the text the override replaces"
+        return
+    e["note"] = e["note"].replace(FITS_MV_OLD_NOTE, note)
+    e["who"] = e["who"] + who
 
 
 def quote_row(key: str, r: dict) -> str:

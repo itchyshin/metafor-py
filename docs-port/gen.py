@@ -325,12 +325,26 @@ if E2_RETIRE_FILE.exists():
         RETIRE = RETIRE + [k for k in E2_RETIRE if k in REC and k not in RETIRE]
     except (OSError, ValueError) as _ex:
         E2_RETIRE_BAD = f"{type(_ex).__name__}: {_ex}"
+# 19 December 2026 (E2b; owner ruling of 18 December 2026, yes): two more lane-report groups are retired, p_profile and p_llplot, because the fresh groups profmat_plot_profile (260 cases) and plotdat_llplot (53 cases)
+# cover plot_profile and llplot.  Same form as e2_retire_17dec.json (which stays unedited and pinned); check_e2b.py pins the file, recomputes that each name keeps a fresh group, and runs negative controls.
+E2B_RETIRE_FILE = HERE / "e2b_retire_19dec.json"
+E2B_RETIRE: dict = {}
+E2B_RETIRE_BAD = ""
+if E2B_RETIRE_FILE.exists():
+    try:
+        _e2br = json.loads(E2B_RETIRE_FILE.read_text(encoding="utf-8"))
+        if not (isinstance(_e2br, dict) and isinstance(_e2br.get("groups"), dict) and all(isinstance(_k, str) and isinstance(_v, dict) for _k, _v in _e2br["groups"].items())):
+            raise ValueError("expected an object with a 'groups' object of objects")
+        E2B_RETIRE = _e2br["groups"]
+        RETIRE = RETIRE + [k for k in E2B_RETIRE if k in REC and k not in RETIRE]
+    except (OSError, ValueError) as _ex:
+        E2B_RETIRE_BAD = f"{type(_ex).__name__}: {_ex}"
 RETIRED: dict[str, dict] = {k: REC.pop(k) for k in RETIRE}
 
 
 def _keep(*ks):
-    """the groups typed in a put() line that are not retired by e2_retire_17dec.json"""
-    return [k for k in ks if k not in E2_RETIRE]
+    """the groups typed in a put() line that are not retired by e2_retire_17dec.json or e2b_retire_19dec.json"""
+    return [k for k in ks if k not in E2_RETIRE and k not in E2B_RETIRE]
 
 
 FRESH = FR.build()
@@ -596,7 +610,7 @@ put(S_PLOT, "funnel", ["plots_funnel"])
 put(S_PLOT, "radial", ["plots_radial"])
 put(S_PLOT, "labbe", ["plots_labbe"])
 put(S_PLOT, "baujat", ["plots_baujat"])
-put(S_PLOT, "llplot", ["p_llplot"])
+put(S_PLOT, "llplot", _keep("p_llplot"))
 put(S_PLOT, "qqnorm", ["plots_qqnorm"])
 put(S_PLOT, "regplot", ["plots_regplot"])
 put(S_PLOT, "addpoly", _keep("p_addpoly"))
@@ -604,7 +618,7 @@ put(S_PLOT, "gosh plot_gosh", _keep("p_gosh"))
 put(S_PLOT, "plot_rma", ["plots_plotrma"])
 put(S_PLOT, "plot_infl", ["plots_infl"])
 put(S_PLOT, "plot_cumul", ["plots_cumul"])             # its na.action cases are forest(cumul(fit)) calls: counted for forest
-put(S_PLOT, "plot_profile", ["p_profile"])
+put(S_PLOT, "plot_profile", _keep("p_profile"))
 # Publication bias
 put(S_PUB, "trimfill ranktest fsn tes")                # bias_<fn>, iprint_<fn>
 put(S_PUB, "regtest")                                  # bias_regtest, iprint_regtest, fits_uni_m_regtest
@@ -1383,6 +1397,47 @@ if SETASIDE_ADD_E2_FILE.exists():
                         raise SystemExit(f"{SETASIDE_ADD_E2_FILE.name}: {_n}/{_k}: entry does not hold (rule R2, templates of e2wire.py, guard, no duplicate of an entry on file): {_it.get('case')!r} {_pr}")
                     SETASIDE_ADDED_E2[(_n, _k, _it["case"])] = _it
                 _cur["cases"][_k] = list(_cur["cases"].get(_k, [])) + list(_items)
+# setaside_add_e2b_19dec.json (E2b, 19 December 2026): NEW entries under the existing rule R1 (R unstable): the four negexp cases of plot_selmodel (20 seeds of live R of 17 December 2026) and the case
+# psel/bcg-logistic/tau2=1 for the name profile (already set aside for profile_selmodel; 20 seeds of live R of 12 and 13 December 2026).  Each entry must equal the entry that e2bwire.py builds from the
+# evidence files; a case already on file, or a failing guard, is refused.  No earlier wiring file is edited.
+SETASIDE_ADD_E2B_FILE = HERE / "setaside_add_e2b_19dec.json"
+SETASIDE_ADDED_E2B: dict = {}
+E2B_MISSING: list = []
+if SETASIDE_ADD_E2B_FILE.exists():
+    import e2bwire as _e2b
+    E2B_MISSING = _e2b.missing_files()
+    if not E2B_MISSING:
+        for _n, _w in _jload(SETASIDE_ADD_E2B_FILE).items():
+            if _n not in ASSIGN or not isinstance(_w, dict) or set(_w) != {"cases"}:
+                raise SystemExit(f"{SETASIDE_ADD_E2B_FILE.name}: {_n!r} must be an exported name")
+            _cur = SETASIDE_WIRE.setdefault(_n, {"cases": {}})
+            for _k, _items in _w["cases"].items():
+                if _k not in ASSIGN[_n][1]:
+                    raise SystemExit(f"{SETASIDE_ADD_E2B_FILE.name}: {_n}: {_k!r} is not a group that covers this name")
+                _on = {x["case"] for x in _cur["cases"].get(_k, [])}
+                for _it in _items:
+                    _pr = _e2b.entry_problems(_it)
+                    if _pr or (_n, _k, _it["case"]) in SETASIDE_ADDED_E2B or _it["case"] in _on:
+                        raise SystemExit(f"{SETASIDE_ADD_E2B_FILE.name}: {_n}/{_k}: entry does not hold (rule R1, templates of e2bwire.py, guard, no duplicate): {_it.get('case')!r} {_pr}")
+                    SETASIDE_ADDED_E2B[(_n, _k, _it["case"])] = _it
+                _cur["cases"][_k] = list(_cur["cases"].get(_k, [])) + list(_items)
+# setaside_supersede_e2b_19dec.json (E2b, 19 December 2026): three entries of setaside_wire.json for the upper bound of delta.1 of the selmodel confint cases print a gap (0.0557) that was measured on an
+# earlier source; in the records read now the gap is 8.6e-05.  The later entry (same name, group, case and rule R1) is printed instead; e2bwire.py recomputes its note from the record read now and from the
+# live-R seeds on file, and refuses an entry that differs.  setaside_wire.json is not edited.
+SETASIDE_SUPERSEDE_E2B_FILE = HERE / "setaside_supersede_e2b_19dec.json"
+SETASIDE_SUPERSEDED_E2B: dict = {}      # (name, group, case) -> the earlier entry, kept for check_e2b.py
+if SETASIDE_SUPERSEDE_E2B_FILE.exists() and SETASIDE_ADD_E2B_FILE.exists():
+    for _n, _w in _jload(SETASIDE_SUPERSEDE_E2B_FILE).items():
+        for _k, _items in (_w.get("cases") or {}).items() if isinstance(_w, dict) else ():
+            _cur_l = (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k)) or []
+            _old = {_it["case"]: _i for _i, _it in enumerate(_cur_l)}
+            for _it in _items:
+                _key = (_n, _k, _it.get("case") if isinstance(_it, dict) else None)
+                _pr = _e2b.sup_problems(_key, _it)
+                if _pr or _key[2] not in _old or _cur_l[_old[_key[2]]]["rule"] != "R1" or _e2b.SUP_OLD not in _cur_l[_old[_key[2]]]["note"] or _key in SETASIDE_SUPERSEDED_E2B:
+                    raise SystemExit(f"{SETASIDE_SUPERSEDE_E2B_FILE.name}: {_n}/{_k}: an entry must replace, once, the entry on file of the same case and rule that carries the old figures, and equal the note of e2bwire.py: {_key[2]!r} {_pr}")
+                SETASIDE_SUPERSEDED_E2B[_key] = _cur_l[_old[_key[2]]]
+                _cur_l[_old[_key[2]]] = _it
 # setaside_retired_overlay_e2_17dec.json (E2, 17 December 2026): entries of the OVERLAY files (vif, L1) whose case now matches R in the rerun of 17 December 2026 (the printed differences that closed with the R-order default).
 # Same form and the same conditions as the retired entries of setaside_wire.json above, read after every overlay was loaded: the entry must be on file now, once, with the same rule; the case must not fail in the record read
 # now and must be in that record's rerun_17dec_flips.to_matched.  The overlay files stay unedited and pinned; the entry is dropped from the wiring and from the dictionaries of the overlay entries.
@@ -2103,13 +2158,21 @@ def _unkeep(t: str) -> str:
     return re.sub(r"@@KEEP\d+@@", lambda m: _KEEPRAW[m.group(0)], t)
 
 
-_LOCAL_COMMIT = re.compile(r"(?<!local )(?<![\w-])((?:git )?commit) (?!0031b3e)(?=[0-9a-f]{0,7}\d)([0-9a-f]{7,8})\b")
+_LOCAL_COMMIT = re.compile(r"(?<![\w-])(?:local )?(?:git )?commit (?!0031b3e)(?=[0-9a-f]{0,7}\d)([0-9a-f]{7,8})\b")      # E2b (19 December 2026): "local git commit <sha>", "git commit <sha>" and "commit <sha>" all read "local commit <sha>" (before, "local git commit" became "local git local commit")
+_BARE_SHA = re.compile(r"\b(at|of|and|or|in) (?!0031b3e)(?=[0-9a-f]{0,7}\d)(?=[0-9a-f]{0,7}[a-f])([0-9a-f]{8})\b")
+# E2b: names of local refs and of the lane folders named after them never reach a page; the folder of the E2 rerun is shown under a neutral name, as the CM.EL one is (the folders and the records keep their names)
+_REF_NAMES = (("py-cmel-16dec", "cm-el-rerun-16dec"), ("py-e2-16dec", "e2-rerun-17dec"))
 
 
 def local_commits(text: str) -> str:
     """16 December 2026: the source code is not published, so no commit named on a page is a public one; each reads as a local commit (0031b3e is the pinned commit of R metafor itself, which is public)."""
     # 16 December 2026: the folder of the CM.EL rerun has the name of a local branch; pages show a neutral folder name instead (the folder and the records keep their names)
-    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text).replace("py-cmel-16dec", "cm-el-rerun-16dec").replace("rstandard, rstudent, cooks_distance and influence", "rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas)")      # merge c: dfbetas and the other functions built on influence use the scoped R-order arithmetic too
+    text = _LOCAL_COMMIT.sub(lambda m: f"local commit {m.group(1)}", text)
+    _marked = set(re.findall(r"local commit ([0-9a-f]{8})\b", text))
+    text = _BARE_SHA.sub(lambda m: f"{m.group(1)} local commit {m.group(2)}" if m.group(2) in _marked else m.group(0), text)      # a commit named again without the word ("at a6cc7b2d") is marked too
+    for _a, _b in _REF_NAMES:
+        text = text.replace(_a, _b)
+    return text.replace("rstandard, rstudent, cooks_distance and influence", "rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas)")      # merge c: dfbetas and the other functions built on influence use the scoped R-order arithmetic too
 
 
 def write(path: Path, text: str):
@@ -3510,8 +3573,55 @@ if E2_MAC_FILE.exists():
         E2_MAC = _e2m["names"]
     except (OSError, ValueError) as _ex:
         E2_MAC_BAD = f"{type(_ex).__name__}: {_ex}"
+# 19 December 2026 (E2b): the names that become Measured in E2b and whose label rests on a Mac default (profile, plot_profile), from the same opt-out rerun: e2b_maconly_19dec.json, evidence table
+# records/setaside-evidence-19dec/maconly/optout-flips-e2b.tsv (rows of the same two dumps as the E2 table).  e2_maconly_17dec.json stays unedited; check_e2b.py pins both new files and recomputes the list.
+E2B_MAC_FILE = HERE / "e2b_maconly_19dec.json"
+E2B_MAC: dict = {}
+E2B_MAC_BAD = ""
+if E2B_MAC_FILE.exists():
+    try:
+        _e2bm = json.loads(E2B_MAC_FILE.read_text(encoding="utf-8"))
+        if not (isinstance(_e2bm, dict) and isinstance(_e2bm.get("names"), dict) and all(isinstance(_v, dict) and set(_v) == {"paths", "groups"} for _v in _e2bm["names"].values())
+                and all(_n in ASSIGN and _n not in E2_MAC for _n in _e2bm["names"])):
+            raise ValueError("expected {'names': {exported name not in e2_maconly_17dec.json: {'paths': [...], 'groups': [...]}}}")
+        E2B_MAC = _e2bm["names"]
+    except (OSError, ValueError) as _ex:
+        E2B_MAC_BAD = f"{type(_ex).__name__}: {_ex}"
+MAC_E2_ALL = {**E2_MAC, **E2B_MAC}
+E2B_NOTES_FILE = HERE / "e2b_notes_19dec.json"
+E2B_NOTES: dict = {}
+E2B_NOTES_BAD = ""
+if E2B_NOTES_FILE.exists():
+    try:
+        _e2bn = json.loads(E2B_NOTES_FILE.read_text(encoding="utf-8"))
+        if not (isinstance(_e2bn, dict) and isinstance(_e2bn.get("notes"), dict) and all(_n in ASSIGN and isinstance(_v, str) for _n, _v in _e2bn["notes"].items())):
+            raise ValueError("expected {'notes': {exported name: text}}")
+        E2B_NOTES = _e2bn["notes"]
+    except (OSError, ValueError) as _ex:
+        E2B_NOTES_BAD = f"{type(_ex).__name__}: {_ex}"
+# the limits of the opt-out rerun (E2b: stated on the site): the groups read from older records that were not run with the Mac defaults off, and the names behind them
+NO_OPTOUT_FILE = HERE / "records" / "setaside-evidence-17dec" / "maconly" / "no-optout-coverage.json"
+try:
+    _nop = json.loads(NO_OPTOUT_FILE.read_text(encoding="utf-8"))
+    NO_OPTOUT = (len(_nop["groups_without_optout_run"]), len(_nop["names_with_such_a_group"]), all(_x in _nop["names_with_such_a_group"] for _x in ("emmprep", "reporter")))
+except (OSError, ValueError, KeyError, TypeError):
+    NO_OPTOUT = None
+OPTOUT_TOGETHER = ("the three switches METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 were set together in that one rerun (17 December 2026), "
+                   "so it does not show which of the switches a given case depends on")
+
+
+def optout_limits_text() -> str:
+    """The limits of the opt-out rerun, as stated on the Verification page (counts read from no-optout-coverage.json)."""
+    if NO_OPTOUT is None:
+        return ""
+    return (f"Limits of the opt-out rerun behind these notices: {OPTOUT_TOGETHER}; and it covered only the 15 comparisons that were rerun on 17 December 2026. "
+            f"{NO_OPTOUT[0]} groups come from older records that were not run with the Mac defaults switched off; {NO_OPTOUT[1]} exported names have at least one such group"
+            + (" (emmprep and reporter among them)" if NO_OPTOUT[2] else "") + ". A name whose only dependence on a Mac default sits in such a group carries no notice, "
+            "so the absence of a notice on a page does not show that its label holds on another system.")
+
+
 _MAC_OLD = MAC_ONLY_NAMES
-MAC_ONLY_NAMES = MAC_ONLY_NAMES + tuple(n for n in E2_MAC if n not in MAC_ONLY_NAMES)
+MAC_ONLY_NAMES = MAC_ONLY_NAMES + tuple(n for n in MAC_E2_ALL if n not in MAC_ONLY_NAMES)
 _E2_PATH_TEXT = {
     "rma_uni": ("rma_uni computes every fit (the heterogeneity estimators, moderators and rma.ls) and the methods that refit one (selmodel, profile, confint, influence, leave1out, permutest, vif, update) in the call order of R's "
                 "LINPACK and BLAS (the default on this platform since 17 December 2026; a fit runs about 2 to 5 times slower)"),
@@ -3523,10 +3633,10 @@ _E2_OPT = {"rma_uni": "METAFOR_MV_RLINALG=0", "glm": "METAFOR_GLM_VECLIB=0", "rm
 
 def mac_only_e2_text(name: str) -> str:
     """The body (after the headline) of the Mac-only notice for a name of e2_maconly_17dec.json: the paths its label rests on and how to opt out; for a name that already had a notice the earlier text stays and this is added."""
-    ps = [p for p in ("rma_uni", "rma_mv", "rma_glmm", "glm") if p in E2_MAC[name]["paths"]]
+    ps = [p for p in ("rma_uni", "rma_mv", "rma_glmm", "glm") if p in MAC_E2_ALL[name]["paths"]]
     opts = sorted({_E2_OPT[p] for p in ps})
-    return (f"The comparisons behind this label ({', '.join(E2_MAC[name]['groups'])}) were run on macOS arm64, where " + "; ".join(_E2_PATH_TEXT[p] for p in ps) + ". "
-            "With these paths switched off (" + ", ".join(opts) + ") the same comparisons were run again and at least one case of these groups no longer matches R. "
+    return (f"The comparisons behind this label ({', '.join(MAC_E2_ALL[name]['groups'])}) were run on macOS arm64, where " + "; ".join(_E2_PATH_TEXT[p] for p in ps) + ". "
+            "With the Mac defaults switched off the same comparisons were run again and at least one case of these groups no longer matches R; " + OPTOUT_TOGETHER + ". "
             "On other systems the earlier path is used, and the comparisons with R behind this label were not run there; " + ", ".join(opts) + " in the environment opts out on macOS arm64, "
             "and =1 opts in elsewhere (the same call order through SciPy's BLAS, not R's bits).")
 
@@ -3562,16 +3672,18 @@ def status_r_html(name: str, keys: list) -> str:
             parts.append('<p><strong>Cases set aside as R numerical noise (' + str(len(_sa)) + ').</strong> '
                          + "; ".join(f'<code>{esc(i)}</code> (group "{esc(REC[g]["label"])}")' for g, i in _sa) + '. '
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
+        if name in E2B_NOTES:
+            parts.append('<p class="note" id="e2b-note"><strong>Note of 19 December 2026.</strong> ' + esc(E2B_NOTES[name]) + '</p>')
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
         if name in MAC_ONLY_NAMES:
             if tr["key"] not in ("measured", "mk"):
                 raise SystemExit(f"MAC_ONLY_NAMES: {name} is not Measured ({tr['key']}); remove it from the list")
-            if name in E2_MAC and name not in _MAC_OLD:
+            if name in MAC_E2_ALL and name not in _MAC_OLD:
                 parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc(mac_only_e2_text(name)) + '</p></div>')
             else:
                 parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc((MAC_ONLY_R21_NOTE if name in MAC_ONLY_R21_NAMES else MAC_ONLY_NOTE).split(". ", 1)[1])
-                             + (" " + esc(mac_only_e2_text(name)) if name in E2_MAC else "") + '</p></div>')
+                             + (" " + esc(mac_only_e2_text(name)) if name in MAC_E2_ALL else "") + '</p></div>')
         if name in OWN_GROUP_NAMES:
             parts.append('<div class="notice" id="own-groups-note"><p><strong>Measured for this name alone.</strong> ' + esc(own_group_note_text(name)) + '</p></div>')
         if name in HELD_NAMES and tr["key"] == "partly":
@@ -4149,8 +4261,9 @@ LIMITS = [
      "Which influence implementation is the default (the univariate-model suite's or the diagnostics suite's); the `.default` methods, the `rma` and `rma_uni` alias, base-R links and the dependency policy; GENQM (farebrother). "
      "Settled since these notes were written: the question about nlminb. R's nlminb (the routine without bounds) is translated step by step. It is the default optimiser of rma_mv, of location-scale models with a log link and of rma_glmm with model CM.EL, and selmodel can use it; the variant of nlminb with bounds is not translated. "
      "R's optim methods BFGS and Nelder-Mead and the solnp optimiser (Rsolnp) are translated too. "
-     "Not translated: nlm, ucminf, nloptr, the minqa optimisers (uobyqa, newuoa, bobyqa), subplex and optimParallel. In rma_mv a SciPy routine runs in their place under R's name and without a warning, so the result can differ from R's: in the 4 December comparison the nlm, nloptr and ucminf cases of rma_mv are among the cases that did not match (with ucminf Python returns a fit where R stops). "
-     "The dfoptim optimisers (hjk, nmk, mads) and lbfgsb3c, BBoptim, Rcgmin and Rvmmin stop in rma_mv with a 'not implemented' error, and so does nloptr in selmodel. In a location-scale model a name that is not available gives a warning and the fit runs with another optimiser.",
+     "Since 16 and 17 December 2026 rma_mv also runs translations of ucminf, nlm, nloptr (its BOBYQA algorithm, NLOPT_LN_BOBYQA, only) and of hjk, nmk and mads (dfoptim): these are translated line by line, not mapped to another routine, and the 14 optimiser cases of the rma_mv comparison match R (the rma_mv page says how they were run). "
+     "Not translated: the minqa optimisers (uobyqa, newuoa, bobyqa), subplex and optimParallel. In rma_mv a SciPy routine runs in their place under R's name, so the result can differ from R's in the last digits (their control arguments are not used, and a warning says so when one is given). "
+     "lbfgsb3c, BBoptim, Rcgmin and Rvmmin stop in rma_mv with a 'not implemented' error, and so does nloptr in selmodel. These translations are in rma_mv only. In a location-scale model a name that is not available gives a warning and the fit runs with another optimiser.",
      "the project notes (overall summary)"),
     ("Release checklist",
      "This is not a release. The project keeps an internal release checklist that is not shipped with this site, so its state cannot be checked from here, and this site makes no claim about it. Nothing on this site is a checklist pass.",
@@ -4325,7 +4438,8 @@ def verification() -> str:
          '<p id="mac-only-note"><strong>Measured on macOS arm64 only.</strong> ' + esc(MAC_ONLY_NOTE.split(". ", 1)[1]) + " The names whose label rests on these comparisons: "
          + ", ".join(MAC_ONLY_NAMES) + ". For " + " and ".join(MAC_ONLY_R21_NAMES) + " the comparison is the influence comparison of 16 December 2026: " + esc(MAC_ONLY_R21_NOTE.split(". ", 1)[1])
          + (" Since 17 December 2026 the same holds for the R-order defaults of rma_uni (every fit, rma.ls included) and of the least-squares step of glm.fit: " + esc(_E2_PATH_TEXT["rma_uni"]) + "; " + esc(_E2_PATH_TEXT["glm"])
-            + ". METAFOR_MV_RLINALG=0 and METAFOR_GLM_VECLIB=0 opt out on macOS arm64; each page of a name listed in e2_maconly_17dec.json says which paths its label rests on." if E2_MAC else "") + "</p>",
+            + ". METAFOR_MV_RLINALG=0 and METAFOR_GLM_VECLIB=0 opt out on macOS arm64; each page of a name with this notice says which paths its label rests on." if E2_MAC else "")
+         + ((" " + esc(optout_limits_text())) if E2_MAC and NO_OPTOUT else "") + "</p>",
          FOLD.format("The rule that gives each status") + "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
          f"{esc(SP.RULE)} A Compared with R entry that a group joins, and an entry that covers several exported names, also carries the weakest status of its members. "
          f"In this table {labcount['measured']} group(s) {'is' if labcount['measured'] == 1 else 'are'} {esc(SP.DISPLAY['measured'])}, {labcount['matches']} {'is' if labcount['matches'] == 1 else 'are'} {esc(SP.DISPLAY['matches'])} and {labcount['partly']} {'is' if labcount['partly'] == 1 else 'are'} {esc(SP.DISPLAY['partly'])}; "

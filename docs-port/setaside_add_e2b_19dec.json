@@ -1,0 +1,56 @@
+{
+ "plot_selmodel": {
+  "cases": {
+   "prd_plot_selmodel_fresh": [
+    {
+     "case": "sel/negexp/wald",
+     "rule": "R1",
+     "evidence": "e2b:negexp:sel/negexp/wald; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-19dec/negexp/negexp-R1.tsv, from negexp_R1.R) against this package at commit c3c1d959 (negexp-package.tsv, from negexp_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (17 December 2026): the ys.ub column of the band of plot_selmodel(<negexp fit of dat.hackshaw1998>, ci = \"wald\", n = 50) differs from R at 20 of 50 elements (largest absolute gap 9.68e-08; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20 (seed 0 reproduces the stored R value exactly): R moves by at least the gap at all 20 failing elements (smallest move/gap 1.3719; at the tightest element 41 the gap is 1.946e-08 and R's largest move is 2.669e-08); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 50 elements."
+    },
+    {
+     "case": "sel/negexp/boot-seed",
+     "rule": "R1",
+     "evidence": "e2b:negexp:sel/negexp/boot-seed; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-19dec/negexp/negexp-R1.tsv, from negexp_R1.R) against this package at commit c3c1d959 (negexp-package.tsv, from negexp_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (17 December 2026): the ys.lb column of the band of plot_selmodel(<negexp fit of dat.hackshaw1998>, ci = TRUE, n = 50, reps = 200, seed = 20261205) differs from R at 22 of 50 elements (largest absolute gap 1.16e-07; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20 (seed 0 reproduces the stored R value exactly): R moves by at least the gap at all 22 failing elements (smallest move/gap 1.3719; at the tightest element 40 the gap is 1.766e-08 and R's largest move is 2.423e-08); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 50 elements."
+    },
+    {
+     "case": "sel/negexp1/wald",
+     "rule": "R1",
+     "evidence": "e2b:negexp:sel/negexp1/wald; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-19dec/negexp/negexp-R1.tsv, from negexp_R1.R) against this package at commit c3c1d959 (negexp-package.tsv, from negexp_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (17 December 2026): the ys.ub column of the band of plot_selmodel(<negexp1 fit of dat.hackshaw1998>, ci = \"wald\", n = 50) differs from R at 20 of 50 elements (largest absolute gap 9.68e-08; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20 (seed 0 reproduces the stored R value exactly): R moves by at least the gap at all 20 failing elements (smallest move/gap 1.3719; at the tightest element 41 the gap is 1.946e-08 and R's largest move is 2.669e-08); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 50 elements."
+    },
+    {
+     "case": "sel/negexp1/boot-seed",
+     "rule": "R1",
+     "evidence": "e2b:negexp:sel/negexp1/boot-seed; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-19dec/negexp/negexp-R1.tsv, from negexp_R1.R) against this package at commit c3c1d959 (negexp-package.tsv, from negexp_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (17 December 2026): the ys.lb column of the band of plot_selmodel(<negexp1 fit of dat.hackshaw1998>, ci = TRUE, n = 50, reps = 200, seed = 20261205) differs from R at 22 of 50 elements (largest absolute gap 1.16e-07; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20 (seed 0 reproduces the stored R value exactly): R moves by at least the gap at all 22 failing elements (smallest move/gap 1.3719; at the tightest element 40 the gap is 1.766e-08 and R's largest move is 2.423e-08); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 50 elements."
+    },
+    {
+     "case": "sel/negexp/wald-scale",
+     "rule": "R1",
+     "evidence": "e2b:negexp-scale:sel/negexp/wald-scale; live R 5.3-4, 20 seeds plus seed 0, run 19 December 2026 (records/setaside-evidence-19dec/negexp/negexp-scale-R1.tsv, from negexp_scale_R1.R) against this package at commit c3c1d959 (negexp-scale-package.tsv, from negexp_scale_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (19 December 2026): the band of plot_selmodel(<negexp fit of dat.hackshaw1998>, ci = \"wald\", scale = TRUE, n = 50) differs from R at 10 of the 150 values of ys, ys.lb and ys.ub (all in ys.ub; largest absolute gap 1.57e-07; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, run 19 December 2026 (seed 0 reproduces the stored R value to 4e-15 relative): R moves by at least the gap at all 10 failing elements (smallest move/gap 1.3719; at the tightest element ys.ub[15] the gap is 1.575e-07 and R's largest move is 2.16e-07); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 150 values. The record of the comparison still carries, for this case, the R-noise sentence of an earlier run (one R run, another failing element); the figures here are the ones measured now."
+    },
+    {
+     "case": "sel/negexp1/wald-scale",
+     "rule": "R1",
+     "evidence": "e2b:negexp-scale:sel/negexp1/wald-scale; live R 5.3-4, 20 seeds plus seed 0, run 19 December 2026 (records/setaside-evidence-19dec/negexp/negexp-scale-R1.tsv, from negexp_scale_R1.R) against this package at commit c3c1d959 (negexp-scale-package.tsv, from negexp_scale_package.py, the 15-digit inputs of the comparison); guard: seed 0 reproduces the stored value, 20 seeds without an error, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (19 December 2026): the band of plot_selmodel(<negexp1 fit of dat.hackshaw1998>, ci = \"wald\", scale = TRUE, n = 50) differs from R at 10 of the 150 values of ys, ys.lb and ys.ub (all in ys.ub; largest absolute gap 1.57e-07; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, run 19 December 2026 (seed 0 reproduces the stored R value to 4e-15 relative): R moves by at least the gap at all 10 failing elements (smallest move/gap 1.3719; at the tightest element ys.ub[15] the gap is 1.575e-07 and R's largest move is 2.16e-07); R is never NA at those elements. This holds on the inputs of this comparison, which carry 15 digits; with the 17-digit data that live R holds, this package differs from R's stored value at 0 of 150 values. The record of the comparison still carries, for this case, the R-noise sentence of an earlier run (one R run, another failing element); the figures here are the ones measured now."
+    }
+   ]
+  }
+ },
+ "profile": {
+  "cases": {
+   "profmat_profile": [
+    {
+     "case": "psel/bcg-logistic/tau2=1",
+     "rule": "R1",
+     "evidence": "e2b:profile:psel/bcg-logistic/tau2=1; live R 5.3-4, 20 seeds plus seed 0, run 12 and 13 December 2026 (records/setaside-evidence-19dec/profile-r1/profile-R1.tsv, collected by profile_collect.py) against this package at commit c3c1d959 (profile-package.tsv, from profile_package.py); guard: seed 0 reproduces the stored value, 20 seeds each with every value, and at every failing element R is NA in a seed or moves by at least the gap",
+     "note": "Measured at commit c3c1d959 of this package (19 December 2026; the same values as in the comparison of 17 December 2026): the profile of tau^2 of the logistic selection model of the BCG data (profile(sel, tau2 = 1, steps = 6)) differs from R at 8 of the 24 values of ll, beta, ci.lb and ci.ub (ci.lb[3], ci.lb[4], ci.lb[5], ci.lb[6], ci.ub[3], ci.ub[4], ci.ub[5], ci.ub[6]; largest absolute gap 0.00189; kind B, 1e-8 + 1e-6 relative). Live R 5.3-4 with a random relative change of 1e-12 of every non-integer input, seeds 1 to 20 (seed 0 reproduces the stored R value exactly): R moves by at least the gap at all 8 failing elements (smallest move/gap 2.691; at the tightest element ci.lb[4] the gap is 0.001473 and R's largest move is 0.003965); R is never NA at those elements. The same case is set aside under R1 on the page of profile_selmodel."
+    }
+   ]
+  }
+ }
+}

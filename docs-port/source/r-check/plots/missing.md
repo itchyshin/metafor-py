@@ -29,7 +29,7 @@ forest(res, atransf=exp, at=log(c(0.1,0.25,0.5,1,2)), xlim=c(-6,4), cex=0.8, xla
 dev.off()
 </code></pre></div></div>
 <h2 id="parity-note">Parity note</h2>
-<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (commit c3d8df9)</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-30</dd></dl>
+<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (local commit c3d8df9)</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-30</dd></dl>
 <p>Notes on the figure:</p><ul><li>This figure exists in R only so far. In Python, <code>na_action</code> is no longer a working argument of <code>rma()</code> (it is disregarded with a warning); the option is set with <code>metafor.set_na_action(&quot;na.pass&quot;)</code>, the counterpart of R&#x27;s <code>options(na.action = &quot;na.pass&quot;)</code>.</li><li>With that option set, the Python forest function keeps a row for each study with a missing estimate (checked on a six-study example with one missing estimate: rows 1 to 6, against 1 to 5 under <code>&quot;na.omit&quot;</code>). The Python figure for this page has not been drawn yet, so the two figures are not compared here.</li></ul>
 <p class="small">R is the reference. Only the R figure exists for this page; the reason is given in place of the Python figure above.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../../reference/forest.html"><code>forest</code></a></li><li><a href="../../reference/rma.html"><code>rma</code></a></li></ul>

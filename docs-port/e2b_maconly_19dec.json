@@ -1,0 +1,13 @@
+{
+ "note": "Names that become Measured in E2b (19 December 2026) and whose label rests on a macOS arm64 R-order default: in the opt-out rerun of 17 December 2026 (METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 set together) a group of the name fails a case that the default passes (records/setaside-evidence-19dec/maconly/optout-flips-e2b.tsv, from the same two dumps as the E2 table). Paths by the kind of model of the cases that fail only with the defaults off: pls/ and psel/ cases (rma.ls and selmodel fits) -> rma_uni; pmv/ and mv cases -> rma_mv. llplot and plot_selmodel have no such case and are not listed. profile has such cases (rows of the table) but is not Measured in E2b (its argument-sweep group has 4 rows that were not run), so it carries no notice yet; when it becomes Measured it must be added with the paths rma_uni and rma_mv.",
+ "names": {
+  "plot_profile": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "profmat_plot_profile"
+   ]
+  }
+ }
+}

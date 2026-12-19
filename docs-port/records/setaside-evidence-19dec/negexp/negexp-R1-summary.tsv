@@ -1,0 +1,25 @@
+evidence	port	case	key	n_runs	failing_elements	min_ratio_move_over_gap	elements_with_NA_seed	gap_at_min	move_at_min	verdict
+new-20-seeds-rel1e-12	lane	sel/negexp/wald	ys.ub	20	20	1.372	0	1.946e-08	2.669e-08	MEETS R1
+new-20-seeds-rel1e-12	lane	sel/negexp/boot-seed	ys.lb	20	22	1.372	0	1.766e-08	2.423e-08	MEETS R1
+new-20-seeds-rel1e-12	lane	sel/negexp1/wald	ys.ub	20	20	1.372	0	1.946e-08	2.669e-08	MEETS R1
+new-20-seeds-rel1e-12	lane	sel/negexp1/boot-seed	ys.lb	20	22	1.372	0	1.766e-08	2.423e-08	MEETS R1
+new-20-seeds-rel1e-12	r17	sel/negexp/wald	ys.ub	20	0					no failing element
+new-20-seeds-rel1e-12	r17	sel/negexp/boot-seed	ys.lb	20	0					no failing element
+new-20-seeds-rel1e-12	r17	sel/negexp1/wald	ys.ub	20	0					no failing element
+new-20-seeds-rel1e-12	r17	sel/negexp1/boot-seed	ys.lb	20	0					no failing element
+e1-20-additive-yi1	lane	sel/negexp/wald	ys.ub	20	20	1.263	0	1.946e-08	2.458e-08	MEETS R1
+e1-20-additive-yi1	lane	sel/negexp/boot-seed	ys.lb	20	22	1.263	0	1.766e-08	2.231e-08	MEETS R1
+e1-20-additive-yi1	lane	sel/negexp1/wald	ys.ub	20	20	1.263	0	1.946e-08	2.458e-08	MEETS R1
+e1-20-additive-yi1	lane	sel/negexp1/boot-seed	ys.lb	20	22	1.263	0	1.766e-08	2.231e-08	MEETS R1
+e1-20-additive-yi1	r17	sel/negexp/wald	ys.ub	20	0					no failing element
+e1-20-additive-yi1	r17	sel/negexp/boot-seed	ys.lb	20	0					no failing element
+e1-20-additive-yi1	r17	sel/negexp1/wald	ys.ub	20	0					no failing element
+e1-20-additive-yi1	r17	sel/negexp1/boot-seed	ys.lb	20	0					no failing element
+e1-19-additive-yi1 (without +1e-12)	lane	sel/negexp/wald	ys.ub	19	20	1.263	0	1.946e-08	2.458e-08	MEETS R1
+e1-19-additive-yi1 (without +1e-12)	lane	sel/negexp/boot-seed	ys.lb	19	22	1.263	0	1.766e-08	2.231e-08	MEETS R1
+e1-19-additive-yi1 (without +1e-12)	lane	sel/negexp1/wald	ys.ub	19	20	1.263	0	1.946e-08	2.458e-08	MEETS R1
+e1-19-additive-yi1 (without +1e-12)	lane	sel/negexp1/boot-seed	ys.lb	19	22	1.263	0	1.766e-08	2.231e-08	MEETS R1
+seed0-vs-stored	-	sel/negexp/wald	ys.ub	1	-	-	-	-	0	max relative difference of live R seed 0 and the stored oracle
+seed0-vs-stored	-	sel/negexp/boot-seed	ys.lb	1	-	-	-	-	0	max relative difference of live R seed 0 and the stored oracle
+seed0-vs-stored	-	sel/negexp1/wald	ys.ub	1	-	-	-	-	0	max relative difference of live R seed 0 and the stored oracle
+seed0-vs-stored	-	sel/negexp1/boot-seed	ys.lb	1	-	-	-	-	0	max relative difference of live R seed 0 and the stored oracle

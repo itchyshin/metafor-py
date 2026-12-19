@@ -1,0 +1,7 @@
+{
+ "ruling": "Owner ruling of 18 December 2026 (yes): retire the stale lane-report groups p_profile and p_llplot, as p_addpoly and p_gosh were retired, because fresh groups with 260 and 53 cases cover the same functions. The old records stay on disk.",
+ "groups": {
+  "p_profile": {"label": "plot.profile", "names": ["plot_profile"], "replaced_by": ["profmat_plot_profile"], "why": "a lane report of 3 December 2026 (2 of 2 cases of the plotting step only, with the profile calculation listed as not verified) that the profile comparison of plot_profile (260 cases: value, printed text and plot data of plot.profile.rma) replaces"},
+  "p_llplot": {"label": "llplot (GEN, OR; PETO/RR/RD = R errors)", "names": ["llplot"], "replaced_by": ["plotdat_llplot"], "why": "a lane report of 3 December 2026 (5 of 7) that the plot-data comparison of llplot (53 cases: every drawing call of the figures, compared with R's) replaces"}
+ }
+}

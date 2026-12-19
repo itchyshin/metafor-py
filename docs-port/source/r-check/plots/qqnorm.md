@@ -44,7 +44,7 @@ qqnorm(res, envelope=FALSE, main=&quot;Random-Effects Model&quot;)
 dev.off()
 </code></pre></div></div>
 <h2 id="parity-note">Parity note</h2>
-<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
+<dl class="ev"><dt>Python</dt><dd>Python 3.13.2, matplotlib 3.11.1, numpy 2.3.3, pandas 2.3.3; metafor-py preview build (local commit c3d8df9), figures made 2026-12-01</dd><dt>R (reference)</dt><dd>R metafor 5.3-4, figures made 2026-11-29</dd></dl>
 <p>Known differences between the two figures:</p><ul><li>Python titles the plot Normal Q-Q Plot. The R script sets the title Random-Effects Model; the Python script does not pass a title, so it was not changed.</li></ul>
 <p class="small">R is the reference. The Python figure is drawn from a recorded list of R graphics calls, so fonts and marker sizes differ a little from R. Axis limits and ticks are set in every script, so shape differences are not caused by automatic choices. Looking alike is not a test; the recorded comparisons are on the <a href="../../verification.html">Verification</a> page.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../../reference/qqnorm.html"><code>qqnorm</code></a></li></ul>

@@ -1695,6 +1695,11 @@ try:
     exec(compile((gen.HERE / "check_e2.py").read_text(encoding="utf-8"), "check_e2.py", "exec"))
 except Exception as _e2x:      # pragma: no cover
     claim_problems.append(f"check_e2.py stopped at {__import__('traceback').extract_tb(_e2x.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_e2x.__traceback__)[-1].lineno}: {type(_e2x).__name__}: {_e2x}")
+# E2b (19 December 2026): the checks of the E2b wiring (check_e2b.py; same namespace, after check_e2.py).  A failure inside it is reported as a claim problem, never as a traceback.
+try:
+    exec(compile((gen.HERE / "check_e2b.py").read_text(encoding="utf-8"), "check_e2b.py", "exec"))
+except Exception as _e2bx:      # pragma: no cover
+    claim_problems.append(f"check_e2b.py stopped at {__import__('traceback').extract_tb(_e2bx.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_e2bx.__traceback__)[-1].lineno}: {type(_e2bx).__name__}: {_e2bx}")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)

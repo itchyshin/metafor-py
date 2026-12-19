@@ -1,0 +1,10 @@
+name	group	optout_run	passed_default	passed_optout	failed_optout_only	failed_default_only	ids_optout_only	ids_default_only
+profile	profmat_profile	run	159	141	18	0	pls/bcg-mods-scale/alpha=1;pls/bcg-mods-scale/alpha=2;pls/bcg-scale-ablatc-ML/alpha=2;pls/bcg-scale-ablatc/all-steps5;pls/bcg-scale-ablatc/alpha=2;pls/bcg-scale-ablatc/direct-call;pls/hom-scale-x/alpha=1;pmv/UN-berkey/tau2=2-steps6;psel/bcg-beta/tau2=1;psel/bcg-halfnorm-ML/tau2=1-direct-call;psel/bcg-halfnorm/all-steps4;psel/bcg-halfnorm/tau2=1;psel/bcg-logistic/delta=1;psel/bcg-negexp/delta=1;psel/bcg-negexp/tau2=1;psel/bcg-power/tau2=1;psel/hack-negexp/delta=1;psel/tie-halfnorm/delta=1	
+profile	argsweep_profile_fresh	run	48	38	0	0		
+profile	profile	run	57	56	1	0	profile|mv/berkeyUN/tau2=2	
+profile	fits_uni_m_profile	run	3	3	0	0		
+profile	fits_mv_m_profile	run	2	2	0	0		
+profile	fits_glmm_m_profile	run	2	2	0	0		
+plot_profile	profmat_plot_profile	run	260	240	20	0	pls/bcg-mods-scale/alpha=1/plot-cline;pls/bcg-mods-scale/alpha=1/plot-default;pls/bcg-mods-scale/alpha=2/plot-cline;pls/bcg-mods-scale/alpha=2/plot-default;pls/bcg-scale-ablatc/all-steps5/plot-cline;pls/bcg-scale-ablatc/all-steps5/plot-default;pls/bcg-scale-ablatc/alpha=2/plot-cline;pls/bcg-scale-ablatc/alpha=2/plot-default;pls/bcg-scale-ablatc/direct-call/plot-default;pls/hom-scale-x/alpha=1/plot-cline;pls/hom-scale-x/alpha=1/plot-default;psel/bcg-logistic/delta=1/plot-cline;psel/bcg-logistic/delta=1/plot-default;psel/bcg-logistic/tau2=1/plot-cline;psel/bcg-logistic/tau2=1/plot-default;psel/bcg-negexp/delta=1/plot-cline;psel/bcg-negexp/delta=1/plot-default;psel/bcg-negexp/tau2=1/plot-cline;psel/bcg-negexp/tau2=1/plot-default;psel/tie-halfnorm/delta=1/plot-default	
+llplot	plotdat_llplot	run	36	36	0	0		
+plot_selmodel	prd_plot_selmodel_fresh	run	296	300	0	4		sel/negexp/boot-seed;sel/negexp/wald;sel/negexp1/boot-seed;sel/negexp1/wald
