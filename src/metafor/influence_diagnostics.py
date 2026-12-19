@@ -33,6 +33,7 @@ from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
 from ._print import _DIGIT_NAMES, get_digits as _get_digits
 from ._rhelp import r_round as _r_round
 from .rma_mv import RmaMv, rma_mv
+from ._mv_optim import _SP as _SPATIAL
 from .uni_methods import ListRma, NamedVec, _CumulList, _named, _with_dimnames
 
 _EPS = np.finfo(float).eps
@@ -1434,15 +1435,36 @@ def _vc_or_nan(fix, val):
     return np.where(fix, np.broadcast_to(val, fix.shape), np.nan)
 
 
-def _mv_fit(x, keep, sigma2, tau2, rho, control):
+def _mv_fit(x, keep, vc, control):
+    """One rma.mv refit on the rows ``keep`` with the arguments R passes: the fixed/given variance components ``vc``
+    and the fit's own R/Rscale, dist, sparse, vccon and optbeta."""
     data = _mv_data(x)
     kk = np.asarray(keep)
     dsub = None if data is None else {c: v[kk] for c, v in data.items()}
     W = None if x.W is None else x.W[np.ix_(kk, kk)]
+    extra = {}
+    if x.withR:
+        extra["R"] = {x.s_names[j]: (np.asarray(R, dtype=float), list(x.R_names[j]))
+                      for j, R in enumerate(x.R) if R is not None}
+        extra["Rscale"] = x.Rscale
+    if x.struct is not None and any(st in _SPATIAL for st in x.struct):
+        extra["dist"] = x.dist
+    if x.vccon is not None:
+        extra["vccon"] = x.vccon
+    if x.optbeta:
+        extra["optbeta"] = True
+    have = dict(sigma2=x.withS, tau2=x.withG, rho=x.withG, gamma2=x.withH, phi=x.withH)
+    extra.update({n: vc[n] if have[n] else None for n in have})
     return _quiet(rma_mv, x.yi[kk], x.V[np.ix_(kk, kk)], W=W, mods=x.X[kk], intercept=False, random=x.random,
                   struct=x.struct, data=dsub, method=x.method, test=x.test, dfs=x.dfs, level=x.level,
-                  sigma2=sigma2 if x.withS else None, tau2=tau2 if x.withG else None,
-                  rho=rho if x.withG else None, control=control)
+                  sparse=x.sparse, control=control, **extra)
+
+
+_VC = ("sigma2", "tau2", "rho", "gamma2", "phi")
+
+
+def _mv_vc(x):
+    return {n: getattr(x, n) for n in _VC}
 
 
 def _mv_delfit(x, incl, reestimate):
@@ -1450,15 +1472,11 @@ def _mv_delfit(x, incl, reestimate):
     keep = ~incl
     if reestimate:
         con = dict(x.control or {})
-        if x.withS:
-            con["sigma2.init"] = np.atleast_1d(x.sigma2)
-        if x.withG:
-            con["tau2.init"] = np.atleast_1d(x.tau2)
-            con["rho.init"] = np.atleast_1d(x.rho)
-        vf = x.vc_fix
-        return _mv_fit(x, keep, _vc_or_nan(vf["sigma2"], x.sigma2), _vc_or_nan(vf["tau2"], x.tau2),
-                       _vc_or_nan(vf["rho"], x.rho), con)
-    return _mv_fit(x, keep, x.sigma2, x.tau2, x.rho, x.control)
+        for n, has in zip(_VC, (x.withS, x.withG, x.withG, x.withH, x.withH)):
+            if has:
+                con[n + ".init"] = np.atleast_1d(getattr(x, n))
+        return _mv_fit(x, keep, {n: _vc_or_nan(x.vc_fix[n], getattr(x, n)) for n in _VC}, con)
+    return _mv_fit(x, keep, _mv_vc(x), x.control)
 
 
 def _mv_cluster(x, cluster):
@@ -1545,7 +1563,7 @@ def _rstudent_mv(x, cluster, reestimate, na, dig):
         if np.any(res.coef_na):
             continue
         kid[i] = incl.sum()
-        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), res.sigma2, res.tau2, res.rho, x.control)
+        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res), x.control)
         Xi = x.X[incl]
         rb = np.ravel(res.beta)
         dr = x.yi[incl] - Xi @ rb
@@ -1618,7 +1636,7 @@ def _dfbetas_mv(x, cluster, reestimate, na):
             continue
         if np.any(res.coef_na):
             continue
-        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), res.sigma2, res.tau2, res.rho, x.control)
+        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res), x.control)
         vals[i] = (beta - np.ravel(res.beta)) / np.sqrt(np.diag(tmp.vb))
     v, names = _mv_named_out(x, vals, misscluster, cl_f, ids, na)
     out = {n: v[:, j] for j, n in enumerate(x.xnames)}
