@@ -14,7 +14,6 @@ returns R's invisible list plus ``trace``.  The last forest plot stays open for 
 """
 
 import numpy as np
-from ._rhelp import qt_exact as _qt_exact
 
 
 def _fname(f):
@@ -244,6 +243,7 @@ def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, p
     from .r_graphics_funs import color_ramp, rgb_255
     from ._nmath_dt import dnorm_vec as _dnorm_vec, dt_vec as _dt_vec
     from ._nmath_gamma import qnorm as _qnorm
+    from ._nmath_pt import qt as _qt
 
     kind = transf_kind(transf)
     if pdo is None and pdist != "norm" and pddf <= 1:
@@ -254,19 +254,21 @@ def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, p
     else:
         q_lo, q_hi = 0.0001, 0.9999
 
+    ddf_ = float(np.asarray(pddf, float).item()) if pdo is None and pdist != "norm" else None
+
     def dens(v):
-        # R's own dnorm() / dt() (nmath), not scipy's: the shade colours at the two ends of the range are decided
-        # by the last bits of the density (see _nmath_dt)
+        # R's own dnorm() / dt() (nmath), not scipy's, and below R's own qnorm() / qt(): the shade colours at the
+        # two ends of the range are decided by the last bits of the density there (see _nmath_dt, _nmath_pt)
         if pdist == "norm":
             return _dnorm_vec(v, pred0, pse)
-        return _dt_vec((np.asarray(v, float) - pred0) / pse, pddf) / pse
+        return _dt_vec((np.asarray(v, float) - pred0) / pse, ddf_) / pse
 
     if pdo is None:
         if predlim is None or predstyle == "shade":
             if pdist == "norm":
                 c1, c2 = (_qnorm(q, pred0, pse, True, False) for q in (q_lo, q_hi))
             else:
-                c1, c2 = _qt_exact([q_lo, q_hi], pddf) * pse + pred0
+                c1, c2 = (_qt(q, ddf_, True, False) * pse + pred0 for q in (q_lo, q_hi))
             xs = rseq(c1, c2, x_len)
             ys = dens(xs)
         else:
