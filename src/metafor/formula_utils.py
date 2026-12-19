@@ -93,6 +93,8 @@ def _poly(x, degree, raw=False):
     if raw:
         return np.column_stack([x ** j for j in range(1, degree + 1)])
     ok = ~np.isnan(x)
+    if not ok.all():
+        raise FormulaError("missing values are not allowed in 'poly'")
     xc = x[ok] - np.mean(x[ok])
     if degree >= len(np.unique(xc)):
         raise FormulaError("'degree' must be less than number of unique points")
@@ -477,6 +479,8 @@ def model_matrix_rhs(rhs, data, k):
                     full_first = False
                 else:
                     contrasts = any(set(t_) == set(margin) for t_ in terms)
+                if len(levels) < 2:   # R: model.matrix() stops, with or without contrasts
+                    raise FormulaError("contrasts can be applied only to factors with 2 or more levels")
                 use = levels[1:] if contrasts else levels
                 mat = np.column_stack([np.where(miss, np.nan, np.array([1.0 if (not mm and z == lv) else 0.0
                                                                          for z, mm in zip(arr, miss)]))
