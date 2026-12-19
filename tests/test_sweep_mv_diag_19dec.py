@@ -84,3 +84,13 @@ def test_anova_ml_refit_keeps_R_matrix():
     f0 = mf.rma_mv("yi", "vi", **kw)
     a = mf.anova(f, f0, refit=True)
     close([a["LRT"], a["pval"]], "0.540220409911484 0.462341395798707")
+
+
+def test_dfs_contain_counts_inner_outer_combinations():
+    d = dict(yi=np.array([1.41, 1.22, 1.05, 0.72, 0.63, 0.91, 0.05, 0.2, -0.42, -0.47, 0.16, 0.3, 0.75, 0.92, 1.5, 1.21]),
+             vi=np.array([0.04, 0.09, 0.02, 0.11, 0.05, 0.07, 0.03, 0.12, 0.06, 0.04, 0.08, 0.02, 0.1, 0.05, 0.03, 0.07]),
+             study=np.repeat(np.arange(1, 9), 2), arm=np.array(["a", "b"] * 8, dtype=object),
+             x1=np.repeat(np.array([1, -1, 2, 0, 3, 1, -2, 0.5]), 2))
+    f = mf.rma_mv("yi", "vi", mods="~ x1 + arm", random="~ arm | study", struct="HCS", test="t", dfs="contain", data=d)
+    assert list(f.ddf) == [5, 5, 13]
+    close(list(f.pval) + [f.QMp], "0.0277298225235033 0.248643453875944 0.798432992813212 0.46205182002695")

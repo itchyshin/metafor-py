@@ -1750,8 +1750,13 @@ def _ddf_calc(dfs, X, k, p, mf_s, mf_g, mf_h):
         ddf = np.full(p, float(k - p))
     else:  # contain
         s_cols = list(mf_s or [])
-        g_cols = [mf_g["inner"], mf_g["outer"]] if mf_g is not None else []
-        h_cols = [mf_h["inner"], mf_h["outer"]] if mf_h is not None else []
+        # R: cbind(inner = apply(mf.g, 1, paste), outer): the first factor is the inner x outer combination
+        def _gh(mf_):
+            if mf_ is None:
+                return []
+            both = np.unique(np.column_stack([mf_["inner"], mf_["outer"]]), axis=0, return_inverse=True)[1]
+            return [np.ravel(both), mf_["outer"]]
+        g_cols, h_cols = _gh(mf_g), _gh(mf_h)
         s_ddf = np.full(p, float(k))
         g_ddf = np.full(p, float(k))
         h_ddf = np.full(p, float(k))
