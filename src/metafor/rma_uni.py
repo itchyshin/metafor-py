@@ -1220,7 +1220,9 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     # optim() with method "BFGS" or "Nelder-Mead" is R's routine (translated), like nlminb() and constrOptim()
     ls_optim = model != "rma.uni" and link == "log" and con["optimizer"] == "optim" and con["optmethod"] in ("BFGS", "Nelder-Mead")
     ls_nlminb = model != "rma.uni" and ((con["optimizer"] == "nlminb" and link == "log") or link == "identity" or ls_optim)
-    con["optcontrol"] = dict(unmatched) if ls_nlminb else {}
+    # nlm() is R's routine too (_nlm.py); its controls are the name=value arguments R pastes into the call
+    ls_nlm = model != "rma.uni" and link == "log" and con["optimizer"] == "nlm"
+    con["optcontrol"] = dict(unmatched) if (ls_nlminb or ls_nlm) else {}
     # R silently ignores control arguments that rma.uni() does not use (no warning)
     if verbose:
         con["verbose"] = verbose
@@ -1233,7 +1235,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     else:
         if "tau2_min" in ctl_in and con["tau2_min"] < 0:
             con["tau2_min"] = 0.0
-        if "optimizer" in ctl_in and con["optimizer"] not in ("nlminb", "constrOptim") and not ls_optim:
+        if "optimizer" in ctl_in and con["optimizer"] not in ("nlminb", "constrOptim") and not ls_optim and not ls_nlm:
             # the other optimizers are stand-ins: they reach the same optimum, and nlminb() (joint with beta when
             # optbeta=TRUE) or the BFGS + Newton routine is used in their place
             warnings.warn("Optimizer '%s' not available; %s is used instead." % (
@@ -1607,8 +1609,8 @@ def rma_uni(*a, **kw):   # noqa: F811
                     return _rma_uni_plain(*a, **kw)
                 finally:
                     _EARLIER[0] = False
-            # only the nlminb fits without randhet are emulated bit for bit; optim/nlm/uobyqa etc. use R's call order only
-            if ctl.get("optimizer", "nlminb") in (None, "nlminb"):
+            # the nlminb and nlm fits without randhet are emulated bit for bit; optim/uobyqa etc. use R's call order only
+            if ctl.get("optimizer", "nlminb") in (None, "nlminb", "nlm"):
                 with _ls_r_scope():
                     return _rma_uni_plain(*a, **kw)
         if not _R_ORDER[0]:
@@ -2510,9 +2512,29 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     beta_s = None
     optvalue = omega2 = np.nan
     r_optim = link == "log" and con["optimizer"] == "optim" and con["optmethod"] in ("BFGS", "Nelder-Mead")
+    r_nlm = link == "log" and con["optimizer"] == "nlm"
+
+    def _run_nlm(f, p0):
+        """R: nlm(p=c(beta.init, alpha.init[, omega2.init]), .ll.rma.ls, ..., <name=value of optcontrol>) inside try(suppressWarnings());
+        .chkconv() has no convergence check for nlm (any code gives a fit) and sets par <- estimate, value <- minimum.  The routine
+        is the translation of R's nlm (_nlm.py).  A control name nlm() does not have goes on to .ll.rma.ls() in R: its try-error."""
+        from . import _nlm
+        from ._mv_optim import _nlm_args
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                res_ = _nlm.nlm(f, p0, **_nlm_args(con.get("optcontrol")))
+        except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError):
+            raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma) for more "
+                             "details on the optimization routines.") from None
+        return dict(par=np.asarray(res_["estimate"], dtype=float), objective=float(res_["minimum"]), convergence=res_["code"],
+                    iterations=res_["iterations"])
+
     if optbeta or link == "identity" or r_optim:
         start = np.concatenate([beta_init, x_init, [omega2_init] if randhet else []])
-        if r_optim:
+        if r_nlm:
+            opt = _run_nlm(lambda x: fun_full(x, True), start)
+        elif r_optim:
             # R: optim(par=c(beta.init, alpha.init), .ll.rma.ls, method=optmethod, control=optcontrol) and .chkconv();
             # the routines are the translations of vmmin() and nmmin() with optim()'s finite-difference gradient
             from ._selmodel import _sel_optim_bfgs, _sel_optim_nm
@@ -2570,6 +2592,10 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
             return fun(_map_all(x)[free])
 
         opt = nlminb(x_init, fun_r, control=con.get("optcontrol"), fun="rma")
+        a_free = _map_all(opt["par"])[free]
+    elif free.any() and r_nlm:
+        # R: nlm(p=alpha.init, .ll.rma.ls, ...) on all q coefficients, like nlminb() above
+        opt = _run_nlm(lambda x: fun(_map_all(np.asarray(x, dtype=float))[free]), x_init)
         a_free = _map_all(opt["par"])[free]
     elif free.any():
         if fb.any():
