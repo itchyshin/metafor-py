@@ -267,6 +267,7 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
     out.zval_alpha, out.ci_lb_alpha, out.ci_ub_alpha, out.QS = x.zval_alpha, x.ci_lb_alpha, x.ci_ub_alpha, x.QS
     out.k, out.p, out.btt, out.m, out.test, out.dfs, out.ddf = k, p, x.btt, x.m, x.test, x.dfs, x.ddf
     out.q, out.att = q, x.att
+    out.m_alpha, out.ddf_alpha = x.m_alpha, x.ddf_alpha   # R: m.alpha = x$m.alpha, ddf.alpha = x$ddf.alpha
     out.int_only, out.int_incl, out.Z_int_only, out.Z_int_incl = x.int_only, x.int_incl, x.Z_int_only, x.Z_int_incl
     out.digits, out.exact_iter, out.Z_exact_iter = _get_digits(x.digits, digits), X_exact_iter, Z_exact_iter
     out.beta_names, out.alpha_names = beta_names or None, alpha_names or None
