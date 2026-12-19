@@ -1704,6 +1704,11 @@ def _var_digits(digits):
     return int(d[0]) if len(d) == 1 else int(d[5]) if len(d) > 5 else 4
 
 
+def _rsqrt(x):
+    """R: sqrt(), NaN (not an error) for a negative or NaN argument."""
+    return math.sqrt(x) if x >= 0 else math.nan
+
+
 def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, weights, ymci, Ymc, verbose=False,
                    dvar=4):
     methods = list(methods)
@@ -2105,53 +2110,55 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
             if verbose and m0 in ("ML", "REML", "EB"):
                 _vline_iter(it, tau2, dvar)
                 sys.stdout.write("Fisher scoring algorithm converged after %d iterations.\n" % it)
-            t2 = _rmax(tau2, 0)
-            if m0 == "HS":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
-                else:
-                    se_tau2 = math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
-            if m0 == "HSk":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = k / (k - p) * math.sqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
-                else:
-                    se_tau2 = k / (k - p) * math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
-            if m0 in ("HE", "CO", "VC"):
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(1 / (k - p) ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
-                else:
-                    se_tau2 = math.sqrt(1 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
-            if m0 == "DL":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * _rl.rsum(P * P)))
-                else:
-                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * np.sum(P * P)))
-            if m0 in ("GENQ", "GENQM"):
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
-                else:
-                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
-            if m0 == "SJ":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(tau2_0 ** 2 / (k - p) ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
-                else:
-                    se_tau2 = math.sqrt(tau2_0 ** 2 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
-            if m0 == "ML":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(2 / _rl.rsum(wi ** 2))
-                else:
-                    se_tau2 = math.sqrt(2 / np.sum(wi ** 2))
-            if m0 == "REML":
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(2 / _rl.rsum(P * P))
-                else:
-                    se_tau2 = math.sqrt(2 / np.sum(P * P))
-            if m0 in ("EB", "PM", "MP", "PMM", "DLIT", "SJIT"):
-                wi = 1 / (vi + tau2)
-                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                    se_tau2 = math.sqrt(2 * k ** 2 / (k - p) / _rl.rsum(wi) ** 2)
-                else:
-                    se_tau2 = math.sqrt(2 * k ** 2 / (k - p) / np.sum(wi) ** 2)
+            kp = np.float64(k - p)   # 0 with a fixed tau^2 and k == p: R's arithmetic then gives Inf/NaN
+            with np.errstate(divide="ignore", invalid="ignore"):
+                t2 = _rmax(tau2, 0)
+                if m0 == "HS":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                    else:
+                        se_tau2 = _rsqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if m0 == "HSk":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = k / kp * _rsqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                    else:
+                        se_tau2 = k / kp * _rsqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if m0 in ("HE", "CO", "VC"):
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(1 / kp ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
+                    else:
+                        se_tau2 = _rsqrt(1 / kp ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
+                if m0 == "DL":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                    else:
+                        se_tau2 = _rsqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * np.sum(P * P)))
+                if m0 in ("GENQ", "GENQM"):
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(1 / trP ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                    else:
+                        se_tau2 = _rsqrt(1 / trP ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if m0 == "SJ":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(tau2_0 ** 2 / kp ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                    else:
+                        se_tau2 = _rsqrt(tau2_0 ** 2 / kp ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if m0 == "ML":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(2 / _rl.rsum(wi ** 2))
+                    else:
+                        se_tau2 = _rsqrt(2 / np.sum(wi ** 2))
+                if m0 == "REML":
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(2 / _rl.rsum(P * P))
+                    else:
+                        se_tau2 = _rsqrt(2 / np.sum(P * P))
+                if m0 in ("EB", "PM", "MP", "PMM", "DLIT", "SJIT"):
+                    wi = 1 / (vi + tau2)
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        se_tau2 = _rsqrt(2 * k ** 2 / kp / _rl.rsum(wi) ** 2)
+                    else:
+                        se_tau2 = _rsqrt(2 * k ** 2 / kp / np.sum(wi) ** 2)
             return tau2, se_tau2, m0
         else:
             methods = methods[1:]

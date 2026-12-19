@@ -106,3 +106,13 @@ def test_duplicated_slab_is_made_unique(cast):
     assert list(mf.weights_mv(f)) == want
     close(list(mf.residuals(f).values()), "-0.25 -0.05 -0.15 0.15 0.05 0.25")
     assert [str(v) for v in mf.rma_uni("yi", "vi", data=d, slab=s).slab] == want
+
+
+@pytest.mark.parametrize("method, se", [("DL", 0.0), ("HE", np.inf), ("HS", 0.0), ("HSk", np.nan), ("SJ", np.inf)])
+def test_saturated_fit_with_fixed_tau2(method, se):
+    # R: rma(c(.1,.5,.2), c(.1,.2,.15), mods=~c(1,2,4)+c(0,1,0), tau2=0) fits (k == p); gosh() relies on it
+    X = {"a": np.array([1.0, 2, 4]), "b": np.array([0.0, 1, 0])}
+    r = mf.rma_uni(np.array([0.1, 0.5, 0.2]), np.array([0.1, 0.2, 0.15]), mods=X, tau2=0, method=method)
+    np.testing.assert_equal(float(r.se_tau2), se)
+    assert (r.QE, r.I2, r.H2) == (0, 0, 1)
+    np.testing.assert_allclose(r.se, [0.4409586, 0.1666667, 0.5109903], rtol=1e-6)
