@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "R": "R version 4.6.0 (2026-04-24)",
+    "metafor": "5.3.4",
+    "Rsolnp": "2.0.1",
+    "BLAS": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib",
+    "LAPACK": "/Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib",
+    "platform": "aarch64-apple-darwin23"
+  },
+  "yi": ["-0x1.c753d0ae4c808p-1", "-0x1.95dc07f22126ep+0", "-0x1.591b5264901cep+0", "-0x1.71097fb0a6c16p+0", "-0x1.bd897351d6dp-3", "-0x1.927dbdf7ef90ep-1", "-0x1.9ef32f9c7fe5p+0", "0x1.87a770cc428p-7", "-0x1.e0af0525fb76p-2", "-0x1.5f1073fa74852p+0", "-0x1.5b80e1754ap-2", "0x1.c89d85c13579p-2", "-0x1.1babf656cafp-6"],
+  "vi": ["0x1.4d6617b71249bp-2", "0x1.8e808c06979efp-3", "0x1.a956384c3ef28p-2", "0x1.47d828272c27ap-6", "0x1.a38383d61d71p-5", "0x1.c4910d6d4198p-8", "0x1.c8bd444622e02p-3", "0x1.03a045864ea99p-8", "0x1.ce4f1e0a16686p-5", "0x1.2b1c0bc5d77c6p-4", "0x1.96b9328a1639cp-7", "0x1.10a49b2c20826p-1", "0x1.24793661fee5cp-4"],
+  "ablat": ["0x1.6p+5", "0x1.b8p+5", "0x1.5p+5", "0x1.ap+5", "0x1.ap+3", "0x1.6p+5", "0x1.3p+4", "0x1.ap+3", "0x1.bp+4", "0x1.5p+5", "0x1.2p+4", "0x1.08p+5", "0x1.08p+5"],
+  "ll": "-0x1.ebe1f1c6a6bd5p+2",
+  "LRT.tau2": "0x1.dc79a92df2504p+1",
+  "beta": ["0x1.20e0bc5ee5b4ep-2", "-0x1.e37b247146e12p-6"],
+  "tau2": "0x1.19684d5217858p-5",
+  "delta": ["0x1p+0", "0x1.fffffc934bb2p-1"],
+  "calls": [
+    {
+      "pars": ["-0x1.691fc88976a5fp-1", "-0x1.b46f4875d555bp-2", "-0x1.af8086a2e1797p+1", "0x1p+0", "0x1.01902052be793p+4"],
+      "values": ["0x1.fb8e6e6ae56edp+2", "0x1.ee0d8e5a2c6cep+2", "0x1.ec974c02486a8p+2", "0x1.ec2225a889418p+2", "0x1.ebf93f10a9e0cp+2", "0x1.ebea798749eddp+2", "0x1.ebe513c4c1ab4p+2", "0x1.ebe3188f60615p+2", "0x1.ebe25e2c38d54p+2", "0x1.ebe219979436bp+2", "0x1.ebe200698bdddp+2", "0x1.ebe1f71b80ce9p+2", "0x1.ebe1f3bdaa651p+2", "0x1.ebe1f2737641p+2", "0x1.ebe1f1f554fa6p+2", "0x1.ebe1f1c6a6bd5p+2"],
+      "convergence": 0,
+      "outer.iter": 15,
+      "nfuneval": 803
+    },
+    {
+      "pars": ["0x1.5c0bd092a6f3bp-2", "-0x1.ddb54f47695p-6", "-0x1.abcd533a5c881p+1", "0x1p+0", "0x1.6d3c93506122ap-22"],
+      "values": ["0x1.959cb6310cf4ep+15", "0x1.31802e0911a8bp+3", "0x1.31802e0911a8bp+3"],
+      "convergence": 0,
+      "outer.iter": 2,
+      "nfuneval": 145
+    }
+  ]
+}

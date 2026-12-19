@@ -48,3 +48,21 @@ limits near zero) came from the t quantile: `scipy.stats.t.isf` is off by up to 
 R's `qt()` to about 1e-15 for 1 to 100,000 degrees of freedom (checked against R 4.6.0). `robust.py` uses the same
 helper. Suite after the change: 385 pass, 0 fail (341 and 44 before). Other modules still call scipy's quantile
 directly; their limits pass at their tolerances, but a limit near zero can show the same 1e-11 effect.
+
+## R call order for the clubSandwich branch (19 December 2026)
+
+`robust_methods._CSR` repeats the clubSandwich 0.6.0 computations (`vcov_CR`, `CR2`, `CR3`, `bread`, `get_GH`, `get_P_array`,
+`Satterthwaite_df`, the head of `Wald_testing` and the HTA / HTB / HTZ sums) in R's own call order: `%*%` left to right through the BLAS R
+loads, `chol()` / `chol2inv()` / `solve()` as reference LAPACK does them (`_mvlinalg`), `eigen(symmetric = TRUE)` through LAPACK `dsyevr`,
+`mean()` and `sum()` as R accumulates them, and the zeroing of residuals below 100 eps of `residuals.rma`. It is used where the package's
+R-order switch is on (`_mv_optim._R_LINALG`: macOS arm64 with Accelerate by default, `METAFOR_MV_RLINALG=0` opts out) and inside
+`rma_uni._r_linalg_scope()`; elsewhere the earlier class `_CS` runs unchanged.
+
+Limit: R's `eigen()` is `dsyevr` of R's bundled reference LAPACK 3.12.1; the port calls the `dsyevr` of the LAPACK SciPy links (Accelerate
+on macOS). For the matrices tried up to order 4 the two agree to the last bit; for larger ones the tridiagonal form agrees to the last bit but
+the eigenvectors (`dstemr`) differ by a few 1e-15. Where the CR2 adjustment is badly conditioned this shows in the results: Hackshaw data,
+`yi ~ year`, `cluster = design` (2 clusters, Satterthwaite df 1.03) differs from R by 1.1e-10 to 2.2e-10 relative in `se`, `vb`, `ci.lb`, `QM`
+(R's own values for that case move by up to 3e-9 under a 1e-12 relative change of `yi` and `vi`; `tests/oracle_robust_cr2_19dec`). Every
+intermediate result before that `eigen()` call equals R's to the last bit (`tests/port/test_robust_cr2_r_order.py`). Not covered: model
+matrices with missing rows in `X.f` (R then takes its NaN-safe product loop for the residuals), the EDF / EDT tails of `Wald_testing`, and
+the saddlepoint root search, which keep the earlier arithmetic on R-order inputs.
