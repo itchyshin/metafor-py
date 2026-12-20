@@ -12,6 +12,8 @@ NAME, GROUP, CASE, RULE = "NA", "rcont_na_fresh", "NA/na/print:as_character", "i
 REASON = ["line 1: R 'NA' vs port 'NaN'"]
 EVIDENCE = [EV / f for f in ("run_na.R", "run_na.py", "out-r.txt", "out-py.txt")]
 LABEL = "intended difference from R"
+OLD_CLASS = "(NA/na/print:as_character): port bug: "
+NEW_CLASS = "(NA/na/print:as_character): intended difference from R (owner ruling of 20 December 2026): "
 WHY = ("this package differs from R here on purpose (owner ruling of 13 December 2026: a float NaN prints as NaN and None prints as NA); R is not at fault and R's result is stable. "
        "The owner set this one case aside on 20 December 2026")
 NOTE = ("R prints NA_real_ as NA. This package prints NaN. The reason: the package's NA is the float NaN, and by the owner's ruling of 13 December 2026 a float NaN prints as NaN while None prints as NA "

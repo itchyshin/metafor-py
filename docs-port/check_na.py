@@ -33,6 +33,12 @@ if "No rule sets this case aside" in _na_pg:
     claim_problems.append("reference/NA: still prints the note written before the ruling")
 if gen.name_display("NA") != "Measured, 1 case set aside":
     claim_problems.append(f"NA: expected 'Measured, 1 case set aside', the build says {gen.name_display('NA')!r}")
+_na_cls = lambda t: (" ".join(_html.unescape(_re.sub(r"<[^>]+>", "", t)).split()).count("(NA/na/print:as_character): intended difference from R"),
+                     bool(_re.search(r"\(NA/na/print:as_character\): (port|implementation) bug", " ".join(_html.unescape(_re.sub(r"<[^>]+>", "", t)).split()))))
+for _pn, _pt in (("reference/NA", _na_pg), ("verification.html", (ROOT / "verification.html").read_text(encoding="utf-8"))):
+    _cnt, _bug = _na_cls(_pt)
+    if not _cnt or _bug:
+        claim_problems.append(f"{_pn}: the case is not printed as an intended difference, or is still called a bug ({_cnt}, {_bug})")
 
 # negative controls
 _na_rec = _jsonN.loads(_n.RECORD.read_text(encoding="utf-8"))
@@ -48,7 +54,8 @@ finally:
         gen.SETASIDE_WIRE["NA"] = _na_saved
 _na_ctl = [("unchanged entry accepted", not _n.problems()), ("called an R fault (R2): refused", bool(_n.problems(data=_na_d2))),
            ("another printed value in the record: refused", bool(_n.problems(record=_na_r2))), ("package printing NA again: refused", bool(_n.problems(port=["NA", "NA"]))),
-           ("without the entry NA reads Partly", _na_without == "partly"), ("with it NA reads mk", gen.name_label("NA") == "mk")]
+           ("without the entry NA reads Partly", _na_without == "partly"), ("with it NA reads mk", gen.name_label("NA") == "mk"),
+           ("a page calling the case a bug is found", _na_cls("(NA/na/print:as_character): implementation bug: x")[1])]
 if not all(x[1] for x in _na_ctl):
     claim_problems.append(f"negative control (NA intended difference): {[x for x in _na_ctl if not x[1]]}")
 

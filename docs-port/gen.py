@@ -1522,6 +1522,10 @@ if _nai.FILE.exists():
         raise SystemExit(f"{_nai.FILE.name}: entry does not hold: {_probs or 'NA is already wired'}")
     SETASIDE_WIRE.update(json.loads(_nai.FILE.read_text(encoding="utf-8")))
     INTENDED_NAMES = frozenset({_nai.NAME})
+    # the record classes the case "port bug" (its classifier rule of the p100 merge, written before the ruling); the pages print the ruled reading of this one sentence, the record is not edited
+    if REC[_nai.GROUP]["gap"].count(_nai.OLD_CLASS) != 1:
+        raise SystemExit(f"naintended: the gap text of {_nai.GROUP} does not hold {_nai.OLD_CLASS!r} once: {REC[_nai.GROUP]['gap']!r}")
+    REC[_nai.GROUP]["gap"] = REC[_nai.GROUP]["gap"].replace(_nai.OLD_CLASS, _nai.NEW_CLASS)
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
