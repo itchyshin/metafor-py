@@ -48,10 +48,16 @@ def with_plot(fn):
     plot=False (R: plot=TRUE): the port does not open a figure unless asked."""
     import functools
     import inspect
-    formals = {n for n, p in inspect.signature(fn).parameters.items() if p.kind != p.VAR_KEYWORD}
+    parameters = inspect.signature(fn).parameters
+    formals = {name for name, param in parameters.items() if param.kind != param.VAR_KEYWORD}
+    positional = [name for name, param in parameters.items()
+                  if param.kind in (param.POSITIONAL_ONLY, param.POSITIONAL_OR_KEYWORD)]
+    plot_index = positional.index("plot") - 1  # fitted is separate from args
+    plot_default = parameters["plot"].default
 
     @functools.wraps(fn)
-    def wrapper(fitted, *args, plot=False, **kw):
+    def wrapper(fitted, *args, **kw):
+        plot = kw.get("plot", args[plot_index] if plot_index < len(args) else plot_default)
         if not plot:
             return fn(fitted, *args, **kw)
         keep = ("pred", "blup", "code1", "code2", "code3", "code4", "time", "startmethod")   # read by the method
