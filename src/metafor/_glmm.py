@@ -24,6 +24,7 @@ import platform
 import sys
 import warnings
 from ._warn import MetaforWarning
+from . import _fma as _fmamod
 
 import numpy as np
 from numpy.polynomial.hermite_e import hermegauss
@@ -450,7 +451,7 @@ def _gl_devres_sum(y, mu, wt):
 
 def _ref_dnrm2(x):
     """dnrm2 of the reference BLAS (LAPACK 3.10 dnrm2.f90, Blue's scaling), products accumulated with fma."""
-    fma = math.fma
+    fma = _fmamod.fma            # math.fma on Python >= 3.13, the exact fallback before
     tsml, tbig, ssml, sbig = 2.0 ** -511, 2.0 ** 486, 2.0 ** 537, 2.0 ** -538
     notbig = True
     asml = amed = abig = 0.0
@@ -481,7 +482,7 @@ def _ref_dnrm2(x):
 def _gl_dqrls(A, yv, tol=1e-11):
     """R's Cdqrls(x, y, tol): coefficients (0 for the columns dqrdc2 pivots out) and the rank.  LINPACK dqrdc2
     (Householder QR with R's limited column pivoting) and dqrsl with the arithmetic of R's reference BLAS."""
-    fma = math.fma
+    fma = _fmamod.fma            # math.fma on Python >= 3.13, the exact fallback before
     A = np.asarray(A, float)
     n, p = A.shape
     cols = [A[:, j].tolist() for j in range(p)]            # column-major, as LINPACK
@@ -584,7 +585,7 @@ def _gl_chol2inv_qr(Xk, wlast):
 
 def _ref_dgemv(X, b):
     """x %*% b with the reference dgemv (column by column, fused multiply-add)."""
-    fma = math.fma
+    fma = _fmamod.fma            # math.fma on Python >= 3.13, the exact fallback before
     n, p = X.shape
     y = [0.0] * n
     for j in range(p):
