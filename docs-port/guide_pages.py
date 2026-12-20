@@ -23,7 +23,9 @@ from pathlib import Path
 
 import public_wording as PT   # Python-site wording that must be true for a public reader (install steps, data sets)
 
-CONTENT_SRC = Path(os.environ.get("METAFOR_WORK", "~/metafor-work")).expanduser() / "content-shared"
+CONTENT_SRC = Path(os.environ["METAFOR_CONTENT_SHARED"]).expanduser() if "METAFOR_CONTENT_SHARED" in os.environ else (
+    Path(os.environ.get("METAFOR_WORK", "~/metafor-work")).expanduser() / "content-shared"
+)
 PARTS = ("analyses-a", "analyses-b", "analyses-c", "analyses-d", "diagram-tips-features")
 WAVES = ("mirror-wave1", "mirror-wave2")   # the mirrored pages, in the order of their ledgers
 EXTRA_PARTS = WAVES + ("match-r",)   # the pages written after the first eleven analyses, and the "How closely we match R" page

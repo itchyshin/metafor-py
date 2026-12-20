@@ -727,7 +727,7 @@ if len(set(s.lower() for s in _stems.values())) != len(EXPORTS):
 
 
 SOURCE_REPO = "https://github.com/itchyshin/metafor-py"
-SOURCE_REF = "main"          # the one place to change the branch or tag the source links point at
+SOURCE_REF = os.environ.get("METAFOR_SOURCE_REF", "main")
 
 
 def _defining(obj):
@@ -4280,9 +4280,8 @@ def run_snippets() -> list[tuple]:
 
 def getting_started(env) -> str:
     out = ["# Getting started\n",
-           raw('<div class="status-ok"><p><strong>Under development, and the source code is not published yet.</strong> Publication is pending. '
-               "metafor for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it, and a clone or download of the public repository "
-               "does not contain the code this site describes, so the steps below do not work there.</p>"
+           raw('<div class="status-ok"><p><strong>Development preview.</strong> The source for this preview is in <a href="https://github.com/itchyshin/metafor-py/pull/2">draft PR #2</a>. '
+               "metafor for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it, and the default branch does not contain this preview.</p>"
                "<p>The steps below show what a reader who has a copy of the project folder (the folder that contains <code>src/</code> and <code>pyproject.toml</code>) would run. "
                "The outputs shown on this page were produced from the developers' working copy.</p></div>"
                "<h2>Try it in four steps</h2>"
@@ -4310,8 +4309,7 @@ def getting_started(env) -> str:
                "<p class=\"small\">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with "
                "<code>PYTHONPATH=src</code> and was not tested with an install.</p>"),
            raw("<p>Every block below was run by the generator when this page was built "
-               f"({esc(env['date'])}, Python {esc(env['py'])}, NumPy {esc(env['np'])}, SciPy {esc(env['sp'])}; the source code is not published yet, publication is pending, so there is no public package commit to cite, "
-               "and this build was made from a local, unpublished working copy). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
+               f"({esc(env['date'])}, Python {esc(env['py'])}, NumPy {esc(env['np'])}, SciPy {esc(env['sp'])}). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
                'It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. '
                "Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>")]
     for title, text, code, output in run_snippets():
@@ -4491,7 +4489,7 @@ def home(env) -> str:
     nconst = len(EXPORTS) - nfun - ntype
     ndoc = sum(1 for n in EXPORTS if own_doc(getattr(mp, n))[1])
     body = f"""<p class="lead"><strong>metafor for Python</strong> brings the R package <strong>metafor</strong> (version 5.3-4), developed by Wolfgang Viechtbauer, to Python users. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
-<div class="note"><p><strong>Before you start.</strong> This is a preview: it is not on PyPI yet, and the source code is not published yet (publication is pending), so a clone of the public repository does not contain it. <a href="getting-started.html">Getting started</a> shows what a reader with a copy of the project folder would run (Python with <code>PYTHONPATH=src</code>). Each function page says whether it has been compared with R; <strong>NOT VERIFIED</strong> means no comparison is on record yet, not that the function is wrong. If you only use R, cite the original metafor.</p></div>
+<div class="note"><p><strong>Before you start.</strong> This is a preview: it is not on PyPI yet. The source is available in <a href="https://github.com/itchyshin/metafor-py/pull/2">draft PR #2</a>, and the default branch does not contain this preview. <a href="getting-started.html">Getting started</a> shows what a reader with a copy of the project folder would run (Python with <code>PYTHONPATH=src</code>). Each function page says whether it has been compared with R; <strong>NOT VERIFIED</strong> means no comparison is on record yet, not that the function is wrong. If you only use R, cite the original metafor.</p></div>
 <div class="cards">
 <a class="card" href="getting-started.html"><strong>Getting started</strong><span>Real calls, run when this site was built.</span></a>
 <a class="card" href="examples/index.html"><strong>Examples</strong><span>{len(EX_ORDER)} worked examples: the Python code, what it prints, and a note on how to read it.</span></a>
