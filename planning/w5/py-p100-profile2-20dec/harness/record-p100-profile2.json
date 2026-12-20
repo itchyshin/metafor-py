@@ -1,0 +1,107 @@
+{
+ "lane": "py-p100-profile2-20dec",
+ "group": "profile(): several rma.mv profiles, the parallel and ncpus arguments, and the drawing of profile(..., plot = TRUE) with its axis labels",
+ "date": "2026-12-20",
+ "r": "R 4.6.0 + metafor 5.3.4 (Rlib-5.3-4), live run of make-profile2.R on 20 December 2026 (byte-identical to the oracle of lane jl-p100-profile2-20dec)",
+ "tolerance": {
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  },
+  "exact": "strings, logicals, lengths, NA positions, printed text, error raised, error text (white space normalised), the sequence of graphics calls"
+ },
+ "port_commit": "afd0da1b",
+ "run_stack": {
+  "stated": "macOS arm64, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1; rma_mv R-order path on (default; METAFOR_MV_RLINALG unset); one thread"
+ },
+ "groups": {
+  "profile_plot": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "profile_parallel": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "failing_ids": []
+  },
+  "profile_mv": {
+   "cases": 29,
+   "passed": 29,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  }
+ },
+ "total": {
+  "cases": 59,
+  "passed": 59
+ },
+ "quantities": {
+  "num": [
+   3560,
+   3560
+  ],
+  "txt": [
+   74,
+   74
+  ],
+  "trace": [
+   14,
+   14
+  ],
+  "err": [
+   8,
+   8
+  ],
+  "errtext": [
+   8,
+   8
+  ],
+  "print": [
+   1,
+   1
+  ]
+ },
+ "max_rel_gap_of_matching": 7.155072382810567e-14,
+ "first_run": {
+  "note": "the same cases on the base source (py-p100-merge3-20dec, 603005c0) before the fixes of this lane, drawing compared through plot_profile(profile(x))",
+  "groups": {
+   "profile_plot": {
+    "cases": 15,
+    "passed": 11,
+    "failing_ids": [
+     "V_nest/pplot",
+     "V_nest/pplot-cline",
+     "V_bk_CS/pplot",
+     "L_re/pplot"
+    ]
+   },
+   "profile_parallel": {
+    "cases": 15,
+    "passed": 12,
+    "failing_ids": [
+     "U_REML/profile-par-mc0",
+     "U_REML/profile-par-bad",
+     "V_nest/profile-par-mc0"
+    ]
+   },
+   "profile_mv": {
+    "cases": 29,
+    "passed": 28,
+    "failing_ids": [
+     "V_slope/profile"
+    ]
+   }
+  }
+ },
+ "plot_route": "profile_plot cases: the port's profile(x, <args>, plot=True, <plot args>, draw=False) against R's profile(..., plot = TRUE); plot_profile(profile(x)) follows R's plot(profile(x)), which for several components of a REML fit reads 'Log-Likelihood' (R itself draws 'Restricted Log-Likelihood' in profile(plot = TRUE))",
+ "not_covered": "gamma2 and phi components, the cl argument, other platforms than macOS arm64"
+}

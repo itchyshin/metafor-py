@@ -1,0 +1,618 @@
+{
+ "mode": "profileplot",
+ "tolerance": {
+  "rel": 1e-06,
+  "abs": 1e-08
+ },
+ "families": {
+  "profile_plot": [
+   15,
+   15,
+   0
+  ],
+  "profile_parallel": [
+   15,
+   15,
+   0
+  ],
+  "profile_mv": [
+   29,
+   24,
+   5
+  ]
+ },
+ "quantities": {
+  "num": [
+   3560,
+   3476
+  ],
+  "txt": [
+   74,
+   74
+  ],
+  "trace": [
+   14,
+   14
+  ],
+  "err": [
+   8,
+   8
+  ],
+  "errtext": [
+   8,
+   8
+  ],
+  "print": [
+   1,
+   1
+  ]
+ },
+ "max_rel_gap_of_matching": 1.5835947992407842e-06,
+ "cases": {
+  "U_REML/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 47,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 2.047328546249038e-15
+   }
+  },
+  "U_REML/pplot-cline": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 48,
+    "str": 7,
+    "expr": 2,
+    "maxrel": 2.047328546249038e-15
+   }
+  },
+  "U_REML/pplot-norefline": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 45,
+    "str": 4,
+    "expr": 2,
+    "maxrel": 2.047328546249038e-15
+   }
+  },
+  "U_REML/pplot-labels": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 47,
+    "str": 8,
+    "expr": 0,
+    "maxrel": 2.047328546249038e-15
+   }
+  },
+  "U_REML/pplot-xlim": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 55,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 4.930350398171222e-16
+   }
+  },
+  "U_ML/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 47,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 2.047328546249038e-15
+   }
+  },
+  "U_m_REML/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 47,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 5.668790150177869e-15
+   }
+  },
+  "V_nest/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 58,
+    "str": 12,
+    "expr": 4,
+    "maxrel": 4.798934687421553e-10
+   }
+  },
+  "V_nest/pplot-cline": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 60,
+    "str": 14,
+    "expr": 4,
+    "maxrel": 4.798934687421553e-10
+   }
+  },
+  "V_nest/pplot-s2": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 37,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 3.003206758823802e-10
+   }
+  },
+  "V_bk_CS/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 58,
+    "str": 12,
+    "expr": 4,
+    "maxrel": 2.01450794148282e-08
+   }
+  },
+  "V_bk_UN/pplot-rho": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 37,
+    "str": 6,
+    "expr": 2,
+    "maxrel": 3.0176822255956103e-09
+   }
+  },
+  "L_re/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 74,
+    "str": 12,
+    "expr": 4,
+    "maxrel": 7.534555877268659e-08
+   }
+  },
+  "S_step05/pplot": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": {
+    "num": 56,
+    "str": 14,
+    "expr": 4,
+    "maxrel": 1.953980410353156e-09
+   }
+  },
+  "S_step05/pplot-delta": {
+   "group": "profile_plot",
+   "pass": true,
+   "issues": [],
+   "r_error": "Specified 'delta' component was fixed.",
+   "port_error": "ProfileError: Specified 'delta' component was fixed.",
+   "trace_stats": null
+  },
+  "U_REML/profile-par-snow2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "U_REML/profile-par-mc2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "U_REML/profile-par-no-ncpus2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "U_REML/profile-par-snow1": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "U_REML/profile-par-mc0": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": "Argument 'ncpus' must be >= 1.",
+   "port_error": "ValueError: Argument 'ncpus' must be >= 1.",
+   "trace_stats": null
+  },
+  "U_REML/profile-par-bad": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": "'arg' should be one of \u201cno\u201d, \u201csnow\u201d, \u201cmulticore\u201d",
+   "port_error": "ValueError: 'arg' should be one of \u201cno\u201d, \u201csnow\u201d, \u201cmulticore\u201d",
+   "trace_stats": null
+  },
+  "U_m_REML/profile-par-snow2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest/profile-par-snow2-s1": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest/profile-par-mc2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest/profile-par-mc0": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": "Argument 'ncpus' must be >= 1.",
+   "port_error": "ValueError: Argument 'ncpus' must be >= 1.",
+   "trace_stats": null
+  },
+  "V_bk_CS/profile-par-snow2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "L_re/profile-par-snow2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "L_re/profile-par-mc2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "S_step05/profile-par-snow2": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "S_step05/profile-par-mc2-delta": {
+   "group": "profile_parallel",
+   "pass": true,
+   "issues": [],
+   "r_error": "Specified 'delta' component was fixed.",
+   "port_error": "ProfileError: Specified 'delta' component was fixed.",
+   "trace_stats": null
+  },
+  "V_nest_ml/profile-s1": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest_ml/profile-s2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest_ml/profile-s3": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": "No such 'sigma2' component in the model.",
+   "port_error": "ProfileError: No such 'sigma2' component in the model.",
+   "trace_stats": null
+  },
+  "V_nest_mods/profile-s1": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest_mods/profile-s2": {
+   "group": "profile_mv",
+   "pass": false,
+   "issues": [
+    "ci.lb$intrcpt[3]: got -45.472519628619885, R -45.47247194888298",
+    "ci.lb$intrcpt[4]: got -44.718450254109435, R -44.71837474097236",
+    "ci.lb$year[4]: got -0.011988643526347827, R -0.011988611543894787",
+    "ci.ub$intrcpt[1]: got 26.42779812556612, R 26.427826528218205",
+    "ci.ub$intrcpt[3]: got 24.759003735914995, R 24.758964766184366",
+    "ci.ub$intrcpt[4]: got 24.035796565221922, R 24.0357328143644",
+    "ci.ub$year[4]: got 0.02254938026367754, R 0.022549342296157758"
+   ],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_cross/profile-s1": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_cross/profile-s2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_cross_ml/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_obs/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_UN/profile-tau2-2": {
+   "group": "profile_mv",
+   "pass": false,
+   "issues": [
+    "ci.ub$outcomeAL[2]: got -0.1335559465455887, R -0.13355552707841506"
+   ],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_UN/profile": {
+   "group": "profile_mv",
+   "pass": false,
+   "issues": [
+    "[[2]]$ci.ub$outcomeAL[2]: got -0.1335559465455887, R -0.13355552707841506"
+   ],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_UN/profile-rho-xlim": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_CS/profile-tau2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_CS/profile-rho": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_HCS/profile-tau2-1": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_HCS/profile-tau2-2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_HCS/profile-rho": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_ml_UN/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_ml_CS/profile-rho": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_ml_HCS/profile-tau2-2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_AR/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_HAR/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_two/profile": {
+   "group": "profile_mv",
+   "pass": false,
+   "issues": [
+    "[[3]]$ci.ub$outcomeAL[3]: got -0.1171510297462095, R -0.11715123839439798"
+   ],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_cs_rho/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_bk_cs_rho/profile-rho": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": "Model does not contain any (estimated) 'rho' components.",
+   "port_error": "ProfileError: Model does not contain any (estimated) 'rho' components.",
+   "trace_stats": null
+  },
+  "V_fixsig/profile": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": "No components in the model for which a profile likelihood can be constructed.",
+   "port_error": "ProfileError: No components in the model for which a profile likelihood can be constructed.",
+   "trace_stats": null
+  },
+  "V_nest/profile-s1-xlim": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_slope/profile": {
+   "group": "profile_mv",
+   "pass": false,
+   "issues": [
+    "[[1]]$tau2[0]: got 0.8513583832624997, R 782.9708515143518",
+    "[[1]]$tau2[1]: got 3.4054335330499987, R 3131.8834060574072",
+    "[[1]]$tau2[2]: got 5.959508682837497, R 5480.795960600462",
+    "[[1]]$tau2[3]: got 8.513583832624997, R 7829.708515143518",
+    "[[1]]$tau2[4]: got 11.067658982412496, R 10178.621069686573",
+    "[[1]]$tau2[5]: got 13.621734132199995, R 12527.533624229629",
+    "[[1]]$ll[0]: got -32.20688769594176, R -32.1388477935617",
+    "[[1]]$ll[1]: got -32.2046205490156, R -31.868473021682433"
+   ],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  },
+  "V_nest/profile-print-s2": {
+   "group": "profile_mv",
+   "pass": true,
+   "issues": [],
+   "r_error": null,
+   "port_error": null,
+   "trace_stats": null
+  }
+ }
+}

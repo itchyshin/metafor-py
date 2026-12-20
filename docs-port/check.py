@@ -616,7 +616,15 @@ def _e2_diff_ok(_base, _pins=None, _hash=None):
             _p2 = _json.loads((gen.HERE / "p100_srcdiff_pins_20dec.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return False
-        return bool(_h) and _p2.get(_base) == _h and _clean
+        if bool(_h) and _p2.get(_base) == _h and _clean:
+            return True
+        # py-p100-profile2-20dec (20 December 2026): a third pinned allowance for the head of that lane, pp2_srcdiff_pins_20dec.json (itself pinned in pp2_pins_20dec.json, read by check_pp2.py).  Same rule.
+        # What was run at that source (the E2b package values again, equal to the bit; the 59 profile cases; the rma_mv cases of the fits comparison): planning/w5/py-p100-profile2-20dec/NOTES.md.
+        try:
+            _p3 = _json.loads((gen.HERE / "pp2_srcdiff_pins_20dec.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        return bool(_h) and _p3.get(_base) == _h and _clean
     return False
 
 
@@ -1722,6 +1730,11 @@ try:
     exec(compile((gen.HERE / "check_na.py").read_text(encoding="utf-8"), "check_na.py", "exec"))
 except Exception as _nax:      # pragma: no cover
     claim_problems.append(f"check_na.py stopped: {type(_nax).__name__}: {_nax}")
+# py-p100-profile2-20dec (20 December 2026): the checks of the new profile comparison (check_pp2.py; same namespace, after check_na.py).
+try:
+    exec(compile((gen.HERE / "check_pp2.py").read_text(encoding="utf-8"), "check_pp2.py", "exec"))
+except Exception as _pp2x:     # noqa: BLE001
+    claim_problems.append(f"check_pp2.py stopped: {type(_pp2x).__name__}: {_pp2x}")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)

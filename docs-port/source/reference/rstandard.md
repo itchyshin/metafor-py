@@ -5,7 +5,7 @@
 # `rstandard`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L877-L972">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L890-L985">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

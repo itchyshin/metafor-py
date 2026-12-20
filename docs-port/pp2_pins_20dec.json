@@ -1,0 +1,13 @@
+{
+ "check_pp2.py": "702d1dd909b1c5b3f8d168c4a13d99c9b081a06d6f021fb06d1b21132fa50e03",
+ "pp2_srcdiff_pins_20dec.json": "3cb86d3a1549514a59f4006d1f4d72c7d73a6e0181ae85eb1b6c736d61569506",
+ "records/fresh/record-p100-profile2.json": "b028118c4e9f2554ebb6ad7d584e70a5ec1f1d6645e5793c1f36b651c7adbc16",
+ "records/setaside-evidence-pp2/optout-flips-pp2.tsv": "d5fec5e3e2b963919b1a8f8f1ee66c3057cf1b91d901219cd202917b35def7a1",
+ "records/setaside-evidence-pp2/results-final.json": "8748bb71a899d32b45cf80de910c9f09ac7646017478c5a4fa339e0305d6cf0c",
+ "records/setaside-evidence-pp2/results-optout.json": "37f16c5d4594f1a0147eda034fc38582758bc013eeb9ed5b6c330e3073898c39",
+ "records/setaside-evidence-pp2/run-final.log": "a71468ef556fd770d3c6efb3e9f24c19e86f26838ec62f36950c7793c79d3050",
+ "records/setaside-evidence-pp2/run-optout.log": "93701ca158010875d22149d55c429545e5668d8b32302a07aa6f949985d2d821",
+ "records/setaside-evidence-pp2/e2b-remeasure/negexp-package.tsv": "7740ae9c02a88b8cbcdf961c401b95fd6540fec5c625aacc69d4b0b367a3bb66",
+ "records/setaside-evidence-pp2/e2b-remeasure/negexp-scale-package.tsv": "fe36a56bb3b62c1d94a19bf53f08de0c5a7bde83067507bf7e0630650d1dbc46",
+ "records/setaside-evidence-pp2/e2b-remeasure/profile-package.tsv": "7f8a287c877f60f9040947c799621a0ac0d19bd89e0661fe585c264ab9ed50f7"
+}

@@ -1,0 +1,7 @@
+{
+ "_about": "py-p100-profile2-20dec, 20 December 2026: SHA-256 of `git diff -U0 <base> HEAD -- src tests` at the head of this lane (profile parallel / plot fixes, the rma_mv matprod order, py-p100-behav-20dec merged); read by check_pp2.py. What was run at this source: planning/w5/py-p100-profile2-20dec/NOTES.md.",
+ "d85341f4": "2142b8f83ec0b026312c5dbf767f6559f1fdd8634c639f37ce761de0d74aa6f2",
+ "6ca38417": "f6ad87bbd81e782b8cc9cdc4ec7dd6300e2d0f47306c094dfa27df274083de42",
+ "cb36cd69": "70f57f8a17cfa6810b975263cebb8f0324a0c091d43c3d2698f773cac1fc0d65",
+ "c3c1d959": "47159b40528834361f48410951fd913f94a965531071ebf0ec43f072811acc85"
+}

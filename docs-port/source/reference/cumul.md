@@ -5,7 +5,7 @@
 # `cumul`
 
 ```{raw} html
-<p class="rd-title sig-summary">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cumul(</span><span class="sig-l">    x, order=None, digits=None, transf=None, targs=None, collapse=False,</span><span class="sig-l">    decreasing=False, na_action=None, time=False, code1=None, code2=None,</span><span class="sig-l">    progbar=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L495-L696">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cumul(</span><span class="sig-l">    x, order=None, digits=None, transf=None, targs=None, collapse=False,</span><span class="sig-l">    decreasing=False, na_action=None, time=False, code1=None, code2=None,</span><span class="sig-l">    progbar=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L508-L709">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

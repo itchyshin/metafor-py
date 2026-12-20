@@ -1,0 +1,4 @@
+name	group	optout_run	passed_default	passed_optout	failed_optout_only	failed_default_only	ids_optout_only	ids_default_only	failures_read_from
+profile	profile2_profile_mv	run	29	24	5	0	V_nest_mods/profile-s2;V_bk_UN/profile-tau2-2;V_bk_UN/profile;V_bk_two/profile;V_slope/profile		failure list of the group
+profile	profile2_profile_parallel	run	15	15	0	0			failure list of the group
+profile	profile2_profile_plot	run	15	15	0	0			failure list of the group

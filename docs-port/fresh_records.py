@@ -129,6 +129,9 @@ _R10_KEYS = _R9_KEYS + ("rc",)
 _R10_LANE = {k: (f"p100/rerun-merge/{k}" if k == "fits" else f"p100/rerun/{k}") for k in _R10_KEYS if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "records", "fresh", f"record-p100-{k}.json"))}
 _F10_PREV = {k: _F[k] for k in _R10_LANE}
 _F.update({k: f"record-p100-{k}.json" for k in _R10_LANE})
+# 20 December 2026 (py-p100-profile2-20dec): profile() against live R 5.3-4 on the 59 cases of lane jl-p100-profile2-20dec (rma.mv profiles, parallel / ncpus, the drawing of
+# profile(..., plot = TRUE)); a new comparison, not a rerun of an earlier record.  Groups built by _build_pp2(), counted for the name profile.
+_F["pp2"] = "record-p100-profile2.json"
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -138,7 +141,7 @@ LANE_DIR = {"escalc": "py-escalc", "helpers": "py-helpers-reshape", "mh": "py-mh
             "ri": "py-resid-influence-allclasses-r2", "pc": "py-predict-confint-allclasses-r2", "us": "py-update-simulate-allclasses-r3-fix1", "ln": "py-lastnames-r2-r3",
             "rt": "py-w2-result-types-r5", "as": "py-w2-asdf-se-listrma-r4", "pf": "py-w2-profile-matreg-fivenum-r3", "pl": "py-w2-plot-data-legacy-r5",
             "bt": "py-w2-bias-tests-allclasses-r2", "oe": "py-w2-options-emm-reporter-r7-fix1", "rc": "py-w2-r-containers-r7",
-            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r5-fix1", "go": "glmm-optimum", "lo": "ls-optimum", "qr": "py-qqnorm-radial-r15", "rj": "py-regrid-joint-r16"}
+            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r5-fix1", "go": "glmm-optimum", "lo": "ls-optimum", "qr": "py-qqnorm-radial-r15", "rj": "py-regrid-joint-r16", "pp2": "py-p100-profile2-20dec"}
 # Earlier records of the comparisons that were rerun after fixes on 6 December 2026 (round 12): fid -> [(what it was, record file, comparison folder)], oldest first.  They give the
 # "first comparison" and "previous rerun" counts of each group; the counts of the label come from the post-fix record in _F, as for every group.
 _PRIOR = {
@@ -1165,6 +1168,7 @@ def _build_itemised() -> dict:
         out.update(_build_r11(fid))
     out.update(_build_argsweep())
     out.update(_build_rj())
+    out.update(_build_pp2())
     _fill_name_notes()
     return out
 
@@ -2568,6 +2572,42 @@ _RJ_WHO = ("; run on 11 December 2026 on the current source (port commit 9ea7453
 _RJ_NOTE = ("Compares emmeans::joint_tests() with the Python joint_tests of regrid()ed grids (140 cases), of the reference grid of emmprep() (12) and of emmeans() results (4) on 26 fits (rma.uni, rma.mv, rma.ls). "
             "The case list, R results and tolerances are those of py-regrid-joint-r15 (4 + 4 cases did not match there: the confounded row of joint_tests, and joint_tests of an emmeans() result); the port was fixed and the lane run again as py-regrid-joint-r16, "
             "with column order now counted exactly also for cases with by. The methods belong to the class EmmGrid (joint_tests of an emmeans() result is a method of the table that emmeans() returns).")
+
+
+_PP2_WHO = ("run on 20 December 2026 against R 4.6.0 + metafor 5.3.4, run live that day with the case list, inputs (17 significant digits) and tolerances of lane jl-p100-profile2-20dec "
+            "(comparison folder py-p100-profile2-20dec; port commit {commit}). Post-fix run, not blind: the same cases were run on the source before the fixes of that lane")
+_PP2_LAB = {"profile_mv": "profile of rma_mv fits (sigma2, tau2 and rho; ML and REML; moderators, crossed and nested factors, UN / CS / HCS / AR / HAR / GEN, fixed components, xlim, print)",
+            "profile_parallel": "profile with parallel and ncpus (snow, multicore, the switches no/snow, ncpus < 1, an unknown value; rma_uni, rma_mv, rma_ls, selmodel)",
+            "profile_plot": "the drawing of profile(..., plot = TRUE): every graphics call with its arguments, axis labels and titles included, and par('usr')"}
+_PP2_NOTE = ("A new comparison of 20 December 2026 for the items the earlier profile records did not cover. On the source before the fixes {first}. "
+             "Fixed in the package: parallel and ncpus are checked as R checks them; profile(plot=True) draws as R's profile(..., plot = TRUE) does, one panel per component from that component's own "
+             "object (a REML fit reads 'Restricted Log-Likelihood'; plot_profile(profile(x)) keeps R's plot(profile(x)), which reads 'Log-Likelihood'); and the rma_mv product Z %*% G %*% t(Z) "
+             "follows R's arithmetic, so the GEN fit with a slope on year converges where R's does. The package's default is plot=False (R: plot = TRUE). Not covered: gamma2 and phi, the cl argument, other platforms.")
+
+
+def _build_pp2() -> dict:
+    out, d = {}, _J["pp2"]
+    tb = d["tolerance"]["B"]
+    tol = f"relative {_tolfmt(tb['rtol'])}, absolute {_tolfmt(tb['atol'])} (numbers); exact for text, error text, NA positions and the sequence of graphics calls"
+    assert set(_PP2_LAB) == set(d["groups"]), sorted(d["groups"])
+    fg = d["first_run"]["groups"]
+    first = "; ".join(f"{k}: {fg[k]['passed']} of {fg[k]['cases']}" for k in sorted(fg))
+    for k, b in d["groups"].items():
+        key = "profile2_" + k
+        cases, passes, r_err, r_same, ids = b["cases"], b["passed"], b["r_errors"], b["r_errors_same_text"], b["failing_ids"]
+        failed = cases - passes
+        ci = _base_issues(cases, passes, r_err, r_same)
+        if b["failed"] != failed or len(ids) != failed:
+            ci.append(f"{failed} failed cases but {len(ids)} failing ids listed")
+        mg = d.get("max_rel_gap_of_matching")
+        py = f"{passes} of the {cases} R cases matched, {failed} did not; {r_err} of the {cases} are R errors, which Python also raised with the same text in {r_same}"
+        gap = "none among the cases run" if not failed else f"{failed} case(s) did not match: " + ", ".join(ids)
+        assert key not in out and key not in KEYS and key not in ITEM_NAMES, key
+        out[key] = _entry(key, "pp2", cases, passes, tol, _PP2_LAB[k], py, gap, _PP2_NOTE.format(first=first), _PP2_WHO.format(commit=d["port_commit"]), r_err, r_same, mg, ci, None, failed > 0)
+        ITEM_NAMES[key] = ["profile"]
+    t = d["total"]
+    assert (t["cases"], t["passes"] if "passes" in t else t["passed"]) == (sum(o["cases"] for o in out.values()), sum(o["passes"] for o in out.values())), t
+    return out
 
 
 def _build_rj() -> dict:

@@ -5,7 +5,7 @@
 # `RmaMv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fitted model of class c(&quot;rma.mv&quot;, &quot;rma&quot;); attribute names follow R (&#x27;.&#x27; -&gt; &#x27;_&#x27;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaMv()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_mv.py#L359-L385">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fitted model of class c(&quot;rma.mv&quot;, &quot;rma&quot;); attribute names follow R (&#x27;.&#x27; -&gt; &#x27;_&#x27;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaMv()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_mv.py#L367-L393">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

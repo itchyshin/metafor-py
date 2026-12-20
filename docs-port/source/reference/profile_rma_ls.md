@@ -5,7 +5,7 @@
 # `profile_rma_ls`
 
 ```{raw} html
-<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_rma_ls(</span><span class="sig-l">    fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_ls_methods.py#L39-L123">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_rma_ls(</span><span class="sig-l">    fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_ls_methods.py#L40-L126">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

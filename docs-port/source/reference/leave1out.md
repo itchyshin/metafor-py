@@ -5,7 +5,7 @@
 # `leave1out`
 
 ```{raw} html
-<p class="rd-title sig-summary">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.leave1out(</span><span class="sig-l">    x, cluster=None, digits=None, transf=None, targs=None, na_action=None,</span><span class="sig-l">    time=False, code1=None, code2=None, progbar=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L307-L470">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.leave1out(</span><span class="sig-l">    x, cluster=None, digits=None, transf=None, targs=None, na_action=None,</span><span class="sig-l">    time=False, code1=None, code2=None, progbar=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L320-L483">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

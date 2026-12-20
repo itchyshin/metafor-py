@@ -5,7 +5,7 @@
 # `profile_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_selmodel(</span><span class="sig-l">    fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_sel_methods.py#L50-L162">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_selmodel(</span><span class="sig-l">    fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_sel_methods.py#L50-L164">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

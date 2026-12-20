@@ -5,7 +5,7 @@
 # `influence`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.influence(</span><span class="sig-l">    x, btt=None, digits=None, measure=&quot;all&quot;, na_action=None, progbar=False,</span><span class="sig-l">    time=False, code1=None, code2=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1027-L1233">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.influence(</span><span class="sig-l">    x, btt=None, digits=None, measure=&quot;all&quot;, na_action=None, progbar=False,</span><span class="sig-l">    time=False, code1=None, code2=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1040-L1246">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

@@ -5,7 +5,7 @@
 # `plot_profile`
 
 ```{raw} html
-<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_profile(</span><span class="sig-l">    x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None,</span><span class="sig-l">    refline=True, cline=False, draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_plot.py#L100-L169">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_profile(</span><span class="sig-l">    x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None,</span><span class="sig-l">    refline=True, cline=False, draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_plot.py#L128-L197">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

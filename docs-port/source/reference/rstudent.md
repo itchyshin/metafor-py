@@ -5,7 +5,7 @@
 # `rstudent`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstudent(</span><span class="sig-l">    x, cluster=None, reestimate=True, digits=None, na_action=None,</span><span class="sig-l">    progbar=False, parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1258-L1313">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstudent(</span><span class="sig-l">    x, cluster=None, reestimate=True, digits=None, na_action=None,</span><span class="sig-l">    progbar=False, parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1271-L1326">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
