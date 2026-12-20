@@ -251,9 +251,8 @@ def test_dots_and_na_action_equal_live_r(name, oracle):
     _check(name, oracle)
 
 
-@pytest.mark.xfail(strict=True, reason="selmodel() drops the measure of the fit (R keeps it); not an argument-forwarding fault")
 @pytest.mark.parametrize("name", SELMODEL_MEASURE)
-def test_selmodel_measure_divergence(name, oracle):
+def test_selmodel_forest_matches_live_r(name, oracle):
     _check(name, oracle)
 
 
