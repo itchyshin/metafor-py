@@ -1222,7 +1222,11 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     ls_nlminb = model != "rma.uni" and ((con["optimizer"] == "nlminb" and link == "log") or link == "identity" or ls_optim)
     # nlm() is R's routine too (_nlm.py); its controls are the name=value arguments R pastes into the call
     ls_nlm = model != "rma.uni" and link == "log" and con["optimizer"] == "nlm"
-    con["optcontrol"] = dict(unmatched) if (ls_nlminb or ls_nlm) else {}
+    # minqa::uobyqa() is R's routine too (_uobyqa.py) where it gets at least two parameters (Powell's condition; with one,
+    # the Fortran reads past its arrays and the stand-in is kept); without optbeta and randhet
+    ls_uobyqa = (model != "rma.uni" and link == "log" and con["optimizer"] == "uobyqa" and not optbeta and not randhet
+                 and Zm is not None and np.ndim(Zm) == 2 and np.shape(Zm)[1] >= 2)
+    con["optcontrol"] = dict(unmatched) if (ls_nlminb or ls_nlm or ls_uobyqa) else {}
     # R silently ignores control arguments that rma.uni() does not use (no warning)
     if verbose:
         con["verbose"] = verbose
@@ -1235,7 +1239,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     else:
         if "tau2_min" in ctl_in and con["tau2_min"] < 0:
             con["tau2_min"] = 0.0
-        if "optimizer" in ctl_in and con["optimizer"] not in ("nlminb", "constrOptim") and not ls_optim and not ls_nlm:
+        if ("optimizer" in ctl_in and con["optimizer"] not in ("nlminb", "constrOptim") and not ls_optim and not ls_nlm
+                and not ls_uobyqa):
             # the other optimizers are stand-ins: they reach the same optimum, and nlminb() (joint with beta when
             # optbeta=TRUE) or the BFGS + Newton routine is used in their place
             warnings.warn("Optimizer '%s' not available; %s is used instead." % (
@@ -1609,8 +1614,8 @@ def rma_uni(*a, **kw):   # noqa: F811
                     return _rma_uni_plain(*a, **kw)
                 finally:
                     _EARLIER[0] = False
-            # the nlminb and nlm fits without randhet are emulated bit for bit; optim/uobyqa etc. use R's call order only
-            if ctl.get("optimizer", "nlminb") in (None, "nlminb", "nlm"):
+            # the nlminb, nlm and uobyqa fits without randhet are emulated bit for bit; optim etc. use R's call order only
+            if ctl.get("optimizer", "nlminb") in (None, "nlminb", "nlm", "uobyqa"):
                 with _ls_r_scope():
                     return _rma_uni_plain(*a, **kw)
         if not _R_ORDER[0]:
@@ -2522,6 +2527,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     optvalue = omega2 = np.nan
     r_optim = link == "log" and con["optimizer"] == "optim" and con["optmethod"] in ("BFGS", "Nelder-Mead")
     r_nlm = link == "log" and con["optimizer"] == "nlm"
+    r_uobyqa = link == "log" and con["optimizer"] == "uobyqa" and not optbeta and not randhet
 
     def _run_nlm(f, p0):
         """R: nlm(p=c(beta.init, alpha.init[, omega2.init]), .ll.rma.ls, ..., <name=value of optcontrol>) inside try(suppressWarnings());
@@ -2605,6 +2611,24 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     elif free.any() and r_nlm:
         # R: nlm(p=alpha.init, .ll.rma.ls, ...) on all q coefficients, like nlminb() above
         opt = _run_nlm(lambda x: fun(_map_all(np.asarray(x, dtype=float))[free]), x_init)
+        a_free = _map_all(opt["par"])[free]
+    elif free.any() and r_uobyqa and len(x_init) >= 2:
+        # R: minqa::uobyqa(par=alpha.init, .ll.rma.ls, ..., control=optcontrol) inside try(suppressWarnings()) on all q
+        # coefficients, then .chkconv(): ierr must be 0.  The routine is the translation of minqa's UOBYQA (_uobyqa.py);
+        # control names minqa does not have are ignored (its warning is suppressed), 'iprint' only prints.
+        from . import _uobyqa
+        octl = {str(k_).replace(".", "_"): v_ for k_, v_ in dict(con.get("optcontrol") or {}).items()}
+        ukw = {k_: (int(octl[k_]) if k_ == "maxfun" else float(octl[k_])) for k_ in ("rhobeg", "rhoend", "maxfun")
+               if octl.get(k_) is not None}
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                opt = _uobyqa.minqa_uobyqa(lambda x: fun(_map_all(np.asarray(x, dtype=float))[free]), x_init, **ukw)
+        except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError):
+            raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma) for more "
+                             "details on the optimization routines.") from None
+        if opt["ierr"] != 0:
+            raise ValueError("Optimizer (minqa::uobyqa) did not achieve convergence (ierr = %d)." % opt["ierr"])
         a_free = _map_all(opt["par"])[free]
     elif free.any():
         if fb.any():
