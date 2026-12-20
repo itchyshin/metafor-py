@@ -281,6 +281,15 @@ def _need_outdat(x):
 # leave1out
 # ---------------------------------------------------------------------------
 
+def _is_missing(z):
+    """R: is.na() for one element of a cluster variable (None, NaN, NaT, pandas NA)."""
+    if z is None or type(z).__name__ in ("NAType", "NaTType"):
+        return True
+    if isinstance(z, (float, np.floating)):
+        return math.isnan(z)
+    return isinstance(z, (np.datetime64, np.timedelta64)) and bool(np.isnat(z))
+
+
 def _cluster_arg(x, cluster):
     misscluster = cluster is None
     if misscluster:
@@ -292,6 +301,7 @@ def _cluster_arg(x, cluster):
                 cluster = d[cluster]
             except (KeyError, IndexError, TypeError):
                 raise ValueError("Cannot find the variable '%s' specified via 'cluster' in the data." % cluster) from None
+        raw = np.asarray(cluster, dtype=object)     # None / NaN survive here (np.asarray() turns ['a', nan] into strings)
         cl = np.asarray(cluster)
         if cl.dtype.kind == "f" and cl.size and np.all(np.isfinite(cl)) and np.all(cl == np.round(cl)) and np.all(np.abs(cl) < 1e15):
             cl = cl.astype(np.int64)     # R labels a whole number 1, 2, 3 (as.character), not 1.0, 2.0, 3.0
@@ -299,6 +309,9 @@ def _cluster_arg(x, cluster):
         raise ValueError("Length of the variable specified via 'cluster' (%d) does not match the length of the data (%d)."
                          % (len(cl), x.k_all))
     sub = getattr(x, "subset_stored", getattr(x, "subset", None))   # rma_mh() / rma_peto() keep the mask in 'subset'
+    # R: if (anyNA(cluster.f)) stop(...), after the subset and before the rows with missing values are dropped
+    if not misscluster and any(_is_missing(z) for z in _subset_vec(raw, sub)):
+        raise ValueError("No missing values allowed in 'cluster' variable.")
     cl_f = _subset_vec(cl, sub)
     cl_nn = cl_f[np.asarray(x.not_na)]
     return misscluster, cl_f, cl_nn
