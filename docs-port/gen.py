@@ -1513,13 +1513,22 @@ if E2_RETIRE_OVERLAY_FILE.exists():
         SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
         if not SETASIDE_WIRE[_n]["cases"]:
             del SETASIDE_WIRE[_n]
+# py-na-20dec (20 December 2026): one case set aside as an intended difference from R (naintended.py, guard recomputed; owner ruling of 20 December 2026).  Not one of rules R1-R4.
+import naintended as _nai
+INTENDED_NAMES: frozenset = frozenset()
+if _nai.FILE.exists():
+    _probs = _nai.problems()
+    if _probs or _nai.NAME in SETASIDE_WIRE or _nai.GROUP not in ASSIGN[_nai.NAME][1]:
+        raise SystemExit(f"{_nai.FILE.name}: entry does not hold: {_probs or 'NA is already wired'}")
+    SETASIDE_WIRE.update(json.loads(_nai.FILE.read_text(encoding="utf-8")))
+    INTENDED_NAMES = frozenset({_nai.NAME})
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
 _MK_RULES_EXTRA = (" or, for an individual exported name (never for a group), under one of the owner's set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; "
                    "glmm optimiser end point)") if SETASIDE_WIRE else ""
 # the source of a set-aside case, in plain words, in the order the page lists them
-_SA_SOURCE = {"noise": "R noise (jitter test)", "record": "R numerical noise (the record's own rule)", **{r: v[0] for r, v in SETASIDE_RULES.items()}}
+_SA_SOURCE = {"noise": "R noise (jitter test)", "record": "R numerical noise (the record's own rule)", **{r: v[0] for r, v in SETASIDE_RULES.items()}, _nai.RULE: _nai.LABEL}
 if SETASIDE_WIRE:
     # the rule printed on every page that explains the labels (Verification, Compared with R) names the name-level set-aside rules as soon as one is in use
     SP.RULE = SP.RULE + (" For a single exported name (never for a group), the owner's set-aside rules of 12 December 2026 also let a failing case be set aside, each case listed on the "
@@ -1532,6 +1541,9 @@ if SETASIDE_CMEL:
     SP.RULE = SP.RULE + (" Owner ruling of 16 December 2026: rule R2 (R fault, not copied) is read to cover a default numerical setting of R whose value R's own alternative settings contradict; it is used for the "
                          "CM.EL model of rma.glmm, whose default numerical Hessian (numDeriv, r = 16) is noise limited, and for no other case. The package then takes an accurate Hessian for CM.EL, and the "
                          "entry holds only if the package matches a non-default setting of R within the record's tolerance while R's default does not.")
+
+if INTENDED_NAMES:
+    SP.RULE = SP.RULE + _nai.RULE_SENTENCE
 
 # the rule printed on every page that explains the labels also names the per-name exception of 14 December 2026
 SP.RULE = SP.RULE + (f" For {len(OWN_GROUP_NAMES)} individual exported names ({', '.join(OWN_GROUP_NAMES)}) the label is decided by the name's own groups alone: "
@@ -1598,6 +1610,9 @@ def noise_wire_sentence(name: str, k: int) -> str:
         return (f"Measured; {k} failing case{'' if k == 1 else 's'} set aside as R noise (jitter test, evidence {NOISE_WIRE[name]['evidence']}; "
                 "a random relative 1e-12 on every non-integer input of the R call, 20 seeds, live R 5.3-4; R's own value moves by at least the gap to this package in each case).")
     cnt = collections.Counter(s for _k, _i, s, _e, _n in name_set_aside_detail(name))
+    if set(cnt) == {_nai.RULE}:
+        return (f"Measured; {k} case{'' if k == 1 else 's'} set aside as an intended difference from R (owner ruling of 20 December 2026); "
+                "each case is listed on this page with what R prints, what this package prints and why.")
     parts = [f"{cnt[s]} as {_SA_SOURCE[s]}" for s in _SA_SOURCE if cnt[s]]
     return (f"Measured; {k} failing case{'' if k == 1 else 's'} set aside under the owner's set-aside rules of 12 December 2026 ("
             + ", ".join(parts) + "); each case is listed on this page with its rule in plain words, its evidence and a note.")
@@ -1611,10 +1626,12 @@ def setaside_cases_html(name: str) -> str:
             why, ev = "R's own value moves by at least the gap under the jitter test (a random relative 1e-12 on every non-integer input of the R call, 20 seeds, live R 5.3-4)", ev
         elif s == "record":
             why, ev = "the record itself classes the case as R numerical noise by its pre-fixed R-against-R check (one input moved by 1e-12)", "the record of the group"
+        elif s == _nai.RULE:
+            why = _nai.WHY
         else:
             why = SETASIDE_RULES[s][1]
         items.append(f'<li class="setaside-case" data-rule="{esc(s)}" data-case="{esc(i)}"><code>{esc(i)}</code> (group "{esc(REC[g]["label"])}"): '
-                     f'<strong>{esc(_SA_SOURCE[s])}</strong>{"" if s in ("noise", "record") else " (rule " + esc(s) + " of 12 December 2026)"}: {esc(why)}. '
+                     f'<strong>{esc(_SA_SOURCE[s])}</strong>{"" if s in ("noise", "record", _nai.RULE) else " (rule " + esc(s) + " of 12 December 2026)"}: {esc(why)}. '
                      f'Evidence: {esc(ev.replace("planning/w5/", ""))}.' + (f' Note: {esc(nt)}' if nt else "") + '</li>')      # E2: a path of the evidence text is shown without its folder prefix (the published site names no local folder)
     return '<ul class="setaside-cases">' + "".join(items) + "</ul>"
 
@@ -3761,8 +3778,10 @@ def status_r_html(name: str, keys: list) -> str:
                          + setaside_cases_html(name) +
                          '<p class="small">' + esc(_cav + (" " if _cav else "")) +
                          'The group result above is unchanged: its counts still treat these cases as not matched, the record is not edited, and the group keeps its own label. '
-                         'This name reads Measured because every one of its failing cases, in every group that covers it, is set aside under one of the rules named above, '
-                         'and no other case of those groups failed.</p></div>')
+                         + ('This name reads Measured because its one failing case is an intended difference from R, set aside as named above, and no other case of its group failed.</p></div>'
+                            if name in INTENDED_NAMES else
+                            'This name reads Measured because every one of its failing cases, in every group that covers it, is set aside under one of the rules named above, '
+                            'and no other case of those groups failed.</p></div>'))
         elif tr["key"] == "mk":
             _sa = name_set_aside(name)
             parts.append('<p><strong>Cases set aside as R numerical noise (' + str(len(_sa)) + ').</strong> '
@@ -3770,7 +3789,7 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in E2B_NOTES:
             parts.append('<p class="note" id="e2b-note"><strong>Note of 19 December 2026.</strong> ' + esc(E2B_NOTES[name]) + '</p>')
-        if name in P100_NOTES:
+        if name in P100_NOTES and name not in INTENDED_NAMES:      # the NA note of the p100 merge says no rule sets the case aside; the ruling of 20 December 2026 replaces it
             parts.append('<p class="note" id="p100-note"><strong>Note of 20 December 2026.</strong> ' + esc(P100_NOTES[name]) + '</p>')
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')

@@ -1717,6 +1717,11 @@ try:
     exec(compile((gen.HERE / "check_p100.py").read_text(encoding="utf-8"), "check_p100.py", "exec"))
 except Exception as _p100x:      # pragma: no cover
     claim_problems.append(f"check_p100.py stopped at {__import__('traceback').extract_tb(_p100x.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_p100x.__traceback__)[-1].lineno}: {type(_p100x).__name__}: {_p100x}")
+# py-na-20dec (20 December 2026): the checks of the intended-difference set-aside (check_na.py; same namespace, after check_p100.py).
+try:
+    exec(compile((gen.HERE / "check_na.py").read_text(encoding="utf-8"), "check_na.py", "exec"))
+except Exception as _nax:      # pragma: no cover
+    claim_problems.append(f"check_na.py stopped: {type(_nax).__name__}: {_nax}")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)

@@ -18,7 +18,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <li><a href="#convenience-functions">Convenience Functions</a> (81)</li>
 <li><a href="#other-methods">Other Methods</a> (24)</li>
 <li><a href="#python-side-types-and-helpers">Python-side types and helpers</a> (63)</li><li><a href="#data-types">Data types</a> (30)</li></ul>
-<div class="note label-key"><p><strong>What the status labels mean.</strong> Each name below carries one label:</p><ul><li><span class="badge ok">Measured</span>: every recorded R case matched within a recorded tolerance, and the record lists no gaps.</li><li><span class="badge ok">Measured, K cases set aside</span>: as Measured, except that K unmatched cases are set aside as R numerical noise or, for an individual exported name (never for a group), under one of the owner&#x27;s set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; glmm optimiser end point) and listed by id on the function&#x27;s page; no other case failed.</li><li><span class="badge partly">Partly matches R</span>: a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function&#x27;s page says how many of how many matched.</li></ul><p class="small">The one rule that gives each label, in full, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div>
+<div class="note label-key"><p><strong>What the status labels mean.</strong> Each name below carries one label:</p><ul><li><span class="badge ok">Measured</span>: every recorded R case matched within a recorded tolerance, and the record lists no gaps.</li><li><span class="badge ok">Measured, K cases set aside</span>: as Measured, except that K unmatched cases are set aside as R numerical noise or, for an individual exported name (never for a group), under one of the owner&#x27;s set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; glmm optimiser end point) and listed by id on the function&#x27;s page; no other case failed.</li></ul><p class="small">The one rule that gives each label, in full, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div>
 ```
 
 ## Effect Sizes / Outcome Measures / Data Prep
@@ -253,7 +253,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 ```{raw} html
 <p>Exported names with no R function of the same name: result containers, array and frame helpers, constants and build helpers of <code>metafor</code> for Python.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="NA.html"><code>NA</code></a></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="NA.html"><code>NA</code></a></td><td>none</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="new_escalc.html"><code>new_escalc</code></a></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="default_digits.html"><code>default_digits</code></a></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
