@@ -1884,7 +1884,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                 if all(isinstance(v, (int, np.integer, float, np.floating)) and not isinstance(v, bool) for v in levels):
                     levels = [int(round(v)) for v in levels]
                     if any(v < 1 or v > nlev_f for v in levels):
-                        raise ValueError("Non-existing %s values specified via '%s' argument." % (name, name))
+                        raise ValueError("Non-existing %s values specified via '%s' argument."
+                                         % ("tau^2" if name == "tau2.levels" else "gamma^2", name))
                 else:
                     if any(v not in levs_f for v in levels):
                         raise ValueError("Non-existing levels specified via '%s' argument." % name)
