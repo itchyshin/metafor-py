@@ -374,6 +374,12 @@ class Term:
         return v, r, E
 
     def M_part(self, E):
+        # R (.ll.rma.mv): (Z.G1 %*% G %*% t(Z.G1)) * tcrossprod(Z.G2).  With the R-order switch on, the two products go
+        # through R's matprod (_rl.mm): for GEN / GDIAG the inner model matrix holds a numeric covariate, so the
+        # summation order of the product decides the last bits of M (an ill-conditioned M, as for a slope on year,
+        # turns those bits into a different nlminb path)
+        if _R_LINALG:
+            return _rl.mm(_rl.mm(self.Z1, E), np.ascontiguousarray(self.Z1.T)) * self.ZZ2
         return (self.Z1 @ E @ self.Z1.T) * self.ZZ2
 
 
