@@ -4065,7 +4065,7 @@ def ref_index():
              "</div>")
     _keys = [k for k in ("measured", "mk", "matches", "partly", "tr", "nv", "norc") if any(SP.key_of_display(TIER[n]["label"]) == k for n in EXPORTS)]
     _short = {"measured": "every recorded R case matched within a recorded tolerance, and the record lists no gaps.",
-              "mk": "as Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + " and listed by id on the function's page; no other case failed.",
+              "mk": "as Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + " and listed by id on the function's page; no other case failed." + (_nai.RULE_SENTENCE if INTENDED_NAMES else ""),
               "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package), and no record covers it.",
               "matches": "every recorded R case matched and the record lists no gaps, but no tolerance is recorded.",
               "partly": "a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function's page says how many of how many matched.",
@@ -4530,7 +4530,7 @@ def verification() -> str:
     assert sum(_bylab.values()) == len(EXPORTS) and None not in _bylab
     _shown = dict(SP.DISPLAY, tr="Checked against R (translation test, N of M)")
     _means = {"measured": "Every recorded R case matched within a recorded tolerance.",
-              "mk": "As Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + "; each is listed by id on the function's page, and no other case failed.",
+              "mk": "As Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + "; each is listed by id on the function's page, and no other case failed." + (_nai.RULE_SENTENCE if INTENDED_NAMES else ""),
               "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package); listed apart below with the kind of name.",
               "matches": "Every recorded R case matched, but no tolerance is recorded.",
               "partly": "A comparison is on record, and at least one case did not match or a part was not checked.",

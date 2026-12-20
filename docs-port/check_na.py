@@ -39,6 +39,12 @@ for _pn, _pt in (("reference/NA", _na_pg), ("verification.html", (ROOT / "verifi
     _cnt, _bug = _na_cls(_pt)
     if not _cnt or _bug:
         claim_problems.append(f"{_pn}: the case is not printed as an intended difference, or is still called a bug ({_cnt}, {_bug})")
+# the definition of "Measured, K cases set aside" on the Reference index names this kind too
+_na_key = lambda t: any(_n.RULE_SENTENCE.strip() in " ".join(_html.unescape(_re.sub(r"<[^>]+>", "", li)).split())
+                        for li in _re.findall(r"<li>(?:(?!</li>).)*?>Measured, K cases set aside<(?:(?!</li>).)*</li>", t, _re.S))
+_na_idx = (ROOT / "reference" / "index.html").read_text(encoding="utf-8")
+if not _na_key(_na_idx):
+    claim_problems.append("reference/index: the definition of 'Measured, K cases set aside' does not name the intended difference from R")
 
 # negative controls
 _na_rec = _jsonN.loads(_n.RECORD.read_text(encoding="utf-8"))
@@ -55,7 +61,8 @@ finally:
 _na_ctl = [("unchanged entry accepted", not _n.problems()), ("called an R fault (R2): refused", bool(_n.problems(data=_na_d2))),
            ("another printed value in the record: refused", bool(_n.problems(record=_na_r2))), ("package printing NA again: refused", bool(_n.problems(port=["NA", "NA"]))),
            ("without the entry NA reads Partly", _na_without == "partly"), ("with it NA reads mk", gen.name_label("NA") == "mk"),
-           ("a page calling the case a bug is found", _na_cls("(NA/na/print:as_character): implementation bug: x")[1])]
+           ("a page calling the case a bug is found", _na_cls("(NA/na/print:as_character): implementation bug: x")[1]),
+           ("an index definition without the sentence is refused", not _na_key(_na_idx.replace("intended difference from R", "x")))]
 if not all(x[1] for x in _na_ctl):
     claim_problems.append(f"negative control (NA intended difference): {[x for x in _na_ctl if not x[1]]}")
 
