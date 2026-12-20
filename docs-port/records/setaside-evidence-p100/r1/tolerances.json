@@ -1,0 +1,26 @@
+{
+ "club/uni/hack-design/CR2": {
+  "atol": 1e-12,
+  "rtol": 1e-10
+ },
+ "club/uni/hack-design/adjust-FALSE": {
+  "atol": 1e-12,
+  "rtol": 1e-10
+ },
+ "ls/bcg/optimizer=optim": {
+  "atol": 1e-08,
+  "rtol": 1e-06
+ },
+ "ls/bcg/optimizer=Nelder-Mead": {
+  "atol": 1e-08,
+  "rtol": 1e-06
+ },
+ "ls/bcg/optimizer=BFGS": {
+  "atol": 1e-08,
+  "rtol": 1e-06
+ },
+ "ls/bcg/optimizer=uobyqa": {
+  "atol": 1e-08,
+  "rtol": 1e-06
+ }
+}

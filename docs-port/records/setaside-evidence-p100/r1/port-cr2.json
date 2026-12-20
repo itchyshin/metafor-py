@@ -1,0 +1,401 @@
+{
+ "source": "4465222c",
+ "results": {
+  "club/uni/hack-design/CR2": {
+   "id": "club/uni/hack-design/CR2",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.808858875446015,
+      -0.006328277523348879
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      3.8627877423480115,
+      0.0019376967305160273
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      3.3159623903280013,
+      -3.2658761423742497
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.18036419783830512,
+      0.18299453041965075
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -32.87519187280516,
+      -0.029230497968510058
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      58.49290962369719,
+      0.0165739429218123
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      2,
+      2
+     ],
+     "v": [
+      14.921129142434047,
+      -0.0074848831149868286,
+      -0.00748488311449259,
+      3.754668619452502e-06
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      10.665946977329309
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      1.0317175853723628
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1829945304196508
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0314332876617014,
+      1.0317175853723626
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0314332876617014,
+      1.0317175853723626
+     ]
+    },
+    "n": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.0
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.0
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.02385365935673437
+     ]
+    },
+    "robumethod": {
+     "t": "s",
+     "v": [
+      "clubSandwich"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "t"
+     ],
+     "dim": null
+    },
+    "vbest": {
+     "t": "s",
+     "v": [
+      "CR2"
+     ],
+     "dim": null
+    },
+    "meat": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "cluster": {
+     "t": "s",
+     "v": [
+      "cohort",
+      "cohort",
+      "cohort",
+      "cohort",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control"
+     ],
+     "dim": null
+    }
+   }
+  },
+  "club/uni/hack-design/adjust-FALSE": {
+   "id": "club/uni/hack-design/adjust-FALSE",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.808858875446015,
+      -0.006328277523348879
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      3.8627877423480115,
+      0.0019376967305160273
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      3.3159623903280013,
+      -3.2658761423742497
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.18036419783830512,
+      0.18299453041965075
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -32.87519187280516,
+      -0.029230497968510058
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      58.49290962369719,
+      0.0165739429218123
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      2,
+      2
+     ],
+     "v": [
+      14.921129142434047,
+      -0.0074848831149868286,
+      -0.00748488311449259,
+      3.754668619452502e-06
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      10.665946977329309
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      1.0317175853723628
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1829945304196508
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0314332876617014,
+      1.0317175853723626
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0314332876617014,
+      1.0317175853723626
+     ]
+    },
+    "n": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.0
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.0
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.02385365935673437
+     ]
+    },
+    "robumethod": {
+     "t": "s",
+     "v": [
+      "clubSandwich"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "t"
+     ],
+     "dim": null
+    },
+    "vbest": {
+     "t": "s",
+     "v": [
+      "CR2"
+     ],
+     "dim": null
+    },
+    "meat": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "cluster": {
+     "t": "s",
+     "v": [
+      "cohort",
+      "cohort",
+      "cohort",
+      "cohort",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control",
+      "case-control"
+     ],
+     "dim": null
+    }
+   }
+  }
+ }
+}

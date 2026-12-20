@@ -1,0 +1,162 @@
+{
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  },
+  "B": {
+   "atol": 1e-08,
+   "rtol": 1e-06
+  }
+ },
+ "data": {
+  "TG": {
+   "ai": [
+    10,
+    8,
+    15,
+    3,
+    12,
+    7,
+    9,
+    20
+   ],
+   "bi": [
+    90,
+    92,
+    85,
+    97,
+    88,
+    93,
+    91,
+    80
+   ],
+   "ci": [
+    5,
+    9,
+    6,
+    7,
+    4,
+    10,
+    8,
+    12
+   ],
+   "di": [
+    95,
+    91,
+    94,
+    93,
+    96,
+    90,
+    92,
+    88
+   ],
+   "x1m": [
+    1.2,
+    0.4,
+    2.1,
+    0.9,
+    1.6,
+    0.2,
+    2.5,
+    1.1
+   ]
+  }
+ },
+ "mats": {},
+ "jitter_datasets": [],
+ "jitter_counts": [],
+ "fits": [
+  {
+   "id": "g_cmel",
+   "cls": "glmm",
+   "fn": "rma.glmm",
+   "data": "TG",
+   "kind": "B",
+   "args": {
+    "ai": {
+     "col": "ai"
+    },
+    "bi": {
+     "col": "bi"
+    },
+    "ci": {
+     "col": "ci"
+    },
+    "di": {
+     "col": "di"
+    },
+    "measure": "OR",
+    "model": "CM.EL"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "g_cmel/vcov",
+   "group": "glmm",
+   "fit": "g_cmel",
+   "fit2": null,
+   "fn": "vcov",
+   "variant": null,
+   "args": {},
+   "kind": "B",
+   "text": false,
+   "num": true
+  },
+  {
+   "id": "g_cmel/summary",
+   "group": "glmm",
+   "fit": "g_cmel",
+   "fit2": null,
+   "fn": "summary",
+   "variant": null,
+   "args": {},
+   "kind": "B",
+   "text": true,
+   "num": true
+  },
+  {
+   "id": "g_cmel/predict/plain",
+   "group": "glmm",
+   "fit": "g_cmel",
+   "fit2": null,
+   "fn": "predict",
+   "variant": "plain",
+   "args": {},
+   "kind": "B",
+   "text": true,
+   "num": true
+  },
+  {
+   "id": "g_cmel/predict/transf",
+   "group": "glmm",
+   "fit": "g_cmel",
+   "fit2": null,
+   "fn": "predict",
+   "variant": "transf",
+   "args": {
+    "transf": {
+     "fn": "exp"
+    }
+   },
+   "kind": "B",
+   "text": true,
+   "num": true
+  },
+  {
+   "id": "g_cmel/predict/level90",
+   "group": "glmm",
+   "fit": "g_cmel",
+   "fit2": null,
+   "fn": "predict",
+   "variant": "level90",
+   "args": {
+    "level": 90
+   },
+   "kind": "B",
+   "text": true,
+   "num": true
+  }
+ ]
+}

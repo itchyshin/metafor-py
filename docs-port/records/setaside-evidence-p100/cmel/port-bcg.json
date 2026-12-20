@@ -1,0 +1,1461 @@
+{
+ "source": "4465222c",
+ "results": {
+  "glmm/OR/CM.EL/ML": {
+   "id": "glmm/OR/CM.EL/ML",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.7538105091247347
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1800721539036243
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -4.186158119306879
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268857e-05
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -1.1067454453943921
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.4008755728550773
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.03242598061149056
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3116348823094627
+     ]
+    },
+    "se.tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.16121197855216268
+     ]
+    },
+    "sigma2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      91.46456911345005
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      11.715870156898474
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      163.08947855546475
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.2316525973669544e-28
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.8676339091100342e-31
+     ]
+    },
+    "QE.df": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.0
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      17.523919799838904
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      null
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268914e-05
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      13.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "method": {
+     "t": "s",
+     "v": [
+      "ML"
+     ],
+     "dim": null
+    },
+    "model": {
+     "t": "s",
+     "v": [
+      "CM.EL"
+     ],
+     "dim": null
+    },
+    "measure": {
+     "t": "s",
+     "v": [
+      "OR"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "z"
+     ],
+     "dim": null
+    },
+    "fs:ML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -48.37479123955775
+     ]
+    },
+    "fs:ML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.58963222387612
+     ]
+    },
+    "fs:ML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      100.7495824791155
+     ]
+    },
+    "fs:ML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.87948119403858
+     ]
+    },
+    "fs:ML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.9495824791155
+     ]
+    },
+    "fs:REML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    }
+   }
+  },
+  "glmm/OR/CM.EL/FE": {
+   "id": "glmm/OR/CM.EL/FE",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.477186771531265
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.041229014832644455
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -11.574052241321963
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      5.5784313894229046e-31
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.5579941557213158
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.39637938734121414
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.0016998316640704164
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.0
+     ]
+    },
+    "se.tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "sigma2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.0
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      163.08947855546475
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.2316525973669544e-28
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.8676339091100342e-31
+     ]
+    },
+    "QE.df": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.0
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      133.95868528484993
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      null
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      5.578431389422986e-31
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      13.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "method": {
+     "t": "s",
+     "v": [
+      "FE"
+     ],
+     "dim": null
+    },
+    "model": {
+     "t": "s",
+     "v": [
+      "CM.EL"
+     ],
+     "dim": null
+    },
+    "measure": {
+     "t": "s",
+     "v": [
+      "OR"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "z"
+     ],
+     "dim": null
+    },
+    "fs:ML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -118.01689478185011
+     ]
+    },
+    "fs:ML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "fs:ML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      238.03378956370022
+     ]
+    },
+    "fs:ML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      238.59873892116175
+     ]
+    },
+    "fs:ML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      238.3974259273366
+     ]
+    },
+    "fs:REML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    }
+   }
+  },
+  "glmm/OR/CM.EL/control": {
+   "id": "glmm/OR/CM.EL/control",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.7538105091247347
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1800721539036243
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -4.186158119306879
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268857e-05
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -1.1067454453943921
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.4008755728550773
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.03242598061149056
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3116348823094627
+     ]
+    },
+    "se.tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.16121197855216268
+     ]
+    },
+    "sigma2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      91.46456911345005
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      11.715870156898474
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      163.08947855546475
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.2316525973669544e-28
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.8676339091100342e-31
+     ]
+    },
+    "QE.df": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.0
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      17.523919799838904
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      null
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268914e-05
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      13.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "method": {
+     "t": "s",
+     "v": [
+      "ML"
+     ],
+     "dim": null
+    },
+    "model": {
+     "t": "s",
+     "v": [
+      "CM.EL"
+     ],
+     "dim": null
+    },
+    "measure": {
+     "t": "s",
+     "v": [
+      "OR"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "z"
+     ],
+     "dim": null
+    },
+    "fs:ML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -48.37479123955775
+     ]
+    },
+    "fs:ML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.58963222387612
+     ]
+    },
+    "fs:ML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      100.7495824791155
+     ]
+    },
+    "fs:ML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.87948119403858
+     ]
+    },
+    "fs:ML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.9495824791155
+     ]
+    },
+    "fs:REML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    }
+   }
+  },
+  "glmm/OR/CM.EL/drop00": {
+   "id": "glmm/OR/CM.EL/drop00",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.7538105091247347
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1800721539036243
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -4.186158119306879
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268857e-05
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -1.1067454453943921
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.4008755728550773
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.03242598061149056
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3116348823094627
+     ]
+    },
+    "se.tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.16121197855216268
+     ]
+    },
+    "sigma2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      91.46456911345005
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      11.715870156898474
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      163.08947855546475
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.2316525973669544e-28
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.8676339091100342e-31
+     ]
+    },
+    "QE.df": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.0
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      17.523919799838904
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      null
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268914e-05
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      13.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "method": {
+     "t": "s",
+     "v": [
+      "ML"
+     ],
+     "dim": null
+    },
+    "model": {
+     "t": "s",
+     "v": [
+      "CM.EL"
+     ],
+     "dim": null
+    },
+    "measure": {
+     "t": "s",
+     "v": [
+      "OR"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "z"
+     ],
+     "dim": null
+    },
+    "fs:ML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -48.37479123955775
+     ]
+    },
+    "fs:ML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.58963222387612
+     ]
+    },
+    "fs:ML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      100.7495824791155
+     ]
+    },
+    "fs:ML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.87948119403858
+     ]
+    },
+    "fs:ML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.9495824791155
+     ]
+    },
+    "fs:REML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    }
+   }
+  },
+  "glmm/OR/CM.EL/level90": {
+   "id": "glmm/OR/CM.EL/level90",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.7538105091247347
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.1800721539036243
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -4.186158119306879
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268857e-05
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -1.050002844586075
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.4576181736633944
+     ]
+    },
+    "vb": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.03242598061149056
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3116348823094627
+     ]
+    },
+    "se.tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.16121197855216268
+     ]
+    },
+    "sigma2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      91.46456911345005
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      11.715870156898474
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      163.08947855546475
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.2316525973669544e-28
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      176.87383930846084
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.8676339091100342e-31
+     ]
+    },
+    "QE.df": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      12.0
+     ]
+    },
+    "QM": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      17.523919799838904
+     ]
+    },
+    "QMdf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0,
+      null
+     ]
+    },
+    "QMp": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8371574195268914e-05
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      13.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "dfs": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ddf": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "method": {
+     "t": "s",
+     "v": [
+      "ML"
+     ],
+     "dim": null
+    },
+    "model": {
+     "t": "s",
+     "v": [
+      "CM.EL"
+     ],
+     "dim": null
+    },
+    "measure": {
+     "t": "s",
+     "v": [
+      "OR"
+     ],
+     "dim": null
+    },
+    "test": {
+     "t": "s",
+     "v": [
+      "z"
+     ],
+     "dim": null
+    },
+    "fs:ML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -48.37479123955775
+     ]
+    },
+    "fs:ML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      37.58963222387612
+     ]
+    },
+    "fs:ML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      100.7495824791155
+     ]
+    },
+    "fs:ML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.87948119403858
+     ]
+    },
+    "fs:ML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      101.9495824791155
+     ]
+    },
+    "fs:REML:ll": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:dev": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:BIC": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "fs:REML:AICc": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    }
+   }
+  },
+  "glmmprint/CM.EL-nomod": {
+   "id": "glmmprint/CM.EL-nomod",
+   "error": null,
+   "warnings": [],
+   "q": {
+    "$print": {
+     "t": "s",
+     "v": [
+      "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\nModel Type: Conditional Model with Exact Likelihood\n\ntau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)\ntau (square root of estimated tau^2 value):      0.5582\nI^2 (total heterogeneity / total variability):   91.46%\nH^2 (total variability / sampling variability):  11.72\n\nTests for Heterogeneity:\nWld(df = 12) = 163.0895, p-val < .0001\nLRT(df = 12) = 176.8738, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n"
+     ],
+     "dim": null
+    }
+   }
+  },
+  "g-bcg-CMEL-ML|print": {
+   "kind": "text",
+   "lines": [
+    "",
+    "Random-Effects Model (k = 13; tau^2 estimator: ML)",
+    "Model Type: Conditional Model with Exact Likelihood",
+    "",
+    "tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)",
+    "tau (square root of estimated tau^2 value):      0.5582",
+    "I^2 (total heterogeneity / total variability):   91.46%",
+    "H^2 (total variability / sampling variability):  11.72",
+    "",
+    "Tests for Heterogeneity:",
+    "Wld(df = 12) = 163.0895, p-val < .0001",
+    "LRT(df = 12) = 176.8738, p-val < .0001",
+    "",
+    "Model Results:",
+    "",
+    "estimate      se     zval    pval    ci.lb    ci.ub      ",
+    " -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  *** ",
+    "",
+    "---",
+    "Signif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1",
+    ""
+   ],
+   "warnings": []
+  },
+  "g-bcg-CMEL-ML|summary": {
+   "kind": "text",
+   "lines": [
+    "",
+    "Random-Effects Model (k = 13; tau^2 estimator: ML)",
+    "Model Type: Conditional Model with Exact Likelihood",
+    "",
+    "  logLik  deviance       AIC       BIC      AICc   ",
+    "-48.3748   37.5896  100.7496  101.8795  101.9496   ",
+    "",
+    "tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)",
+    "tau (square root of estimated tau^2 value):      0.5582",
+    "I^2 (total heterogeneity / total variability):   91.46%",
+    "H^2 (total variability / sampling variability):  11.72",
+    "",
+    "Tests for Heterogeneity:",
+    "Wld(df = 12) = 163.0895, p-val < .0001",
+    "LRT(df = 12) = 176.8738, p-val < .0001",
+    "",
+    "Model Results:",
+    "",
+    "estimate      se     zval    pval    ci.lb    ci.ub      ",
+    " -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  *** ",
+    "",
+    "---",
+    "Signif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1",
+    ""
+   ],
+   "warnings": []
+  }
+ }
+}

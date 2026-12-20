@@ -1,0 +1,66 @@
+{
+ "python": "3.13.2",
+ "numpy": "2.3.3",
+ "metafor_port": null,
+ "tolerance": "|py - R| <= 1e-12 + 1e-10 |R|",
+ "models": {
+  "m1_DL": {
+   "subsets": 63,
+   "columns": {
+    "k": 0.0,
+    "QE": 4.685281077690207e-05,
+    "I2": 1.1437920106462457e-05,
+    "H2": 3.201460466548817e-05,
+    "tau2": 3.511581635373461e-05,
+    "tau": 2.1816365829473478e-05,
+    "estimate": 4.306146527962437e-05,
+    "incl": 0.0
+   },
+   "worst_ratio_to_allowance": 4.685281077690207e-05,
+   "agrees_1e-10": true,
+   "cl_equals_serial_python": true,
+   "R_snow_equals_R_serial": true
+  },
+  "m2_DL_mods": {
+   "subsets": 57,
+   "columns": {
+    "k": 0.0,
+    "QE": 0.0034218125814196748,
+    "I2": 2.446451941093664e-05,
+    "H2": 3.757335432881862e-05,
+    "tau2": 4.963883252434935e-05,
+    "tau": 3.486715570481928e-05,
+    "intrcpt": 9.848263098141987e-05,
+    "ablat": 2.538434693217799e-05,
+    "incl": 0.0
+   },
+   "worst_ratio_to_allowance": 0.0034218125814196748,
+   "agrees_1e-10": true,
+   "cl_equals_serial_python": true,
+   "R_snow_equals_R_serial": true
+  },
+  "m3_FE": {
+   "subsets": 63,
+   "columns": {
+    "k": 0.0,
+    "QE": 4.685281077690207e-05,
+    "I2": 1.1437920106462457e-05,
+    "H2": 3.201460466548817e-05,
+    "tau2": 0.0,
+    "tau": 0.0,
+    "estimate": 3.659152593746373e-05,
+    "incl": 0.0
+   },
+   "worst_ratio_to_allowance": 4.685281077690207e-05,
+   "agrees_1e-10": true,
+   "cl_equals_serial_python": true,
+   "R_snow_equals_R_serial": true
+  }
+ },
+ "controls": {
+  "tau2_moved_by_1e-8_rejected": true,
+  "first_subset_dropped_rejected": true,
+  "other_model_rejected": true
+ },
+ "row_outcome": "PASS"
+}

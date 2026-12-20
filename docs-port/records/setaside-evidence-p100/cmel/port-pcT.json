@@ -1,0 +1,366 @@
+{
+ "source": "4465222c",
+ "results": {
+  "g_cmel/summary": {
+   "id": "g_cmel/summary",
+   "fn": "summary",
+   "kind": "B",
+   "group": "glmm",
+   "q": {
+    "beta": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3386925356344142
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.20958088632995223
+     ]
+    },
+    "zval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.6160468712838438
+     ]
+    },
+    "pval": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.10608417968323401
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.07207845342027519
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.7494635246891036
+     ]
+    },
+    "tau2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.08849050928388474
+     ]
+    },
+    "QE.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      10.790133278024207
+     ]
+    },
+    "QEp.Wld": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.14803889272882156
+     ]
+    },
+    "QE.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      11.520265517427248
+     ]
+    },
+    "QEp.LRT": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.11748035553229519
+     ]
+    },
+    "I2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      24.48232664442073
+     ]
+    },
+    "H2": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.3241933385466513
+     ]
+    },
+    "k": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      8.0
+     ]
+    },
+    "p": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.0
+     ]
+    },
+    "txt": {
+     "t": "s",
+     "v": [
+      "\nRandom-Effects Model (k = 8; tau^2 estimator: ML)\nModel Type: Conditional Model with Exact Likelihood\n\n  logLik  deviance       AIC       BIC      AICc   \n-18.1669   11.2236   40.3337   40.4926   42.7337   \n\ntau^2 (estimated amount of total heterogeneity): 0.0885 (SE = 0.1966)\ntau (square root of estimated tau^2 value):      0.2975\nI^2 (total heterogeneity / total variability):   24.48%\nH^2 (total variability / sampling variability):  1.32\n\nTests for Heterogeneity:\nWld(df = 7) = 10.7901, p-val = 0.1480\nLRT(df = 7) = 11.5203, p-val = 0.1175\n\nModel Results:\n\nestimate      se    zval    pval    ci.lb   ci.ub    \n  0.3387  0.2096  1.6160  0.1061  -0.0721  0.7495    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1"
+     ],
+     "dim": null
+    }
+   },
+   "warnings": [],
+   "secs": 0.00013899803161621094
+  },
+  "g_cmel/vcov": {
+   "id": "g_cmel/vcov",
+   "fn": "vcov",
+   "kind": "B",
+   "group": "glmm",
+   "q": {
+    "vcov": {
+     "t": "n",
+     "dim": [
+      1,
+      1
+     ],
+     "v": [
+      0.043924147914848354
+     ]
+    }
+   },
+   "warnings": [],
+   "secs": 1.2159347534179688e-05
+  },
+  "g_cmel/predict/plain": {
+   "id": "g_cmel/predict/plain",
+   "fn": "predict",
+   "kind": "B",
+   "group": "glmm",
+   "q": {
+    "pred": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3386925356344142
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.20958088632995223
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.07207845342027519
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.7494635246891036
+     ]
+    },
+    "pi.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.37451532529061965
+     ]
+    },
+    "pi.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.051900396559448
+     ]
+    },
+    "cr.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.37451532529061965
+     ]
+    },
+    "cr.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.051900396559448
+     ]
+    },
+    "txt": {
+     "t": "s",
+     "v": [
+      "\n   pred     se   ci.lb  ci.ub   pi.lb  pi.ub \n 0.3387 0.2096 -0.0721 0.7495 -0.3745 1.0519 "
+     ],
+     "dim": null
+    }
+   },
+   "warnings": [],
+   "secs": 0.0001850128173828125
+  },
+  "g_cmel/predict/transf": {
+   "id": "g_cmel/predict/transf",
+   "fn": "predict",
+   "kind": "B",
+   "group": "glmm",
+   "q": {
+    "pred": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      1.4031118719832385
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      null
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.9304578953433632
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.115864602958523
+     ]
+    },
+    "pi.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.6876224712608897
+     ]
+    },
+    "pi.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8630869519000317
+     ]
+    },
+    "cr.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.6876224712608897
+     ]
+    },
+    "cr.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      2.8630869519000317
+     ]
+    },
+    "txt": {
+     "t": "s",
+     "v": [
+      "\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 1.4031 0.9305 2.1159 0.6876 2.8631 "
+     ],
+     "dim": null
+    }
+   },
+   "warnings": [],
+   "secs": 0.0001888275146484375
+  },
+  "g_cmel/predict/level90": {
+   "id": "g_cmel/predict/level90",
+   "fn": "predict",
+   "kind": "B",
+   "group": "glmm",
+   "q": {
+    "pred": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.3386925356344142
+     ]
+    },
+    "se": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.20958088632995223
+     ]
+    },
+    "ci.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.006037345385112081
+     ]
+    },
+    "ci.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.6834224166539404
+     ]
+    },
+    "pi.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.25985036926908617
+     ]
+    },
+    "pi.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.9372354405379146
+     ]
+    },
+    "cr.lb": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      -0.25985036926908617
+     ]
+    },
+    "cr.ub": {
+     "t": "n",
+     "dim": null,
+     "v": [
+      0.9372354405379146
+     ]
+    },
+    "txt": {
+     "t": "s",
+     "v": [
+      "\n   pred     se   ci.lb  ci.ub   pi.lb  pi.ub \n 0.3387 0.2096 -0.0060 0.6834 -0.2599 0.9372 "
+     ],
+     "dim": null
+    }
+   },
+   "warnings": [],
+   "secs": 0.000179290771484375
+  }
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "cases": [
+  {
+   "id": "glmm/OR/CM.EL/ML",
+   "group": "glmm",
+   "kind": "B",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "ML",
+      "control": {
+       "nlist": {
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "beta",
+    "se",
+    "zval",
+    "pval",
+    "ci.lb",
+    "ci.ub",
+    "vb",
+    "tau2",
+    "se.tau2",
+    "sigma2",
+    "I2",
+    "H2",
+    "QE.Wld",
+    "QEp.Wld",
+    "QE.LRT",
+    "QEp.LRT",
+    "QE.df",
+    "QM",
+    "QMdf",
+    "QMp",
+    "k",
+    "p",
+    "dfs",
+    "ddf",
+    "method",
+    "model",
+    "measure",
+    "test",
+    "fs:ML:ll",
+    "fs:ML:dev",
+    "fs:ML:AIC",
+    "fs:ML:BIC",
+    "fs:ML:AICc",
+    "fs:REML:ll",
+    "fs:REML:dev",
+    "fs:REML:AIC",
+    "fs:REML:BIC",
+    "fs:REML:AICc"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/FE",
+   "group": "glmm",
+   "kind": "B",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "FE",
+      "control": {
+       "nlist": {
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "beta",
+    "se",
+    "zval",
+    "pval",
+    "ci.lb",
+    "ci.ub",
+    "vb",
+    "tau2",
+    "se.tau2",
+    "sigma2",
+    "I2",
+    "H2",
+    "QE.Wld",
+    "QEp.Wld",
+    "QE.LRT",
+    "QEp.LRT",
+    "QE.df",
+    "QM",
+    "QMdf",
+    "QMp",
+    "k",
+    "p",
+    "dfs",
+    "ddf",
+    "method",
+    "model",
+    "measure",
+    "test",
+    "fs:ML:ll",
+    "fs:ML:dev",
+    "fs:ML:AIC",
+    "fs:ML:BIC",
+    "fs:ML:AICc",
+    "fs:REML:ll",
+    "fs:REML:dev",
+    "fs:REML:AIC",
+    "fs:REML:BIC",
+    "fs:REML:AICc"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/level90",
+   "group": "glmm",
+   "kind": "B",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "ML",
+      "level": 90,
+      "control": {
+       "nlist": {
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "beta",
+    "se",
+    "zval",
+    "pval",
+    "ci.lb",
+    "ci.ub",
+    "vb",
+    "tau2",
+    "se.tau2",
+    "sigma2",
+    "I2",
+    "H2",
+    "QE.Wld",
+    "QEp.Wld",
+    "QE.LRT",
+    "QEp.LRT",
+    "QE.df",
+    "QM",
+    "QMdf",
+    "QMp",
+    "k",
+    "p",
+    "dfs",
+    "ddf",
+    "method",
+    "model",
+    "measure",
+    "test",
+    "fs:ML:ll",
+    "fs:ML:dev",
+    "fs:ML:AIC",
+    "fs:ML:BIC",
+    "fs:ML:AICc",
+    "fs:REML:ll",
+    "fs:REML:dev",
+    "fs:REML:AIC",
+    "fs:REML:BIC",
+    "fs:REML:AICc"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/drop00",
+   "group": "glmm",
+   "kind": "B",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "ML",
+      "drop00": false,
+      "control": {
+       "nlist": {
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "beta",
+    "se",
+    "zval",
+    "pval",
+    "ci.lb",
+    "ci.ub",
+    "vb",
+    "tau2",
+    "se.tau2",
+    "sigma2",
+    "I2",
+    "H2",
+    "QE.Wld",
+    "QEp.Wld",
+    "QE.LRT",
+    "QEp.LRT",
+    "QE.df",
+    "QM",
+    "QMdf",
+    "QMp",
+    "k",
+    "p",
+    "dfs",
+    "ddf",
+    "method",
+    "model",
+    "measure",
+    "test",
+    "fs:ML:ll",
+    "fs:ML:dev",
+    "fs:ML:AIC",
+    "fs:ML:BIC",
+    "fs:ML:AICc",
+    "fs:REML:ll",
+    "fs:REML:dev",
+    "fs:REML:AIC",
+    "fs:REML:BIC",
+    "fs:REML:AICc"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/control",
+   "group": "glmm",
+   "kind": "B",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "ML",
+      "control": {
+       "nlist": {
+        "optmethod": "BFGS",
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "beta",
+    "se",
+    "zval",
+    "pval",
+    "ci.lb",
+    "ci.ub",
+    "vb",
+    "tau2",
+    "se.tau2",
+    "sigma2",
+    "I2",
+    "H2",
+    "QE.Wld",
+    "QEp.Wld",
+    "QE.LRT",
+    "QEp.LRT",
+    "QE.df",
+    "QM",
+    "QMdf",
+    "QMp",
+    "k",
+    "p",
+    "dfs",
+    "ddf",
+    "method",
+    "model",
+    "measure",
+    "test",
+    "fs:ML:ll",
+    "fs:ML:dev",
+    "fs:ML:AIC",
+    "fs:ML:BIC",
+    "fs:ML:AICc",
+    "fs:REML:ll",
+    "fs:REML:dev",
+    "fs:REML:AIC",
+    "fs:REML:BIC",
+    "fs:REML:AICc"
+   ]
+  },
+  {
+   "id": "glmmprint/CM.EL-nomod",
+   "group": "glmm_print",
+   "kind": "S",
+   "data": "bcg",
+   "steps": [
+    {
+     "fn": "rma.glmm",
+     "pos": [],
+     "args": {
+      "ai": {
+       "col": "tpos"
+      },
+      "bi": {
+       "col": "tneg"
+      },
+      "ci": {
+       "col": "cpos"
+      },
+      "di": {
+       "col": "cneg"
+      },
+      "measure": "OR",
+      "model": "CM.EL",
+      "method": "ML",
+      "control": {
+       "nlist": {
+        "hesspack": "calculus"
+       }
+      }
+     },
+     "usedata": true
+    }
+   ],
+   "get": [
+    "$print"
+   ]
+  }
+ ]
+}

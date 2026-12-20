@@ -1,0 +1,50 @@
+{
+ "rma": {
+  "cases": {
+   "fits_ls": [
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 7.68e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 2.03 (tightest element pval.alpha[1]: gap 2.52e-06, R moves 5.11e-06). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=optim; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 3.86e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 5.01 (tightest element zval.alpha[1]: gap 1.53e-05, R moves 7.68e-05). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=Nelder-Mead; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 7.68e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 2.03 (tightest element pval.alpha[1]: gap 2.52e-06, R moves 5.11e-06). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=BFGS; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    }
+   ]
+  }
+ },
+ "rma_uni": {
+  "cases": {
+   "fits_ls": [
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 7.68e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 2.03 (tightest element pval.alpha[1]: gap 2.52e-06, R moves 5.11e-06). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=optim; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 3.86e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 5.01 (tightest element zval.alpha[1]: gap 1.53e-05, R moves 7.68e-05). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=Nelder-Mead; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 10 values differ from R (largest absolute gap 7.68e-05; tolerance 1e-08 + 1e-06 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 2.03 (tightest element pval.alpha[1]: gap 2.52e-06, R moves 5.11e-06). R is never NA at a failing element.",
+     "evidence": "p100:r1:ls/bcg/optimizer=BFGS; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/optim/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-optim.json)"
+    }
+   ]
+  }
+ }
+}
