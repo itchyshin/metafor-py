@@ -148,3 +148,11 @@ Further facts added 2026-12-02 (round 3 check; facts only, no relabelling, no de
     discussed in docs and PROVENANCE-glmm-utilities.md).
   Other src/metafor files that say "translated" or "Python version of" are translations of metafor's own R code
   (GPL-2.0-or-later, Wolfgang Viechtbauer), covered by the statement at the top of this file.
+
+ADDED 2026-12-20
+
+src/metafor/_uobyqa.py is a translation of M. J. D. Powell's UOBYQA (subroutines UOBYQA, UOBYQB, TRSTEP, LAGMAX) as
+distributed in the R package minqa, version 1.2.8 (Douglas Bates, Katharine M. Mullen, John C. Nash, Ravi Varadhan), and of
+that package's interface (uobyqa and commonArgs in R/minqa.R; uobyqa_cpp, calfun and rval in src/minqa.cpp). minqa is
+licensed GPL-2 (DESCRIPTION of the CRAN source minqa_1.2.8.tar.gz read; the tarball holds no other licence file and the
+Fortran files carry no licence header). File label: GPL-2.0-only. See src/metafor/PROVENANCE.md.
