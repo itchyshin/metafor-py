@@ -1,0 +1,6 @@
+mode profileplot seconds 21
+profile_mv         cases 29 pass 29 fail 0
+profile_parallel   cases 15 pass 15 fail 0
+profile_plot       cases 15 pass 15 fail 0
+total 59 pass 59
+quantities (compared, ok): {"num": [3560, 3560], "txt": [74, 74], "trace": [14, 14], "err": [8, 8], "errtext": [8, 8], "print": [1, 1]} max rel gap among matching 7.16e-14

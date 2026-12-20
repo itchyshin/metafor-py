@@ -1,0 +1,14 @@
+mode plotprofile seconds 24
+profile_mv         cases 29 pass 28 fail 1
+profile_parallel   cases 15 pass 12 fail 3
+profile_plot       cases 15 pass 11 fail 4
+total 59 pass 51
+quantities (compared, ok): {"num": [3560, 3508], "txt": [74, 74], "trace": [14, 10], "err": [8, 5], "errtext": [8, 5], "print": [1, 1]} max rel gap among matching 1.38e-06
+FAIL V_nest/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL V_nest/pplot-cline :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[5] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL V_bk_CS/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL L_re/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL U_REML/profile-par-mc0 :: ['R error "Argument \'ncpus\' must be >= 1." but the port returned a result']
+FAIL U_REML/profile-par-bad :: ['R error "\'arg\' should be one of “no”, “snow”, “multicore”" but the port returned a result']
+FAIL V_nest/profile-par-mc0 :: ['R error "Argument \'ncpus\' must be >= 1." but the port returned a result']
+FAIL V_slope/profile :: ['[[1]]$tau2[0]: got 782.9623866870689, R 782.9708515143518', '[[1]]$tau2[1]: got 3131.8495467482753, R 3131.8834060574072', '[[1]]$tau2[2]: got 5480.736706809482, R 5480.795960600462']
