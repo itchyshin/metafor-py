@@ -9,7 +9,7 @@ orphan: true
 # `addpoly.default`
 
 ```{raw} html
-<p class="rd-title">Add Polygons to Forest Plots (Default Method)</p><p class="small">R help page <a href="addpoly.default.html"><code>addpoly.default</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/addpoly.default.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>addpoly.default</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../addpoly.html"><code>addpoly</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="addpoly.html"><code>addpoly</code></a>)</span></li></ul>
+<p class="rd-title">Add Polygons to Forest Plots (Default Method)</p><p class="small">R help page <a href="addpoly.default.html"><code>addpoly.default</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/addpoly.default.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>addpoly.default</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../addpoly.html"><code>addpoly</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span> <span class="small">(its main page is the help page <a href="addpoly.html"><code>addpoly</code></a>)</span></li></ul>
 ```
 
 ```{raw} html

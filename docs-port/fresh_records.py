@@ -121,6 +121,14 @@ _R9_KEYS = ("as", "aw", "bt", "fits", "gl", "mh", "oe", "pc", "pd", "pf", "pl", 
 _R9_LANE = {k: f"py-e2-16dec/lanes/{k}" for k in _R9_KEYS if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "records", "fresh", f"record-e2-{k}.json"))}
 _F9_PREV = {k: _F[k] for k in _R9_LANE}
 _F.update({k: f"record-e2-{k}.json" for k in _R9_LANE})
+# 20 December 2026 (py-merge-p100-20dec): the lane comparisons run again by lane py-p100-a on the export of local commit 4465222c (Python side only; stored R results, specifications, tolerances and
+# comparison scripts unchanged; lane records in records/p100/rerun/<key>/).  Records made by planning/w5/py-merge-p100-20dec/scripts/make_p100_records.py (provenance fields only added, keys the lane record
+# lacks filled from the record it supersedes).  Rewired: the 16 comparisons of the E2 layer and rc (rc: the print of NA changed since its record of 12 December 2026).  The other comparisons of that rerun had
+# the same failing ids as the records read before (planning/w5/py-merge-p100-20dec/NOTES.md) and keep their records.  The record each supersedes stays in records/fresh; build() swaps the p100 records in last.
+_R10_KEYS = _R9_KEYS + ("rc",)
+_R10_LANE = {k: (f"p100/rerun-merge/{k}" if k == "fits" else f"p100/rerun/{k}") for k in _R10_KEYS if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "records", "fresh", f"record-p100-{k}.json"))}
+_F10_PREV = {k: _F[k] for k in _R10_LANE}
+_F.update({k: f"record-p100-{k}.json" for k in _R10_LANE})
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -229,8 +237,10 @@ def _copy(src: Path, dst: Path, dry: bool) -> str:
 
 if any(not (DIR / v).exists() for v in _F.values()) or any(not (DIR / fn).exists() for olds in _PRIOR.values() for _w, fn, _l in olds):
     sync()          # first use: copy the records from the lane folders
-_J = {k: json.loads((DIR / _F9_PREV.get(k, v)).read_text(encoding="utf-8")) for k, v in _F.items()}
-_J9_NOW = {k: json.loads((DIR / _F[k]).read_text(encoding="utf-8")) for k in _R9_LANE}     # the rerun of 17 December 2026 (E2 build); swapped in by build() after the r7 and r8 records
+_J = {k: json.loads((DIR / _F9_PREV.get(k, _F10_PREV.get(k, v))).read_text(encoding="utf-8")) for k, v in _F.items()}
+_J9_NOW = {k: json.loads((DIR / _F10_PREV.get(k, _F[k])).read_text(encoding="utf-8")) for k in _R9_LANE}     # the rerun of 17 December 2026 (E2 build); swapped in by build() after the r7 and r8 records
+_J10_NOW = {k: json.loads((DIR / _F[k]).read_text(encoding="utf-8")) for k in _R10_LANE}     # the rerun of 20 December 2026 (p100); swapped in by build() last
+_J10_PREV = {k: (_J9_NOW[k] if k in _R9_LANE else _J[k]) for k in _R10_LANE}     # the records the p100 records supersede
 _J9_PREV = {k: _J[k] for k in _R9_LANE}     # the records the e2 records supersede (era of 15 and 16 December), kept for the run history
 _J7_NOW = {k: (json.loads((DIR / _F7_NOWNAME[k]).read_text(encoding="utf-8")) if k in _R8_LANE else _J[k]) for k in _R7_LANE}     # the post-fix rerun of 15 December 2026 (commit d85341f4); swapped in by build()
 _J8_NOW = {k: _J[k] for k in _R8_LANE}     # the post-fix rerun of 16 December 2026 (commit d4133665); swapped in by build() after the r7 records
@@ -691,6 +701,40 @@ def _r9_state(fid: str) -> str:
             f"This site and its checks were built on Python {sys.version.split()[0]} in a separate virtual environment, not on the stack of that run.")
 
 
+_R10_WHO = ("; post-fix rerun of 20 December 2026 on the committed source of the package (local git commit {commit}, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
+            "on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder {lane})")
+
+
+def _r10_commit(fid: str) -> str:
+    return _J10_NOW[fid]["port_commit"][:8]
+
+
+def _r10_stack(fid: str) -> str:
+    st = _J10_NOW[fid]["run_stack"]
+    return f"Python {st['python']}, NumPy {st['numpy']}, SciPy {st['scipy']}, BLAS and LAPACK {st['numpy_blas_lapack'].split(' / ')[0].capitalize()} (macOS arm64)"
+
+
+def _r10_sentence(fid: str) -> str:
+    """The rerun of 20 December 2026 (p100), read from the record (its rerun_20dec_flips block: the outcome of every compared case against the failing list of the record it supersedes)."""
+    r = _J10_NOW[fid]["rerun_20dec_flips"]
+    fx, rg = r["to_matched"], r["to_not_matched"]
+    ids = lambda v: ", ".join(v[:8]) + (f" and {len(v) - 8} more" if len(v) > 8 else "")
+    extra = (" " + _J10_NOW[fid]["rerun_20dec_note"]) if _J10_NOW[fid].get("rerun_20dec_note") else ""
+    return (f" On 20 December 2026 the Python side alone was run again on the committed source of local git commit {_r10_commit(fid)} ({_r10_stack(fid)}; the R-order defaults of macOS arm64 on), "
+            f"against the same stored R results and tolerances (post-fix rerun, not blind): "
+            f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched" + (f" ({ids(fx)})" if 0 < len(fx) <= 8 else "")
+            + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
+            + (f"; the comparison as a whole now matches {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." if "passed_new" in r else ".")
+            + extra)
+
+
+def _r10_state(fid: str) -> str:
+    """Run-state sentence of a comparison whose counts come from the rerun of 20 December 2026."""
+    return (f"State of the package at run time: the counts given here are from the rerun of 20 December 2026, on {_r10_stack(fid)}, on the committed source of local git commit {_r10_commit(fid)} (not a released version); "
+            "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind. "
+            f"This site and its checks were built on Python {sys.version.split()[0]} in a separate virtual environment, not on the stack of that run.")
+
+
 def _r7_state(fid: str) -> str:
     """Run-state sentence of a comparison whose counts come from the post-fix rerun of 15 December 2026 on commit d85341f4."""
     d = _J7_NOW[fid]
@@ -760,6 +804,9 @@ def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_sam
     if fid in _R9_LANE:
         who = (who or "") + _R9_WHO.format(lane=_R9_LANE[fid], commit=_r9_commit(fid))
         note = (note + " " if note else "") + _r9_sentence(fid).strip()
+    if fid in _R10_LANE:
+        who = (who or "") + _R10_WHO.format(lane=_R10_LANE[fid], commit=_r10_commit(fid))
+        note = (note + " " if note else "") + _r10_sentence(fid).strip()
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
              r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside, failed_ids=None if failed_ids is None else list(failed_ids))
     e["line"] = quote_row(key, e)
@@ -1738,6 +1785,8 @@ def _w2_hist(fid: str) -> list:
     if fid in _R9_LANE:
         _era = _F9_PREV[fid]
         h.append(("rerun of 16 December" if _era.startswith(("record-r7b-", "record-r7c-", "record-r7d-", "record-r8-")) else "rerun of 15 December", {r["key"]: r for r in _w2_rows(fid, _J9_PREV[fid])}))
+    if fid in _R10_LANE:
+        h.append(("rerun of 17 December" if fid in _R9_LANE else "last run before 20 December", {r["key"]: r for r in _w2_rows(fid, _J10_PREV[fid])}))
     return h
 
 
@@ -2304,7 +2353,7 @@ def _build_w2(fid: str) -> dict:
             _last = [w for w, rows in hist if key in rows][-1]
             py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the {_last}, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r9_state(fid) if fid in _R9_LANE else _r8_state(fid) if fid in _R8_LANE else _r7_state(fid) if fid in _R7_LANE else _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r10_state(fid) if fid in _R10_LANE else _r9_state(fid) if fid in _R9_LANE else _r8_state(fid) if fid in _R8_LANE else _r7_state(fid) if fid in _R7_LANE else _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
@@ -2888,6 +2937,7 @@ def build() -> dict:
     _J.update(_J7_NOW)      # the records of the post-fix rerun of 15 December 2026 (commit d85341f4); the narratives above were built from the records they supersede
     _J.update(_J8_NOW)      # the records of the post-fix rerun of 16 December 2026 (commit d4133665)
     _J.update(_J9_NOW)      # the records of the post-fix rerun of 17 December 2026 (E2 build)
+    _J.update(_J10_NOW)     # the records of the post-fix rerun of 20 December 2026 (p100)
     for key, fid, path, prop_key, tol, label, gap, note in _SPEC:
         d = _J[fid]
         entry = _walk(d, path)
@@ -2932,6 +2982,9 @@ def build() -> dict:
         if fid in _R9_LANE:
             who = (who or "") + _R9_WHO.format(lane=_R9_LANE[fid], commit=_r9_commit(fid))
             note = (note + " " if note else "") + _r9_sentence(fid).strip()
+        if fid in _R10_LANE:
+            who = (who or "") + _R10_WHO.format(lane=_R10_LANE[fid], commit=_r10_commit(fid))
+            note = (note + " " if note else "") + _r10_sentence(fid).strip()
         out[key] = dict(file_id=fid, cases=cases, passes=passes, tol=tol if tol_ok else None, gaps=bool(prop["gaps"]), label=label, rc=f"{cases}", py=py,
                         gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),
@@ -2953,7 +3006,54 @@ def build() -> dict:
                 if _F[r["file_id"]] == f:
                     r["count_issues"] = r["count_issues"] + ["the record's totals do not add up (" + detail + ")"]
     fits_mv_override(out)
+    p100_gap_supersede(out)
     return out
+
+
+# p100 (py-merge-p100-20dec, 20 December 2026): lane P4 listed gap sentences that the rerun of 20 December 2026 makes stale (setaside_supersede_p100.json, "stale_gap_sentences").  The record files are not
+# edited: the sentence of the group is replaced here when, and only when, the group comes from the record named in the file, its sentence starts with the text given, and the counts read now agree:
+# "none among the cases run" only for a group that matches every compared case; any other replacement only when the failing ids read now are exactly the ids the replacement names.
+# P100_GAP_APPLIED lists what was replaced; P100_GAP_BAD names why an item was not applied (check_p100.py reports both).
+P100_GAP_FILE = Path(__file__).resolve().parent / "setaside_supersede_p100.json"
+P100_GAP_APPLIED: list = []
+P100_GAP_BAD: list = []
+
+
+def p100_gap_supersede(out: dict) -> None:
+    P100_GAP_APPLIED.clear()
+    P100_GAP_BAD.clear()
+    if not P100_GAP_FILE.exists():
+        return
+    try:
+        items = json.loads(P100_GAP_FILE.read_text(encoding="utf-8"))["stale_gap_sentences"]
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        P100_GAP_BAD.append(f"{type(ex).__name__}: {ex}")
+        return
+    for it in items:
+        try:
+            g, fid, starts, rep = it["group"], it["record"], it["starts"], it["replacement"]
+        except (KeyError, TypeError):
+            P100_GAP_BAD.append(f"malformed item {it!r}")
+            continue
+        e = out.get(g)
+        if not e or e["file_id"] != fid or fid not in _R10_LANE or not (e.get("gap") or "").startswith(starts):
+            P100_GAP_BAD.append(f"{g}: not a group of record {fid} read from the rerun of 20 December 2026 whose gap sentence starts with the text given")
+            continue
+        fails = e.get("failed_ids") or []
+        if rep == "none among the cases run":
+            if e["cases"] != e["passes"] or fails:
+                P100_GAP_BAD.append(f"{g}: the group does not match every case ({e['passes']} of {e['cases']})")
+                continue
+        else:
+            named = sorted(set(re.findall(r"[\w./=-]+\|[\w]+", rep)))
+            if not fails or sorted(fails) != named or len(fails) != e["cases"] - e["passes"]:
+                P100_GAP_BAD.append(f"{g}: the failing ids read now ({sorted(fails)}) are not the ids the replacement names ({named})")
+                continue
+        old = e["gap"]
+        e["gap"] = rep
+        e["note"] = (e["note"] + " " if e.get("note") else "") + ("The gap sentence of earlier runs of this group no longer applies after the rerun of 20 December 2026 and is replaced (setaside_supersede_p100.json)." )
+        e["line"] = quote_row(g, e)
+        P100_GAP_APPLIED.append((g, old, rep))
 
 
 # E2b (19 December 2026): record-e2-fits.json says one R library for the whole comparison and "stored R results unchanged", but the 14 optimiser rows of its group "mv" (mv/kon/optimizer=*) come from a NEW run of

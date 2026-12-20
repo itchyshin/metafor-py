@@ -9,7 +9,7 @@ orphan: true
 # `rma.uni`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis via Linear (Mixed-Effects) Models</p><p class="small">R help page <a href="rma.uni.html"><code>rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.uni</code>, <code>rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma.html"><code>rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../rma_uni.html"><code>rma_uni</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Meta-Analysis via Linear (Mixed-Effects) Models</p><p class="small">R help page <a href="rma.uni.html"><code>rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.uni</code>, <code>rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma.html"><code>rma</code></a> <span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></li><li><a href="../rma_uni.html"><code>rma_uni</code></a> <span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></li></ul>
 ```
 
 ```{raw} html

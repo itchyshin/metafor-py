@@ -9,7 +9,7 @@ orphan: true
 # `predict.rma`
 
 ```{raw} html
-<p class="rd-title">Predicted Values for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="predict.rma.html"><code>predict.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>predict.rma</code>, <code>predict.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../predict.html"><code>predict</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Predicted Values for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="predict.rma.html"><code>predict.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>predict.rma</code>, <code>predict.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../predict.html"><code>predict</code></a> <span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></li></ul>
 ```
 
 ```{raw} html

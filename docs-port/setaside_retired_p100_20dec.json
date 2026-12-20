@@ -1,0 +1,26 @@
+{
+ "rma": {
+  "cases": {
+   "fits_ls": [
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "record": "record-p100-fits.json",
+     "note": "Retired on 20 December 2026 (py-merge-p100-20dec): in the rerun of the fits comparison at the merge head (record record-p100-fits.json), after the translation of minqa's UOBYQA (py-p100-uobyqa-20dec, 04ea8d6b), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "rma_uni": {
+  "cases": {
+   "fits_ls": [
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "record": "record-p100-fits.json",
+     "note": "Retired on 20 December 2026 (py-merge-p100-20dec): in the rerun of the fits comparison at the merge head (record record-p100-fits.json), after the translation of minqa's UOBYQA (py-p100-uobyqa-20dec, 04ea8d6b), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ }
+}

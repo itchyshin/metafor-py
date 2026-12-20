@@ -5,7 +5,7 @@
 # `model_matrix_rhs`
 
 ```{raw} html
-<p class="rd-title sig-summary">Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix_rhs(rhs, data, k)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/formula_utils.py#L451-L503">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix_rhs(rhs, data, k)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/formula_utils.py#L453-L507">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

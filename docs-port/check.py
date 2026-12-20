@@ -605,7 +605,19 @@ def _e2_diff_ok(_base, _pins=None, _hash=None):
         return False
     _h = _hash if _hash is not None else _e2_srcdiff_hash(_base)
     _st = _MERGE_D_GIT("status", "--porcelain", "--", "src", "tests")
-    return bool(_h) and _p.get(_base) == _h and _st.returncode == 0 and not _st.stdout.strip()
+    _clean = _st.returncode == 0 and not _st.stdout.strip()
+    if bool(_h) and _p.get(_base) == _h and _clean:
+        return True
+    # p100 (20 December 2026, py-merge-p100-20dec): a second pinned allowance for the merge head, p100_srcdiff_pins_20dec.json (itself pinned in p100_pins_20dec.json), read only when the e2 pins are the
+    # ones on file (the controls that pass their own pins never reach it).  Same rule: the changed lines must hash to the pinned value and src and tests must be clean.  What was re-run at the source of the
+    # merge head is listed in planning/w5/py-merge-p100-20dec/NOTES.md (the lane comparisons of py-p100-a, 4465222c; the E2b package values re-measured at the merge head).
+    if _pins is None:
+        try:
+            _p2 = _json.loads((gen.HERE / "p100_srcdiff_pins_20dec.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        return bool(_h) and _p2.get(_base) == _h and _clean
+    return False
 
 
 _SUP_BASE_SHA = "c071a55dddf093e4cbba8523367cdfd645e9dea7af6f93992d3949157f037573"      # git show e231a4a7:docs-port/setaside_wire.json | shasum -a 256
@@ -1700,6 +1712,11 @@ try:
     exec(compile((gen.HERE / "check_e2b.py").read_text(encoding="utf-8"), "check_e2b.py", "exec"))
 except Exception as _e2bx:      # pragma: no cover
     claim_problems.append(f"check_e2b.py stopped at {__import__('traceback').extract_tb(_e2bx.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_e2bx.__traceback__)[-1].lineno}: {type(_e2bx).__name__}: {_e2bx}")
+# p100 (20 December 2026): the checks of the p100 wiring (check_p100.py; same namespace, after check_e2b.py).  A failure inside it is reported as a claim problem, never as a traceback.
+try:
+    exec(compile((gen.HERE / "check_p100.py").read_text(encoding="utf-8"), "check_p100.py", "exec"))
+except Exception as _p100x:      # pragma: no cover
+    claim_problems.append(f"check_p100.py stopped at {__import__('traceback').extract_tb(_p100x.__traceback__)[-1].filename.split('/')[-1]}:{__import__('traceback').extract_tb(_p100x.__traceback__)[-1].lineno}: {type(_p100x).__name__}: {_p100x}")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)

@@ -1243,12 +1243,17 @@ if SETASIDE_SUPERSEDE_FILE.exists():
 # d85341f4).  A case that matches is no longer a failing case, so there is nothing to set aside: the entry is dropped from the name-level wiring and the page no longer lists it.
 # setaside_wire.json is NOT edited (check.py pins its SHA-256); the retired entries stay on file there.  The build stops unless each retired entry names an existing entry of the same
 # case and rule, the group's failing case ids are known and do not hold the case, and the record's own flip list (rerun_15dec_flips) shows the case changed to matched in that rerun.
-_RETIRE_FILES = ((HERE / "setaside_retired_d85341f4.json", "rerun_15dec_flips"), (HERE / "setaside_retired_r21_16dec.json", "rerun_16dec_flips"), (HERE / "setaside_retired_merge_c_16dec.json", "rerun_16dec_flips"), (HERE / "setaside_retired_e2_17dec.json", "rerun_17dec_flips"))     # E2, 17 December 2026: the third file retires the entries whose case now matches after the rma.ls repair (rmals S1/S2)     # 16 December 2026 (py-r21-16dec): the second file retires the four REML_mods entries whose case now matches
+_RETIRE_FILES = ((HERE / "setaside_retired_d85341f4.json", "rerun_15dec_flips"), (HERE / "setaside_retired_r21_16dec.json", "rerun_16dec_flips"), (HERE / "setaside_retired_merge_c_16dec.json", "rerun_16dec_flips"), (HERE / "setaside_retired_e2_17dec.json", "rerun_17dec_flips"), (HERE / "setaside_retired_p100_20dec.json", "rerun_20dec_flips"))     # p100 (20 December 2026): ls/bcg/optimizer=uobyqa of rma and rma_uni matches R after the UOBYQA translation (py-p100-uobyqa-20dec); the retired entry names record-p100-fits.json     # E2, 17 December 2026: the third file retires the entries whose case now matches after the rma.ls repair (rmals S1/S2)     # 16 December 2026 (py-r21-16dec): the second file retires the four REML_mods entries whose case now matches
 # merge c (16 December 2026): the resid-influence record of 15 December (record-r7-ri.json) is superseded by record-r7c-ri.json, which keeps its rerun_15dec_flips; a retired entry that names the superseded record is read against the successor
 _RETIRE_REC_ALIAS = {"record-r7-ri.json": "record-r7c-ri.json"}
 for _k9, _o9 in FR._F9_PREV.items():     # 17 December 2026 (E2): a retired entry names the record of its day; the record read now is the e2 record of the same comparison
     for _o in {_o9, *(f"record-{_t}-{_k9}.json" for _t in ("r7", "r7b", "r7c", "r7d", "r8", "r14"))}:
         _RETIRE_REC_ALIAS[_o] = FR._F[_k9]
+for _k10, _o10 in getattr(FR, "_F10_PREV", {}).items():     # 20 December 2026 (p100): the record read now is the p100 record of the same comparison; the retired entry's flip list is read from the record it names
+    _RETIRE_REC_ALIAS[_o10] = FR._F[_k10]
+    for _o, _n2 in list(_RETIRE_REC_ALIAS.items()):
+        if _n2 == _o10:
+            _RETIRE_REC_ALIAS[_o] = FR._F[_k10]
 SETASIDE_RETIRED: dict = {}         # (name, group, case) -> the entry on file in setaside_wire.json, kept for check.py
 for SETASIDE_RETIRE_FILE, _FLIPKEY in _RETIRE_FILES:
     if SETASIDE_RETIRE_FILE.exists():
@@ -1438,6 +1443,48 @@ if SETASIDE_SUPERSEDE_E2B_FILE.exists() and SETASIDE_ADD_E2B_FILE.exists():
                     raise SystemExit(f"{SETASIDE_SUPERSEDE_E2B_FILE.name}: {_n}/{_k}: an entry must replace, once, the entry on file of the same case and rule that carries the old figures, and equal the note of e2bwire.py: {_key[2]!r} {_pr}")
                 SETASIDE_SUPERSEDED_E2B[_key] = _cur_l[_old[_key[2]]]
                 _cur_l[_old[_key[2]]] = _it
+# p100 (py-merge-p100-20dec, 20 December 2026): the wiring files of lanes P2 and P3 of PLAN-PARITY-100, read through p100int.py, which recomputes every entry from the evidence files with p100wire.py:
+#   setaside_cmel_p100.json (NEW R2 entries: CM.EL pcT under the ruling of 16 December 2026, the eight BCG cases of rma_glmm under ruling Q5 of 19 December 2026),
+#   setaside_add_p100_r1.json (NEW R1 entries: robust, the two CR2 cases), setaside_supersede_p100_r1.json (later R1 entries for three rma.ls optimiser cases already on file, figures measured again),
+# An entry that differs from the one p100wire.py builds, whose guard fails, that duplicates a case on file (added) or does not replace exactly one entry on file (superseded) stops the build.
+# The R1 entry ls/bcg/optimizer=uobyqa of rma and rma_uni is retired above (setaside_retired_p100_20dec.json): the case matches R in the fits rerun at the merge head.
+# When an evidence file or a wiring file is missing nothing of p100 is wired (check_p100.py reports it).  No earlier wiring file is edited.
+import p100int as _p100
+P100_MISSING = _p100.missing_files() + [f.name for f in (_p100.CMEL_FILE, _p100.ADD_FILE, _p100.SUP_FILE) if not f.exists()]
+SETASIDE_ADDED_P100: dict = {}          # (name, group, case) -> entry (cmel and add files)
+SETASIDE_SUPERSEDED_P100: dict = {}     # (name, group, case) -> the earlier entry it replaces
+if not P100_MISSING:
+    for _pf, _probs in ((_p100.CMEL_FILE, _p100.cmel_problems), (_p100.ADD_FILE, lambda n, k, it: _p100.r1_problems("cr2", n, k, it))):
+        for _n, _w in _jload(_pf).items():
+            if _n not in ASSIGN or not isinstance(_w, dict) or set(_w) != {"cases"}:
+                raise SystemExit(f"{_pf.name}: {_n!r} must be an exported name")
+            _cur = SETASIDE_WIRE.setdefault(_n, {"cases": {}})
+            for _k, _items in _w["cases"].items():
+                if _k not in ASSIGN[_n][1]:
+                    raise SystemExit(f"{_pf.name}: {_n}: {_k!r} is not a group that covers this name")
+                _on = {x["case"] for x in _cur["cases"].get(_k, [])}
+                for _it in _items:
+                    _pr = _probs(_n, _k, _it)
+                    if _pr or (_n, _k, _it["case"]) in SETASIDE_ADDED_P100 or _it["case"] in _on:
+                        raise SystemExit(f"{_pf.name}: {_n}/{_k}: entry does not hold (entry of p100wire.py, guard, no duplicate of an entry on file): {_it.get('case')!r} {_pr}")
+                    SETASIDE_ADDED_P100[(_n, _k, _it["case"])] = _it
+                _cur["cases"][_k] = list(_cur["cases"].get(_k, [])) + list(_items)
+    for _pf in (_p100.SUP_FILE,):
+        for _n, _w in _jload(_pf).items():
+            for _k, _items in (_w.get("cases") or {}).items() if isinstance(_w, dict) else ():
+                _cur_l = (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k)) or []
+                for _it in _items:
+                    _key = (_n, _k, _it.get("case") if isinstance(_it, dict) else None)
+                    _idx = [i for i, x in enumerate(_cur_l) if x["case"] == _key[2]]
+                    _pr = _p100.r1_problems("optim", _n, _k, _it)
+                    if _pr or len(_idx) != 1 or _cur_l[_idx[0]]["rule"] != "R1" or _key in SETASIDE_SUPERSEDED_P100 or _key in SETASIDE_ADDED_P100:
+                        raise SystemExit(f"{_pf.name}: {_n}/{_k}: an entry must name, once, one R1 entry on file of the same case and pass the guard of p100int.py: {_key[2]!r} {_pr}")
+                    SETASIDE_SUPERSEDED_P100[_key] = _cur_l[_idx[0]]
+                    _cur_l[_idx[0]] = _it
+    for _n in list(SETASIDE_WIRE):
+        SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
+        if not SETASIDE_WIRE[_n]["cases"]:
+            del SETASIDE_WIRE[_n]
 # setaside_retired_overlay_e2_17dec.json (E2, 17 December 2026): entries of the OVERLAY files (vif, L1) whose case now matches R in the rerun of 17 December 2026 (the printed differences that closed with the R-order default).
 # Same form and the same conditions as the retired entries of setaside_wire.json above, read after every overlay was loaded: the entry must be on file now, once, with the same rule; the case must not fail in the record read
 # now and must be in that record's rerun_17dec_flips.to_matched.  The overlay files stay unedited and pinned; the entry is dropped from the wiring and from the dictionaries of the overlay entries.
@@ -1453,7 +1500,7 @@ if E2_RETIRE_OVERLAY_FILE.exists():
                 _fid = _fr.get("file_id")
                 _flips = (json.loads((FR.DIR / FR._F[_fid]).read_text(encoding="utf-8")).get("rerun_17dec_flips") or {}) if _fid in FR._F else {}
                 if (set(_it) != {"case", "rule", "record", "note"} or len(_on) != 1 or _on[0]["rule"] != _it["rule"] or (_n, _k, _it["case"]) in SETASIDE_RETIRED_E2 or (_n, _k, _it["case"]) in SETASIDE_RETIRED
-                        or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or _it["record"] != FR._F.get(_fid)
+                        or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or (_it["record"] != FR._F.get(_fid) and _RETIRE_REC_ALIAS.get(_it["record"]) != FR._F.get(_fid))
                         or _it["case"] not in (_flips.get("to_matched") or []) or not (isinstance(_it["note"], str) and _it["note"].strip())):
                     raise SystemExit(f"{E2_RETIRE_OVERLAY_FILE.name}: {_n}/{_k}: a retired entry must name one entry on file now (same case and rule), the record read now, and a case that is not failing there "
                                      f"and changed to matched in the rerun of 17 December: {_it!r}")
@@ -3622,13 +3669,37 @@ def optout_limits_text() -> str:
 
 _MAC_OLD = MAC_ONLY_NAMES
 MAC_ONLY_NAMES = MAC_ONLY_NAMES + tuple(n for n in MAC_E2_ALL if n not in MAC_ONLY_NAMES)
-_E2_PATH_TEXT = {
-    "rma_uni": ("rma_uni computes every fit (the heterogeneity estimators, moderators and rma.ls) and the methods that refit one (selmodel, profile, confint, influence, leave1out, permutest, vif, update) in the call order of R's "
-                "LINPACK and BLAS (the default on this platform since 17 December 2026; a fit runs about 2 to 5 times slower)"),
-    "glm": ("the least-squares step of glm.fit() for the identity and log links, which rma_glmm uses, computes in the BLAS call order of R itself (the default on this platform since 17 December 2026)"),
-    "rma_mv": "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower)",
-    "rma_glmm": "rma_glmm uses lme4's own arithmetic"}
-_E2_OPT = {"rma_uni": "METAFOR_MV_RLINALG=0", "glm": "METAFOR_GLM_VECLIB=0", "rma_mv": "METAFOR_MV_RLINALG=0", "rma_glmm": "METAFOR_GLMM_EXACT=0"}
+# 20 December 2026 (py-merge-p100-20dec): the names that become Measured in this merge and whose label rests on a Mac default, from an opt-out rerun of 20 December 2026 (the comparisons behind these names run
+# again with METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 set together): p100_maconly_20dec.json, evidence table records/setaside-evidence-p100/maconly/optout-flips-p100.tsv.
+# Earlier Mac-only files stay unedited; check_p100.py pins the new file and recomputes the list from the table.  p100_notes_20dec.json: one note per name whose label changes in this merge for a reason
+# the group lines alone do not give (printed as "Note of 20 December 2026").
+P100_MAC_FILE = HERE / "p100_maconly_20dec.json"
+P100_MAC: dict = {}
+P100_MAC_BAD = ""
+if P100_MAC_FILE.exists():
+    try:
+        _p1m = json.loads(P100_MAC_FILE.read_text(encoding="utf-8"))
+        if not (isinstance(_p1m, dict) and set(_p1m) <= {"names", "_about"} and isinstance(_p1m.get("names"), dict) and all(isinstance(_v, dict) and set(_v) == {"paths", "groups"} for _v in _p1m["names"].values())
+                and all(_n in ASSIGN and _n not in MAC_ONLY_NAMES for _n in _p1m["names"])):
+            raise ValueError("expected {'names': {exported name without an earlier Mac-only notice: {'paths': [...], 'groups': [...]}}}")
+        P100_MAC = _p1m["names"]
+    except (OSError, ValueError) as _ex:
+        P100_MAC_BAD = f"{type(_ex).__name__}: {_ex}"
+MAC_ONLY_NAMES = MAC_ONLY_NAMES + tuple(n for n in P100_MAC if n not in MAC_ONLY_NAMES)
+P100_NOTES_FILE = HERE / "p100_notes_20dec.json"
+P100_NOTES: dict = {}
+P100_NOTES_BAD = ""
+if P100_NOTES_FILE.exists():
+    try:
+        _p1n = json.loads(P100_NOTES_FILE.read_text(encoding="utf-8"))
+        if not (isinstance(_p1n, dict) and isinstance(_p1n.get("notes"), dict) and all(_n in ASSIGN and isinstance(_v, str) and _v.strip() for _n, _v in _p1n["notes"].items())):
+            raise ValueError("expected {'notes': {exported name: text}}")
+        P100_NOTES = _p1n["notes"]
+    except (OSError, ValueError) as _ex:
+        P100_NOTES_BAD = f"{type(_ex).__name__}: {_ex}"
+OPTOUT_TOGETHER_P100 = ("the three switches METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 were set together in that rerun (20 December 2026, the comparisons behind the names that became "
+                        "Measured that day), so it does not show which of the switches a given case depends on; rows taken from a separate harness copy (the clubSandwich, vi0, gosh cluster, profile cl, predict vcov and "
+                        "rma_mv dfoptim optimiser rows) were not run with the defaults off and are left out of it")
 
 
 def mac_only_e2_text(name: str) -> str:
@@ -3641,6 +3712,31 @@ def mac_only_e2_text(name: str) -> str:
             "and =1 opts in elsewhere (the same call order through SciPy's BLAS, not R's bits).")
 
 
+_E2_PATH_TEXT = {
+    "rma_uni": ("rma_uni computes every fit (the heterogeneity estimators, moderators and rma.ls) and the methods that refit one (selmodel, profile, confint, influence, leave1out, permutest, vif, update) in the call order of R's "
+                "LINPACK and BLAS (the default on this platform since 17 December 2026; a fit runs about 2 to 5 times slower)"),
+    "glm": ("the least-squares step of glm.fit() for the identity and log links, which rma_glmm uses, computes in the BLAS call order of R itself (the default on this platform since 17 December 2026)"),
+    "rma_mv": "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower)",
+    "rma_glmm": "rma_glmm uses lme4's own arithmetic"}
+_E2_OPT = {"rma_uni": "METAFOR_MV_RLINALG=0", "glm": "METAFOR_GLM_VECLIB=0", "rma_mv": "METAFOR_MV_RLINALG=0", "rma_glmm": "METAFOR_GLMM_EXACT=0"}
+
+
+_P100_PATH_TEXT = {**_E2_PATH_TEXT,
+                   "nlm_ls": "a location-scale model fitted with optimizer = \"nlm\" runs the translation of R's nlm inside the R-order arithmetic of rma_uni (the default on this platform since 19 December 2026)",
+                   "uobyqa_ls": ("a location-scale model fitted with optimizer = \"uobyqa\" runs a translation of minqa's UOBYQA (minqa 1.2.8) inside the R-order arithmetic of rma_uni "
+                                 "(the default on this platform since 20 December 2026; with the opt-out the earlier BFGS and Newton stand-in runs, with a warning)")}
+_P100_OPT = {**_E2_OPT, "nlm_ls": "METAFOR_MV_RLINALG=0", "uobyqa_ls": "METAFOR_MV_RLINALG=0"}
+
+
+def mac_only_p100_text(name: str) -> str:
+    """The body (after the headline) of the Mac-only notice for a name of p100_maconly_20dec.json."""
+    v = P100_MAC[name]
+    ps = [p for p in ("rma_uni", "rma_mv", "rma_glmm", "glm", "nlm_ls", "uobyqa_ls") if p in v["paths"]]
+    opts = sorted({_P100_OPT[p] for p in ps})
+    return (f"The comparisons behind this label ({', '.join(v['groups'])}) were run on macOS arm64, where " + "; ".join(_P100_PATH_TEXT[p] for p in ps) + ". "
+            "With the Mac defaults switched off the same comparisons were run again and at least one case of these groups no longer matches R; " + OPTOUT_TOGETHER_P100 + ". "
+            "On other systems the earlier path is used, and the comparisons with R behind this label were not run there; " + ", ".join(opts) + " in the environment opts out on macOS arm64, "
+            "and =1 opts in elsewhere (the same call order through SciPy's BLAS, not R's bits).")
 def status_r_html(name: str, keys: list) -> str:
     """Our status against R (the "Compared with R" block of every reference page)."""
     tr = TIER[name]
@@ -3674,12 +3770,16 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in E2B_NOTES:
             parts.append('<p class="note" id="e2b-note"><strong>Note of 19 December 2026.</strong> ' + esc(E2B_NOTES[name]) + '</p>')
+        if name in P100_NOTES:
+            parts.append('<p class="note" id="p100-note"><strong>Note of 20 December 2026.</strong> ' + esc(P100_NOTES[name]) + '</p>')
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
         if name in MAC_ONLY_NAMES:
             if tr["key"] not in ("measured", "mk"):
                 raise SystemExit(f"MAC_ONLY_NAMES: {name} is not Measured ({tr['key']}); remove it from the list")
-            if name in MAC_E2_ALL and name not in _MAC_OLD:
+            if name in P100_MAC:
+                parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc(mac_only_p100_text(name)) + '</p></div>')
+            elif name in MAC_E2_ALL and name not in _MAC_OLD:
                 parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc(mac_only_e2_text(name)) + '</p></div>')
             else:
                 parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc((MAC_ONLY_R21_NOTE if name in MAC_ONLY_R21_NAMES else MAC_ONLY_NOTE).split(". ", 1)[1])
