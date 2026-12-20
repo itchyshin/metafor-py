@@ -1,0 +1,11 @@
+mode profileplot seconds 3
+profile_mv         cases 29 pass 24 fail 5
+profile_parallel   cases 15 pass 15 fail 0
+profile_plot       cases 15 pass 15 fail 0
+total 59 pass 54
+quantities (compared, ok): {"num": [3560, 3476], "txt": [74, 74], "trace": [14, 14], "err": [8, 8], "errtext": [8, 8], "print": [1, 1]} max rel gap among matching 1.58e-06
+FAIL V_nest_mods/profile-s2 :: ['ci.lb$intrcpt[3]: got -45.472519628619885, R -45.47247194888298', 'ci.lb$intrcpt[4]: got -44.718450254109435, R -44.71837474097236', 'ci.lb$year[4]: got -0.011988643526347827, R -0.011988611543894787']
+FAIL V_bk_UN/profile-tau2-2 :: ['ci.ub$outcomeAL[2]: got -0.1335559465455887, R -0.13355552707841506']
+FAIL V_bk_UN/profile :: ['[[2]]$ci.ub$outcomeAL[2]: got -0.1335559465455887, R -0.13355552707841506']
+FAIL V_bk_two/profile :: ['[[3]]$ci.ub$outcomeAL[3]: got -0.1171510297462095, R -0.11715123839439798']
+FAIL V_slope/profile :: ['[[1]]$tau2[0]: got 0.8513583832624997, R 782.9708515143518', '[[1]]$tau2[1]: got 3.4054335330499987, R 3131.8834060574072', '[[1]]$tau2[2]: got 5.959508682837497, R 5480.795960600462']

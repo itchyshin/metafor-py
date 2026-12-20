@@ -3754,10 +3754,29 @@ def mac_only_p100_text(name: str) -> str:
     v = P100_MAC[name]
     ps = [p for p in ("rma_uni", "rma_mv", "rma_glmm", "glm", "nlm_ls", "uobyqa_ls") if p in v["paths"]]
     opts = sorted({_P100_OPT[p] for p in ps})
-    return (f"The comparisons behind this label ({', '.join(v['groups'])}) were run on macOS arm64, where " + "; ".join(_P100_PATH_TEXT[p] for p in ps) + ". "
+    gs, add = list(v["groups"]), ""
+    if name == "profile" and _PP2_OPT:      # py-p100-profile2-20dec: the opt-out rows of the profile2 record (records/setaside-evidence-pp2/optout-flips-pp2.tsv)
+        gs += [g for g, _, _, f in _PP2_OPT if f > 0 and g not in gs]
+        add = (f" In the profile2 comparison of 20 December 2026, {sum(r[2] for r in _PP2_OPT)} of its {sum(r[1] for r in _PP2_OPT)} cases match R with the Mac defaults switched off "
+               f"(all {sum(r[1] for r in _PP2_OPT)} with them on); the cases that then fail are rma_mv fits.")
+    return (f"The comparisons behind this label ({', '.join(gs)}) were run on macOS arm64, where " + "; ".join(_P100_PATH_TEXT[p] for p in ps) + ". "
             "With the Mac defaults switched off the same comparisons were run again and at least one case of these groups no longer matches R; " + OPTOUT_TOGETHER_P100 + ". "
             "On other systems the earlier path is used, and the comparisons with R behind this label were not run there; " + ", ".join(opts) + " in the environment opts out on macOS arm64, "
-            "and =1 opts in elsewhere (the same call order through SciPy's BLAS, not R's bits).")
+            "and =1 opts in elsewhere (the same call order through SciPy's BLAS, not R's bits)." + add)
+
+
+def _pp2_opt_rows():
+    """(group, cases, passed with the defaults off, failed only with them off) for each row of optout-flips-pp2.tsv; [] if it cannot be read."""
+    import csv as _csv2
+    try:
+        with (HERE / "records" / "setaside-evidence-pp2" / "optout-flips-pp2.tsv").open(encoding="utf-8") as fh:
+            return [(r["group"], int(r["passed_default"]) + int(r["failed_default_only"]), int(r["passed_optout"]), int(r["failed_optout_only"]))
+                    for r in _csv2.DictReader(fh, delimiter="\t")]
+    except (OSError, KeyError, ValueError):
+        return []
+
+
+_PP2_OPT = _pp2_opt_rows()
 def status_r_html(name: str, keys: list) -> str:
     """Our status against R (the "Compared with R" block of every reference page)."""
     tr = TIER[name]

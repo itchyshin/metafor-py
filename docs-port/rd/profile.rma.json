@@ -178,7 +178,7 @@
       "default": "\"no\"",
       "description": "character string to specify whether parallel processing should be used (the default is \"no\"). For parallel processing, set to either \"snow\" or \"multicore\". See Details.",
       "availability": "available",
-      "note": "Accepted but ignored: the profile is always computed in one process; results do not depend on it."
+      "note": "Checked as R checks it (an unknown value or ncpus < 1 with \"snow\"/\"multicore\" is an error; \"no\" with ncpus > 1 becomes \"snow\", \"snow\" with ncpus < 2 becomes \"no\"); the profile itself is always computed in one process, so results do not depend on it."
     },
     {
       "r_name": "ncpus",
@@ -186,7 +186,7 @@
       "default": "1",
       "description": "integer to specify the number of processes to use in the parallel processing.",
       "availability": "available",
-      "note": "Accepted but ignored."
+      "note": "Checked as in R (see parallel); not used otherwise."
     },
     {
       "r_name": "cl",
@@ -194,7 +194,7 @@
       "default": "None",
       "description": "optional cluster to use if parallel=\"snow\". If unspecified, a cluster on the local machine is created for the duration of the call.",
       "availability": "available",
-      "note": "Accepted but ignored."
+      "note": "Accepted but not used."
     },
     {
       "r_name": "plot",
@@ -202,7 +202,7 @@
       "default": "False",
       "description": "logical to specify whether the profile plot should be drawn after profiling is finished (the default in R is TRUE).",
       "availability": "available",
-      "note": "Differs from R: the profile functions never draw. Call plot_profile on the result to draw the plot."
+      "note": "Differs from R in its default only (R: TRUE). With plot=True the profile is drawn as R's profile(..., plot=TRUE) draws it (one panel per component, each labelled from its own fit) and the drawing is returned under the key \"plot\"; plot_profile on the result draws as R's plot(profile(x))."
     },
     {
       "r_name": "pch",
@@ -326,10 +326,10 @@
     {
       "heading": "Parallel Processing",
       "paragraphs": [
-        "Profiling requires repeatedly refitting the model, which can be slow when k is large and/or the model is complex (the latter especially applies to \"rma.mv\" objects and also to certain \"rma.uni.selmodel\" or \"rma.ls\" objects). In R, on machines with multiple cores, one can try to speed things up by delegating the model fitting to separate worker processes, that is, by setting parallel=\"snow\" or parallel=\"multicore\" and ncpus to some value larger than 1. In Python, parallel processing is not available yet; these arguments are accepted and ignored."
+        "Profiling requires repeatedly refitting the model, which can be slow when k is large and/or the model is complex (the latter especially applies to \"rma.mv\" objects and also to certain \"rma.uni.selmodel\" or \"rma.ls\" objects). In R, on machines with multiple cores, one can try to speed things up by delegating the model fitting to separate worker processes, that is, by setting parallel=\"snow\" or parallel=\"multicore\" and ncpus to some value larger than 1. In Python, the profile is always computed in one process; parallel and ncpus are checked as in R and otherwise not used, and cl is not used."
       ]
     },
-    "plot_profile draws the profile of one parameter. Drawing the profiles of several components at once (a result with comps > 1) is not available in Python yet; profile each component separately (e.g., tau2=1, tau2=2, rho=1) and plot each result."
+    "plot_profile draws the profile of one parameter, or one panel per component for a result with comps > 1 (as R's plot(profile(x)) does)."
   ],
   "value": {
     "summary": "An object of class \"profile.rma\": a dict keyed with R's names (only one of the parameter keys, depending on the parameter that was actually profiled). When several components are profiled, the result is {\"parts\": [...], \"comps\": n} with one such dict per component. In R, the list is returned invisibly.",
