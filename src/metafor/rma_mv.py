@@ -1600,6 +1600,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 hest = ~np.all(np.abs(Hs) <= con["hesstol"], axis=1)
                 hessian_ = Hs[np.ix_(hest, hest)]
                 try:
+                    if hessian_.size == 0:   # all components fixed: R's chol() of a 0 x 0 matrix stops
+                        raise np.linalg.LinAlgError
                     vvc = np.linalg.inv(hessian_)
                     np.linalg.cholesky(hessian_)
                     vvc = (vvc + vvc.T) / 2
