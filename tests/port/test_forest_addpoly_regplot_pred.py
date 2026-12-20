@@ -310,9 +310,10 @@ def _check(name):
         out, n0 = out
     ptrace = [{"fn": r["fn"], "args": dict(r["args"]), **({"usr": r["usr"]} if "usr" in r else {})}
               for r in out["trace"].records[n0:]]
-    # R's density() call inside forest.rma() is recorded by the harness (the draws of 'preddist'): not a graphics
-    # primitive of the Python trace, so it is removed and checked against r_density() separately
+    # Density is recorded by both implementations and checked separately against r_density().
+    # Compare only drawing calls here.
     rtrace = [t for t in ref["trace"] if t["fn"] != "density"]
+    ptrace = [t for t in ptrace if t["fn"] != "density"]
     errs, gap = [], plot_compare.Gap()
     compare(rtrace, ptrace, errs, gap)
     SUMMARY["gap"][name] = gap.max
