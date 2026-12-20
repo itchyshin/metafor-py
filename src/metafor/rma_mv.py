@@ -246,6 +246,14 @@ def _parse_random(random, data, k, structs):
             if io >= 2:
                 raise ValueError("Only up to two '~ inner | outer' formulas allowed in the 'random' argument.")
             st = structs[io]
+            if st not in ("GEN", "GDIAG") and st not in _mo._SP and "*" in inner and "*" not in outer:
+                # R: 'a*b' names two inner variables, like 'a+b'
+                both = dict.fromkeys(v for v in re.split(r"[+*]", inner) if v not in ("0", "1"))
+                if len(both) > 1:
+                    for v in (*both, outer):
+                        _resolve_var(v, data)
+                    raise ValueError("Only a single inner variable allowed for an '~ inner | outer' term when "
+                                     "'struct=\"%s\"'." % st)
             if st in ("GEN", "GDIAG"):
                 # R: expand the inner formula with model.matrix() and recombine with the outer variable
                 X, nms, _ = _to_matrix("~" + inner, data, k)
