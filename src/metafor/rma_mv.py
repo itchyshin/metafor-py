@@ -246,6 +246,14 @@ def _parse_random(random, data, k, structs):
             if io >= 2:
                 raise ValueError("Only up to two '~ inner | outer' formulas allowed in the 'random' argument.")
             st = structs[io]
+            if st not in ("GEN", "GDIAG") and st not in _mo._SP and "*" in inner and "*" not in outer:
+                # R: 'a*b' names two inner variables, like 'a+b'
+                both = dict.fromkeys(v for v in re.split(r"[+*]", inner) if v not in ("0", "1"))
+                if len(both) > 1:
+                    for v in (*both, outer):
+                        _resolve_var(v, data)
+                    raise ValueError("Only a single inner variable allowed for an '~ inner | outer' term when "
+                                     "'struct=\"%s\"'." % st)
             if st in ("GEN", "GDIAG"):
                 # R: expand the inner formula with model.matrix() and recombine with the outer variable
                 X, nms, _ = _to_matrix("~" + inner, data, k)
@@ -1600,6 +1608,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 hest = ~np.all(np.abs(Hs) <= con["hesstol"], axis=1)
                 hessian_ = Hs[np.ix_(hest, hest)]
                 try:
+                    if hessian_.size == 0:   # all components fixed: R's chol() of a 0 x 0 matrix stops
+                        raise np.linalg.LinAlgError
                     vvc = np.linalg.inv(hessian_)
                     np.linalg.cholesky(hessian_)
                     vvc = (vvc + vvc.T) / 2
@@ -1882,7 +1892,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                 if all(isinstance(v, (int, np.integer, float, np.floating)) and not isinstance(v, bool) for v in levels):
                     levels = [int(round(v)) for v in levels]
                     if any(v < 1 or v > nlev_f for v in levels):
-                        raise ValueError("Non-existing %s values specified via '%s' argument." % (name, name))
+                        raise ValueError("Non-existing %s values specified via '%s' argument."
+                                         % ("tau^2" if name == "tau2.levels" else "gamma^2", name))
                 else:
                     if any(v not in levs_f for v in levels):
                         raise ValueError("Non-existing levels specified via '%s' argument." % name)
