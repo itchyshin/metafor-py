@@ -3,11 +3,13 @@
 # Python version of profile.rma.uni and profile.rma.mv from the R package 'metafor' 5.3-4
 # (profile.rma.uni.r, profile.rma.mv.r, misc.func.hidden.profile.r; pinned commit 0031b3e).
 # Original R code Copyright (C) Wolfgang Viechtbauer; distributed under GPL-2.0-or-later.
-"""profile(): profile log-likelihood of a variance component over a grid (no plotting).
+"""profile(): profile log-likelihood of a variance component over a grid.
 
 Results are dicts keyed by R's names (tau2 / tau / sigma2 / ..., ll, beta, ci.lb, ci.ub, comps, xlim, ylim,
-method, vc, maxll, exp, sqrt, I2, H2).  parallel / progbar / ncpus / cl are accepted and ignored (R's results
-do not depend on them); plotting is not done here (plot.profile.rma belongs to the plot module).
+method, vc, maxll, exp, sqrt, I2, H2).  parallel and ncpus are checked as R checks them (an unknown 'parallel',
+or ncpus < 1 with "snow" / "multicore", stops); the grid is then computed serially (R's results do not depend on
+it); progbar / cl are accepted and ignored.  plot=True draws as R's profile(..., plot=TRUE) does (with_plot; the
+drawing itself is in profile_plot); the default is plot=False.
 """
 
 import math
@@ -28,6 +30,40 @@ _QNORM_995 = _r_qnorm_lower(0.995, _rfma)
 
 class ProfileError(ValueError):
     """An R stop() raised by profile()."""
+
+
+def _chk_parallel(parallel, ncpus, cl):
+    """R (profile.rma.uni / .mv / .ls / .uni.selmodel, after the checks of 'steps'): match.arg(parallel); "no" with
+    ncpus > 1 becomes "snow", "snow" with ncpus < 2 becomes "no"; "snow" or "multicore" with as.integer(ncpus) < 1
+    stops.  The profile is computed serially whatever the value (R's results do not depend on it)."""
+    from .tr_other_rma_mv_extractor_diagnostic_methods import chk_par_mv
+    return chk_par_mv(parallel, ncpus, cl)
+
+
+def with_plot(fn):
+    """R's 'plot' argument of profile(): with plot=True the profile is drawn as R's profile(..., plot=TRUE) draws it
+    (``draw_profile``) and the drawing (a PlotData with the recorded trace, and fig / ax when drawn) is returned
+    under the key "plot" of the result.  Arguments that are not formal arguments of ``fn`` (R's '...': pch, xlab,
+    ylab, main, refline, cline and graphical parameters), and ``draw`` / ``ax``, go to the drawing.  The default stays
+    plot=False (R: plot=TRUE): the port does not open a figure unless asked."""
+    import functools
+    import inspect
+    formals = {n for n, p in inspect.signature(fn).parameters.items() if p.kind != p.VAR_KEYWORD}
+
+    @functools.wraps(fn)
+    def wrapper(fitted, *args, plot=False, **kw):
+        if not plot:
+            return fn(fitted, *args, **kw)
+        keep = ("pred", "blup", "code1", "code2", "code3", "code4", "time", "startmethod")   # read by the method
+        pk = {k: kw.pop(k) for k in list(kw) if k not in formals and k not in keep}
+        for k in ("sqrt", "exp"):     # R: in '...' of profile.rma.uni, so plot(sav, ...) also receives them
+            if k in kw:
+                pk[k] = kw[k]
+        res = fn(fitted, *args, **kw)
+        from .profile_plot import draw_profile
+        res["plot"] = draw_profile(res, **pk)
+        return res
+    return wrapper
 
 
 def _seq_len_out(a, b, n):
@@ -100,9 +136,10 @@ def _profile_uni_one(val, x):
                 "I2": np.nan, "H2": np.nan}
 
 
+@with_plot
 def profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel="no", ncpus=1, cl=None,
                     plot=False, sqrt=False, exp=False, **ddd):
-    """R: profile.rma.uni(fitted, xlim, ylim, steps=20, lltol=1e-03, ...) with plot=FALSE.
+    """R: profile.rma.uni(fitted, xlim, ylim, steps=20, lltol=1e-03, ...).
 
     Returns a dict with R's names.  Extra R options in ``...`` that are supported: sqrt, exp.  pred / blup / code1 /
     code2 / time are not implemented.  Warnings R would give are issued with warnings.warn and listed in res['warnings'].
@@ -122,6 +159,7 @@ def profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar
             raise NotImplementedError("profile(%s=...) is not implemented." % k_)
     x = fitted
     st, stepseq = _steps(steps)
+    _chk_parallel(parallel, ncpus, cl)
     if stepseq and xlim is None:
         xlim = np.array([st.min(), st.max()])
         xlim_given = True
@@ -220,9 +258,10 @@ def _default_refit_mv(x):
     return refit
 
 
+@with_plot
 def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, xlim=None, ylim=None, steps=20,
                    lltol=1e-03, progbar=True, parallel="no", ncpus=1, cl=None, plot=False, exp=False, refit=None, **ddd):
-    """R: profile.rma.mv(fitted, sigma2, tau2, rho, gamma2, phi, xlim, ylim, steps=20, lltol=1e-03, ...), plot=FALSE.
+    """R: profile.rma.mv(fitted, sigma2, tau2, rho, gamma2, phi, xlim, ylim, steps=20, lltol=1e-03, ...).
 
     With no component named, every estimated component is profiled in R's order and the result is
     {'parts': [...], 'comps': n} (or the single part when n == 1).  ``refit(**vc)`` refits the model with the
@@ -234,6 +273,7 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
     x = fitted
     refit = refit or _default_refit_mv(x)
     st, stepseq = _steps(steps)
+    _chk_parallel(parallel, ncpus, cl)
     given = {k_: v for k_, v in (("sigma2", sigma2), ("tau2", tau2), ("rho", rho), ("gamma2", gamma2), ("phi", phi))
              if v is not None}
     fix = {nm: _vcfix(x, nm) for nm in ("sigma2", "tau2", "rho", "gamma2", "phi")}

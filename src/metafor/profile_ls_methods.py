@@ -7,7 +7,8 @@
 
 Result: dict keyed by R's names (alpha, ll, beta, ci.lb, ci.ub, comps, ylim, method, vc, maxll, exp); with no
 ``alpha`` given, every free alpha is profiled and a dict {"comps": n, "parts": [...]} is returned (R: a list
-of class profile.rma).  progbar / parallel / ncpus / cl are accepted and ignored; no plotting.
+of class profile.rma).  parallel / ncpus are checked as in R (computed serially);
+progbar / cl are accepted and ignored; plot=True draws as R does (profile_likelihood.with_plot).
 """
 
 import warnings
@@ -16,7 +17,7 @@ from ._warn import MetaforWarning
 import numpy as np
 
 from .rma_uni import RmaLs, _cols_dict, rma_uni
-from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim
+from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim, _chk_parallel, with_plot
 
 
 def _one(val, x, pos):
@@ -36,6 +37,7 @@ def _one(val, x, pos):
         return {"ll": np.nan, "beta": np.full(p, np.nan), "ci.lb": np.full(p, np.nan), "ci.ub": np.full(p, np.nan)}
 
 
+@with_plot
 def profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel="no",
                    ncpus=1, cl=None, plot=False, exp=False, **ddd):
     """R: profile.rma.ls()."""
@@ -47,6 +49,7 @@ def profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-
     if getattr(x, "optbeta", False):
         raise ProfileError("Profiling not yet implemented for models fitted with 'optbeta=TRUE'.")
     st, stepseq = _steps(steps)
+    _chk_parallel(parallel, ncpus, cl)
     if stepseq and xlim is None:
         xlim = [st.min(), st.max()]
     afix = np.asarray(x.alpha_fix, bool)

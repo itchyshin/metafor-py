@@ -97,6 +97,34 @@ def _plot_one(tr, x, xlim, ylim, pch, xlab, ylab, main, refline, cline, auto_lim
     tr.points(xv, yv, type="o", pch=pch, **{k: v for k, v in ddd.items() if k != "log"})
 
 
+def draw_profile(x, draw=True, ax=None, pch=19, xlab=None, ylab=None, main=None, refline=True, cline=False, **ddd):
+    """R: the drawing that ``profile(..., plot=TRUE)`` makes (profile.rma.uni / .mv / .ls / .uni.selmodel).
+
+    One component: ``plot(sav, ...)``, as :func:`plot_profile`.  Several components: R calls the profile method once
+    per component with ``plot=TRUE`` (after ``par(mfrow=n2mfrow(comps))``), so each panel is drawn from that
+    component's own object: a REML fit reads "Restricted Log-Likelihood", and ``refline`` and every other argument in
+    ``...`` reach each panel.  (``plot_profile`` on the whole object follows R's ``plot(profile(x))`` instead.)
+    The limits are those stored in each component (R does not pass the profile's ``xlim`` / ``ylim`` to ``plot``).
+    """
+    comps = int(_g(x, "comps", 1))
+    if comps == 1:
+        return plot_profile(x, pch=pch, xlab=xlab, ylab=ylab, main=main, refline=refline, cline=cline, draw=draw,
+                            ax=ax, **ddd)
+    parts = _components(x)
+    if len(parts) != comps:
+        raise ValueError("The profile object does not hold %d components." % comps)
+    ddd = {k: v for k, v in ddd.items() if k not in ("time", "LB", "startmethod", "sub1", "sqrt", "exp", "pred",
+                                                    "blup", "code1", "code2", "code3", "code4")}
+    if "type" in ddd:
+        raise TypeError('formal argument "type" matched by multiple actual arguments')
+    tr = Trace()
+    tr.groups = [(0, _n2mfrow(comps))]
+    for part in parts:
+        # R: metafor::profile.<class>(..., <component> = pos, plot = TRUE) -> plot(sav, ...) on the component
+        _plot_one(tr, part, None, None, pch, xlab, ylab, main, refline, cline, ddd=ddd)
+    return finish(tr, {}, draw, ax)
+
+
 def plot_profile(x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None, refline=True, cline=False,
                  draw=True, ax=None, **ddd):
     """R: plot.profile.rma(): plot of a profile likelihood (one panel per profiled component).

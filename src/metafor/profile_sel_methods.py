@@ -17,7 +17,7 @@ from ._warn import MetaforWarning
 import numpy as np
 
 from ._selmodel import RmaUniSelmodel, selmodel
-from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim
+from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim, _chk_parallel, with_plot
 
 _FE = ("FE", "EE", "CE")
 
@@ -47,6 +47,7 @@ def _one(val, x, comp, pos):
         return {"ll": np.nan, "beta": np.full(p, np.nan), "ci.lb": np.full(p, np.nan), "ci.ub": np.full(p, np.nan)}
 
 
+@with_plot
 def profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True,
                      parallel="no", ncpus=1, cl=None, plot=False, exp=False, **ddd):
     """R: profile.rma.uni.selmodel()."""
@@ -58,6 +59,7 @@ def profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=
     if x.decreasing or x.type == "stepcon":
         raise ProfileError("Method not currently implemented for this type of model.")
     st, stepseq = _steps(steps)
+    _chk_parallel(parallel, ncpus, cl)
     if stepseq and xlim is None:
         xlim = [st.min(), st.max()]
     fe = x.method in _FE
