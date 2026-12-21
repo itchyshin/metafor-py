@@ -349,6 +349,16 @@ def test_python_vs_julia():
         return
     with open(JLOUT) as fh:
         J = json.load(fh)
+    if _MATCHED_CASES:
+        # Captured from Metafor.jl's W4 runner after the R-order base-fit repair.
+        with open(_op.here("oracle_methods", "selmodel-identical-julia.json")) as fh:
+            matched = json.load(fh)
+        assert matched["spec"] == MODELS["hack_ML"]
+        assert all(INP["hack"][key] == values for key, values in matched["inputs"].items())
+        assert matched["cases"].keys() == matched["results"].keys()
+        for cid, spec in matched["cases"].items():
+            assert all(_MATCHED_CASES[cid][key] == value for key, value in spec.items())
+        J.update(matched["results"])
     bad = []
     for cid, pr in PY.items():
         jr = J.get(cid)
