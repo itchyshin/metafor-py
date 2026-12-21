@@ -158,10 +158,11 @@ def test_alabama_other_types_and_errors(cid):
         assert m in msgs, (m, msgs)
 
 
-def test_nloptr_still_not_available():
+def test_nloptr_rejects_budget_exhaustion():
     c = ALA["a1"]
     res = mf.rma(np.array(c["yi"]), np.array(c["vi"]), method="ML")
-    with pytest.raises(NotImplementedError):
+    # Pinned R runs COBYLA and rejects the returned evaluation-limit status.
+    with pytest.raises(RuntimeError, match=r"Optimizer \(nloptr::nloptr\) did not achieve convergence \(status = 5\)\."):
         selmodel(res, type="stepcon", steps=[0.025, 0.5, 1], control={"optimizer": "nloptr"})
 
 
