@@ -3,7 +3,7 @@ pooled mean and the slope on sqrt(vi) to particular last bits.  The port used to
 coercible to non-negative integer") on the cases marked FIXED; the values below are from R (metafor 5.3-4:
 rma(rep(0.3, 10), vi, method = "FE" / "REML"); then trimfill(x, ...)), run on 14 Dec 2026.
 trimfill() runs its fits inside rma_uni._linpack_invcalc(), where .invcalc follows R's LINPACK QR (_invcalc_p1 / _invcalc_linpack) instead of LAPACK's;
-that path is opt-in, so every other fit keeps its previous last bits."""
+the port also uses R-order arithmetic for ordinary fits where that backend is enabled."""
 import math
 
 import numpy as np
@@ -58,7 +58,10 @@ def test_invcalc_intercept_only_bits_like_R():
             assert float(mf.rma(np.full(6, 0.3), vi, method=method).beta[0]) == 0.29999999999999993
 
 
-def test_invcalc_default_is_not_linpack():
-    """The LINPACK .invcalc is opt-in: outside the context manager rma() keeps LAPACK's last bits (0.30000000000000004 here)."""
+def test_invcalc_opt_out_keeps_lapack_bits():
+    """A normal fit on the earlier backend keeps LAPACK's last bits."""
+    from metafor._mv_optim import r_order_linalg
+
     vi = np.array([0.02, 0.05, 0.03, 0.09, 0.04, 0.06])
-    assert float(mf.rma(np.full(6, 0.3), vi, method="FE").beta[0]) == 0.30000000000000004
+    with r_order_linalg(False):
+        assert float(mf.rma(np.full(6, 0.3), vi, method="FE").beta[0]) == 0.30000000000000004
