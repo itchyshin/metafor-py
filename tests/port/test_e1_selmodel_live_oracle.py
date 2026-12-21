@@ -5,7 +5,7 @@ Copies of cases that fail against the old oracles once rma_uni runs in R's arith
   test_selmodel_methods.py [hack/negexp/less, hack/negexp1/less, hack/halfnorm2/two.sided] and test_s7_oracle.py::test_selmodel_fits_match_oracle.
 Cause (measured, E1 NOTES): these fits are extremely sensitive to the data in the last digits (live R: ci.lb of negexp/less moves by 0.046 under a 1e-12
 relative jitter of yi and vi), and the old oracles hold the data at 15 significant digits, so the old tests feed the port data that differ from R's.
-With the 17-digit data the port equals live R.  The old tests and oracles are untouched and still fail on macOS arm64.
+With the 17-digit data the port equals live R. The original fit tests use paired R values on the verified R-order backend.
 """
 import json
 import os
