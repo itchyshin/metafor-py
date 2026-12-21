@@ -14,10 +14,19 @@ import pytest
 import metafor as mf
 
 
+def _columns(name):
+    """Columns of a metadat dataset as arrays: the metadat package if it is installed, else the copy bundled with
+    metafor (src/metafor/data, metadat 1.6-0: same values and column types as R's dataset, compared exactly)."""
+    try:
+        import metadat
+    except ImportError:
+        return {k: np.asarray(v) for k, v in mf.load_dataset(name).items()}
+    return {k: np.asarray(v) for k, v in getattr(metadat, name.replace(".", "_")).items()}
+
+
 def _raw():
     import types
-    import metadat
-    return types.SimpleNamespace(**{k: np.asarray(v) for k, v in metadat.dat_bcg.items()})
+    return types.SimpleNamespace(**_columns("dat.bcg"))
 
 
 def _bcg():
