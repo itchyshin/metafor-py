@@ -37,7 +37,7 @@ for _c in _O["cases"]:
         _c["warnings"] = []
 CASES = _O["cases"]
 if _mv_optim._R_LINALG and _mv_optim._DEFAULT_R_LINALG:
-    # The archive rounds inputs and changes which LSA6 refits converge.
+    # The archived LSA6 convergence masks differ from pinned R on the stored inputs.
     # Keep its other expectations and use the paired Mac R fields for permutations.
     path = os.path.join(os.path.dirname(__file__), "..", "oracle_permutest_ls_lsa6", "oracle.json")
     with open(path, encoding="utf-8") as handle:

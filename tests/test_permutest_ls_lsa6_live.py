@@ -3,9 +3,8 @@
 tests/port/test_permutest.py::test_permutest[LSA6/exact | skip.alpha | att=2 | btt=2] compare with a stored oracle (oracle-w4-permutest.json) in
 which 16 of 360 location refits and 99 of 720 scale refits are NA.  Which permuted refits stop in R depends on the last bits: R 4.6.0 with
 metafor 5.3-4 on macOS arm64 (vecLib) gives 16 and 97 today, and between 9 and 22 / 80 and 117 over 20 runs with the data moved by 1e-12
-(tests/oracle_permutest_ls_lsa6/oracle.json, block "jitter", written by make_oracle.R there).  So the stored oracle cannot be met by any port,
-and those four tests keep failing; they are not edited.  This file is the copy against live R: where the port runs rma.ls in R's arithmetic
-(macOS arm64 with the R-order default) the NA rows are R's exactly, the p-values equal R's and the permutation statistics agree to 1e-12."""
+(tests/oracle_permutest_ls_lsa6/oracle.json, block "jitter", written by make_oracle.R there).  The port tests use the paired R permutation fields on macOS arm64 with the R-order default and the historical expectations on other backends.
+This file checks the paired capture at 1e-12 and verifies the sensitivity of the reference to small changes in the data."""
 import json
 import os
 import warnings
