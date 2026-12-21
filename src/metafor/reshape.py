@@ -483,7 +483,12 @@ class RFrame:
                       _make_unique([self.row_names[i] for i in idx], "."))
 
     def select(self, positions):
-        return RFrame(_make_unique([self._names[i] for i in positions], "."), [self._cols[i] for i in positions], self.row_names)
+        positions = list(positions)
+        source_names = [self._names[i] for i in positions]
+        names = _make_unique(source_names, ".")
+        attrs = {name: copy.deepcopy(self.col_attrs[source])
+                 for name, source in zip(names, source_names) if source in self.col_attrs}
+        return RFrame(names, [self._cols[i] for i in positions], self.row_names, col_attrs=attrs)
 
     def set_col(self, name, col):
         if name in self._names:

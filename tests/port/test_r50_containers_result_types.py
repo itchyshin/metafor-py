@@ -371,6 +371,21 @@ def test_fit_call_with_public_fitter_can_roundtrip_and_update(monkeypatch):
     assert invocations == ["DL", "ML"]
 
 
+def test_rframe_column_selection_preserves_column_attributes():
+    from metafor import RFrame
+
+    frame = RFrame(["a", "b", "c"], [[1, 2], [3, 4], [5, 6]], row_names=["one", "two"],
+                   attrs={"source": "studies"}, col_attrs={"a": {"units": "kg"}, "b": {"units": "m"}})
+    selected = frame[["b", "a", "a", "c"]]
+
+    assert selected.names == ["b", "a", "a.1", "c"]
+    assert selected.row_names == ["one", "two"]
+    assert selected.col_attrs == {"b": {"units": "m"}, "a": {"units": "kg"}, "a.1": {"units": "kg"}}
+    assert selected.attrs == {}
+    selected.col_attrs["a"]["units"] = "g"
+    assert selected.col_attrs["a.1"]["units"] == frame.col_attrs["a"]["units"] == "kg"
+
+
 def main():
     npass, nfail, fails = 0, 0, []
     for n, c, fn in CASES:
