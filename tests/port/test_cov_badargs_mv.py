@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """rma_mv() argument validation, warnings and structure edge cases against what R 5.3-4 does with the same calls
 (data/cov_badargs_mv.txt, data/cov_badargs_mv_R.json; see badargs_common.py).  Differences from R are in KNOWN (strict xfail)."""
+from importlib import import_module
 import os
 import sys
 
@@ -20,7 +21,10 @@ MSG_OK = set()   # cases where both raise but the wording differs
 
 
 @pytest.mark.parametrize("name", sorted(set(CASES) - set(KNOWN)))
-def test_rma_mv_matches_r(name):
+def test_rma_mv_matches_r(name, monkeypatch):
+    if name == "mv.test.knha":
+        # This oracle was generated in a fresh R session.
+        monkeypatch.setattr(import_module("metafor.rma_mv"), "_KNHA_MV_WARN", True)
     B.check(name, CASES[name], CODE[name], NS, MSG_OK)
 
 
