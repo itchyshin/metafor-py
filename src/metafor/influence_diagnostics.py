@@ -498,7 +498,16 @@ def _cumul_data(x, sub, o, show):
         if not isinstance(d, pd.DataFrame):
             d = pd.DataFrame(d)
     except Exception:
-        return None
+        if not isinstance(d, dict):
+            return None
+        # without pandas: a dict of columns stays a dict of columns, with the same rows picked
+        try:
+            cols = {kk: np.asarray(v) for kk, v in d.items()}
+            if sub is not None:
+                cols = {kk: v[np.asarray(sub)] for kk, v in cols.items()}
+            return {kk: v[np.asarray(o)][np.flatnonzero(show)] for kk, v in cols.items()}
+        except Exception:
+            return None
     if sub is not None:
         sub = np.asarray(sub)
         d = d.iloc[np.flatnonzero(sub)] if sub.dtype == bool else d.iloc[sub]
