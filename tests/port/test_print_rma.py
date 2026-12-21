@@ -5,6 +5,7 @@ ranef, blup prints) must equal R's text character for character.  Oracle: planni
 import json
 import os
 from pathlib import Path
+import platform
 import sys
 import warnings
 
@@ -126,7 +127,36 @@ def check(p):
     return []
 
 
-@pytest.mark.parametrize("p", _PR, ids=[p["id"] for p in _PR])
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.ls: the default on arm64 macOS with Accelerate only
+_LS_TEXT = pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+    "printed text of a location-scale fit is bound to the BLAS R ran with: off the R-order path (other platforms, or "
+    "METAFOR_MV_RLINALG=0) the fit differs from the archived R text in a printed digit; on arm64 macOS it is compared with "
+    "R's Accelerate text (oracle_uni/ls-print-identical.json) and is identical"))
+_LS_TEXT_X86 = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "printed text of a location-scale fit is bound to the BLAS R ran with: these four prints (2 digits, digits vector) "
+    "equal R's text on arm64 macOS on both arithmetic paths, and differ in a printed digit on x86-64"))
+_LS_TEXT_IDS = {
+    "anova-Za-Z", "print-d6-ls_ML", "print-d6-ls_REML", "print-d6-ls_knha", "print-d6-ls_scale_only",
+    "print-digits-named-ls_REML", "print-digits-named-ls_knha", "print-digits-named-ls_scale_only",
+    "print-ls_REML", "print-ls_knha", "print-ls_scale_only", "print-num-ls_REML",
+    "print-showfit-ls_REML", "print-showfit-ls_knha", "print-showfit-ls_scale_only",
+    "summary-d6-ls_ML", "summary-d6-ls_REML", "summary-d6-ls_knha", "summary-d6-ls_scale_only",
+    "summary-ls_REML", "summary-ls_knha", "summary-ls_scale_only",
+    "summary-nolegend-ls_REML", "summary-nolegend-ls_knha", "summary-nolegend-ls_scale_only",
+    "summary-nostars-ls_REML", "summary-nostars-ls_knha", "summary-nostars-ls_scale_only",
+    "summary-vec-d-ls_scale_only",
+}
+_LS_TEXT_X86_IDS = {"print-d2-ls_REML", "summary-d2-ls_REML", "summary-vec-d-ls_REML", "summary-vec-d-ls_knha"}
+
+
+def _print_param(p):
+    marks = [_LS_TEXT] if p["id"] in _LS_TEXT_IDS else [_LS_TEXT_X86] if p["id"] in _LS_TEXT_X86_IDS else []
+    return pytest.param(p, marks=marks, id=p["id"])
+
+
+@pytest.mark.parametrize("p", [_print_param(p) for p in _PR])
 def test_print_case(p):
     probs = check(p)
     assert not probs, "%s: %s" % (p["id"], probs)
