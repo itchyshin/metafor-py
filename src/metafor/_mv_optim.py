@@ -804,23 +804,31 @@ class MVLik:
                 code = res["iv1"]
                 if code not in (7, 8) or _STRICT_NLMINB:
                     raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
+                def feasible(x):
+                    # The line search replaces an invalid objective with a finite penalty.
+                    with np.errstate(all="ignore"):
+                        return np.all(np.isfinite(x)) and np.isfinite(self.negll(embed(x)))
+
+                def retry(start):
+                    x, f = minimize_newton(fun, start, jac)
+                    gn = float(np.max(np.abs(jac(x)))) if np.isfinite(f) and feasible(x) else np.inf
+                    return x, gn
+
                 # R may stop here. First try the original start, then try the last feasible PORT iterate.
-                x, f = minimize_newton(fun, x0, jac)
-                gn = float(np.max(np.abs(jac(x))))
+                x, gn = retry(x0)
                 retry_start = "the starting values"
-                if not (np.isfinite(f) and gn < 1e-5):
+                if not gn < 1e-5:
                     endpoint = res["par"][pos][fr]
-                    if not np.array_equal(endpoint, x0) and np.isfinite(fun(endpoint)):
+                    if not np.array_equal(endpoint, x0) and feasible(endpoint):
                         retry_start = "the final nlminb iterate"
-                        x, f = minimize_newton(fun, endpoint, jac)
-                        gn = float(np.max(np.abs(jac(x))))
+                        x, gn = retry(endpoint)
                 warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
                               "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
                               "BFGS + Newton optimizer from %s. This often happens when a variance "
                               "component is at or near zero. Check the estimates, or try another optimizer or starting "
                               "values." % (code, "singular convergence" if code == 7 else "false convergence", retry_start),
                               MetaforWarning)
-                if not (np.isfinite(f) and gn < 1e-5):
+                if not gn < 1e-5:
                     raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
                 return embed(x), dict(converged=True, gnorm=gn, nfree=len(fr), optimizer="nlminb",
                                       engine="BFGS+Newton (fallback, after nlminb code %d)" % code,

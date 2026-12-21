@@ -79,3 +79,52 @@ def test_other_nlminb_failures_are_an_error_as_in_r(code, monkeypatch):
     dat = _forced(code, monkeypatch)
     with pytest.raises(ValueError, match=r"Optimizer \(nlminb\) did not achieve convergence"):
         mf.rma_mv("yi", "vi", random="~ 1 | trial", data=dat)
+
+
+@pytest.mark.parametrize("endpoint", ["feasible", "overflow", "nonfinite", "strict"])
+def test_fallback_checks_the_unpenalized_objective(endpoint, monkeypatch):
+    dat = _forced(7, monkeypatch)
+    forced = _mv_optim.nlminb
+    real_fallback = _mv_optim.minimize_newton
+    starts = []
+
+    def nlminb(*args, **kwargs):
+        result = forced(*args, **kwargs)
+        if endpoint == "overflow":
+            result["par"][0] = 710.0
+        elif endpoint == "nonfinite":
+            result["par"][0] = np.nan
+        return result
+
+    def fallback(fun, x0, jac):
+        starts.append(x0.copy())
+        if len(starts) == 1:
+            # The transformed variance overflows and its analytic gradient is zero.
+            x = np.full_like(x0, 710.0)
+            with np.errstate(all="ignore"):
+                return x, fun(x)
+        return real_fallback(fun, x0, jac)
+
+    monkeypatch.setattr(_mv_optim, "nlminb", nlminb)
+    monkeypatch.setattr(_mv_optim, "minimize_newton", fallback)
+
+    def fit():
+        return mf.rma_mv("yi", "vi", random="~ 1 | trial", data=dat)
+
+    if endpoint == "feasible":
+        with pytest.warns(UserWarning, match="from the final nlminb iterate"):
+            res = fit()
+        assert res.opt_res["nlminb_code"] == 7
+        assert res.opt_res["convergence"] == 0
+        assert len(starts) == 2
+    elif endpoint == "strict":
+        with _mv_optim.strict_nlminb(), warnings.catch_warnings(record=True) as seen:
+            with pytest.raises(ValueError, match=r"Optimizer \(nlminb\) did not achieve convergence"):
+                fit()
+        assert not any(TEXT in str(w.message) for w in seen)
+        assert not starts
+    else:
+        with pytest.warns(UserWarning, match="from the starting values"):
+            with pytest.raises(ValueError, match=r"Optimizer \(nlminb\) did not achieve convergence"):
+                fit()
+        assert len(starts) == 1
