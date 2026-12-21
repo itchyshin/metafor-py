@@ -247,6 +247,22 @@ def c_rclass():
         eq(rclass(value), list(np.atleast_1d(OUT["rclass"][key])), key)
 
 
+def test_rclass_survives_frame_roundtrip_and_recognizes_specialized_results():
+    from copy import copy, deepcopy
+    import pickle
+
+    from metafor import escalc, rma
+    from metafor.bias_tests import trimfill
+
+    frame = make_frame()
+    for result in (frame[:1], copy(frame), deepcopy(frame), pickle.loads(pickle.dumps(frame))):
+        assert rclass(result) == ["data.frame"]
+    effects = escalc("RR", ai=[3, 4], bi=[5, 6], ci=[2, 2], di=[7, 8])
+    assert rclass(effects) == ["escalc", "data.frame"]
+    fit = rma([0.1, 0.2, 0.4, 0.5, 0.8, 1.1], [0.01, 0.02, 0.01, 0.04, 0.09, 0.08], method="DL")
+    assert rclass(trimfill(fit)) == ["rma.uni.trimfill", "rma.uni", "rma"]
+
+
 def c_rwidth():
     o = OUT["rwidth"]
     strs = INP["width_strings"]

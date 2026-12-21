@@ -434,7 +434,8 @@ class RmaCall:
         return getattr(self.fn, "__name__", str(self.fn))
 
     def __call__(self):
-        return self.fn(**_match_formals(self.fn, (), self.args))
+        matched = _call_order(self.fn, _match_formals(self.fn, (), self.args))
+        return _fit_with_metadata(RmaCall(self.fn, matched, self.symbols), matched)
 
     def __getitem__(self, key):
         return self.args[key]
@@ -643,8 +644,7 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
     if evaluate:
         # R evaluates the new call, so its names are matched like those of any call: update(res, lev=90) sets
         # 'level' unless the stored call has 'level' already (then 'lev' is an extra argument)
-        matched = _call_order(call.fn, _match_formals(call.fn, (), call.args))
-        return _fit_with_metadata(RmaCall(call.fn, matched, call.symbols), matched)
+        return call()
     return call
 
 

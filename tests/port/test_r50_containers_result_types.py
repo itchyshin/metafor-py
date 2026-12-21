@@ -316,6 +316,31 @@ def test_fit_call_and_elapsed_time_survive_public_update():
     assert np.isfinite(updated.time) and updated.time >= 0
 
 
+def test_replayed_and_serialized_fit_metadata():
+    from copy import copy, deepcopy
+    import pickle
+
+    from metafor import update
+    from metafor.rma_uni import rma_uni as fit_without_metadata
+
+    yi, vi = [0.1, 0.2, 0.4, 0.5], [0.01, 0.02, 0.01, 0.04]
+    original = rma_uni(yi, vi, method="DL")
+    deferred = update(original, evaluate=False, lev=90)
+    assert "lev" in deferred.args
+    replayed = original.call()
+    assert replayed.call["method"] == "DL" and replayed.time >= 0
+    result = pickle.loads(pickle.dumps(deferred))()
+    assert result.call["level"] == 90 and result.time >= 0
+    for restored in (copy(result), deepcopy(result), pickle.loads(pickle.dumps(result))):
+        assert restored.call["level"] == 90
+        assert restored.time == result.time
+        assert update(restored, level=95).call["level"] == 95
+
+    legacy = pickle.loads(pickle.dumps(fit_without_metadata(yi, vi, method="DL")))
+    assert legacy.call is None
+    assert legacy.time is None
+
+
 def main():
     npass, nfail, fails = 0, 0, []
     for n, c, fn in CASES:

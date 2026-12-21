@@ -1784,12 +1784,15 @@ class RList(list):
 
 def rclass(x):
     """Return the R class vector for a supported container, scalar or fitted model."""
-    from ._rhelp import RFactor
+    from ._rhelp import RDataFrame, RFactor
+    from .plot_common import rclass as model_rclass
     from .tr_rma_model_object_utilities import _rclass
     from .uni_methods import NamedVec
 
     if isinstance(x, RFrame):
         return list(x.r_class)
+    if isinstance(x, RDataFrame):
+        return list(x.cls)
     if isinstance(x, RList):
         return ["list"]
     if isinstance(x, (Factor, RFactor)):
@@ -1806,7 +1809,7 @@ def rclass(x):
             return [classes[kind]]
     classes = _rclass(x)
     if classes:
-        return classes
+        return model_rclass(x) or classes
     raise TypeError(f"No R class mapping for {type(x).__name__}.")
 
 

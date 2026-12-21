@@ -112,8 +112,10 @@ class _ChksumMixin:
 class Rma(_ChksumMixin, metaclass=ABCMeta):
     """Common base of the fitted-model classes (R's class "rma")."""
 
+    time: float | None = None  # Elapsed fit time in seconds, when recorded.
+
     @property
     def call(self):
-        """Return a copy of the matched call recorded by a public fitting function."""
+        """Return the recorded matched call with copied mappings, or None if absent."""
         from .tr_rma_model_object_utilities import _getcall
         return _getcall(self)
