@@ -742,8 +742,8 @@ class MVLik:
         ``optimizer`` follows R's control$optimizer.  The default ('nlminb') is the translation of R's nlminb()
         (PORT library, module _nlminb.py) and honours ``optcontrol`` as R does; it stops where R stops and raises
         R's error when the convergence code is not 0, with one deliberate difference from R (COMPATIBILITY.md):
-        after singular (7) or false (8) convergence the fit is rerun from the starting values with the BFGS +
-        Newton optimizer and a warning is given.  The other optimizers are same-family scipy routines that
+        after singular (7) or false (8) convergence the fit is retried with BFGS + Newton and a warning is given.
+        The retry starts at the original values, then at the nlminb endpoint if necessary.  The other optimizers are same-family scipy routines that
         run to the optimum (see PROVENANCE-rma-mv.md for the per-optimizer status)."""
         par0 = np.asarray(par0, dtype=float).copy()
         fr = np.where(self.free)[0]
@@ -804,14 +804,22 @@ class MVLik:
                 code = res["iv1"]
                 if code not in (7, 8) or _STRICT_NLMINB:
                     raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
-                # Deliberate difference from R (COMPATIBILITY.md): say so, so that nobody reads the result as R's.
-                warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
-                              "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
-                              "BFGS + Newton optimizer from the starting values. This often happens when a variance "
-                              "component is at or near zero. Check the estimates, or try another optimizer or starting "
-                              "values." % (code, "singular convergence" if code == 7 else "false convergence"), MetaforWarning)
+                # R may stop here. First try the original start, then try the last feasible PORT iterate.
                 x, f = minimize_newton(fun, x0, jac)
                 gn = float(np.max(np.abs(jac(x))))
+                retry_start = "the starting values"
+                if not (np.isfinite(f) and gn < 1e-5):
+                    endpoint = res["par"][pos][fr]
+                    if not np.array_equal(endpoint, x0) and np.isfinite(fun(endpoint)):
+                        retry_start = "the final nlminb iterate"
+                        x, f = minimize_newton(fun, endpoint, jac)
+                        gn = float(np.max(np.abs(jac(x))))
+                warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
+                              "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
+                              "BFGS + Newton optimizer from %s. This often happens when a variance "
+                              "component is at or near zero. Check the estimates, or try another optimizer or starting "
+                              "values." % (code, "singular convergence" if code == 7 else "false convergence", retry_start),
+                              MetaforWarning)
                 if not (np.isfinite(f) and gn < 1e-5):
                     raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
                 return embed(x), dict(converged=True, gnorm=gn, nfree=len(fr), optimizer="nlminb",
