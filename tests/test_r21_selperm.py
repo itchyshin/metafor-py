@@ -15,6 +15,8 @@ and scale().
 import json
 import math
 import os
+import platform
+import sys
 import warnings
 
 import numpy as np
@@ -32,7 +34,20 @@ def _h(v):
     return np.array([math.nan if z == "NA" else float.fromhex(z) for z in np.atleast_1d(v)])
 
 
-@pytest.mark.parametrize("name", ["bcg", "hackshaw", "kon", "molloy", "raudenbush", "bcg_ablat", "bcg_year", "bcg_ablatc"])
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_LD64 = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R on arm64 macOS, where C long double is a 64-bit double; R's mean(), sd(), colMeans() and "
+    "scale() accumulate in long double, and with the 80-bit long double of x86-64 the result differs in the last bit"))
+_R_PATH = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "likelihood trace recorded from R on arm64 macOS (64-bit long double, fused multiply-adds, Accelerate); elsewhere the "
+    "evaluations differ in the last bit from the first one on (bcg/negexp/greater) or the optimiser takes 725 evaluations "
+    "where R has 723 (kon/truncest/less)"))
+_LD64_IDS = {"bcg", "hackshaw", "kon", "raudenbush", "bcg_year", "bcg_ablatc"}   # molloy and bcg_ablat agree everywhere
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_LD64) if n in _LD64_IDS else n for n in
+                                  ["bcg", "hackshaw", "kon", "molloy", "raudenbush", "bcg_ablat", "bcg_year", "bcg_ablatc"]])
 def test_r_mean_sd_colmeans_scale_bitwise(name):
     if name.startswith("bcg_"):
         y = _h(ORACLE["data"]["bcg"][name[4:]])
@@ -87,6 +102,7 @@ def _same_trace(r_evals, py_evals):
         assert [float.fromhex(z) for z in a.split()] == [float.fromhex(z) for z in b.split()], "evaluation %d" % i
 
 
+@_R_PATH
 @pytest.mark.parametrize("case", ["kon/truncest/less", "bcg/negexp/greater"])
 def test_selmodel_path_bitwise_from_r_start(case):
     """Every likelihood evaluation of the optimiser and of the Hessian equals R's, and so do se and ll."""
