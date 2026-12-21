@@ -231,7 +231,7 @@ def matreg_cases():
 
 def listrma_cases():
     e = OUT["ListRma"]
-    rf = rma_uni(D["yi"], D["vi"], method="REML")
+    rf = rma_uni("yi", "vi", data=D, method="REML")
     cu = cumul(rf, order=D["yi"])
     l1 = leave1out(rf)
 
@@ -299,6 +299,21 @@ def test_containers_result_types():
         if not ok:
             bad.append("%s.%s %s" % (n, c, msg))
     assert not bad, "\n".join(bad)
+
+
+def test_fit_call_and_elapsed_time_survive_public_update():
+    from metafor import update
+
+    fit = rma_uni(D["yi"], D["vi"], method="REML")
+    assert fit["call"]["method"] == "REML"
+    assert np.isfinite(fit["time"]) and fit["time"] >= 0
+    call = fit.call
+    call.args["method"] = "ML"
+    assert fit.call["method"] == "REML"
+
+    updated = update(fit, method="ML")
+    assert updated.call["method"] == "ML"
+    assert np.isfinite(updated.time) and updated.time >= 0
 
 
 def main():

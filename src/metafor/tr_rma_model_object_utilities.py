@@ -23,6 +23,7 @@ Conventions of this version:
 import inspect
 import re
 import sys
+from time import perf_counter
 
 import numpy as np
 from scipy.special import ndtri
@@ -576,9 +577,16 @@ def fit_call(fn, *args, **kwargs):
         if args:
             raise
         named = dict(kwargs)
-    res = fn(**named)
+    return _fit_with_metadata(RmaCall(fn, _call_order(fn, named), _symbols_for(named)), named)
+
+
+def _fit_with_metadata(call, arguments):
+    start = perf_counter()
+    res = call.fn(**arguments)
+    elapsed = perf_counter() - start
     try:
-        res._rcall = RmaCall(fn, _call_order(fn, named), _symbols_for(named))
+        res._rcall = call
+        res.time = elapsed
     except AttributeError:
         pass
     return res
@@ -636,12 +644,7 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
         # R evaluates the new call, so its names are matched like those of any call: update(res, lev=90) sets
         # 'level' unless the stored call has 'level' already (then 'lev' is an extra argument)
         matched = _call_order(call.fn, _match_formals(call.fn, (), call.args))
-        res = call.fn(**matched)
-        try:
-            res._rcall = RmaCall(call.fn, matched, call.symbols)
-        except AttributeError:
-            pass
-        return res
+        return _fit_with_metadata(RmaCall(call.fn, matched, call.symbols), matched)
     return call
 
 
