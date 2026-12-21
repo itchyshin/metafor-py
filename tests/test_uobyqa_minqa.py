@@ -7,6 +7,8 @@ notes the point it was asked for, so the comparison is of the optimiser alone.  
 the compiled minqa fuses multiply-adds as the translation assumes (arm64); elsewhere they agree to rounding."""
 import json
 import os
+import platform
+import sys
 
 import numpy as np
 import pytest
@@ -36,7 +38,16 @@ def _replay(case):
     return res, asked
 
 
-@pytest.mark.parametrize("name", sorted(CASES))
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_NO_FMA = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R's minqa::uobyqa on arm64 macOS, where the compiled Fortran fuses multiply-adds; without that "
+    "the optimiser trace differs and so does the evaluation count (x86-64 vs R: cheb6 191 vs 135, powell4 324 vs 307, "
+    "rosen 120 vs 101, rosen_rho 141 vs 116)"))
+_NO_FMA_IDS = {"cheb6", "powell4", "rosen", "rosen_rho"}   # the other cases agree without fused multiply-adds
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_NO_FMA) if n in _NO_FMA_IDS else n for n in sorted(CASES)])
 def test_points_and_result(name):
     case = CASES[name]
     res, asked = _replay(case)
