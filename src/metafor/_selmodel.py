@@ -1012,12 +1012,13 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         if np.any(pvals <= 0) or np.any(pvals > 1):
             raise ValueError("One or more 'pval' values are <= 0 or > 1.")
 
-    stepsspec = False
     if steps is None or (np.ndim(steps) == 0 and np.isnan(steps)):
         steps = np.array([np.nan])
     else:
-        stepsspec = True
         steps = np.atleast_1d(np.asarray(steps, float))
+    # R treats a single NA or NaN cutoff as unspecified.
+    stepsspec = not (steps.size == 1 and np.isnan(steps.item()))
+    if stepsspec:
         if np.any(np.isnan(steps)):
             raise ValueError("No missing values allowed in 'steps' argument.")
         if type_ != "trunc" and np.any((steps < 0) | (steps > 1)):

@@ -196,3 +196,21 @@ def test_hesspack_calculus(cid):
     _same(r.se_tau2, ref["se.tau2"], tol, "se.tau2")
     _same(r.se_delta, ref["se.delta"], tol, "se.delta")
     _same(r.vb, ref["vb"], tol, "vb")
+
+
+
+def test_selmodel_singleton_missing_cutoff_uses_default():
+    fit = mf.rma([0.1, 0.3, -0.2, 0.6, 0.8, -0.7], [0.2] * 6, method="FE")
+    kwargs = {"type": "negexp", "delta": 1.0, "skiphes": True}
+    default = mf.selmodel(fit, **kwargs)
+
+    np.testing.assert_array_equal(default.steps, [0.0])
+    for steps in (None, np.nan, [None], [np.nan]):
+        selected = mf.selmodel(fit, steps=steps, **kwargs)
+        np.testing.assert_array_equal(selected.steps, default.steps)
+        assert selected.ll == default.ll
+
+    error = r"No missing values allowed in 'steps' argument\."
+    for steps in ([0.05, None], [0.05, np.nan], [None, None]):
+        with pytest.raises(ValueError, match=error):
+            mf.selmodel(fit, steps=steps, **kwargs)
