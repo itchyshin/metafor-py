@@ -38,3 +38,9 @@ def test_cobyla_active_constraint_and_evaluation_budget():
     limited = nloptr_cobyla([0.25, 0.25], objective, inequality, **kwargs,
                           opts={"xtol_rel": 1e-8, "maxeval": 5})
     assert (limited["status"], limited["iterations"]) == (5, 5)
+
+
+    scalar = nloptr_cobyla([0.25, 0.25], objective, inequality, **kwargs, opts={"xtol_abs": 0.1})
+    vector = nloptr_cobyla([0.25, 0.25], objective, inequality, **kwargs, opts={"xtol_abs": [0.1]})
+    assert (scalar["status"], scalar["iterations"]) == (vector["status"], vector["iterations"])
+    np.testing.assert_array_equal(scalar["solution"], vector["solution"])

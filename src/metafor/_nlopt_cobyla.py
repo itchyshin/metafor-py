@@ -198,9 +198,12 @@ def nloptr_cobyla(x0, fun, inequality=None, *, lb=None, ub=None, opts=None):
         raise ValueError("inequality constraints in x0 returns NA")
     if "tol_constraints_ineq" in opts and np.size(opts["tol_constraints_ineq"]) != (nconstraints or 0):
         raise ValueError("tol_constraints_ineq must have one value per inequality.")
+    absolute = np.asarray(opts.get("xtol_abs", 0.0), dtype=float)
+    if absolute.size == 1:
+        absolute = absolute.item()
     status, solution, value, count = nlopt_cobyla(
         x, fun, inequality, lb=lb, ub=ub, xtol_rel=opts.get("xtol_rel", 1e-4),
-        xtol_abs=opts.get("xtol_abs", 0.0), ftol_rel=opts.get("ftol_rel", 0.0),
+        xtol_abs=absolute, ftol_rel=opts.get("ftol_rel", 0.0),
         ftol_abs=opts.get("ftol_abs", 0.0), maxeval=int(opts.get("maxeval", 100)),
         stopval=opts.get("stopval", -inf), maxtime=opts.get("maxtime", 0.0),
         constraint_tol=opts.get("tol_constraints_ineq", 1e-8),
