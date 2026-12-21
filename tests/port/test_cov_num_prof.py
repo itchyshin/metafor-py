@@ -5,6 +5,7 @@ import os
 import sys
 
 import pytest
+from metafor import _mv_optim as mvo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numcommon as N  # noqa: E402
@@ -26,7 +27,11 @@ def test_prof_match_r(name):
     N.check(name, CASES[name], CODE[name], ENV, rtol=3e-3 if name.startswith(("pf.alpha", "cl.")) else 1e-5, msg_ok=name in MSG_OK)
 
 
-@pytest.mark.xfail(strict=True, reason="differs from R, see KNOWN")
-@pytest.mark.parametrize("name", sorted(KNOWN))
+@pytest.mark.parametrize("name", [
+    pytest.param(name, marks=pytest.mark.xfail(
+        not (name == "pf.mv.gamma2" and mvo._DEFAULT_R_LINALG and mvo._R_LINALG),
+        strict=True, reason=KNOWN[name]))
+    for name in sorted(KNOWN)
+])
 def test_prof_known_divergence_from_r(name):
     N.check(name, CASES[name], CODE[name], ENV)

@@ -23,6 +23,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
+from metafor import _mv_optim as mvo
 
 RLIB = os.environ.get("METAFOR_R_LIB", "/Users/z3437171/metafor-work/Rlib-5.3-4")
 RSCRIPT = shutil.which("Rscript")
@@ -83,7 +84,7 @@ def test_tie_halfnorm_from_R_fit_bits(ref):
     _same(_sel("tie", d, "ML", "halfnorm", "greater", set_fit=d["fit"]), d, 1e-10)
 
 
-_X = pytest.mark.xfail(strict=True, reason="the port's ML fit differs from R's in the last bit of beta and tau2 (rma_uni arithmetic order); "
+_X = pytest.mark.xfail(not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG), strict=True, reason="the port's ML fit differs from R's in the last bit of beta and tau2 (rma_uni arithmetic order); "
                        "selmodel() amplifies it; fixed by rma_uni's R-order path, which is another lane")
 
 

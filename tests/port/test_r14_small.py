@@ -16,6 +16,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
+from metafor import _mv_optim as mvo
 
 RLIB = os.environ.get("METAFOR_R_LIB", "/Users/z3437171/metafor-work/Rlib-5.3-4")
 RSCRIPT = shutil.which("Rscript")
@@ -152,7 +153,7 @@ def test_trimfill_all_equal_yi_matches_r(kw):
     assert py_text(lambda: mf.trimfill(res, **pk)) == want
 
 
-@pytest.mark.xfail(strict=True, reason=_BIT)
+@pytest.mark.xfail(not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG), strict=True, reason=_BIT)
 def test_cumul_decimal_tie_print_matches_r():
     want = r_text("cap(cumul(rma(yi, vi, method = 'DL')))")
     res = mf.rma(YI, VI, method="DL")
