@@ -267,7 +267,16 @@ def test_optimizer_control_changes_the_fit(kind):
 
 def test_ls_norm_alpha_within_1e6_of_R():
     """The flat location-scale likelihood (case ls-norm of test_rma_uni): R stops at alpha[2] = -24.16; the scale
-    coefficients agree to 1e-6 relative (the stand-in used before went on to -34.9)."""
+    coefficients agree to 1e-6 relative (the stand-in used before went on to -34.9).
+
+    Oracle: the case ls-norm of the "rma" oracle read by oracle_common, except under R-order arithmetic (the default on
+    arm64 macOS), where the case and its data come from oracle_uni/oracle-e1-ls-norm-live.json (generator:
+    tests/port/oracle_e1/make_ls_norm.R; its meta block records R 4.6.0, metafor 5.3.4, aarch64-apple-darwin23; no
+    separate session file is stored).  The spec must equal the original case's spec.
+    Why the original still fails there (measured 21 Dec 2026 with R-order on and the original oracle forced): alpha[0]
+    is 0.0672762753 against 0.0672761488, relative 1.9e-6, above the 1e-6 of this test (the likelihood is flat in
+    alpha[1], near -24.16).  The commit that added the paired file (7092c6c7) gives as cause that the older oracles
+    hold 15-digit data or values from another BLAS; that was not re-derived here."""
     sys.path.insert(0, HERE)
     import oracle_common as C
     O = C.load("rma")

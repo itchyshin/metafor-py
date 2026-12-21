@@ -12,6 +12,23 @@ Two checks per fitted case:
 R errors are reproduced (same message).  Warnings are compared as sets.
 Writes planning/w4/py-w4-selmodel.json; compares with planning/w4/jl-w4-selmodel.json when present.
 Set SEL_ONLY=<substring> to run a subset of cases.
+
+Oracle used under R-order arithmetic (the default on arm64 macOS; see _matched_selmodel_cases):
+for the four cases hack/negexp/less, hack/negexp1/less, hack/halfnorm2/two.sided and hack/stepcon/default the expected
+values come from oracle_methods/selmodel-identical.json, not from oracle-w4-selmodel.json.  It is made by
+oracle_methods/generate-selmodel-identical.R (metafor 5.3-4, Rsolnp 2.0.1, arm64 macOS), which reads the inputs and the
+model spec stored in oracle-w4-selmodel.json and fits them in R; R session of a re-run that reproduces it:
+oracle_methods/selmodel-identical.session.txt.  All other cases, and all cases when R-order arithmetic is off, use
+oracle-w4-selmodel.json.
+Why the original values still fail there (measured 21 Dec 2026 with R-order on and the original oracle forced): negexp
+and negexp1 differ in ci.lb (relative 1.07, absolute 4.9e-2), halfnorm2 in se.delta, zval.delta and ci.ub.delta (relative
+1.7e-3), and for stepcon the original oracle holds R's error "Please install the 'Rsolnp' package to use this optimizer."
+because the R library that made it had no Rsolnp, whereas the port fits the model.  The cause of the three numeric
+differences was not traced further here; R run on exactly the stored inputs gives the matched values, which the port
+meets at the tolerances of this file.
+test_python_vs_julia: under the same condition the Julia results of these four cases are taken from
+oracle_methods/selmodel-identical-julia.json (Julia output, Metafor.jl source 7defb71a, Julia 1.13.4, arm64 macOS, as
+recorded in the file).  That file has no generator script in this repository and no R session record.
 """
 import json
 import math
@@ -64,6 +81,9 @@ GAPS = {}
 
 
 def _matched_selmodel_cases():
+    """The cases of oracle_methods/selmodel-identical.json by id, or {} when R-order arithmetic is off (then only the
+    original oracle-w4-selmodel.json is used).  Generator: oracle_methods/generate-selmodel-identical.R; R session of
+    the re-run: oracle_methods/selmodel-identical.session.txt.  See the module docstring for why."""
     if not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG):
         return {}
     with open(_op.here("oracle_methods", "selmodel-identical.json")) as fh:
@@ -329,6 +349,11 @@ def test_ll_at_r_estimates():
 
 
 def test_python_vs_julia():
+    """Python results against the Julia results in oracle_methods/jl-w4-selmodel.json (skipped when absent).  Under R-order
+    arithmetic the Julia results of the four matched cases are replaced by those in
+    oracle_methods/selmodel-identical-julia.json, because the Python side of these cases is then checked against R fits
+    on the stored inputs (selmodel-identical.json) and the older Julia file was not.  The Julia file records its source
+    commit, Julia version and platform; it has no generator script here and no R session record."""
     for c in CASES:
         if c["id"] not in PY:
             try:

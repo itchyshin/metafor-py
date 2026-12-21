@@ -159,6 +159,17 @@ def test_selmodel_loglik_at_r_parameters():
 
 
 def test_selmodel_fits_match_oracle():
+    """Fitted selection models against R, rtol 1e-5.
+
+    Oracle: oracle_stage/oracle-s4s7.json, except under R-order arithmetic (the default on arm64 macOS), where the data
+    and the expected values come from oracle_uni/oracle-e1-selmodel-live.json (generator:
+    tests/port/oracle_e1/make_selmodel_live.R; its meta block records R 4.6.0, metafor 5.3.4, aarch64-apple-darwin23;
+    no separate session file is stored).  That file pairs R's results with the full-precision yi and vi they were
+    computed from, and the base fit is made from those.
+    Why the original still fails there (measured 21 Dec 2026 with R-order on and the original oracle forced): the first
+    failure is logistic se.delta, 6.13309645 against 6.13315806 (relative 1e-5, at the tolerance).  The commit that added
+    the paired file (7092c6c7) gives as cause that the older oracles hold 15-digit data or values from another BLAS;
+    that was not re-derived here."""
     fit = _ml()
     expected = _O["selmodel"]
     if _mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG:
