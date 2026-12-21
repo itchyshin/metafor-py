@@ -26,7 +26,7 @@ except ImportError:  # pragma: no cover
     pytest = None
 
 from metafor.rma_uni import rma_uni, NotImplementedInPort
-from metafor import selmodel_methods as mod
+from metafor import _mv_optim, selmodel_methods as mod
 
 import oracle_paths as _op  # noqa: E402
 ROOT = _op.here("oracle_methods", "")
@@ -63,8 +63,21 @@ CASE_OVERRIDE = json.load(open(ROOT + "selmodel-case-tol.json")) if os.path.exis
 GAPS = {}
 
 
+def _matched_selmodel_cases():
+    if not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG):
+        return {}
+    with open(_op.here("oracle_methods", "selmodel-identical.json")) as fh:
+        reference = json.load(fh)
+    assert reference["spec"] == MODELS["hack_ML"]
+    assert all(INP["hack"][key] == values for key, values in reference["inputs"].items())
+    return {case["id"]: case for case in reference["cases"]}
+
+
+_MATCHED_CASES = _matched_selmodel_cases()
+
+
 def _num(z):
-    if z is None:
+    if z is None or z == "NA":
         return np.nan
     if isinstance(z, str):
         return float(z)
@@ -202,6 +215,13 @@ def _param(f):
 @_param
 def test_selmodel(case):
     cid = case["id"]
+    matched = _MATCHED_CASES.get(cid)
+    if matched is not None:
+        assert all(case[key] == matched[key] for key in ("args", "model"))
+        if "properties" in matched:
+            # The original oracle's R library did not contain Rsolnp.
+            properties = {key: None if value == {} else value for key, value in matched["properties"].items()}
+            case = {**case, "error": None, "result": properties, "warnings": matched["warnings"]}
     x, ni = _fit(case["model"])
     kw = _kw(case)
     try:
@@ -216,6 +236,10 @@ def test_selmodel(case):
         return
     assert case["error"] is None, "%s: R raised %r, port did not" % (cid, case["error"])
     E = case["result"]
+    if matched is not None:
+        numerical = {key: value for key, value in matched["numeric"].items()
+                     if key in QUANT and ("properties" in matched or E.get(key) is not None or key == "se.tau2")}
+        E = {**E, **numerical}
     if "raw" in E:                 # ptable=TRUE returns the table
         got = np.array(list(r.values()) if isinstance(r, dict) else r["k"], float)
         _close(cid, "ptable", got, _arr(E["raw"]), (RTOL, ATOL))
