@@ -18,7 +18,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
-from metafor.reshape import RArray, RFrame, RList, Factor, _wrap  # noqa: E402
+from metafor.reshape import RArray, RFrame, RList, Factor, _wrap, rclass  # noqa: E402
 from metafor._rhelp import RFactor  # noqa: E402
 from metafor.uni_methods import NamedVec  # noqa: E402
 
@@ -53,7 +53,7 @@ def make_frame():
     d = INP["df"]
     grp = Factor(d["grp"], d["grp_levels"])
     return RFrame(d["names"], [np.array(d["study"], dtype=object), np.array(d["yi"]), np.array(d["vi"]), grp],
-                  d["rownames"])
+                  d["rownames"], attrs={"measure": "SMD"}, col_attrs={"yi": {"label": "effect"}})
 
 
 def make_array():
@@ -95,7 +95,7 @@ def c_frame_struct():
 
 
 def c_frame_class():
-    NI("class(RFrame) == 'data.frame' (no R-class accessor)") if not hasattr(RFrame, "r_class") else None
+    eq(list(RFrame.r_class), list(np.atleast_1d(OUT["RFrame"]["class"])), "frame class")
 
 
 def c_frame_print():
@@ -237,7 +237,14 @@ def c_setattr():
 
 
 def c_rclass():
-    NI("rclass(): no R-class helper in the port") if not hasattr(sys.modules["metafor.reshape"], "rclass") else None
+    from metafor import rma
+
+    frame = make_frame()
+    values = {"df": frame, "list": make_list(), "arr": make_array(),
+              "mat": np.arange(4).reshape(2, 2), "factor": make_factor(), "numeric": make_namedvec(),
+              "int": np.arange(3), "chr": "a", "lgl": True, "rma": rma(frame["yi"], frame["vi"])}
+    for key, value in values.items():
+        eq(rclass(value), list(np.atleast_1d(OUT["rclass"][key])), key)
 
 
 def c_rwidth():

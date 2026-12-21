@@ -411,6 +411,8 @@ class RSparse:
 class RFrame:
     """Minimal R data.frame: ordered columns (names may repeat), row names, numpy/Factor columns."""
 
+    r_class = ("data.frame",)
+
     def __init__(self, names, columns, row_names=None, attrs=None, col_attrs=None):
         self._names = [str(n) for n in names]
         self._cols = list(columns)
@@ -1777,6 +1779,35 @@ class RList(list):
         """What R's print() of this list writes ('$name' / '[[i]]' tags; nested lists get compound tags)."""
         from ._rformat import list_lines
         return "\n".join(list_lines(list(self), self.names, prefix))
+
+
+
+def rclass(x):
+    """Return the R class vector for a supported container, scalar or fitted model."""
+    from ._rhelp import RFactor
+    from .tr_rma_model_object_utilities import _rclass
+    from .uni_methods import NamedVec
+
+    if isinstance(x, RFrame):
+        return list(x.r_class)
+    if isinstance(x, RList):
+        return ["list"]
+    if isinstance(x, (Factor, RFactor)):
+        return ["ordered", "factor"] if getattr(x, "ordered", False) else ["factor"]
+    if isinstance(x, NamedVec):
+        x = np.asarray(x)
+    if isinstance(x, np.ndarray) and x.ndim > 1:
+        return ["matrix", "array"] if x.ndim == 2 else ["array"]
+    if isinstance(x, (np.ndarray, np.generic, bool, int, float, complex, str)):
+        kind = np.asarray(x).dtype.kind
+        classes = {"b": "logical", "i": "integer", "u": "integer", "f": "numeric",
+                   "c": "complex", "U": "character", "S": "character"}
+        if kind in classes:
+            return [classes[kind]]
+    classes = _rclass(x)
+    if classes:
+        return classes
+    raise TypeError(f"No R class mapping for {type(x).__name__}.")
 
 
 def _wide_all_onearm(data, gpos, rows, nvars, postfix, addid, addcomp, adddesign, vn):
