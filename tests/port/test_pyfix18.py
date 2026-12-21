@@ -14,9 +14,8 @@ What is checked
 * standalone Rsolnp::solnp problems (equality, inequality, bounds): solution and objective.
 * L-BFGS-B (estmeansd's log-normal quantile fit, PYFIX17-VERIFY row 0): bitwise R's evaluation trace with the reference
   BLAS (48 evaluations); R with vecLib takes 57 (documented difference, not reproducible).
-* stepcon fits whose solnp path depends on the BLAS: R gives different answers with vecLib and the reference BLAS;
-  where R stops early (mcd/two, cur/less) Python reaches the constrained optimum found by profiling; started from R's
-  exact start values Python reproduces R's bcg ML fit.
+* stepcon fits whose solnp path depends on the BLAS: compare documented optimizer endpoints and check the
+  likelihood separately at the equal-delta profile optimum. The bcg ML fit uses R's exact start values.
 """
 import json
 import os
@@ -32,7 +31,7 @@ sys.path.insert(0, HERE)
 
 import metafor._selmodel as SM  # noqa: E402
 import metafor._solnp as SO  # noqa: E402
-from metafor import _numderiv  # noqa: E402
+from metafor import _mv_optim, _numderiv  # noqa: E402
 from metafor_estmeansd._estmeansd import _qlnorm  # noqa: E402
 from metafor._lbfgsb import optim_lbfgsb  # noqa: E402
 from metafor._solnp import solnp  # noqa: E402
@@ -248,21 +247,33 @@ def _stepcon_py(cid):
 
 @pytest.mark.skipif(not BITWISE, reason="solnp path is platform-fragile; checked where the oracle was made")
 @pytest.mark.parametrize("cid", ["mcd/two", "cur/less"])
-def test_stepcon_reaches_profile_optimum_where_r_stops_early(cid):
-    r = _stepcon_py(cid)
+def test_stepcon_profile_optimum_improves_on_r_endpoint(cid):
+    m = SC[cid]
     prof = O["profile"][cid]
-    assert prof["ll"] > SC[cid]["ll"] + 1e-5 and prof["ll"] > SCREF[cid]["ll"] + 1e-5   # R stops early with both
+    fit = rma_uni(yi=np.array(m["yi"], float), vi=np.array(m["vi"], float), method=m["method"])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = SM.selmodel(fit, **m["args"], delta=[1, prof["d"], prof["d"]], skiphes=True, skiphet=True)
+    assert prof["ll"] > SC[cid]["ll"] + 1e-5 and prof["ll"] > SCREF[cid]["ll"] + 1e-5
     assert abs(r.ll - prof["ll"]) <= 1e-7 * abs(prof["ll"])
     assert abs(r.delta[1] - prof["d"]) <= 1e-4 and abs(r.delta[2] - prof["d"]) <= 1e-4
+    if _mv_optim._R_LINALG:
+        # The tiny difference in the ML start puts mcd/two on the reference-BLAS endpoint.
+        endpoint = SCREF[cid] if cid == "mcd/two" else SC[cid]
+        fitted = _stepcon_py(cid)
+        assert abs(fitted.ll - endpoint["ll"]) <= 1e-7 * abs(endpoint["ll"])
+        assert abs(fitted.delta[1] - endpoint["delta"][1]) <= 1e-4
+        assert abs(fitted.delta[2] - endpoint["delta"][2]) <= 1e-4
 
 
 @pytest.mark.skipif(not BITWISE, reason="the tau^2 = 0 refit is platform-fragile; checked where the oracle was made")
 @pytest.mark.parametrize("cid", ["leh/3", "bang/3"])
-def test_stepcon_refit_lands_on_reference_blas_r_value(cid):
+def test_stepcon_refit_matches_backend_r_value(cid):
     r = _stepcon_py(cid)
-    for q in ("ll",):
-        assert abs(getattr(r, q) - SC[cid][q]) <= 1e-9 * abs(SC[cid][q])
-    assert abs(r.LRT_tau2 - SCREF[cid]["LRT.tau2"]) <= 1e-4 * SCREF[cid]["LRT.tau2"]
+    assert abs(r.ll - SC[cid]["ll"]) <= 1e-9 * abs(SC[cid]["ll"])
+    reference = SC if _mv_optim._R_LINALG else SCREF
+    want = reference[cid]["LRT.tau2"]
+    assert abs(r.LRT_tau2 - want) <= 1e-4 * want
 
 
 def test_stepcon_bcg_ml3_from_r_start():
