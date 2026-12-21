@@ -13,6 +13,7 @@ Layers (see PROVENANCE-rma-mv.md for tolerances and gaps):
 Run (no pytest): see tests/port/test_s3_oracle.py; the module also runs as a script and then writes
 planning/w5/out-py-mv.json.
 """
+from contextlib import nullcontext
 import json
 import os
 import warnings
@@ -20,6 +21,7 @@ import warnings
 import numpy as np
 
 from metafor import rma_mv
+from metafor._mv_optim import strict_nlminb
 
 import oracle_paths as _op  # noqa: E402
 ORACLE = _op.here("oracle_mv", "oracle-w5-mv.json")
@@ -359,9 +361,15 @@ def test_error_cases():
     for cid in _ERR:
         if cid in SKIP_MISSING_PKG or cid in R_OPTIMISER_FAILURE:
             continue
+        # Pinned R stops on this fit. Python's default can recover with a
+        # warned fallback, so check the R error under strict nlminb.
+        check_strict = cid == "sp-SPLIN"
         try:
-            fit_spec(CASES[cid]["spec"])
-        except Exception:
+            with strict_nlminb() if check_strict else nullcontext():
+                fit_spec(CASES[cid]["spec"])
+        except Exception as exc:
+            if check_strict:
+                assert isinstance(exc, ValueError) and str(exc) == CASES[cid]["error"]
             continue
         bad.append(cid)
     assert not bad, "R raised an error but the port did not: %s" % bad
