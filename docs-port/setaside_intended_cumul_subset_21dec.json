@@ -1,0 +1,14 @@
+{
+ "cumul": {
+  "cases": {
+   "live_r:tests/port/test_p21_cumul_subset_data_intended.py": [
+    {
+     "case": "cumul/rma.uni/subset:data",
+     "rule": "intended",
+     "evidence": "records/setaside-evidence-cumul-subset-21dec: R 4.6.0 with metafor 5.3-4 (run_cumul_subset.R, out-r.json with the R session) and this package (run_cumul_subset.py, out-py.json); tests/port/test_p21_cumul_subset_data_intended.py",
+     "note": "For a fit made with subset, R's cumul()$data holds rows of the unsubsetted data: R indexes the full data frame with positions of the subsetted variables, so the rows are not the rows of the studies shown. This package returns the rows of the studies shown, in the order of the cumulative analysis. slab, the estimates and every other element agree with R; only data differs. This is an intended difference from R (owner ruling 2 of 21 December 2026: keep the package's behaviour). No recorded comparison case fails because of it, so no status label changes and the entry is not wired into gen.py."
+    }
+   ]
+  }
+ }
+}
