@@ -23,7 +23,7 @@
 #
 
 # Mechanical control-flow translation of NLopt 2.10.1 cobyla.c.
-# Powell COBYLA2 (cobylb and trstlp). Regenerate with generate_kernel.py.
+# Powell COBYLA2 (cobylb and trstlp). Regenerate with tools/generate_nlopt_cobyla_kernel.py.
 from ._nlopt_cobyla_support import (
     HUGE_VAL, NLOPT_FORCED_STOP, NLOPT_FTOL_REACHED, NLOPT_MAXEVAL_REACHED,
     NLOPT_MAXTIME_REACHED, NLOPT_MINF_MAX_REACHED, NLOPT_ROUNDOFF_LIMITED,
