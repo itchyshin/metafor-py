@@ -7,6 +7,8 @@ absolute 1e-8 for numbers; text, errors and the sequence of graphics calls exact
 import json
 import math
 import os
+import platform
+import sys
 import warnings
 
 import numpy as np
@@ -107,8 +109,15 @@ def _cmp_trace(rtr, ptr):
             close(y["usr"], x["usr"])
 
 
-@pytest.mark.parametrize("cid", ["U_REML/pplot", "V_nest/pplot", "V_nest/pplot-cline", "V_bk_CS/pplot", "L_re/pplot",
-                                 "S_step05/pplot"])
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_LS_PROFILE = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R on arm64 macOS; elsewhere the rma.ls fit behind this profile stops at a slightly different "
+    "alpha, and the profile grid drawn from it differs by 3.8e-6 at its ends, above the 1e-6 relative tolerance"))
+
+
+@pytest.mark.parametrize("cid", ["U_REML/pplot", "V_nest/pplot", "V_nest/pplot-cline", "V_bk_CS/pplot",
+                                 pytest.param("L_re/pplot", marks=_LS_PROFILE), "S_step05/pplot"])
 def test_profile_plot_true_draws_as_r(cid):
     c = CASES[cid]
     pargs = c["pargs"] if isinstance(c["pargs"], dict) else {}
