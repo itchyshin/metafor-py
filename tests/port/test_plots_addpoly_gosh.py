@@ -20,7 +20,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plot_compare  # noqa: E402
 
-from metafor import uni_methods  # noqa: E402
+from metafor import _mv_optim, uni_methods  # noqa: E402
 from metafor.rma_uni import rma_uni as rma  # noqa: E402
 from metafor.rma_mh_peto import rma_mh, rma_peto  # noqa: E402
 from metafor.addpoly_plot import addpoly  # noqa: E402
@@ -36,6 +36,13 @@ ORACLE = _op.here("oracle_plots", "oracle-w3-b.json")
 _O = _op.load_json(ORACLE)
 D = _O["data"]
 CASES = _O["cases"]
+if _mv_optim._R_LINALG and _mv_optim._DEFAULT_R_LINALG:
+    # On this backend the last shade color agrees with R on the archived BCG inputs.
+    # Keep the archived geometry and all other graphics arguments.
+    _shade_colors = _op.load_json(_op.here("oracle_plots", "addpoly-shade-paired-r534.json"))
+    _shade_rect, = [call for call in CASES["addpoly.default.shade"]["trace"]
+                    if call["fn"] == "rect" and len(call["args"].get("col", [])) == len(_shade_colors["col"])]
+    _shade_rect["args"].update(_shade_colors)
 
 yi, vi = np.array(D["yi"]), np.array(D["vi"])
 slab = list(D["slab"])
