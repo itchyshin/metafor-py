@@ -134,10 +134,10 @@ def test_opt_out_is_the_earlier_path():
     cid = "bcg_ablatc_REML"
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+        d = _csv("bcg.csv")
         with mvo.r_order_linalg(False):
             a = _fit(cid)
-        d = _csv("bcg.csv")
-        b = ru._rma_uni_plain(yi=d["yi"], vi=d["vi"], scale="~ ablatc", data=d, method="REML")
+            b = ru._rma_uni_plain(yi=d["yi"], vi=d["vi"], scale="~ ablatc", data=d, method="REML")
     assert np.array_equal(np.ravel(a.alpha), np.ravel(b.alpha))
 
 
