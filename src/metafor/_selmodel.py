@@ -32,9 +32,9 @@ alabama::auglag() in _alabama.py, with optim's BFGS (given an analytical gradien
 inner optimiser.  control hesspack="calculus" uses the translation of calculus::hessian() (accuracy 4, default
 step sizes) in _numderiv.calculus_hessian.
 
-Not implemented: optimizers other than optim (BFGS, Nelder-Mead), nlminb, solnp, constrOptim.nl and auglag (e.g.
-nloptr, whose NLopt C library is not translated), ``verbose`` plots, parallel evaluation, hessianCtrl$stepsize of
-hesspack="calculus", and the trace output of alabama (control.outer$trace).
+For type="stepcon", control optimizer="nloptr" uses the translation of NLopt COBYLA in _nlopt_cobyla.py.
+Other NLopt selection algorithms, ``verbose`` plots, parallel evaluation, hessianCtrl$stepsize of hesspack="calculus",
+and the trace output of alabama (control.outer$trace) are not implemented.
 """
 
 import copy
@@ -502,6 +502,13 @@ def _sel_optim_dispatch(method, fn, par, **kw):
     R's nlminb(start = par, fn, control = ...); method "solnp" is Rsolnp::solnp(pars = par, fn, ...)."""
     if method == "solnp":
         return _sel_solnp(fn, par, **kw)
+    if method == "nloptr":
+        from ._nlopt_cobyla import nloptr_cobyla
+
+        result = nloptr_cobyla(par, fn, kw.get("inequality"), opts=kw["control"])
+        status = result["status"]
+        return dict(par=result["solution"], value=result["objective"], counts=(result["iterations"], None),
+                    convergence=0 if 1 <= status <= 4 else status, status=status)
     if method in ("constrOptim.nl", "auglag"):
         from . import _alabama
         if kw.get("hin") is None:      # R: both functions stop() when called without any constraint
@@ -1087,10 +1094,11 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         con["optimizer"] = "optim"
         warnings.warn("Cannot use 'constrOptim.nl' optimizer to fit this model (resetting to 'optim').", MetaforWarning)
     if con["optimizer"] == "nloptr":
-        raise NotImplementedInPort("selmodel(optimizer='nloptr') is not available (the NLopt C library behind "
-                                   "nloptr is not translated; optim BFGS / Nelder-Mead, nlminb, solnp, "
-                                   "constrOptim.nl / alabama and auglag are).")
-    if con["optimizer"] in ("constrOptim.nl", "auglag"):
+        if type_ != "stepcon" or optcontrol.get("algorithm", "NLOPT_LN_COBYLA") != "NLOPT_LN_COBYLA":
+            raise NotImplementedInPort("selmodel(optimizer='nloptr') supports NLOPT_LN_COBYLA for type='stepcon'.")
+        optcontrol.setdefault("ftol_rel", 1e-8)
+        optname, optkw = "nloptr", dict(control=optcontrol)
+    elif con["optimizer"] in ("constrOptim.nl", "auglag"):
         # R: alabama::constrOptim.nl / auglag(par=..., fn=..., [hin=...,] control.optim=optcontrol,
         # control.outer=list(trace=FALSE)); a 'control.outer' given in the control list replaces the latter
         # (names as in alabama, e.g. control=list(optimizer="auglag", control.outer=list(method="BFGS", itmax=100)))
@@ -1290,7 +1298,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
 
     par0 = np.r_[beta_init, tau2_init, delta_init_t]
     try:
-        if type_ == "stepcon" and optname in ("solnp", "constrOptim.nl", "auglag"):
+        if type_ == "stepcon" and optname in ("solnp", "nloptr", "constrOptim.nl", "auglag"):
             # R: ineqfun=.rma.selmodel.ineqfun.pos, ineqLB=rep(0,deltas-1), ineqUB=rep(1,deltas-1) (solnp);
             # hin=.rma.selmodel.ineqfun.pos (constrOptim.nl, auglag)
             def _ineq(par):
@@ -1300,6 +1308,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
                 return -np.diff(dd)
             if optname == "solnp":
                 optkw_c = dict(optkw, ineqfun=_ineq, ineqLB=np.zeros(deltas - 1), ineqUB=np.ones(deltas - 1))
+            elif optname == "nloptr":
+                optkw_c = dict(optkw, inequality=lambda par: -_ineq(par))
             else:
                 optkw_c = dict(optkw, hin=_ineq)
         else:
@@ -1311,6 +1321,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     if ddd.get("retopt"):
         return opt
     if opt["convergence"] != 0:
+        if optname == "nloptr":
+            raise RuntimeError("Optimizer (nloptr::nloptr) did not achieve convergence (status = %d)." % opt["status"])
         raise RuntimeError("Optimizer (%s) did not achieve convergence (convergence = %d)." % (
             {"solnp": "Rsolnp::solnp", "constrOptim.nl": "alabama::constrOptim.nl", "auglag": "alabama::auglag"}.get(
                 con["optimizer"], con["optimizer"]), opt["convergence"]))
