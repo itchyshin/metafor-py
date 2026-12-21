@@ -10,6 +10,9 @@ No tolerance, assertion or oracle was changed. On arm64 macOS with the defaults 
   arithmetic paths (checked with `METAFOR_MV_RLINALG=0`) and fails elsewhere.
 * **R-order**: `not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)`. The test passes only on the R-order path, which is the default on
   arm64 macOS with Accelerate; it fails on other platforms and on arm64 macOS with `METAFOR_MV_RLINALG=0`.
+* **neither**: `not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG) and not _fma.R_FUSES`. The test passes when at least one of the
+  two arm64-only pieces is on (the R-order path, the fused multiply-add); it fails on other platforms. On arm64 macOS it runs un-marked,
+  also with `METAFOR_MV_RLINALG=0`.
 
 All marks are `strict=True`: a test that starts to pass where it is marked turns red.
 
@@ -26,7 +29,10 @@ After the marks: on arm64 macOS with the defaults the 14 touched files give the 
 on the proxy all 87 marked ids report `xfailed` and none reports `XPASS(strict)`; on arm64 macOS with `METAFOR_MV_RLINALG=0` the 42 R-order ids
 report `xfailed`. Not verified: a real GitHub runner with the marks, Linux arm64, and Linux with `METAFOR_MV_RLINALG=1`.
 
-## Marked ids (87)
+The 11 selmodel forest ids were added later on 21 December and have their own evidence, given in their section; the three statements above
+are about the first 87 ids.
+
+## Marked ids (98)
 
 ### No fused multiply-add (bobyqa / uobyqa replay) (20)
 
@@ -163,6 +169,24 @@ The printed text of a location-scale fit is bound to the BLAS R ran with. On the
 | `tests/port/test_rma_uni.py::test_rma_case[ls-norm]` | R-order |
 | `tests/port/test_rma_uni.py::test_rma_case[ls-scale-int]` | platform |
 | `tests/port/test_uni_methods.py::test_method_call[predict-ls-scale-only-ns]` | R-order |
+
+### Forest of a selmodel fit (11)
+
+R's BFGS does not converge for `selmodel(type="stepfun")` on BCG (delta about 96.8), so last-bit differences in the DL fit and in the likelihood grow about 1e4-fold into the plotted polygon (tolerance 1e-10 relative, live R). Measured on arm64 macOS: largest gap 4.97e-14 with the defaults, 1.96e-11 and 4.5e-11 with one of the two arm64-only pieces off (all 11 pass), and all 11 fail with both off (`METAFOR_MV_RLINALG=0` and `metafor._fma.R_FUSES` False). On Linux x86-64 all 11 fail (first gap 1.03e-10 in `3:polygon.x`). Evidence after the mark: arm64 macOS with the defaults and with `METAFOR_MV_RLINALG=0`, 11 passed each (no xfail); Totoro (Linux x86-64, `-n 0`), 11 `xfailed`, no `XPASS(strict)`. Not verified with the mark: a GitHub runner and the proxy.
+
+| id | condition |
+|---|---|
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.na.na.exclude]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.na.na.fail]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.na.na.omit]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.na.na.pass]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.opt.na.exclude]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.opt.na.fail]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.opt.na.omit]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.opt.na.pass]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.two]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.zzz]` | neither |
+| `tests/port/test_forest_dots_na_live_r.py::test_selmodel_forest_matches_live_r[sm.zzzchr]` | neither |
 
 ## Left unmarked (a strict xfail would be red on another machine)
 
