@@ -5,14 +5,16 @@ Oracle: planning/w2/oracle-w2-rma.json made by planning/w2/make-w2-rma.R.  A cas
 passes only if the port also raises an exception.  Tolerances: rtol 1e-8, atol 1e-10 unless a documented
 override in ORACLE_TOL (measured gap in PROVENANCE-rma-uni.md).
 """
+import json
 import os
+from pathlib import Path
 import sys
 import warnings
 
 import numpy as np
 import pytest
 
-from metafor import rma_uni
+from metafor import _mv_optim, rma_uni
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import oracle_common as C  # noqa: E402
@@ -232,10 +234,26 @@ def check_case(case):
 
 
 _CASES = _O["cases"]
+_MATCHED_LS_FILES = {
+    "ls-norm": "oracle-e1-ls-norm-live.json",
+    "ls-scale-int": "oracle-e1-ls-scale-int-live.json",
+    "ls-intercept-F": "oracle-p100-ls-intercept-F-live.json",
+}
 
 
 @pytest.mark.parametrize("case", _CASES, ids=[c["id"] for c in _CASES])
-def test_rma_case(case):
+def test_rma_case(case, monkeypatch):
+    filename = _MATCHED_LS_FILES.get(case["id"])
+    if filename and _mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG:
+        path = Path(__file__).with_name("oracle_uni") / filename
+        reference = C._walk(json.loads(path.read_text()))
+        matched, = reference["cases"]
+        assert matched["id"] == case["id"] and matched["spec"] == case["spec"]
+        assert matched.keys() == case.keys()
+        # Fit the inputs serialized with this pinned R result.
+        dataset = matched["spec"]["data"]
+        monkeypatch.setitem(DATA, dataset, reference["meta"]["data"][dataset])
+        case = matched
     probs = check_case(case)
     assert not probs, "%s: %s" % (case["id"], "; ".join(probs))
 

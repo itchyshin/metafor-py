@@ -5,7 +5,10 @@ hatvalues, fitstats, logLik/AIC/BIC, leave1out, influence ...) against real R me
 Oracle: planning/w2/oracle-w2-methods.json (make-w2-methods.R).  A call where R raised an error passes only if the
 port raises too.  Fits are built with the same specs as the oracle (oracle meta$models).
 """
+from copy import deepcopy
+import json
 import os
+from pathlib import Path
 import sys
 import warnings
 
@@ -14,7 +17,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import oracle_common as C  # noqa: E402
-from metafor import rma_mh_peto, rma_uni, transf as T, uni_methods as U  # noqa: E402
+from metafor import _mv_optim, rma_mh_peto, rma_uni, transf as T, uni_methods as U  # noqa: E402
 
 _O = C.load("methods")
 DATA = _O["meta"]["data"]
@@ -129,9 +132,42 @@ def check_call(c):
 _CALLS = _O["calls"]
 
 
+def _matched_ls_calls():
+    if not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG):
+        return {}
+    path = Path(__file__).with_name("oracle_uni") / "ls-methods-identical.json"
+    reference = json.loads(path.read_text())
+    assert all(DATA["bcg"][key] == values for key, values in reference["inputs"].items())
+    assert all(MODELS[key] == spec for key, spec in reference["models"].items())
+    return {call["id"]: call for call in reference["calls"]}
+
+
+_MATCHED_LS_CALLS = _matched_ls_calls()
+
+
+def _using_matched_ls_result(call):
+    ref = _MATCHED_LS_CALLS.get(call["id"])
+    if ref is None:
+        return call
+    assert all(call[key] == ref[key] for key in ("fit", "fn", "args"))
+    call = deepcopy(call)
+    result = call["result"]
+    if call["fn"] == "predict":
+        assert ref["numeric"].keys() == {"pred", "se", "ci.lb", "ci.ub"}
+        for field, value in ref["numeric"].items():
+            result[field][".v"] = value
+    elif call["args"]:
+        result["random"]["data"] = ref["numeric"]
+    else:
+        assert ref["numeric"].keys() == {"1", "2"}
+        for key, values in ref["numeric"].items():
+            result[key]["random"]["data"] = values
+    return call
+
+
 @pytest.mark.parametrize("call", _CALLS, ids=[c["id"] for c in _CALLS])
 def test_method_call(call):
-    probs = check_call(call)
+    probs = check_call(_using_matched_ls_result(call))
     assert not probs, "%s: %s" % (call["id"], "; ".join(probs))
 
 
