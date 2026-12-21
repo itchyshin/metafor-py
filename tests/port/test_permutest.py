@@ -22,7 +22,7 @@ except ImportError:  # pragma: no cover
 from metafor.rma_uni import rma_uni
 from metafor._permutest import permutest
 from metafor.permutest_location_scale import permutest_ls
-from metafor import r_rng
+from metafor import _mv_optim, r_rng
 
 import oracle_paths as _op  # noqa: E402
 ROOT = _op.here("oracle_methods", "")
@@ -36,6 +36,22 @@ for _c in _O["cases"]:
     if _c.get("warnings") == {}:
         _c["warnings"] = []
 CASES = _O["cases"]
+if _mv_optim._R_LINALG and _mv_optim._DEFAULT_R_LINALG:
+    # The archive rounds inputs and changes which LSA6 refits converge.
+    # Keep its other expectations and use the paired Mac R fields for permutations.
+    path = os.path.join(os.path.dirname(__file__), "..", "oracle_permutest_ls_lsa6", "oracle.json")
+    with open(path, encoding="utf-8") as handle:
+        _paired_lsa6 = json.load(handle)["cases"]
+    _paired_fields = ("pval", "QMp", "pval.alpha", "QSp", "QM.perm", "QS.perm", "zval.perm",
+                      "beta.perm", "zval.alpha.perm", "alpha.perm")
+    for case in CASES:
+        if case["id"] in _paired_lsa6:
+            paired = _paired_lsa6[case["id"]]
+            for key in _paired_fields:
+                raw = paired[key.replace(".", "_")]
+                values = [raw] if isinstance(raw, str) else raw
+                case["result"][key] = [None if value in ("NA", "NaN") else float.fromhex(value)
+                                       for value in values]
 RTOL, ATOL = 1e-10, 1e-12
 # measured gaps (PROVENANCE-selmodel-methods.md): rma.uni refits 5.5e-10 (REML iterations).  rma.ls: since 2026-11-30
 # the refits use the translation of R's nlminb(), so the model fit agrees with R to 3.8e-10 (it was 2.2e-6; limit
