@@ -310,10 +310,9 @@ def _check(name):
         out, n0 = out
     ptrace = [{"fn": r["fn"], "args": dict(r["args"]), **({"usr": r["usr"]} if "usr" in r else {})}
               for r in out["trace"].records[n0:]]
-    # Density is recorded by both implementations and checked separately against r_density().
-    # Compare only drawing calls here.
-    rtrace = [t for t in ref["trace"] if t["fn"] != "density"]
-    ptrace = [t for t in ptrace if t["fn"] != "density"]
+    # R's density() call (the draws of 'preddist') is recorded by both implementations, so the record stays in both
+    # traces: its position and arguments are compared here, its values against r_density() in the test below.
+    rtrace = ref["trace"]
     errs, gap = [], plot_compare.Gap()
     compare(rtrace, ptrace, errs, gap)
     SUMMARY["gap"][name] = gap.max
