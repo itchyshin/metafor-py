@@ -5,6 +5,8 @@ With every yi equal the slope and its statistic are rounding errors, so the prin
 gives another number: the old port gave z = 1.19 where R gives -1.54).  R also stops, with the text of its C code, when a weight is not finite (vi = 0)."""
 import json
 import pathlib
+import platform
+import sys
 
 import numpy as np
 import pytest
@@ -26,7 +28,17 @@ def rel(a, b):
 R1_EQ6 = {"eq6/sei", "eq6/vi"}
 
 
-@pytest.mark.parametrize("cid", [pytest.param(k, marks=pytest.mark.xfail(reason="R1: R's own z is rounding noise (jit_eq.json)", strict=True) if k in R1_EQ6 else ())
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+# eq10 (k = 10, all yi equal, as eq6): R's z is a ratio of rounding errors; the port reproduces R's digits on arm64 macOS only.
+EQ10_OFF_ARM64 = {"eq10/sei", "eq10/vi", "eq10/ninv", "eq10/sqrtninv"}
+_EQ10 = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R on arm64 macOS (vecLib ddot, fused daxpy); with every yi equal the slope's z is a ratio of rounding "
+    "errors, and the rounding of x86-64 gives another number (eq10/vi: -1.278 vs R -1.687)"))
+
+
+@pytest.mark.parametrize("cid", [pytest.param(k, marks=pytest.mark.xfail(reason="R1: R's own z is rounding noise (jit_eq.json)", strict=True) if k in R1_EQ6
+                                              else _EQ10 if k in EQ10_OFF_ARM64 else ())
                                  for k, c in CASES.items() if "error" not in c])
 def test_regtest_lm_values(cid):
     c = CASES[cid]
