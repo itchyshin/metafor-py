@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
-from metafor import _fma, _nlminb
+from metafor import _fma, _mv_optim, _nlminb
 from metafor._optim import nlminb as nlminb_metafor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -271,7 +271,14 @@ def test_ls_norm_alpha_within_1e6_of_R():
     sys.path.insert(0, HERE)
     import oracle_common as C
     O = C.load("rma")
-    case = [c for c in O["cases"] if c["id"] == "ls-norm"][0]
+    case = next(c for c in O["cases"] if c["id"] == "ls-norm")
+    if _mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG:
+        path = os.path.join(HERE, "oracle_uni", "oracle-e1-ls-norm-live.json")
+        with open(path) as fh:
+            O = C._walk(json.load(fh))
+        matched, = O["cases"]
+        assert matched["id"] == case["id"] and matched["spec"] == case["spec"]
+        case = matched
     dd, kw = C.build_args(case["spec"], O["meta"]["data"])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

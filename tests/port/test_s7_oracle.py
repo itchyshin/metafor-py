@@ -13,7 +13,7 @@ import warnings
 
 import numpy as np
 
-from metafor import rma
+from metafor import _mv_optim, rma
 from metafor._permutest import permutest
 from metafor._selmodel import selmodel
 
@@ -159,9 +159,26 @@ def test_selmodel_loglik_at_r_parameters():
 
 
 def test_selmodel_fits_match_oracle():
+    fit = _ml()
+    expected = _O["selmodel"]
+    if _mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG:
+        with open(_op.here("oracle_uni", "oracle-e1-selmodel-live.json")) as fh:
+            matched = json.load(fh)
+        cases = {case["type"]: case for case in matched["cases"] if case["data"] == "bcg"}
+        inputs = cases["beta"]
+        assert matched["meta"]["control"] == _CTL
+        assert cases.keys() == set(_TYPES)
+        assert all(case["alt"] == "greater" and case["data_yi"] == inputs["data_yi"]
+                   and case["data_vi"] == inputs["data_vi"] for case in cases.values())
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            fit = rma(inputs["data_yi"], inputs["data_vi"], method="ML", control=_CTL)
+        expected = {kind: case["result"] for kind, case in cases.items()}
     for ty in _TYPES:
-        o = _O["selmodel"][ty]
-        r = _fit_sel(ty)
+        o = expected[ty]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            r = selmodel(fit, ty)
         assert r.type == ty and r.deltas == len(np.atleast_1d(o["delta"]))
         _close(r.beta, o["beta"], 1e-5, 1e-8, ty + " beta")
         _close(r.se, o["se"], 1e-5, 1e-8, ty + " se")
