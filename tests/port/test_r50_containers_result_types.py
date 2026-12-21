@@ -341,6 +341,36 @@ def test_replayed_and_serialized_fit_metadata():
     assert legacy.time is None
 
 
+def test_fit_call_with_public_fitter_can_roundtrip_and_update(monkeypatch):
+    from functools import wraps
+    import pickle
+
+    from metafor import fit_call, rma, tr_rma_model_object_utilities, update
+
+    yi, vi = [0.1, 0.2, 0.4, 0.5], [0.01, 0.02, 0.01, 0.04]
+    with monkeypatch.context() as timing:
+        timing.setattr(tr_rma_model_object_utilities, "perf_counter", iter([1.0, 2.0, 4.0, 8.0]).__next__)
+        fit = fit_call(rma, yi, vi, meth="DL")
+    assert fit.time == 7.0
+    restored = pickle.loads(pickle.dumps(fit))
+    assert restored.call["method"] == "DL"
+    assert restored.time == fit.time and restored.time >= 0
+    assert update(restored, method="ML").call["method"] == "ML"
+    assert restored.call().call["method"] == "DL"
+
+    invocations = []
+
+    @wraps(rma)
+    def decorated(*args, **kwargs):
+        invocations.append(kwargs["method"])
+        return rma(*args, **kwargs)
+
+    other = fit_call(decorated, yi, vi, method="DL")
+    assert other.call.fn is decorated
+    assert update(other, method="ML").call.fn is decorated
+    assert invocations == ["DL", "ML"]
+
+
 def main():
     npass, nfail, fails = 0, 0, []
     for n, c, fn in CASES:

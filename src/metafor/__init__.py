@@ -503,6 +503,7 @@ def _record_call(fn):
     @_functools.wraps(fn)
     def fit(*args, **kwargs):
         return fit_call(fn, *args, **kwargs)
+    fit._metafor_call_wrapper = fit
     return fit
 
 

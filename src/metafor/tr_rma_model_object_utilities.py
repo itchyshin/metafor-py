@@ -583,8 +583,13 @@ def fit_call(fn, *args, **kwargs):
 
 def _fit_with_metadata(call, arguments):
     start = perf_counter()
-    res = call.fn(**arguments)
+    fn = call.fn
+    res = fn(**arguments)
     elapsed = perf_counter() - start
+    # Save the importable fitter for a package wrapper, even when fit_call() wraps it again.
+    # Compare identity so a third-party decorator using functools.wraps keeps its own callable.
+    if getattr(fn, "_metafor_call_wrapper", None) is fn:
+        call = RmaCall(fn.__wrapped__, call.args, call.symbols)
     try:
         res._rcall = call
         res.time = elapsed
