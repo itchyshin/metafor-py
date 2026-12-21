@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
-from metafor import _dfoptim, r_rng
+from metafor import _dfoptim, _mv_optim, r_rng
 
 from test_dfoptim_r import EXACT, hx, unhx
 
@@ -62,7 +62,15 @@ def calls(monkeypatch):
     return log
 
 
-@pytest.mark.parametrize("name", sorted(ORACLE))
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.mv: the default on arm64 macOS with Accelerate only
+_OFF_R_ORDER = pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+    "reference recorded from R on arm64 macOS with Accelerate; off the R-order path (other platforms, or "
+    "METAFOR_MV_RLINALG=0) the objective differs in the last bits and mads stops at a point that differs from R's by "
+    "more than the 1e-10 tolerance (Linux x86-64, berkey_mads: 0.03265130102773 vs R 0.03265130103208, 4.9e-10 relative)"))
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_OFF_R_ORDER) if n == "berkey_mads" else n for n in sorted(ORACLE)])
 def test_dfoptim_rma_mv_is_rs(name, calls):
     case = ORACLE[name]
     if name in SEED:

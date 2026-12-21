@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
-from metafor import _nlopt
+from metafor import _mv_optim, _nlopt
 
 ORACLE = json.load(open(os.path.join(os.path.dirname(__file__), "nlopt_r_rma_mv.json")))
 CTL = {"kon_default": {}, "kon_ml": {}, "kon_ftol": dict(ftol_rel=1e-4), "kon_xtol": dict(xtol_rel=1e-6, maxeval=500),
@@ -62,7 +62,16 @@ def calls(monkeypatch):
     return log
 
 
-@pytest.mark.parametrize("name", sorted(CTL))
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.mv: the default on arm64 macOS with Accelerate only
+_OFF_R_ORDER = pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+    "evaluation trace recorded from R on arm64 macOS with Accelerate; off the R-order path (other platforms, or "
+    "METAFOR_MV_RLINALG=0) the objective differs in the last bits, so bobyqa's points differ bit for bit from the 16th "
+    "evaluation on (Linux x86-64: 192 of 318 values for kon_default; kon_stopval takes 162 evaluations where R has 161)"))
+_OFF_R_ORDER_IDS = {"kon_bobyqa_named", "kon_default", "kon_ftol", "kon_ml", "kon_stopval", "kon_xtol", "kon_xtolabs"}   # berkey_un agrees
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_OFF_R_ORDER) if n in _OFF_R_ORDER_IDS else n for n in sorted(CTL)])
 def test_nloptr_fit_is_rs(name, calls):
     case = ORACLE[name]
     assert case["error"] is None
