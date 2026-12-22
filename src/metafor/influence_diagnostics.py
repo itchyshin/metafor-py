@@ -1458,6 +1458,8 @@ def _vc_or_nan(fix, val):
         return None
     val = np.atleast_1d(np.asarray(val, dtype=float))
     fix = np.atleast_1d(np.asarray(fix, dtype=bool))
+    if val.size == 0:   # R: ifelse(vc.fix, numeric(0), NA) is NA (rho or phi of a 1 x 1 GEN matrix)
+        return np.full(fix.shape, np.nan)
     return np.where(fix, np.broadcast_to(val, fix.shape), np.nan)
 
 
@@ -1489,8 +1491,14 @@ def _mv_fit(x, keep, vc, control):
 _VC = ("sigma2", "tau2", "rho", "gamma2", "phi")
 
 
-def _mv_vc(x):
-    return {n: getattr(x, n) for n in _VC}
+def _mv_vc(x, empty_na=False):
+    """The variance components of ``x`` as arguments of a refit.  ``empty_na``: an empty rho or phi (1 x 1 GEN matrix)
+    is passed as NA, as R does for the estimates of a refit (``res$rho``); the stored value of the fit itself is passed
+    as it is, where R's refit stops."""
+    out = {n: getattr(x, n) for n in _VC}
+    if empty_na:
+        out = {n: (np.array([np.nan]) if np.size(v) == 0 else v) for n, v in out.items()}
+    return out
 
 
 def _mv_delfit(x, incl, reestimate):
@@ -1499,7 +1507,7 @@ def _mv_delfit(x, incl, reestimate):
     if reestimate:
         con = dict(x.control or {})
         for n, has in zip(_VC, (x.withS, x.withG, x.withG, x.withH, x.withH)):
-            if has:
+            if has and np.size(getattr(x, n)):
                 con[n + ".init"] = np.atleast_1d(getattr(x, n))
         return _mv_fit(x, keep, {n: _vc_or_nan(x.vc_fix[n], getattr(x, n)) for n in _VC}, con)
     return _mv_fit(x, keep, _mv_vc(x), x.control)
@@ -1589,7 +1597,7 @@ def _rstudent_mv(x, cluster, reestimate, na, dig):
         if np.any(res.coef_na):
             continue
         kid[i] = incl.sum()
-        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res), x.control)
+        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res, True), x.control)
         Xi = x.X[incl]
         rb = np.ravel(res.beta)
         dr = x.yi[incl] - Xi @ rb
@@ -1654,16 +1662,22 @@ def _dfbetas_mv(x, cluster, reestimate, na):
     misscluster, cl_f, cl, ids = _mv_cluster(x, cluster)
     beta = np.ravel(x.beta)
     vals = np.full((len(ids), x.p), np.nan)
+    nfail = 0
     for i in range(len(ids)):
         incl = np.array([z == ids[i] for z in cl])
         try:
             res = _mv_delfit(x, incl, reestimate)
         except Exception:
+            nfail += 1
             continue
         if np.any(res.coef_na):
+            nfail += 1
             continue
-        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res), x.control)
+        tmp = _mv_fit(x, np.ones(x.k, dtype=bool), _mv_vc(res, True), x.control)
         vals[i] = (beta - np.ravel(res.beta)) / np.sqrt(np.diag(tmp.vb))
+    if nfail == len(ids) and x.p > 1 and na == "na.omit":
+        # R: every refit gives NA_real_ (length 1), rbind() makes an n x 1 matrix and colnames<- stops
+        raise ValueError("length of 'dimnames' [2] not equal to array extent")
     v, names = _mv_named_out(x, vals, misscluster, cl_f, ids, na)
     out = {n: v[:, j] for j, n in enumerate(x.xnames)}
     out["rownames"] = names

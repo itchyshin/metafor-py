@@ -318,11 +318,14 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
         raise ProfileError("No such '%s' component in the model." % comp)
     if f[pos - 1]:
         raise ProfileError("Specified '%s' component was fixed." % comp)
-    vc = float(np.atleast_1d(getattr(x, comp))[pos - 1])
+    v_ = np.atleast_1d(getattr(x, comp))
+    vc = float(v_[pos - 1]) if pos <= v_.size else np.nan   # R: x$rho[1] of an empty vector is NA
     struct = list(x.struct) if isinstance(x.struct, (list, tuple)) else [x.struct, x.struct]
     if stepseq and xlim is None:
         xlim = np.array([st.min(), st.max()])
     if xlim is None:
+        if np.isnan(vc):   # R: max()/min() of NA is NA
+            raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
         if comp == "sigma2":
             lb, ub = max(0, vc / 4), max(0.1, vc * 4)
         elif comp in ("tau2", "gamma2"):
@@ -366,7 +369,7 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
             if fx is None:
                 continue
             cur = np.atleast_1d(np.asarray(getattr(x, nm), dtype=float))
-            a = np.where(fx, cur, np.nan)
+            a = np.where(fx, cur, np.nan) if cur.size else np.full(np.shape(fx), np.nan)   # R: ifelse() with numeric(0) is NA
             if nm == comp:
                 a[pos - 1] = val
             args[nm] = a

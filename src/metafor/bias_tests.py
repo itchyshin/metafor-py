@@ -2428,6 +2428,12 @@ def _cov2cor(V):
     return r
 
 
+def _nonempty(v):
+    """A correlation vector as an argument; the empty one of a 1 x 1 GEN matrix is passed as NA (nothing to estimate)."""
+    v = np.atleast_1d(np.asarray(v, dtype=float))
+    return v if v.size else np.array([np.nan])
+
+
 def _mv_fixed_M(x, base, sigma2, Rkw):
     """Marginal variance-covariance matrix of the model of ``x`` with all variance components fixed (``sigma2``
     as given, the others at their estimates) and the known correlation matrices given by ``Rkw``."""
@@ -2436,9 +2442,9 @@ def _mv_fixed_M(x, base, sigma2, Rkw):
     kw.update(Rkw)
     kw.update(sigma2=sigma2,
               tau2=np.atleast_1d(np.asarray(x.tau2, dtype=float)) if x.withG else None,
-              rho=np.atleast_1d(np.asarray(x.rho, dtype=float)) if x.withG else None,
+              rho=_nonempty(x.rho) if x.withG else None,
               gamma2=np.atleast_1d(np.asarray(x.gamma2, dtype=float)) if x.withH else None,
-              phi=np.atleast_1d(np.asarray(x.phi, dtype=float)) if x.withH else None)
+              phi=_nonempty(x.phi) if x.withH else None)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         tmp = rma_mv(np.array(x.yi, dtype=float), x.V, mods=np.array(x.X, dtype=float), **kw)

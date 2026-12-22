@@ -1505,6 +1505,12 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     rho_est = parts["rho"] if withG else np.array([0.0])
     gamma2_est = parts["gamma2"] if withH else np.array([0.0])
     phi_est = parts["phi"] if withH else np.array([0.0])
+    # R (.con.E, Cholesky parameterisation): r <- cov2cor(E)[lower.tri(E)] has length 0 for a 1 x 1 matrix (GEN with a
+    # single inner term); a value given by the user is then put back, an estimated one stays empty
+    if withG and chol_flag[0] and len(tau2_est) == 1:
+        rho_est = G_info["r_fix"][~np.isnan(G_info["r_fix"])]
+    if withH and chol_flag[1] and len(gamma2_est) == 1:
+        phi_est = H_info["r_fix"][~np.isnan(H_info["r_fix"])]
     G_mat = parts.get("G")
     H_mat = parts.get("H")
 
