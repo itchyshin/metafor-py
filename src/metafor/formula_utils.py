@@ -1085,21 +1085,27 @@ def _cut_call(node, data, k):
 
 
 def _level_call(node, data, k):
-    """R: droplevels(f) and relevel(f, ref) of a factor column of the data (anything else stops, as in R)."""
+    """R: droplevels(f, exclude) and relevel(f, ref) of a factor (a column of the data, or a factor-valued call such as
+    relevel(droplevels(g), "a")); anything else stops, as in R.  Both generics pass any further arguments on unused."""
     fname, label = node[1], _dep(node)
     pos = [arg for nm, arg in node[2] if nm is None]
     named = {nm: arg for nm, arg in node[2] if nm is not None}
-    if fname == "droplevels":
-        if len(pos) != 1 or named:
-            raise FormulaError("Unsupported arguments in '%s'." % label)
+    second = "exclude" if fname == "droplevels" else "ref"
+    if "x" in named:
+        pos = [named["x"]] + pos
+    if second in named:
+        arg2 = named[second]
     else:
-        if set(named) - {"ref"} or len(pos) + len(named) != 2 or len(pos) < 1 or (len(pos) == 2 and named):
-            raise FormulaError("Unsupported arguments in '%s'." % label)
+        arg2 = pos[1] if len(pos) > 1 else None
+    if not pos:
+        raise FormulaError('argument "x" is missing, with no default')
     x = pos[0]
-    known, ordered = (None, False)
+    known, ordered, inner = (None, False, None)
     if x[0] == "name":
         known, ordered = factor_info(data, x[1], _colvals(data, x[1]))
-    if known is None:
+    elif x[0] == "call" and x[1] in ("factor", "as.factor", "ordered", "cut", "relevel", "droplevels"):
+        inner = _atom(_dep(x), data, k)
+    if known is None and inner is None:
         if fname == "relevel":
             raise FormulaError("'relevel' only for (unordered) factors")
         cls = "character"
@@ -1110,23 +1116,46 @@ def _level_call(node, data, k):
                 cls = ("logical" if _is_logical(v) else "c('integer', 'numeric')" if a.dtype.kind in "iu"
                        else "c('double', 'numeric')")
         raise FormulaError("no applicable method for 'droplevels' applied to an object of class \"%s\"" % cls)
-    arr, miss, levels = _factor_levels(_colvals(data, x[1]), known)
+    if inner is not None:
+        _, arr, miss, levels, _lab, ordered = inner
+        levels = list(levels)
+    else:
+        arr, miss, levels = _factor_levels(_colvals(data, x[1]), known)
     if fname == "droplevels":
+        if arg2 is not None:                  # R: factor(x, exclude = exclude) drops those levels, their rows become NA
+            ex = _ev(arg2, data, k)
+            exc = list(_as_chr(ex)) if ex.kind != "null" else []
+            exs = set(z for z in exc if z is not None)
+            was_na = np.asarray(miss, dtype=bool)
+            miss = np.array([bool(nm_) or str(z) in exs for z, nm_ in zip(arr, was_na)], dtype=bool)
+            levels = [lv for lv in levels if str(lv) not in exs]
+            if was_na.any() and None not in exc:   # R: an exclude without NA keeps NA as a level of its own (named "NA")
+                arr = ["NA" if nm_ else z for z, nm_ in zip(arr, was_na)]
+                miss = np.array([(not nm_) and mm for mm, nm_ in zip(miss, was_na)], dtype=bool)
+                levels = levels + ["NA"]
         levels = [lv for lv in levels if any(not mm and z == lv for z, mm in zip(arr, miss))]
         return ("fac", arr, miss, levels, label, ordered)
     if ordered:
         raise FormulaError("'relevel' only for unordered factors")
-    ref = named["ref"] if "ref" in named else pos[1]
-    if ref[0] == "str":
-        if ref[1] not in [str(lv) for lv in levels]:
+    if arg2 is None:
+        raise FormulaError('argument "ref" is missing, with no default')
+    ref = _ev(arg2, data, k)
+    if len(ref.a) != 1:
+        raise FormulaError("'ref' must be of length one")
+    if ref.kind == "chr":
+        names = [str(lv) for lv in levels]
+        if ref.a[0] is None or ref.a[0] not in names:
             raise FormulaError("'ref' must be an existing level")
-        i = [str(lv) for lv in levels].index(ref[1])
-    elif ref[0] == "num" and re.fullmatch(r"[0-9]+L?", ref[1]):
-        i = int(ref[1].rstrip("L")) - 1
-        if not 0 <= i < len(levels):
-            raise FormulaError("ref = %d must be in 1L:%d" % (i + 1, len(levels)))
+        i = names.index(ref.a[0])
+    elif ref.kind in ("num", "lgl"):
+        r = float(ref.a[0])
+        if r != r:
+            raise FormulaError("'ref' must be an existing level")
+        if r < 1 or r > len(levels):
+            raise FormulaError("ref = %d must be in 1L:%d" % (int(r), len(levels)))
+        i = int(r) - 1                        # R indexes with the truncated value
     else:
-        raise FormulaError("Unsupported arguments in '%s'." % label)
+        raise FormulaError("'ref' must be an existing level")
     return ("fac", arr, miss, [levels[i]] + levels[:i] + levels[i + 1:], label, False)
 
 
@@ -1256,7 +1285,7 @@ def _power_of(tok):
     return int(v)
 
 
-def _expand_terms(rhs, offsets=None):
+def _expand_terms(rhs, offsets=None, variables=None):
     """-> (has_intercept, [term tuple of atom strings, ...] in R order).
 
     Handles ``+ - * / : %in% ^`` and parentheses with R's precedence.  As in R's ``terms()``, the atoms of a term
@@ -1264,7 +1293,8 @@ def _expand_terms(rhs, offsets=None):
     degree (ties in order of appearance).
 
     As in R, a term with an ``offset(...)`` variable in it is dropped from the terms (it is no model-matrix column);
-    the offset atoms met are appended to the list ``offsets`` when one is given."""
+    the offset atoms met are appended to the list ``offsets`` when one is given.  Every variable of the formula, also
+    one in a deleted or multiplied-away term, is appended to the list ``variables``: R's model.frame() evaluates them all."""
     rhs = _nospace(rhs)
     if rhs.startswith("~"):
         rhs = rhs[1:]
@@ -1372,12 +1402,13 @@ def _expand_terms(rhs, offsets=None):
         items = []                               # terms, with intercept markers
         bin_ = "+"
         while True:
-            neg = False                          # unary signs: R deletes the term from nothing (it has no terms)
+            nneg = 0                             # unary signs: any minus deletes the term from nothing (--x has no terms)
             while peek() in ("+", "-"):
                 if take() == "-":
-                    neg = not neg
+                    nneg += 1
+            neg = nneg > 0
             r = cross()
-            flip = (bin_ == "-") != neg
+            flip = (bin_ == "-") != (nneg % 2 == 1)      # only the intercept marker flips with the parity
             for t in r:
                 if isinstance(t, tuple):         # intercept marker
                     on = (t[1] == "1") != flip
@@ -1397,6 +1428,8 @@ def _expand_terms(rhs, offsets=None):
     items = sum_()
     if pos[0] != len(toks):
         raise FormulaError("Unsupported term '%s' in formula." % rhs)
+    if variables is not None:
+        variables.extend(order)
     has_int = True
     for t in items:
         if isinstance(t, tuple):
@@ -1411,17 +1444,28 @@ def model_matrix_rhs(rhs, data, k):
     """Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).
 
     Internal helper used by the fitters; R's ``model.matrix()`` of a fitted model is ``metafor.model_matrix``."""
-    offs = []
-    has_int, terms = _expand_terms(rhs, offs)
-    for o in offs:                               # R evaluates an offset in the model frame, then leaves it out of X
-        _check_offset(o, data, k)
+    offs, allvars = [], []
+    has_int, terms = _expand_terms(rhs, offs, allvars)
+    kept = set(a for t_ in terms for a in t_)
+    # R's model.frame() evaluates every variable, kept in a term or not.  Measured against R 5.3-4: not when the model
+    # has no terms but an intercept (-tanh(1), -relevel(g, ref = 0), 1*relevel(g, ref = 0) all give the intercept-only fit)
+    every = bool(terms) or not has_int
+    for v in allvars:
+        if v in offs:                            # an offset is evaluated, then left out of X
+            _check_offset(v, data, k)
+        elif every and v not in kept and not re.fullmatch(_NUM_RE, v):
+            _atom(v, data, k)
     cols, names = [], []
     if has_int:
         cols.append(np.ones(k))
         names.append("intrcpt")
-    full_first = not has_int
-    for term in terms:
-        atoms = [_atom(a, data, k) for a in term]
+    all_atoms = [[_atom(a, data, k) for a in term] for term in terms]
+    forced = None            # R: with no intercept, the first factor (2+ levels) of the first term that has one is coded by dummies
+    if not has_int:
+        forced = next(((ti, j) for ti, at in enumerate(all_atoms) for j, a in enumerate(at)
+                       if a[0] == "fac" and len(a[3]) > 1), None)
+    for ti, term in enumerate(terms):
+        atoms = all_atoms[ti]
         pieces = []          # each: (matrix, names) for one atom
         for j, a in enumerate(atoms):
             if a[0] == "num":
@@ -1431,11 +1475,10 @@ def model_matrix_rhs(rhs, data, k):
                 # R's coding rule: a factor gets contrasts when the term with that factor removed (its margin)
                 # is in the model (the empty margin is the intercept); otherwise it gets one column per level
                 margin = [x for i_, x in enumerate(term) if i_ != j]
-                if not margin:
-                    contrasts = has_int or not full_first
-                    full_first = False
-                else:
-                    contrasts = any(set(t_) == set(margin) for t_ in terms)
+                # R's TermCode(): contrasts if the margin is empty or contained in a preceding term
+                contrasts = (not margin) or any(set(margin) <= set(t_) for t_ in terms[:ti])
+                if forced == (ti, j):
+                    contrasts = False
                 if len(levels) < 2:   # R: model.matrix() stops, with or without contrasts
                     raise FormulaError("contrasts can be applied only to factors with 2 or more levels")
                 use = levels[1:] if contrasts else levels

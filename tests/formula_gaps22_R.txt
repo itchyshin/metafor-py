@@ -1,0 +1,37 @@
+0  ==>  ok intrcpt 0x1.0b1e42d004d8ep-3 
+0 + --x  ==>  ok intrcpt 0x1.0b1e42d004d8ep-3 
+0 + (x/g)  ==>  ok x|x:ga|x:gb 0x1.a769b8ddf1536p-3;-0x1.2ca4d2b7bbf0fp-2;-0x1.bcbe87fce0e93p-4 
+0 + (z/h)  ==>  ok z|z:hp 0x1.9bb5907927e7p-5;-0x1.919993d635d21p-7 
+0 + x:g  ==>  ok x:ga|x:gb|x:gc -0x1.63bfd9230d1e3p-4;0x1.9214e9bf01bdcp-4;0x1.a769b8ddf1538p-3 
+0 + x + x:g  ==>  ok x|x:ga|x:gb 0x1.a769b8ddf1536p-3;-0x1.2ca4d2b7bbf0fp-2;-0x1.bcbe87fce0e93p-4 
+0 + g:x  ==>  ok ga:x|gb:x|gc:x -0x1.63bfd9230d1e3p-4;0x1.9214e9bf01bdcp-4;0x1.a769b8ddf1538p-3 
+0 + (h/x)  ==>  ok hp|hq|hp:x|hq:x 0x1.2fc129a19538dp-3;0x1.699619c07bb34p-4;-0x1.1398a822ec11cp-4;0x1.a14bb457949f7p-3 
+0 + h:g  ==>  ok hp:ga|hq:ga|hp:gb|hq:gb|hp:gc|hq:gc 0x1.be6df2014f1bdp-3;0x1.3979f9b91ee77p-2;-0x1.8c55c69bfebb6p-4;-0x1.8aff71241eebdp-4;0x1.fdf2ad069b58bp-3;0x1.9650c5fb3a0fbp-3 
+0 + x:g + g  ==>  ok ga|gb|gc|x:ga|x:gb|x:gc 0x1.549a4923ff80bp-2;-0x1.7d8e601a65da6p-4;0x1.da63428ae2a1p-3;-0x1.e81080f0e8c3ep-3;0x1.6f1003e0e027ap-4;-0x1.4faa387692cbep-7 
+0 + z:x + h:z  ==>  ok z:x|z:hp|z:hq -0x1.8c00e7dac8d6ap-7;0x1.6bc16ccde2b18p-5;0x1.b913ac21fef84p-5 
+0 + I(x^2):g + g  ==>  ok ga|gb|gc|I(x^2):ga|I(x^2):gb|I(x^2):gc 0x1.4d99161cac1b9p-2;-0x1.06766d61c77a5p-3;0x1.eb7e7ac1ac1f7p-3;-0x1.a10933071f87dp-4;0x1.e8ee20ed6ee63p-5;-0x1.58da5cc301a8p-6 
+x + g:h  ==>  ok intrcpt|x|ga:hp|gb:hp|gc:hp|ga:hq|gb:hq 0x1.df9f79ba20807p-3;-0x1.468762a09889dp-4;0x1.b3a46c7c3323ep-8;-0x1.5964b89373567p-2;0x1.88d83f30c2bc8p-4;0x1.8a9316916e7e6p-4;-0x1.53b977a3bec31p-2 
+x:g:h + x  ==>  ok intrcpt|x|x:ga:hp|x:gb:hp|x:gc:hp|x:ga:hq|x:gb:hq 0x1.9b34a2861bcffp-4;0x1.b7d11f10cae2dp-3;-0x1.8318846c2d9dep-2;-0x1.9c93edbbfce27p-2;-0x1.0117dca2f23a1p-3;-0x1.0a334ecabe749p-3;-0x1.ef9682940587bp-9 
+g:h + x:g + x  ==>  ok intrcpt|x|ga:hp|gb:hp|gc:hp|ga:hq|gb:hq|gb:x|gc:x 0x1.cd94c2bf86953p-3;-0x1.f3786b118309ep-3;0x1.0676c0c004bcbp-4;-0x1.40fbe27be646bp-2;0x1.5ab813b81f657p-4;0x1.3ccaa85f29p-3;-0x1.496bec6ef6339p-2;0x1.55ba555792b47p-2;0x1.786e861e1139ap-3 
+0 + (x/g/h)  ==>  ok x|x:ga|x:gb|x:ga:hq|x:gb:hq|x:gc:hq 0x1.59e9e69856056p-3;-0x1.366bd891884a6p-2;-0x1.8e95a15e84f6dp-2;0x1.b869fbe618102p-2;0x1.b7dc5be12c012p-2;0x1.a91697ee4f80cp-3 
+0 + (g/h)  ==>  ok ga|gb|gc|ga:hq|gb:hq|gc:hq 0x1.be6df2014f1c1p-3;-0x1.8c55c69bfebbbp-4;0x1.fdf2ad069b586p-3;0x1.690c02e1dd657p-4;0x1.565577dfcfb0ap-12;-0x1.9e879c2d8522ap-5 
+0 + b:g  ==>  ok bFALSE:ga|bTRUE:ga|bFALSE:gb|bTRUE:gb|bFALSE:gc|bTRUE:gc 0x1.887d6258eaef2p-2;0x1.ac888cef3412p-3;0x1.fd6cf77bfeb0fp-10;-0x1.01ec844691647p-2;0x1.21e2093c42b7ep-2;0x1.45a19c2ad8c26p-3 
+0 + b:x + g:b  ==>  ok bFALSE:x|bTRUE:x|bFALSE:gb|bTRUE:gb|bFALSE:gc|bTRUE:gc 0x1.06abefd4e9692p-8;-0x1.065aaf636907ap-4;0x1.b81e8e2a9c63ap-10;-0x1.1e10d38a627d2p-2;0x1.1e1dbb46c20ap-2;0x1.a8535843c0985p-3 
+0 + (b/x)  ==>  ok bFALSE|bTRUE|bFALSE:x|bTRUE:x 0x1.88cfef3f039afp-3;0x1.2c718bf7b1c8ep-4;-0x1.0ed7975c64252p-6;0x1.67f647fad8bb6p-6 
+--x  ==>  ok intrcpt 0x1.0b1e42d004d8ep-3 
+0 + -+-relevel  ==>  ok intrcpt 0x1.0b1e42d004d8ep-3 
+relevel(droplevels(g),'c')  ==>  ok intrcpt|relevel(droplevels(g), "c")a|relevel(droplevels(g), "c")b 0x1.cb3c0a4ac267ap-3;0x1.38ffe0420ae1dp-5;-0x1.4948b2b68d0bbp-2 
+droplevels(relevel(g,'c'))  ==>  ok intrcpt|droplevels(relevel(g, "c"))a|droplevels(relevel(g, "c"))b 0x1.cb3c0a4ac267ap-3;0x1.38ffe0420ae1dp-5;-0x1.4948b2b68d0bbp-2 
+droplevels(relevel(g,'c')) + 0  ==>  ok droplevels(relevel(g, "c"))c|droplevels(relevel(g, "c"))a|droplevels(relevel(g, "c"))b 0x1.cb3c0a4ac2674p-3;0x1.0cbe012da28f9p-2;-0x1.8eaab644af604p-4 
+relevel(g,ref=TRUE)  ==>  ok intrcpt|relevel(g, ref = TRUE)b|relevel(g, ref = TRUE)c 0x1.0cbe012da28fbp-2;-0x1.7068aebece67cp-2;-0x1.38ffe0420ade4p-5 
+relevel(g,ref=2.5)  ==>  ok intrcpt|relevel(g, ref = 2.5)a|relevel(g, ref = 2.5)c -0x1.8eaab644af605p-4;0x1.7068aebece67cp-2;0x1.4948b2b68d0bdp-2 
+relevel(g,'a','b')  ==>  ok intrcpt|relevel(g, "a", "b")b|relevel(g, "a", "b")c 0x1.0cbe012da28fbp-2;-0x1.7068aebece67cp-2;-0x1.38ffe0420ade4p-5 
+droplevels(g,x)  ==>  ok intrcpt|droplevels(g, x)b|droplevels(g, x)c 0x1.0cbe012da28fbp-2;-0x1.7068aebece67cp-2;-0x1.38ffe0420ade4p-5 
+droplevels(g,exclude='a')  ==>  ok intrcpt|droplevels(g, exclude = "a")c -0x1.92e45610c34a3p-4;0x1.4b658b647f44ap-2 
+relevel(g,ref=0)  ==>  err ref = 0 must be in 1L:4 
+0 + -relevel(g,'zz')  ==>  err 'ref' must be an existing level 
++z-relevel-tanh(1)+h  ==>  err variable lengths differ (found for 'tanh(1)') 
+z + tanh(1) - tanh(1)  ==>  err variable lengths differ (found for 'tanh(1)') 
+-tanh(0)+relevel(g, ref = 2)  ==>  err variable lengths differ (found for 'relevel(g, ref = 2)') 
+relevel(g,4)  ==>  ok intrcpt|relevel(g, 4)a|relevel(g, 4)b 0x1.cb3c0a4ac267ap-3;0x1.38ffe0420ae1dp-5;-0x1.4948b2b68d0bbp-2 
+x + -x  ==>  ok intrcpt|x 0x1.fe9102b67549ap-4;0x1.14d26322e82d1p-6 
