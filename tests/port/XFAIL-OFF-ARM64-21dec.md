@@ -32,6 +32,20 @@ report `xfailed`. Not verified: a real GitHub runner with the marks, Linux arm64
 The 11 selmodel forest ids were added later on 21 December and have their own evidence, given in their section; the three statements above
 are about the first 87 ids.
 
+## Limits of these marks (added after an independent review on 21 December 2026)
+
+* **The GitHub check stays red with this branch.** Five ids that fail only on GitHub are left unmarked on purpose, with others that differ
+  between machines (section "Left unmarked"). No GitHub run with the marks exists yet, so a strict mark could also pass there and turn red.
+* **Any exception counts.** No mark sets `raises=`, so off arm64 macOS an unrelated error in a marked test is also reported as the expected
+  failure. Off that platform the 98 ids no longer guard against regressions.
+* **Linux arm64 is not covered.** The 20 bobyqa, uobyqa and glmer marks test for arm64 macOS, but the port's own switch
+  (`metafor._bobyqa.FUSED`) looks only at the machine type. On Linux arm64 these ids would probably pass and turn red. Not run.
+* **Reasons that are only part of the cause.** For `three_d` and `three_d_npt7` (evaluation sequence) the missing fused multiply-add is not
+  enough: the objective itself also differs from R's by one last-place unit in `sin` or `pow`. For the two selmodel path ids a further
+  last-bit factor was not isolated.
+* **Evidence outside this branch.** `planning/w5/p100-pytests-20dec` is a local folder and is not in the repository. The GitHub log is in the
+  Actions run named above.
+
 ## Marked ids (98)
 
 ### No fused multiply-add (bobyqa / uobyqa replay) (20)
