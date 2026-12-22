@@ -1,0 +1,8 @@
+# R 5.3-4 values for tests/test_round4_regtest_lm_effects_22dec.py (hexadecimal doubles)
+suppressMessages(library(metafor))
+h <- function(nm, v) cat(nm, ": ", paste(sprintf("%a", as.numeric(v)), collapse=" "), "\n", sep="")
+yi <- c(-.90625,-1.125); vi <- c(3.0517578125e-05,4.57763671875e-05)
+h("k2", regtest(yi, vi, model="lm", predictor="sei")$fit$effects)
+yi <- c(0.5,-0.25,1.125,0.75,-0.625,0.0625); vi <- c(0.125,0.25,0.0625,0.5,0.1875,0.375)
+h("k6", regtest(yi, vi, model="lm", predictor="sei")$fit$effects)
+h("k6vi", regtest(yi, vi, model="lm", predictor="vi")$fit$effects)

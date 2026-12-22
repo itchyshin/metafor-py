@@ -619,23 +619,14 @@ def _lm_wls(X, y, w):
 
 
 def _lm_effects(X, y, w):
-    """R: lm(y ~ 0 + X, weights = w)$effects, that is t(Q) %*% (sqrt(w) * y) with the Householder vectors of
-    LINPACK's dqrdc2 as lm.fit() uses it (full-rank X, so no column is moved)."""
-    A = np.array(X, dtype=float) * np.sqrt(w)[:, None]
-    e = np.array(y, dtype=float) * np.sqrt(w)
-    n, pp = A.shape
-    for j in range(min(n, pp)):
-        nrm = math.sqrt(float(A[j:, j] @ A[j:, j]))
-        if nrm == 0:
-            continue
-        if A[j, j] != 0:
-            nrm = math.copysign(nrm, A[j, j])
-        A[j:, j] /= nrm
-        A[j, j] += 1.0
-        for c in range(j + 1, pp):
-            A[j:, c] -= (A[j:, j] @ A[j:, c]) / A[j, j] * A[j:, j]
-        e[j:] -= (A[j:, j] @ e[j:]) / A[j, j] * A[j:, j]
-    return e
+    """R: lm(y ~ 0 + X, weights = w)$effects, that is t(Q) %*% (sqrt(w) * y) from LINPACK's dqrdc2 / dqrsl as lm.fit() calls
+    them (full-rank X, so no column is moved).  dqrdc2 applies no Householder step to the last column of a square
+    system (k equal to p), so the last element keeps the sign R's own arithmetic gives it."""
+    from . import _rlm
+    sw = np.sqrt(np.asarray(w, dtype=float))
+    A = np.asfortranarray(np.array(X, dtype=float) * sw[:, None])
+    qraux, _jpvt, rank = _rlm._dqrdc2(A, 1e-7)
+    return _rlm._dqrsl(A, qraux, rank, np.array(y, dtype=float) * sw)[0]
 
 
 def _lm_rank(X):

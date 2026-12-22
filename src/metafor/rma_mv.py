@@ -1518,11 +1518,20 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             par, opt_info = lik.optimise(par0, optimizer=con["optimizer"], optmethod=con["optmethod"], optcontrol=optcontrol)
         else:
             par = par0  # all fixed: nothing to optimise
-        if p == k:
-            pass  # saturated model: R fixes unestimated components to 0; not needed in the dense path
     else:
         par = par0
-    fitres = lik.fit(par, A=A, beta_par=beta_opt)
+    # R, p == k: after the optimisation the components that were estimated are set to 0 (sigma2[is.na(sigma2)] <- 0, and
+    # the same for tau2, rho, gamma2 and phi), so the final fit does not use the optimum
+    saved_args = [(lik, "sigma2_arg")] + [(T_, nm_) for T_ in (Gterm, Hterm) if T_ is not None for nm_ in ("v_arg", "r_arg")]
+    saved_args = [(o_, nm_, getattr(o_, nm_)) for o_, nm_ in saved_args]
+    if p == k and method not in ("FE", "EE", "CE"):
+        for o_, nm_, v_ in saved_args:
+            setattr(o_, nm_, np.where(np.isnan(v_), 0.0, v_))
+    try:
+        fitres = lik.fit(par, A=A, beta_par=beta_opt)
+    finally:
+        for o_, nm_, v_ in saved_args:
+            setattr(o_, nm_, v_)
     beta = fitres["beta"]
     vb = fitres["vb"]
     if optbeta:
@@ -1721,7 +1730,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     AICc_ML = -2 * ll_ML + 2 * parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)
     dev_REML = -2 * ll_REML
     AIC_REML = -2 * ll_REML + 2 * parms
-    BIC_REML = -2 * ll_REML + parms * math.log(k - p_est)
+    with np.errstate(divide="ignore", invalid="ignore"):   # R: log(0) is -Inf (k equal to p), no error
+        BIC_REML = float(-2 * ll_REML + parms * np.log(float(k - p_est)))
     AICc_REML = -2 * ll_REML + 2 * parms * max(k - p_est, parms + 2) / (max(k - p_est, parms + 2) - parms - 1)
     fit_stats = FitStats(ML=dict(ll=ll_ML, dev=dev_ML, AIC=AIC_ML, BIC=BIC_ML, AICc=AICc_ML),
                          REML=dict(ll=ll_REML, dev=dev_REML, AIC=AIC_REML, BIC=BIC_REML, AICc=AICc_REML))
@@ -1992,7 +2002,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if len(ddf_x) == 1:
         ddf = np.repeat(ddf_x, k_new)
     else:
-        ddf = np.array([np.min(ddf_x[X_new[j] != 0]) for j in range(k_new)], dtype=float)
+        # R: min(x$ddf[bn0]); the minimum over no coefficients is Inf (with a warning), not an error
+        ddf = np.array([np.min(ddf_x[X_new[j] != 0]) if np.any(X_new[j] != 0) else np.inf for j in range(k_new)], dtype=float)
     ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
     pred = X_new @ x.beta
     vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)

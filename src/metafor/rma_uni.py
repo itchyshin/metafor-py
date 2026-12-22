@@ -2035,14 +2035,17 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     else:
                         adj = (float(Ymc @ PP @ Ymc) - _tr(P)) / _tr(PP)
                 if m0 == "EB":
-                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
-                        adj = (_rl.quadform(Ymc, P) * k / (k - p) - k) / _rl.rsum(wi)
-                    else:
-                        adj = (float(Ymc @ P @ Ymc) * k / (k - p) - k) / np.sum(wi)
+                    with np.errstate(divide="ignore", invalid="ignore"):    # R: x/0 is Inf or NaN (k equal to p), not an error
+                        if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                            adj = (np.float64(_rl.quadform(Ymc, P)) * k / np.float64(k - p) - k) / _rl.rsum(wi)
+                        else:
+                            adj = (np.float64(Ymc @ P @ Ymc) * k / np.float64(k - p) - k) / np.sum(wi)
                 adj = adj * con["stepadj"]
                 if np.isnan(adj):
                     adj = 0.0
-                while tau2 + adj < con["tau2_min"]:
+                # R halves 'adj' until tau2 + adj reaches tau2.min even when tau2 is fixed (the result is then discarded);
+                # with k equal to p and rounding noise of the other sign, adj is -Inf and R's loop never ends, so it is skipped
+                while not tau2_fix and tau2 + adj < con["tau2_min"]:
                     adj = adj / 2
                 tau2 = tau2_arg if tau2_fix else tau2 + adj
                 change = abs(old2 - tau2)
