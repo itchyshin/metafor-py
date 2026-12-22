@@ -175,6 +175,17 @@ def _chol_or_stop(S):
 # and confint() make must not: R takes a failed refit as NA (profile) or moves the search bound inwards (confint), so
 # a refit rescued by the fallback optimizer gives a value where R has none.
 _STRICT_NLMINB = False
+# Fallback after nlminb code 7 or 8: the first BFGS + Newton run is refused when its objective (minus the restricted
+# or full log-likelihood) is more than this above the objective at the nlminb end point.  Measured on macOS arm64 on
+# 22 December 2026, before the rule (3420 fits: 1500 degenerate two-level fits, 1920 random fits with struct SPLIN,
+# SPEXP, SPGAU, CS, AR or HCS): the fallback is entered 557 times and the first run passes the gradient test 236
+# times.  With every variance component at zero (the case the fallback was added for; 86 fits) it is at most 5.7e-11
+# above the nlminb end point.  With SPEXP, SPGAU, CS, AR or HCS (68 fits) it is at most 1.8e-7 above, or at least
+# 0.61 above (4 fits), with nothing in between.  With SPLIN (82 fits) there is no clean hole: 58 fits lie from 9.4e-8
+# to 1.15 above; 32 of them up to 2.9e-5, then 4.5e-5, 5.2e-5, 6.3e-5, 7.7e-5, and 22 fits from 2.1e-4 upwards.
+# 1e-4 lies in the widest hole of that tail (7.7e-5 to 2.1e-4) and is one unit of the fourth decimal, the last one
+# print() shows for the log-likelihood; for SPLIN it is a cut by size, not a line between two kinds of fit.
+_FALLBACK_WORSE = 1e-4
 
 
 @contextlib.contextmanager
@@ -743,7 +754,8 @@ class MVLik:
         (PORT library, module _nlminb.py) and honours ``optcontrol`` as R does; it stops where R stops and raises
         R's error when the convergence code is not 0, with one deliberate difference from R (COMPATIBILITY.md):
         after singular (7) or false (8) convergence the fit is retried with BFGS + Newton and a warning is given.
-        The retry starts at the original values, then at the nlminb endpoint if necessary; the second run is accepted only
+        The retry starts at the original values, then at the nlminb endpoint if necessary.  The first run is refused
+        when it is more than _FALLBACK_WORSE (1e-4) worse than the nlminb endpoint; the second run is accepted only
         when it is at least as good as the first run and the nlminb endpoint.  The other optimizers are same-family scipy routines that
         run to the optimum (see PROVENANCE-rma-mv.md for the per-optimizer status)."""
         par0 = np.asarray(par0, dtype=float).copy()
@@ -819,8 +831,13 @@ class MVLik:
                 # R may stop here. First try the original start, then try the last feasible PORT iterate.
                 x, gn, f1 = retry(x0)
                 retry_start = "the starting values"
+                endpoint = res["par"][pos][fr]
+                # The first run can stop at a stationary point that is worse than the point nlminb had reached
+                # (several local optima; R stops with its error in such fits).  It is refused when its objective is
+                # more than _FALLBACK_WORSE above the objective at the nlminb end point.
+                if gn < 1e-5 and feasible(endpoint) and f1 > float(fun(endpoint)) + _FALLBACK_WORSE:
+                    gn = np.inf
                 if not gn < 1e-5:
-                    endpoint = res["par"][pos][fr]
                     if not np.array_equal(endpoint, x0) and feasible(endpoint):
                         retry_start = "the final nlminb iterate"
                         x, gn, f2 = retry(endpoint)
