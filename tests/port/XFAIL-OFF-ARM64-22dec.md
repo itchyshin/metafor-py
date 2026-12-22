@@ -52,13 +52,15 @@ at 0. In `test_cell_probs_exact` the port also differs from R on Linux by one un
 | 11 `sm.` ids of `test_forest_dots_na_live_r_selfix.py` (`test_selmodel_measure_kept`) | neither | the same cases and the same mark as the 11 `sm.` ids of the first file |
 | `tests/port/test_ranef_mv_rnames_live.py::test_kon`, `test_kon_level`, `test_kon_transf` | R-order | compared with live R at 1e-8, tighter than the optimiser's accuracy (sigma2 2.6e-7 to 8.1e-7 from R's; R's own optimisers differ by 1.3e-7 to 3.7e-7) |
 
-### An older strict mark made strict on arm64 macOS only (1)
+### An older strict mark that is left as it was (1)
 
-* `tests/test_r19_bobyqa_glmer.py::test_fit_matches_r_kind_b_live`: the mark `xfail(not EXACT)` was measured on arm64 macOS with
-  `METAFOR_GLMM_EXACT=0` (540 evaluations). On Totoro the test passes (556 evaluations as in R), and with
-  `OPENBLAS_CORETYPE=HASWELL` on the same machine it fails. The mark stays strict on arm64 macOS and is not strict elsewhere.
+* `tests/test_r19_bobyqa_glmer.py::test_fit_matches_r_kind_b_live`: the mark `xfail(not EXACT, strict=True)` was measured on arm64
+  macOS with `METAFOR_GLMM_EXACT=0` (540 evaluations). On Totoro the test body passes (556 evaluations as in R), and with
+  `OPENBLAS_CORETYPE=HASWELL` on the same machine it fails. For a few hours on 22 December the mark was not strict off arm64 macOS;
+  that edit was taken back and the file is again as it was at ce88d6ec. So this id is red on Totoro, with and without R, as the
+  unexpected pass of a strict mark, as it was at ce88d6ec. It is not one of the 77 ids above.
 
-## Still red on Linux x86-64 and left unmarked (10 without R, 11 with R)
+## Still red on Linux x86-64 and left unmarked (11 without R, 13 with R)
 
 A strict mark would be red on another x86-64 machine for each of these. Measured on Totoro (AMD EPYC 9655, numpy 2.3.3) on 22 December
 with four settings: the defaults; numpy's AVX-512 code paths switched off (`NPY_DISABLE_CPU_FEATURES`); OpenBLAS told to use its
@@ -97,26 +99,43 @@ What is known about the causes:
 * `ls-btt`, `confint-ls_REML`, `confint-alpha2-ls_REML`, the three `vif` prints: location-scale fits off the R-order path stop at a
   point that differs from the arm64 macOS reference by up to 2.2e-3 relative (`ls-btt`, `ci.ub.alpha`) or 4.9e-8 (`confint`).
 
-With R installed one more id is red on Totoro:
+One more id is red on Totoro with and without R:
+
+* `tests/test_r19_bobyqa_glmer.py::test_fit_matches_r_kind_b_live`, as the unexpected pass of its strict mark (see above).
+
+With R installed two more ids are red on Totoro:
 
 * `tests/port/test_r14_small.py::test_cumul_decimal_tie_print_matches_r`, as the unexpected pass of an older strict mark (see the older
   file). `tests/port/test_p2_resolved_xfails_live_on_arm64.py` requires that mark to be strict and active whenever the R-order
   path is off, so it cannot be narrowed without changing that test.
-
-`tests/test_bcg.py::test_table_adapter_example_emits_rows_and_matrix_parity` is not a platform difference: it passes on Totoro once
-`src` is on `PYTHONPATH` for the child process (it did in the run of 22 December).
+* `tests/test_bcg.py::test_table_adapter_example_emits_rows_and_matrix_parity`. This is not a platform difference: the test starts a
+  child process that imports the package, and the command of the whole-suite run with R does not put `src` on `PYTHONPATH`. It fails
+  at ce88d6ec and on this branch alike, and passes once `src` is on `PYTHONPATH`.
 
 ## Evidence
 
-Totoro, whole suite, this branch against ce88d6ec (same commands, same machine):
+Totoro, whole suite, ce88d6ec against commit 9750ef96 of this branch, each pair run with one command on the same machine
+(22 December 2026; without R: `python -m pytest tests`, no R on the path; with R: `python -m pytest` on the whole checkout with
+metadat on `PYTHONPATH` and `src` not on it):
 
-| | ce88d6ec | this branch |
+| | ce88d6ec | 9750ef96 |
 |---|---|---|
-| without R (as on GitHub) | 22 failed, 27,243 passed, 138 xfailed | 10 failed, 27,271 passed, 149 xfailed |
-| with R installed | 90 failed, 29,883 passed, 155 xfailed | 11 failed, 29,912 passed, 232 xfailed |
+| without R (as on GitHub) | 22 failed, 27,243 passed, 138 xfailed | 10 failed, 27,276 passed, 149 xfailed |
+| with R installed | 91 failed, 29,882 passed, 155 xfailed | 12 failed, 29,916 passed, 232 xfailed |
 
-By test id: no test that passed before fails now; 11 (without R) and 77 (with R) went from failed to xfailed, 1 and 2 from failed to
-passed; the 31 new ids pass or are skipped. Counts are from the junit files (an unexpected pass of a non-strict mark counts as passed).
+By test id: no test that passed before fails now; 11 (without R) and 77 (with R) went from failed to xfailed; 1 and 2 are counted
+as failed before and passed after; the 40 new ids pass or are skipped. Counts are from the junit files, where an unexpected pass of
+a mark that is not strict counts as passed. The 1 and 2 are not repairs:
+
+* `test_fit_matches_r_kind_b_live` (both pairs; it needs no R) was an unexpected pass of the mark that was not strict at 9750ef96.
+  With the mark strict again it is red, so after 9750ef96 the counts are 11 failed without R and 13 failed with R. These two
+  totals follow from the runs at 9750ef96 and were not measured again on Totoro.
+* `tests/test_faults_setmfopt.py::test_rejected[space-value0-'space' must be a logical.]` (with R only) depends on the order in
+  which the worker processes run the tests: it failed in the run of ce88d6ec and passed in the run of 9750ef96 without any change
+  that touches it, and it can fail again.
+
+An earlier run of the with-R pair gave 90 and 11 failed. It used another command for this branch (with `src` on `PYTHONPATH`, so the
+table adapter test passed) and is not the comparison shown here.
 
 Not verified: a GitHub run with these marks; the Rosetta proxy; arm64 Linux. The whole suite was not run on arm64 macOS with
 `METAFOR_MV_RLINALG=0`.
