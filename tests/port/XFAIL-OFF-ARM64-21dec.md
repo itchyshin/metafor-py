@@ -301,8 +301,8 @@ Fail on the proxy (and, for the last 15, on arm64 macOS with `METAFOR_MV_RLINALG
 The full suite at 22a4cf5a on Totoro (Linux x86-64; R 4.6.1 with OpenBLAS 0.3.26, metafor 5.3.4) gave 90 failures; five of them were in no
 list of this document. Their causes were measured on Totoro at ea4e2ca7 on 22 December 2026, with the inputs passed between R and the port
 as hexadecimal doubles. In none of the five does a user get a wrong result. None of the five is red on GitHub: four run R and are skipped
-there, and the fifth passes there. All five pass on arm64 macOS with the defaults (the fifth only where the package is installed or `src`
-is on `PYTHONPATH`).
+there, and the fifth passes there. All five pass on arm64 macOS with the defaults (the fifth only where pandas is installed and the
+package is installed or `src` is on `PYTHONPATH`).
 
 Run R when the test runs (skipped on GitHub). Fail on Totoro and on the Mac with the switch off:
 
@@ -340,7 +340,8 @@ Fails wherever the package is not installed (not a platform difference):
   not that process, so without an installed package the example stops with `ModuleNotFoundError: No module named 'metafor_pilot'`. The
   Totoro run used the source tree without installing it. With `src` on `PYTHONPATH` the same test passes on Totoro (1 passed); on GitHub
   the package is installed (`pip install -e`) and the test is not among the failures of run 50668623591. On arm64 macOS it behaves the
-  same: 1 passed with `src` on `PYTHONPATH`, the same error without. No number is compared before the failure.
+  same: with `src` on `PYTHONPATH` and pandas installed the example runs and prints the expected rows, without `src` it stops with the same
+  error. The example also needs pandas (the `tables` extra). No number is compared before the failure.
 
 ## Live-R forest ids that fail on Linux when R is installed (63, in two files; unmarked)
 
