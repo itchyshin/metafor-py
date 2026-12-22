@@ -1721,7 +1721,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     AICc_ML = -2 * ll_ML + 2 * parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)
     dev_REML = -2 * ll_REML
     AIC_REML = -2 * ll_REML + 2 * parms
-    BIC_REML = -2 * ll_REML + parms * math.log(k - p_est)
+    with np.errstate(divide="ignore", invalid="ignore"):   # R: log(0) is -Inf (k equal to p), no error
+        BIC_REML = -2 * ll_REML + parms * np.log(float(k - p_est))
     AICc_REML = -2 * ll_REML + 2 * parms * max(k - p_est, parms + 2) / (max(k - p_est, parms + 2) - parms - 1)
     fit_stats = FitStats(ML=dict(ll=ll_ML, dev=dev_ML, AIC=AIC_ML, BIC=BIC_ML, AICc=AICc_ML),
                          REML=dict(ll=ll_REML, dev=dev_REML, AIC=AIC_REML, BIC=BIC_REML, AICc=AICc_REML))
