@@ -34,15 +34,18 @@ are about the first 87 ids.
 
 ## Limits of these marks (added after an independent review on 21 December 2026)
 
-* **The GitHub check stays red with this branch.** Five ids that fail only on GitHub are left unmarked on purpose, with others that differ
-  between machines (section "Left unmarked"). No GitHub run with the marks exists yet, so a strict mark could also pass there and turn red.
+* **The GitHub check stays red with this branch.** Left unmarked on purpose (section "Left unmarked"): five ids that fail only on GitHub,
+  six ids that fail on GitHub and on Totoro (added to this list on 22 December after a review; they were in no list before), and others that
+  differ between machines. No GitHub run with the marks exists yet, so a strict mark could also pass there and turn red.
 * **Any exception counts.** No mark sets `raises=`, so off arm64 macOS an unrelated error in a marked test is also reported as the expected
   failure. Off that platform the 98 ids no longer guard against regressions.
 * **Linux arm64 is not covered.** The 20 bobyqa, uobyqa and glmer marks test for arm64 macOS, but the port's own switch
   (`metafor._bobyqa.FUSED`) looks only at the machine type. On Linux arm64 these ids would probably pass and turn red. Not run.
-* **Reasons that are only part of the cause.** For `three_d` and `three_d_npt7` (evaluation sequence) the missing fused multiply-add is not
-  enough: the objective itself also differs from R's by one last-place unit in `sin` or `pow`. For the two selmodel path ids a further
-  last-bit factor was not isolated.
+* **Reasons that are only part of the cause.** For `three_d` (evaluation sequence) the missing fused multiply-add is not enough: the
+  objective itself also differs from R's by one last-place unit in `sin` or `pow`. For `three_d_npt7` that holds on the macOS x86-64 proxy
+  only. On Totoro (Linux x86-64, glibc 2.39), with `metafor._bobyqa.FUSED` forced on and `--runxfail`, `three_d_npt7` passes and `three_d`
+  still fails (`tests/test_r19_bobyqa_minqa.py`: 3 failed, 17 passed; the other two are `three_d_npt10` and `zero_start`, which carry an
+  older mark). For the two selmodel path ids a further last-bit factor was not isolated.
 * **Evidence outside this branch.** `planning/w5/p100-pytests-20dec` is a local folder and is not in the repository. The GitHub log is in the
   Actions run named above.
 
@@ -204,18 +207,49 @@ R's BFGS does not converge for `selmodel(type="stepfun")` on BCG (delta about 96
 
 ## Left unmarked (a strict xfail would be red on another machine)
 
-Fail on Totoro only:
+"Mac, switch off" below means arm64 macOS with `METAFOR_MV_RLINALG=0` (the opt-out of the R-order path; not a published configuration).
 
-* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[DL-nan]`
-* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[HS-nan]`
-* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[HSk-nan]`
+Fail on Totoro only (pass on GitHub; pass on arm64 macOS with the defaults and with the switch off):
+
 * `tests/port/test_vif_ls_print_16dec.py::test_render_vif_matches_R[ls/default/TRUE]`
 * `tests/port/test_vif_ls_print_16dec.py::test_render_vif_matches_R[ls/named_est2_pval3/TRUE]`
 * `tests/port/test_vif_ls_print_16dec.py::test_render_vif_matches_R[ls/named_pval4/TRUE]`
 * `tests/port/test_helpers.py::test_helpers_case[transf.ztor.mode.tau2-1]`
+
+Fail on Totoro and on the Mac with the switch off (pass on GitHub and on arm64 macOS with the defaults). An earlier version of this list
+called these six "Totoro only" (the switch-off result was measured on 21 and 22 December):
+
+* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[DL-nan]`
+* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[HS-nan]`
+* `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[HSk-nan]`
 * `tests/port/test_rma_uni.py::test_rma_case[ls-btt]`
 * `tests/port/test_uni_methods.py::test_method_call[confint-alpha2-ls_REML]`
 * `tests/port/test_uni_methods.py::test_method_call[confint-ls_REML]`
+
+Fail on GitHub and on Totoro, pass on arm64 macOS with the defaults (six ids; all six are FAILED lines of GitHub run 50668623591 and fail on
+Totoro at 22a4cf5a). On the Mac with the switch off the four permutest ids and the selmodel id fail too, and `test_options_control` passes.
+None of the six is a last-digit difference:
+
+* `tests/port/test_permutest.py::test_permutest[LSA6/att=2]`
+* `tests/port/test_permutest.py::test_permutest[LSA6/btt=2]`
+* `tests/port/test_permutest.py::test_permutest[LSA6/exact]`
+* `tests/port/test_permutest.py::test_permutest[LSA6/skip.alpha]`
+  The permutation p-values differ from the reference by about 1.5e-2 relative (1.47e-2 measured on Totoro; 5.8e-3 and 1.6e-3 on the Mac
+  with the switch off), so this is not rounding. Some
+  of the permuted refits fail, and which ones fail is not reproducible in R either: the number of missing permuted statistics is 12, 16 and
+  16 (QM) and 93, 97 and 99 (QS) for Linux R, Mac R and the archived reference, with 16 to 104 positions differing between any two of them;
+  the port has 20 and 100 on Linux. Twenty runs of R with the data moved by 1e-12 give 8 to 17 and 82 to 105. There is no stable reference
+  for these four cases off the machine the reference was made on.
+* `tests/port/test_glmm.py::test_options_control`
+  33 cases (32 with `model="UM.FS"`, one `UM.RS`) are not in the Linux table of known gaps
+  (`tests/port/data/glmm_known_gaps_linux_x86_64.json`). They are the same fit as the listed `OR.bcg.UM.FS.ML` (p-value gap 4.28e-4
+  relative). Port against R on the same Linux machine: beta 1.3e-9, tau2 3.8e-8, standard error 5.6e-5. The standard error comes from
+  glmer's finite-difference Hessian (step 1e-4), which is not reproducible beyond about 5e-5; see "Live-R forest ids" below, `gl.` cases.
+* `tests/port/test_selmodel_methods.py::test_selmodel[hack/stepcon/default]`
+  Off the R-order path the test compares with a reference that holds R's "Please install the 'Rsolnp' package" error, so it fails by
+  construction. Against a real R fit the port's estimate off the R-order path is 0.1427356, Linux R 0.1427135, Mac R 0.1427136: 1.5e-4
+  relative from R (3.4e-6 on the R-order path). The log-likelihoods differ by 6.7e-8 and the port's is the higher one, so the surface is flat
+  there and the port's point is not the worse one.
 
 Fail on GitHub only:
 
@@ -235,6 +269,16 @@ Fail on the Linux machines but not on the proxy, so the cause is inferred only (
 * `tests/test_r19_bobyqa_glmer.py::test_fit_matches_r_kind_b_live`
 * `tests/port/test_helpers.py::test_helpers_case[transf.ztor.mode.tau2-1]` (listed above: Totoro only)
 
+Fail on arm64 macOS with the switch off and on neither Linux machine (not run on the proxy):
+
+* `tests/port/test_forest_addpoly_regplot_pred.py::test_f_shade_predlim` (a rectangle colour: `#F1F1F1` against `#F2F2F2`)
+* `tests/port/test_rma_uni.py::test_rma_case[ls-intercept-F]`
+* `tests/port/test_uni_methods.py::test_method_call[predict-ns-ls_ML]`
+* `tests/test_rma_mv_ucminf.py::test_ucminf_error_text_is_rs[kon_default]`
+
+The 15 `mvM.` ids of `tests/port/test_forest_dots_na_live_r.py` also fail on the Mac with the switch off; they are listed with the live-R
+forest ids at the end.
+
 Fail on the proxy (and, for the last 15, on arm64 macOS with `METAFOR_MV_RLINALG=0`) but on neither Linux machine:
 
 * `tests/port/test_rma_uni.py::test_rma_case[ls-optimizer-optim]`
@@ -243,3 +287,91 @@ Fail on the proxy (and, for the last 15, on arm64 macOS with `METAFOR_MV_RLINALG
 * `tests/test_r21_infl_bias.py::test_regtest_lm_values[eq10b/ninv]`
 * `tests/test_r21_infl_bias.py::test_regtest_lm_values[eq10b/sei]`
 * `tests/test_rma_mv_dfoptim.py::test_dfoptim_rma_mv_is_rs[...]`: the 15 cases other than `berkey_mads` (marked), `kon_hjk_badname` and `kon_nmk_nested` (pass)
+
+## Live-R forest ids that fail on Linux when R is installed (63, in two files; unmarked)
+
+`tests/port/test_forest_dots_na_live_r.py` and its copy `tests/port/test_forest_dots_na_live_r_selfix.py` run R when the test runs and are
+skipped when `Rscript` is absent, so they are skipped on GitHub and do not change the GitHub result. On Totoro, with R 4.6.1, metafor 5.3.4
+and lme4 2.0.6 installed, the two files give 63 failed, 278 passed, 11 xfailed (the 11 xfailed are the marked `sm.` ids of the first file).
+All 63 pass on arm64 macOS with the defaults. The comparison is with R on the same Linux machine, at 1e-10 relative.
+
+* **`gl.` (11 ids in each file, 22): forest of `rma.glmm(model="UM.FS")` on BCG.** One number differs, the lower confidence limit of the
+  summary polygon: R -1.0891173582811, port -1.08909822722112 (1.76e-5 relative). Measured on Totoro on 22 December: the port and R stop at
+  the same point (both after 1684 evaluations; beta agrees to 1.3e-9, tau2 to 3.8e-8) and differ only in the standard error (port
+  0.175558129, R 0.175567890, 5.6e-5 relative). The standard error comes from glmer's finite-difference Hessian of the deviance (lme4's
+  `deriv12`, step 1e-4). The evaluated deviance is rough at about 3e-11, against a second difference of 6.5e-7, so this Hessian is not
+  reproducible beyond about 5e-5: R's own `deriv12` gives standard errors from 0.1755574 to 0.1755694 (6.8e-5 spread) at 20 points within
+  1e-9 of its stopping point, and the port's gives 0.1755544 to 0.1755727. Tightening lme4's inner tolerance (`tolPwrss` 1e-11) does not
+  remove the roughness; its origin was not isolated. The standard error at the exact maximum (Richardson differences) is 0.175562229: the
+  port is 2.3e-5 below it, Linux R 3.2e-5 above it, Mac R 1.6e-5 above it. So a Linux user does not get a wrong result: the port's standard
+  error is as close to the exact one as R's, and the two differ in the fifth significant digit. On arm64 macOS the port repeats lme4's
+  arithmetic operation for operation, which is why the ids pass there. Not checked: whether lme4 2.0-1 (the version the port follows) and
+  2.0.6 (installed on Totoro) differ here.
+* **`mvM.` (15 ids in each file, 30): forest of `rma.mv(mods = ~ablat)`.** Gaps 2.85e-10 to 7.2e-10 relative in the fitted-value polygons.
+  Not traced. The 15 ids of the first file also fail on arm64 macOS with `METAFOR_MV_RLINALG=0`.
+* **`sm.` (11 ids, copy only).** The same cases as the 11 marked ids of the first file ("Forest of a selmodel fit"), failing with the same
+  gap (1.03e-10 in `3:polygon.x`). The copy has no mark.
+
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.na.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.na.na.fail]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.na.na.omit]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.na.na.pass]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.opt.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.opt.na.fail]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.opt.na.omit]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.opt.na.pass]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.two]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.zzz]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[gl.zzzchr]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.colax]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.las]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.lwd]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.na.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.na.na.fail]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.na.na.omit]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.na.na.pass]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.fail]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.omit]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.pass]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.two]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.xpd]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.zzz]`
+* `tests/port/test_forest_dots_na_live_r.py::test_dots_and_na_action_equal_live_r[mvM.zzzchr]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.na.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.na.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.na.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.na.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.opt.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.opt.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.opt.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.opt.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.two]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.zzz]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[gl.zzzchr]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.colax]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.las]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.lwd]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.na.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.na.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.na.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.na.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.opt.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.two]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.xpd]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.zzz]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_dots_and_na_action_equal_live_r[mvM.zzzchr]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.na.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.na.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.na.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.na.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.opt.na.exclude]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.opt.na.fail]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.opt.na.omit]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.opt.na.pass]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.two]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.zzz]`
+* `tests/port/test_forest_dots_na_live_r_selfix.py::test_selmodel_measure_kept[sm.zzzchr]`
