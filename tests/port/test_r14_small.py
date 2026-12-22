@@ -8,10 +8,8 @@ cumul with tied tables; anova(X=) hypothesis frame; trimfill / cumul on bit-sens
 import contextlib
 import io
 import os
-import platform
 import shutil
 import subprocess
-import sys
 import warnings
 
 import numpy as np
@@ -155,14 +153,7 @@ def test_trimfill_all_equal_yi_matches_r(kw):
     assert py_text(lambda: mf.trimfill(res, **pk)) == want
 
 
-# The mark was measured on arm64 macOS with METAFOR_MV_RLINALG=0 and stays strict there.  Elsewhere it is not strict: tau2 of step 2 is a
-# decimal tie (0.01705 up to the last bit) and the test compares with R on the same machine.  On x86-64 Linux (Totoro, 22 December 2026)
-# R holds 0.01704999999999999918 and prints 0.0170, the port holds the same double, and the test passes although the R-order path is off;
-# another BLAS can put R and the port on different sides of the tie.
-_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
-
-
-@pytest.mark.xfail(not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG), strict=_ARM64_MAC, reason=_BIT)
+@pytest.mark.xfail(not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG), strict=True, reason=_BIT)
 def test_cumul_decimal_tie_print_matches_r():
     want = r_text("cap(cumul(rma(yi, vi, method = 'DL')))")
     res = mf.rma(YI, VI, method="DL")
