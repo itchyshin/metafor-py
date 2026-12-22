@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""rma_mv: the fallback after nlminb code 7 or 8 never returns a point that is worse than one it has already seen.
+"""rma_mv: the second run of the fallback after nlminb code 7 or 8 is not returned when it is worse than a point
+already seen.  (The first run is held to a looser bound, 1e-4 above the nlminb end point, since 22 December 2026:
+test_rma_mv_nlminb_fallback_first_run.py and COMPATIBILITY.md.  The fallback as a whole can therefore return a point
+up to 1e-4 worse than the nlminb end point.)
 
 The fallback runs BFGS + Newton from the starting values and, when that end point fails the gradient test, a second
 time from the final nlminb iterate.  The second run can stop at a stationary point whose objective is higher than the
