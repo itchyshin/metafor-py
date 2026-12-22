@@ -743,7 +743,8 @@ class MVLik:
         (PORT library, module _nlminb.py) and honours ``optcontrol`` as R does; it stops where R stops and raises
         R's error when the convergence code is not 0, with one deliberate difference from R (COMPATIBILITY.md):
         after singular (7) or false (8) convergence the fit is retried with BFGS + Newton and a warning is given.
-        The retry starts at the original values, then at the nlminb endpoint if necessary.  The other optimizers are same-family scipy routines that
+        The retry starts at the original values, then at the nlminb endpoint if necessary; the second run is accepted only
+        when it is at least as good as the first run and the nlminb endpoint.  The other optimizers are same-family scipy routines that
         run to the optimum (see PROVENANCE-rma-mv.md for the per-optimizer status)."""
         par0 = np.asarray(par0, dtype=float).copy()
         fr = np.where(self.free)[0]
@@ -811,17 +812,24 @@ class MVLik:
 
                 def retry(start):
                     x, f = minimize_newton(fun, start, jac)
-                    gn = float(np.max(np.abs(jac(x)))) if np.isfinite(f) and feasible(x) else np.inf
-                    return x, gn
+                    ok = np.isfinite(f) and feasible(x)
+                    gn = float(np.max(np.abs(jac(x)))) if ok else np.inf
+                    return x, gn, (float(f) if ok else np.inf)
 
                 # R may stop here. First try the original start, then try the last feasible PORT iterate.
-                x, gn = retry(x0)
+                x, gn, f1 = retry(x0)
                 retry_start = "the starting values"
                 if not gn < 1e-5:
                     endpoint = res["par"][pos][fr]
                     if not np.array_equal(endpoint, x0) and feasible(endpoint):
                         retry_start = "the final nlminb iterate"
-                        x, gn = retry(endpoint)
+                        x, gn, f2 = retry(endpoint)
+                        # The second run can stop at a stationary point that is worse than the end of the first run
+                        # (several local optima).  Such a point is not returned: the result must be at least as good
+                        # as every point seen (1e-11: the rounding the Newton steps of the retry may add).
+                        best = min(f1, float(fun(endpoint)))
+                        if not f2 <= best + 1e-11 * max(1.0, abs(best)):
+                            gn = np.inf
                 warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
                               "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
                               "BFGS + Newton optimizer from %s. This often happens when a variance "
