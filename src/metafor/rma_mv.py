@@ -1993,7 +1993,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if len(ddf_x) == 1:
         ddf = np.repeat(ddf_x, k_new)
     else:
-        ddf = np.array([np.min(ddf_x[X_new[j] != 0]) for j in range(k_new)], dtype=float)
+        # R: min(x$ddf[bn0]); the minimum over no coefficients is Inf (with a warning), not an error
+        ddf = np.array([np.min(ddf_x[X_new[j] != 0]) if np.any(X_new[j] != 0) else np.inf for j in range(k_new)], dtype=float)
     ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
     pred = X_new @ x.beta
     vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
