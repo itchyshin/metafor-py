@@ -450,6 +450,15 @@ class RmaCall:
             return "%s = %s" % (k, sym if sym is not None and self.args.get(k) is v else _rdeparse_arg(k, v))
         return "%s(%s)" % (_R_CALL_NAMES.get(self.name, self.name), ", ".join(show(k, v) for k, v in self.args.items()))
 
+    def short(self):
+        """The call on one line for running text (reporter()): as ``repr()``, but an argument that R's deparse rules do
+        not cover (an array, a list of numbers, a data object without a caller's name, a function) is written as the
+        name of the argument, ``rma(yi = yi, vi = vi)``, not as its full contents."""
+        def show(k, v):
+            sym = self.symbols.get(k)
+            return "%s = %s" % (k, sym if sym is not None and self.args.get(k) is v else _rdeparse_arg(k, v, short=True))
+        return "%s(%s)" % (_R_CALL_NAMES.get(self.name, self.name), ", ".join(show(k, v) for k, v in self.args.items()))
+
 
 _R_CALL_NAMES = {"rma_uni": "rma", "rma_mv": "rma.mv", "rma_glmm": "rma.glmm", "rma_mh": "rma.mh", "rma_peto": "rma.peto",
                  "selmodel": "selmodel.rma.uni"}
@@ -459,8 +468,9 @@ _R_VARIABLE_ARGS = frozenset(("yi", "vi", "sei", "weights", "ai", "bi", "ci", "d
                               "ni", "slab", "subset", "V", "W"))
 
 
-def _rdeparse_arg(k, v):
-    """R's deparse() of one argument value of a stored call (strings, numbers, logicals, NULL, lists); anything else keeps repr()."""
+def _rdeparse_arg(k, v, short=False):
+    """R's deparse() of one argument value of a stored call (strings, numbers, logicals, NULL, lists); anything else keeps repr(),
+    or with ``short`` is written as the name ``k``."""
     if v is None:
         return "NULL"
     if isinstance(v, (bool, np.bool_)):
@@ -477,8 +487,8 @@ def _rdeparse_arg(k, v):
             return v
         return '"%s"' % v.replace("\\", "\\\\").replace('"', '\\"')
     if isinstance(v, dict):
-        return "list(%s)" % ", ".join("%s = %s" % (a, _rdeparse_arg(a, b)) for a, b in v.items())
-    return repr(v)
+        return "list(%s)" % ", ".join("%s = %s" % (a, _rdeparse_arg(a, b, short)) for a, b in v.items())
+    return str(k) if short else repr(v)
 
 
 # Formal arguments of the R model-fitting functions, in R's order (without '...').  The order decides which

@@ -2338,7 +2338,9 @@ def reporter(x, dir=None, filename=None, format="html_document", open=False, dig
         object_name = "res"
     stem = ("report_" + object_name) if filename is None else filename
     if call is None:
-        call = str(getattr(x, "call", "") or "")
+        call = getattr(x, "call", None)
+        # the call goes into a sentence of the report: arrays are written by name, not with all their values
+        call = call.short() if hasattr(call, "short") else str(call or "")
     lines = reporter_rmd(x, dir_=dir, filename=stem, format=fmt, digits=digits, forest=forest, funnel=funnel,
                          footnotes=footnotes, object_name=object_name if has_name else None, call=call)
     path = os.path.join(dir, stem + ".rmd")
