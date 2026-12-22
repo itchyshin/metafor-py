@@ -334,13 +334,17 @@ def numgrad(fun, par, lower, upper, eps=1e-5):
     return g
 
 
-def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3):
+def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3, flat=None):
     """Inverse of the observed information (Hessian of -log marginal likelihood) over (par, nu).
 
     par: global parameters (fixed effects, then variance parameters); nu: per-cluster nuisance shifts
     (eta0 = base_fn(par) + nu_i * s) or None.  Finite differences with step h (as lme4's deriv12).
     Returns the full (G + k) x (G + k) covariance matrix (G = len(par)); lme4's vcov() of a glmer fit
-    with nAGQ >= 1 is the fixed-effects block of this matrix."""
+    with nAGQ >= 1 is the fixed-effects block of this matrix.
+
+    flat: boolean mask of clusters whose shift has no finite maximum (the likelihood of such a cluster tends to a
+    constant, so the shift carries no information).  Their rows and columns are left out of the Hessian, whose
+    entries there are rounding noise, and come back as NaN."""
     par = np.asarray(par, float)
     G = len(par)
     k = cl.k
@@ -371,6 +375,11 @@ def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3):
         for a in range(G):
             v = (f(par + e[a], nu_ + h) - f(par + e[a], nu_ - h) - f(par - e[a], nu_ + h) + f(par - e[a], nu_ - h)) / (4 * h ** 2)
             H[a, G + np.arange(k)] = H[G + np.arange(k), a] = -v
+        if flat is not None and np.any(flat):
+            keep = np.concatenate([np.arange(G), G + np.where(~np.asarray(flat, bool))[0]])
+            V = np.full(H.shape, np.nan)
+            V[np.ix_(keep, keep)] = np.linalg.inv(H[np.ix_(keep, keep)])
+            return V
     return np.linalg.inv(H)
 
 

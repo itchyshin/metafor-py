@@ -805,7 +805,7 @@ def _fit_two_group_um(c):
             ll_ML = ll_FE
         else:
             # glmer()'s own sequence of steps (the simplex search runs in p + k + 1 dimensions); the exact maximum
-            # for package="glmmTMB", other second-stage optimizers and studies without a finite study effect
+            # for package="glmmTMB" and other second-stage optimizers
             f = _fit_um_fs(cl, X, Zg, fe["coef"], k, p, nAGQ, c["glmer_kw"] if pkg != "glmmTMB" else None,
                            np.hstack([Xfit, study_d]) if k > 1 else np.hstack([Xfit, const]))
             beta, vb, tau2 = f["beta"], f["vb"], f["tau2"]
@@ -863,13 +863,8 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     """glmer(~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ); by glmer()'s own sequence of steps when gk
     is given, otherwise (or when that breaks down) the exact maximum with the study intercepts profiled out."""
     # a study without events (or, for proportions, without non-events) in both groups has no finite study effect;
-    # glmer() then works with fitted values held at machine precision, which is not reproduced here
-    no_mle = bool(np.any(cl.x.sum(axis=1) == 0) or (cl.fam != "poisson" and np.any((cl.n - cl.x).sum(axis=1) == 0)))
-    if gk is not None and no_mle:
-        warnings.warn("A study has no finite study effect (no events, or no non-events, in both groups); the maximum "
-                      "of the likelihood is returned, which can differ from R's glmer() result in the third to "
-                      "fifth digit.", MetaforWarning, stacklevel=2)
-    if gk is not None and not no_mle:
+    # glmer() fits the model all the same, and so does the translation (same steps, same data)
+    if gk is not None:
         f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
         if f is not None:
             return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], tau2=float(f["theta"][0] ** 2),
@@ -885,7 +880,10 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     u = _glmm.conditional_modes(cl, eta0, ZL)
     eta = eta0 + cl.off + u @ ZL.T
     dev_cond = _glmm._deviance(cl.x.reshape(-1), cl.n.reshape(-1), eta.reshape(-1), cl.fam)
-    V = _glmm.observed_vcov(cl, base_fn, zl_fn, par, nu, [1, 1], nagq)
+    flat = cl.x.sum(axis=1) == 0                     # no events, or only events, in both groups: no finite shift
+    if cl.fam != "poisson":
+        flat = flat | ((cl.n - cl.x).sum(axis=1) == 0)
+    V = _glmm.observed_vcov(cl, base_fn, zl_fn, par, nu, [1, 1], nagq, flat=flat)
     return dict(beta=beta, vb=V[:p, :p], tau2=float(theta ** 2), dev_cond=dev_cond, ll_marginal=float(ll.sum()),
                 optim=_optinfo(r, par))
 
