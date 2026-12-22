@@ -1032,6 +1032,9 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
             raise ValueError("Value(s) specified for 'steps' argument must be between 0 and 1.")
         steps = np.unique(steps)
         if type_ not in ("trunc", "beta"):
+            if steps.size == 0:
+                # R 5.3-4 stops here with "missing value where TRUE/FALSE needed" (if (steps[1] == 0) on an empty vector)
+                raise ValueError("The 'steps' argument has length 0; it must hold at least one value.")
             if steps[0] == 0:
                 raise ValueError("Lowest 'steps' value must be > 0.")
             if steps[-1] != 1:
