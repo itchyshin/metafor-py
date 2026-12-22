@@ -174,8 +174,11 @@ def _mapply_integrate(xi, tau, lower, upper, toint):
     upper = _rec(upper, n)
     out = np.empty(n)
     for i in range(n):
+        lo, up = float(lower[i]), float(upper[i])
+        if math.isinf(lo) and math.isinf(up):   # R's integrate(): two infinite limits mean the whole real line
+            lo, up = -math.inf, math.inf
         try:
-            out[i] = r_integrate(lambda z: float(toint(np.array([z]), xi[i], tau)[0]), float(lower[i]), float(upper[i]))
+            out[i] = r_integrate(lambda z: float(toint(np.array([z]), xi[i], tau)[0]), lo, up)
         except Exception:
             out[i] = _NAN
     return out
@@ -744,8 +747,8 @@ def transf_ilogit_mode(xi, targs=None):
 
     def one(mu):
         ys = modefun(xs, mu)
-        d = np.diff(ys)
         with np.errstate(all="ignore"):
+            d = np.diff(ys)
             sg = np.sign(d)
         nmodes = len({("nan" if np.isnan(v) else float(v)) for v in sg})
         if nmodes == 1:
@@ -1173,6 +1176,10 @@ def transf_pft(xi, ni=None):
     """
     ni = _need(ni, "ni")
     xi = np.asarray(xi, dtype=float)
+    with np.errstate(all="ignore"):
+        for a in (xi * ni / (ni + 1), (xi * ni + 1) / (ni + 1)):   # R: asin(sqrt()) warns outside [0, 1]
+            if np.any((a < 0) | (np.sqrt(a) > 1)):
+                warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     return _ret(_pft_core(xi, ni), xi)
 
 
@@ -1306,7 +1313,8 @@ def transf_isqrt(xi):
     9.0
     """
     xi = np.asarray(xi, dtype=float)
-    zi = xi * xi
+    with np.errstate(over="ignore"):
+        zi = xi * xi
     zi = np.where(xi < 0, 0.0, zi)
     return _ret(zi, xi)
 
@@ -1353,6 +1361,10 @@ def transf_irft(xi, ti=None):
     """
     ti = _need(ti, "ti")
     xi = np.asarray(xi, dtype=float)
+    with np.errstate(all="ignore"):
+        for a in (xi, xi + 1 / np.asarray(ti, dtype=float)):   # R: sqrt() warns for a negative value
+            if np.any(a < 0):
+                warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     return _ret(_irft_core(xi, ti), xi)
 
 
@@ -1435,6 +1447,7 @@ def transf_ahw(xi):
     xi = np.asarray(xi, dtype=float)
     with np.errstate(all="ignore"):
         zi = 1 - np.power(1 - xi, 1 / 3)
+        zi = np.where(np.isneginf(1 - xi), _NAN, zi)   # R: (-Inf)^(1/3) is NaN
     return _ret(zi, xi)
 
 
@@ -2159,7 +2172,8 @@ def transf_dtomd(xi, targs=None):
     if len(sd) != 1:
         raise ValueError("Specify a single standard deviation value via the 'targs' argument.")
     xi = np.asarray(xi, dtype=float)
-    return _ret(xi * float(sd[0]), xi)
+    with np.errstate(over="ignore"):
+        return _ret(xi * float(sd[0]), xi)
 
 
 def _hi(xi, n1i, n2i, msg_xi):
@@ -2428,6 +2442,8 @@ def transf_rtod(xi, n1i=None, n2i=None):
         pi = a / (a + b)
         rpbi = xi * dnorm(qnorm(pi)) / np.sqrt(pi * (1 - pi))
         out = np.sqrt(hi) * rpbi / np.sqrt(1 - rpbi ** 2)
+        if np.any(1 - rpbi ** 2 < 0):   # R: sqrt() warns for a negative value
+            warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     return _ret(out, xi)
 
 
@@ -2694,7 +2710,8 @@ def transf_dtolnor_logis(xi):
     0.9069
     """
     xi = np.asarray(xi, dtype=float)
-    return _ret(xi / math.sqrt(3) * _PI, xi)
+    with np.errstate(over="ignore"):
+        return _ret(xi / math.sqrt(3) * _PI, xi)
 
 
 def transf_lnortortet_pearson(xi):
