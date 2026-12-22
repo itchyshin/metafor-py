@@ -970,6 +970,120 @@ def _factor_call(node, data, k):
     return ("fac", arr, miss, ulab, label, ordered)
 
 
+_CUT_ARGS = ("x", "breaks", "labels", "include.lowest", "right", "dig.lab", "ordered_result")
+
+
+def _formatc_g(v, dig):
+    """R's formatC(v, digits = dig, width = 1): C's %.{dig}g, with Inf and -Inf written as R does."""
+    if v != v:
+        return "NaN"
+    if math.isinf(v):
+        return "Inf" if v > 0 else "-Inf"
+    return "%.*g" % (dig, v + 0.0)
+
+
+def _cut_call(node, data, k):
+    """R: cut(x, breaks, labels = NULL, include.lowest = FALSE, right = TRUE, dig.lab = 3, ordered_result = FALSE).
+
+    The level names follow R's cut.default: the breaks written by formatC() with ``dig.lab`` significant digits (more
+    digits until they differ, up to 12), as ``(a,b]`` or ``[a,b)``, the first or last one closed when include.lowest."""
+    label = _dep(node)
+    a, free = {}, list(_CUT_ARGS)
+    for nm, arg in node[2]:
+        if nm is not None:
+            hit = [z for z in _CUT_ARGS if z == nm] or [z for z in _CUT_ARGS if z.startswith(nm)]
+            if len(hit) != 1 or hit[0] in a:
+                raise FormulaError("Argument '%s' of cut() is not supported in formulas." % nm)
+            a[hit[0]] = arg
+            free.remove(hit[0])
+    for nm, arg in node[2]:
+        if nm is None:
+            if not free:
+                raise FormulaError("Too many arguments in '%s'." % label)
+            a[free.pop(0)] = arg
+    if "x" not in a:
+        raise FormulaError('argument "x" is missing, with no default')
+    if "breaks" not in a:
+        raise FormulaError('argument "breaks" is missing, with no default')
+    x = _ev(a["x"], data, k)
+    if x.kind != "num":
+        raise FormulaError("'x' must be numeric")
+    xv = np.asarray(x.a, dtype=float)
+    if len(xv) != k:
+        raise FormulaError("variable lengths differ (found for '%s')" % label)
+    br = _ev(a["breaks"], data, k)
+    if br.kind != "num":
+        raise FormulaError("Unsupported breaks in '%s'." % label)
+    bv = np.asarray(br.a, dtype=float)
+    right = _scalar_flag(_ev(a["right"], data, k), "right") if "right" in a else True
+    lowest = _scalar_flag(_ev(a["include.lowest"], data, k), "include.lowest") if "include.lowest" in a else False
+    dl = _ev(a["dig.lab"], data, k) if "dig.lab" in a else None
+    dig = 3 if dl is None else int(dl.a[0])
+    ordered = _scalar_flag(_ev(a["ordered_result"], data, k), "ordered_result") if "ordered_result" in a else False
+    if len(bv) == 1:                                        # a number of intervals: equal-width breaks over the range
+        if bv[0] != bv[0] or bv[0] < 2:
+            raise FormulaError("invalid number of intervals")
+        nb = int(bv[0] + 1)
+        ok = xv[~np.isnan(xv)]
+        if not len(ok):
+            raise FormulaError("Unsupported breaks in '%s'." % label)
+        lo, hi = float(ok.min()), float(ok.max())
+        dx = hi - lo
+        if dx == 0:
+            dx = abs(lo) if lo != 0 else 1.0
+            lo2, hi2 = lo - dx / 1000, hi + dx / 1000
+            by = (hi2 - lo2) / (nb - 1)
+            bv = np.array([lo2] + [lo2 + i * by for i in range(1, nb - 1)] + [hi2])
+        else:
+            by = (hi - lo) / (nb - 1)
+            bv = np.array([lo] + [lo + i * by for i in range(1, nb - 1)] + [hi])
+            bv[0], bv[-1] = lo - dx / 1000, hi + dx / 1000
+    else:
+        bv = np.sort(bv[~np.isnan(bv)])                     # R's sort.int() drops the NAs
+        nb = len(bv)
+    if len(set(bv.tolist())) != len(bv):
+        raise FormulaError("'breaks' are not unique")
+    codes = np.full(k, -1)
+    for i, v in enumerate(xv):
+        if v != v or nb < 2:
+            continue
+        for j in range(nb - 1):
+            l, h = bv[j], bv[j + 1]
+            if (l < v <= h) if right else (l <= v < h):
+                codes[i] = j
+                break
+        else:
+            if lowest and ((right and v == bv[0]) or (not right and v == bv[-1])):
+                codes[i] = 0 if right else nb - 2
+    miss = codes < 0
+    lab = _ev(a["labels"], data, k) if "labels" in a else _RV("null", np.zeros(0))
+    if lab.kind == "lgl" and len(lab.a) == 1 and lab.a[0] == 0:       # labels = FALSE: the integer codes
+        return _rv_term(_RV("num", np.where(miss, np.nan, codes + 1.0), True), k, label)
+    if lab.kind == "null":
+        ch = None
+        for d in range(dig, max(12, dig) + 1):
+            ch = [_formatc_g(float(v), d) for v in bv]
+            wid = max([len(c) for c, v in zip(ch, bv) if math.isinf(v)] or [0])      # formatC() pads Inf and -Inf alike
+            ch = [c.rjust(wid) if math.isinf(v) else c for c, v in zip(ch, bv)]
+            if all(ch[i] != ch[i + 1] for i in range(nb - 1)):
+                break
+        else:
+            raise FormulaError("Unsupported breaks in '%s': R's labels need more than 12 significant digits." % label)
+        names = [("(%s,%s]" if right else "[%s,%s)") % (ch[i], ch[i + 1]) for i in range(nb - 1)]
+        if lowest and nb > 1:
+            if right:
+                names[0] = "[" + names[0][1:]
+            else:
+                names[-1] = names[-1][:-1] + "]"
+    else:
+        names = ["NA" if z is None else z for z in _as_chr(lab)]
+        if len(names) != nb - 1:
+            raise FormulaError("number of intervals and length of 'labels' differ")
+    ulab = list(dict.fromkeys(names))                       # R merges levels that share a label
+    arr = [None if c < 0 else names[c] for c in codes]
+    return ("fac", arr, miss, ulab, label, ordered)
+
+
 def _level_call(node, data, k):
     """R: droplevels(f) and relevel(f, ref) of a factor column of the data (anything else stops, as in R)."""
     fname, label = node[1], _dep(node)
@@ -1041,6 +1155,8 @@ def _atom(token, data, k):
                 levels = [lv for lv in levels if any(not mm and z == lv for z, mm in zip(arr, miss))]
             return ("fac", arr, miss, levels, _dep(node), ordered)
         return _factor_call(node, data, k)
+    if fname == "cut":
+        return _cut_call(node, data, k)
     if fname in ("droplevels", "relevel"):
         return _level_call(node, data, k)
     if fname == "poly":
