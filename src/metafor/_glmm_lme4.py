@@ -1561,7 +1561,10 @@ def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, st
     g = H = None
     if calc_derivs and not singular:
         g, H = deriv12(fn, par)
-        _l4_flat_diag(H, fn, par)
+        # On the exact path the Hessian is R's bit for bit and lme4's own logic decides (until 22 December 2026 the
+        # rule below ran there as well and put the Hessian where R, with the same Hessian, falls back to RX).
+        if not exact:
+            _l4_flat_diag(H, fn, par)
     fn(par)
     # check.boundary
     par_b = par.copy()
