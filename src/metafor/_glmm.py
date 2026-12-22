@@ -125,8 +125,14 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
         ll = binom_loglik(x, n, eta)
     else:
         ll = pois_loglik(x, eta)
-    A = Xk.T @ (w[:, None] * Xk)          # working weights of the last iteration, as summary.glm()
-    Vk = np.linalg.inv(A)
+    # summary.glm(): chol2inv() of the QR factor of the weighted design of the last iteration (the working weights
+    # at the mean before the last update).  That matrix is symmetric to the bit; a general inverse of X'WX is not,
+    # and with rare events its two triangles differ enough to change a Cholesky factor taken from one of them.
+    try:
+        Vk = _gl_chol2inv_qr(Xk, w)
+    except GlmError:
+        Vk = np.linalg.inv(Xk.T @ (w[:, None] * Xk))
+        Vk = (Vk + Vk.T) / 2
     coef = np.full(q, np.nan)
     coef[kept] = beta
     V = np.full((q, q), np.nan)
