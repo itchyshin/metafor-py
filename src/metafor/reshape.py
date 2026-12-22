@@ -1818,7 +1818,8 @@ def rclass(x):
         if kind in classes:
             return [classes[kind]]
         if kind == "O" and np.size(x) and all(isinstance(v, str) or v is None for v in np.ravel(x)):
-            return ["character"]                           # a character column of an escalc object (object dtype)
+            # a character column of an escalc object (object dtype); only missing values: R's all-NA vector is logical
+            return ["character"] if any(isinstance(v, str) for v in np.ravel(x)) else ["logical"]
     classes = _rclass(x)
     if classes:
         classes = model_rclass(x) or classes
