@@ -1,0 +1,2889 @@
+{
+"note": "metafor 5.3-4 in R on macOS arm64; numbers are C99 hexadecimal doubles",
+"cases": {
+"fsn allNA Rosenthal": {
+"v": [
+"NaN",
+"NaN",
+"NA",
+"NA"
+],
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn allNA Orwin": {
+"err": "missing value where TRUE/FALSE needed",
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn allNA Rosenberg": {
+"v": [
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn allNA Binomial": {
+"err": "'n' must be a positive integer >= 'x'",
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn allNA General": {
+"err": "Could not fit random-effects model (use verbose=TRUE for more info).",
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn allNA fisher": {
+"v": [
+"0x0p+0",
+"0x1p+0"
+],
+"w": [
+"4 studies with NAs omitted."
+]
+},
+"fsn 1 left Rosenthal": {
+"err": "Stopped because k = 1.",
+"w": [
+"2 studies with NAs omitted."
+]
+},
+"fsn zero vi-sum Rosenberg": {
+"v": [
+"0x0p+0",
+"0x1p+0"
+],
+"w": []
+},
+"fsn zero yi Orwin": {
+"v": [
+"Inf",
+"0x0p+0"
+],
+"w": []
+},
+"fsn Orwin target 0": {
+"v": [
+"Inf",
+"0x1.4f2094f2094f2p-3"
+],
+"w": []
+},
+"G2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"G2b": {
+"v": [
+"NA",
+"0x0p+0",
+"0x1.d33d485eb6526p-2",
+"0x1p+0",
+"NA"
+],
+"w": []
+},
+"G2c": {
+"v": [
+"NA",
+"0x0p+0",
+"0x1.f15cca1e3ef1dp-13",
+"0x1p+0"
+],
+"w": []
+},
+"G2d": {
+"v": [
+"0x1.f91021a911f04p-3",
+"0x1p+1",
+"0x1.4b8b799ce255cp+0",
+"0x1.ab97b42704f98p-2"
+],
+"w": []
+},
+"G2e": {
+"v": [
+"0x1.71ff098a75e8cp-6",
+"0x1p+0",
+"0x1.0d68b89739075p+0",
+"0x1.8e1645a9de88cp-1"
+],
+"w": []
+},
+"G2f": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"G2g": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"G2h": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"G2i": {
+"v": [
+"NA",
+"0x1.712290ee42daap-1"
+],
+"w": []
+},
+"C1 norm": {
+"v": [
+"0x1.4p+2",
+"0x0p+0"
+],
+"w": []
+},
+"C2 norm": {
+"v": [
+"0x1.4p+2",
+"0x0p+0"
+],
+"w": []
+},
+"C3 norm": {
+"v": [
+"0x1.4p+2",
+"0x0p+0"
+],
+"w": []
+},
+"C4 norm": {
+"v": [
+"0x1.4p+2",
+"NA",
+"0x0p+0",
+"0x0p+0",
+"NA",
+"0x0p+0"
+],
+"w": []
+},
+"C5 norm": {
+"v": [
+"0x1.4p+2",
+"NA",
+"0x0p+0",
+"NA"
+],
+"w": []
+},
+"C6 norm": {
+"v": [
+"0x1.4p+2",
+"0x1.8p+1",
+"0x0p+0",
+"0x0p+0",
+"0x1.987f45989495cp+0",
+"0x0p+0"
+],
+"w": []
+},
+"C7 norm TRUE": {
+"v": [
+"0x1.4p+2",
+"NA",
+"0x0p+0",
+"NA"
+],
+"w": []
+},
+"C7 norm FALSE": {
+"v": [
+"0x1.4p+2",
+"0x1.cc1785021d26p+1",
+"0x0p+0",
+"0x1.120df2917da5ep+1"
+],
+"w": []
+},
+"C1 lnorm": {
+"v": [
+"0x1.3ffffffffffffp+2",
+"0x0p+0"
+],
+"w": []
+},
+"C2 lnorm": {
+"v": [
+"0x1.3fffffffffffep+2",
+"0x0p+0"
+],
+"w": []
+},
+"C3 lnorm": {
+"v": [
+"0x1.3ffffffffffffp+2",
+"0x0p+0"
+],
+"w": []
+},
+"C4 lnorm": {
+"err": "Cannot assume a log-normal distribution with non-positive values (found in row 3).",
+"w": []
+},
+"C5 lnorm": {
+"v": [
+"0x1.3ffffffffffffp+2",
+"0x1.b147b8f953242p+1",
+"0x0p+0",
+"0x1.018ec16ab8e19p+1"
+],
+"w": []
+},
+"C6 lnorm": {
+"err": "Cannot assume a log-normal distribution with non-positive values (found in row 3).",
+"w": []
+},
+"C7 lnorm TRUE": {
+"v": [
+"0x1.3ffffffffffffp+2",
+"0x1.c0976e0d04c09p+1",
+"0x0p+0",
+"0x1.0d0f60a6560c6p+1"
+],
+"w": []
+},
+"C7 lnorm FALSE": {
+"v": [
+"0x1.3ffffffffffffp+2",
+"0x1.c0976e0d04c09p+1",
+"0x0p+0",
+"0x1.0d0f60a6560c6p+1"
+],
+"w": []
+},
+"C9 n=1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"C10 n=0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"F2": {
+"v": [
+"0x1p+0",
+"0x0p+0",
+"Inf",
+"0x1.38p+5",
+"0x0p+0",
+"0x1p+0",
+"0x1p+0",
+"0x1p+0",
+"Inf",
+"0x1p+0",
+"0x1.38p+5",
+"0x1p+0",
+"0x1.38p+5",
+"0x0p+0"
+],
+"w": []
+},
+"F2 z": {
+"v": [
+"0x1p+0",
+"0x1.999999999999ap-4",
+"0x1.4p+3",
+"0x1.26c75e84fb10ep-76",
+"0x1.9ba65c2d0334cp-1",
+"0x1.322cd1e97e65ap+0",
+"0x1.9p+6",
+"0x1.26c75e84fb10ep-76"
+],
+"w": []
+},
+"F2b collinear x": {
+"err": "Cannot invert R[x,x] matrix.",
+"w": []
+},
+"F2c n = p+1": {
+"v": [
+"0x1.d555555555556p-2",
+"0x1.aaaaaaaaaaaaap-3",
+"0x1.b7cc455cfe061p-1",
+"0x1.b7cc455cfe061p-1",
+"0x1.11312f4da46b6p-1",
+"0x1.f0b6848d2af1bp-3",
+"0x1p+0",
+"0x1p+0",
+"0x1.603c8f72fcf19p-1",
+"0x1.b27178eb79cccp-1",
+"-0x1.4e97ef475899ap+3",
+"-0x1.5697ef475899ap+3",
+"0x1.6bed449cadefp+3",
+"0x1.63ed449cadefp+3",
+"0x1.2aaaaaaaaaaacp-2",
+"0x1.a5a5a5a5a5a5dp-3",
+"0x1p+1",
+"0x1p+0",
+"0x1.aee986a4025f8p-1"
+],
+"w": []
+},
+"F2d n = 2": {
+"err": "Cannot fit model when 'n' is equal to or less than the number of regression coefficients.",
+"w": []
+},
+"F2e r=-1": {
+"v": [
+"-0x1p+0",
+"0x0p+0",
+"-Inf",
+"0x1.2p+3",
+"0x0p+0",
+"-0x1p+0",
+"-0x1p+0",
+"0x1p+0",
+"Inf",
+"0x1p+0",
+"0x1.2p+3",
+"0x0p+0"
+],
+"w": []
+},
+"F2f cov perfect": {
+"v": [
+"NA",
+"0x1p+1",
+"NA",
+"0x0p+0",
+"NA",
+"Inf",
+"0x1p+3",
+"0x1p+3",
+"NA",
+"0x0p+0",
+"NA",
+"0x1p+1",
+"NA",
+"0x1p+1",
+"0x1p+0",
+"Inf",
+"0x1p+0",
+"0x1p+3",
+"0x0p+0"
+],
+"w": []
+},
+"F2g means": {
+"v": [
+"-0x1.8p+1",
+"0x1p+1",
+"0x0p+0",
+"0x0p+0",
+"-Inf",
+"Inf",
+"0x1p+3",
+"0x1p+3",
+"0x0p+0",
+"0x0p+0",
+"-0x1.8p+1",
+"0x1p+1",
+"-0x1.8p+1",
+"0x1p+1",
+"0x1p+0",
+"Inf",
+"0x1p+0",
+"0x1p+3",
+"0x0p+0"
+],
+"w": []
+},
+"F1 CS*CAR": {
+"v": [
+"0x1.de34fb1e5864bp-3",
+"0x1.a5a1b76109c84p-2",
+"0x1.a4efbcf2789ep-6",
+"0x1.3bda671b43584p-6"
+],
+"w": []
+},
+"F1 CS+CAR": {
+"err": "Cannot aggregate estimates with a non-positive-definite 'V' matrix.",
+"w": [
+"'V' appears to be not positive definite in cluster 1."
+]
+},
+"F1 CS": {
+"v": [
+"0x1.7b58002336033p-3",
+"0x1.9fa629e442ce8p-2",
+"0x1.950628d4c49bap-6",
+"0x1.45162e8a47f44p-6"
+],
+"w": []
+},
+"F1 CAR": {
+"err": "Cannot aggregate estimates with a non-positive-definite 'V' matrix.",
+"w": [
+"'V' appears to be not positive definite in cluster 1."
+]
+},
+"F1 obs factor-like numbers as strings": {
+"v": [
+"0x1.de34fb1e5864bp-3",
+"0x1.a5a1b76109c84p-2",
+"0x1.a4efbcf2789ep-6",
+"0x1.3bda671b43584p-6"
+],
+"w": []
+},
+"F1 obs logical": {
+"v": [
+"0x1.de34fb1e5864bp-3",
+"0x1.a5a1b76109c84p-2",
+"0x1.a4efbcf2789ep-6",
+"0x1.3bda671b43584p-6"
+],
+"w": []
+},
+"F1 obs NA": {
+"err": "Processing terminated since k == 0.",
+"w": []
+},
+"F1 time string": {
+"err": "non-numeric argument to binary operator",
+"w": []
+},
+"F1 cluster string": {
+"v": [
+"0x1.de34fb1e5864bp-3",
+"0x1.a5a1b76109c84p-2",
+"0x1.a4efbcf2789ep-6",
+"0x1.3bda671b43584p-6"
+],
+"w": []
+},
+"A1": {
+"v": [
+"-0x1.6614ae92f8b7p-3",
+"0x1.b8ef7b8ef524ap-1",
+"NA",
+"NA"
+],
+"w": []
+},
+"A2": {
+"v": [
+"0x1.faffb624385d8p-2",
+"0x1.46b8570b4551ep-1",
+"0x1.8p+2",
+"-0x1.38bba3cda6ab5p-17",
+"-0x1.dd8ed21f8a321p-15",
+"0x1.41310038b6dc7p-15"
+],
+"w": []
+},
+"A4 x*1e12": {
+"v": [
+"-0x1.6614ae92f8b6bp-3",
+"0x1.b8ef7b8ef524bp-1",
+"NA",
+"NA"
+],
+"w": []
+},
+"A5 x*1e-9": {
+"err": "Cannot find the object/variable ('rma(yi, vi, mods = cbind(x = x * 1e-09))') specified for the 'x' argument.",
+"w": []
+},
+"A6 collinear": {
+"err": "Model matrix no longer of full rank after addition of predictor. Cannot fit model.",
+"w": []
+},
+"A7 near collinear 1e-8": {
+"err": "Model matrix no longer of full rank after addition of predictor. Cannot fit model.",
+"w": []
+},
+"A8 near collinear 1e-6": {
+"err": "Model matrix not of full rank. Cannot fit model.",
+"w": []
+},
+"A9 const vi": {
+"err": "Model matrix no longer of full rank after addition of predictor. Cannot fit model.",
+"w": []
+},
+"A10 lm x1e7": {
+"v": [
+"0x1.eb62ced7cc6eep-2",
+"0x1.4d9b77cf02044p-1",
+"0x1.4p+2",
+"NA"
+],
+"w": []
+},
+"A11 ni big": {
+"v": [
+"-0x1.232a222b75976p-2",
+"0x1.8d637837b32bbp-1",
+"NA",
+"NA"
+],
+"w": []
+},
+"H1": {
+"v": [
+"-0x1.73e71fec274a4p-1",
+"0x1.ded53cdabaf87p-2",
+"NA",
+"0x1.ec6a7620b0a1ep-2",
+"-0x1.cd9691c9c8c5cp-3",
+"0x1.2fe80d499169ap+0"
+],
+"w": [
+"NaNs produced",
+"1 study with NAs omitted from model fitting."
+]
+},
+"H1 lm": {
+"v": [
+"-0x1.c1d8afb2dbd08p-2",
+"0x1.681d51d959cfap-1",
+"0x1p+1",
+"0x1.7d6eaf38ef4c2p-2",
+"-0x1.05c3e0b554576p+0",
+"0x1.c47b3851cbfd8p+0"
+],
+"w": [
+"NaNs produced"
+]
+},
+"H1 vi": {
+"v": [
+"-0x1.85eaaa193b084p+1",
+"0x1.2fbd6ebe91c5ap-9",
+"NA",
+"0x1.7bae1e4177e2bp-2",
+"0x1.229851ca270d9p-2",
+"0x1.d4c3eab8c8b7dp-2"
+],
+"w": [
+"There are outcomes with non-positive sampling variances.",
+"Negative sampling variances constrained to 0.",
+"Cannot compute QE-test, I^2, or H^2 when there are non-positive sampling variances in the data."
+]
+},
+"H1 two neg": {
+"v": [
+"-0x1.fe474b6625033p-1",
+"0x1.4698506cec278p-2",
+"NA",
+"0x1.027a14ffc6b37p-1",
+"-0x1.20cc6c6dce3f4p-3",
+"0x1.2693a28d807b6p+0"
+],
+"w": [
+"NaNs produced",
+"2 studies with NAs omitted from model fitting."
+]
+},
+"H3 ni neg sqrtni": {
+"v": [
+"0x1.84a128b026293p-1",
+"0x1.ca93447960ae7p-2",
+"NA",
+"NA"
+],
+"w": [
+"NaNs produced",
+"1 study with NAs omitted from model fitting."
+]
+},
+"H4 ni zero ninv": {
+"err": "NA/NaN/Inf in 'x'",
+"w": []
+},
+"I1": {
+"v": [
+"-0x1.4c08b39e01fd2p+1",
+"0x1.36d82d64530b5p-7",
+"NA",
+"0x1.fb0bddae099c9p-2",
+"0x1.76ecda1716bd4p-2",
+"0x1.3f9570a27e3dfp-1"
+],
+"w": [
+"There are outcomes with non-positive sampling variances.",
+"Cannot compute QE-test, I^2, or H^2 when there are non-positive sampling variances in the data."
+]
+},
+"J1": {
+"v": [
+"0x1p-5"
+],
+"w": []
+},
+"J1 fit": {
+"v": [
+"0x1.0000000000002p-1",
+"0x0p+0",
+"Inf",
+"0x0p+0"
+],
+"w": []
+},
+"J3 t": {
+"v": [
+"0x1.0000000000002p-1",
+"0x1.09518a0fb2cp-4",
+"0x1.ee047dbbe57eep+2",
+"0x1.31796bb1a1852p-11"
+],
+"w": []
+},
+"N6a": {
+"err": "'V' must be a symmetric matrix.",
+"w": []
+},
+"N6a2 1e-15": {
+"v": [
+"0x1.4p+3",
+"0x1.f242f4cb3fe71p-2",
+"0x1.27a735ec7e0a9p-4",
+"0x1.07ba81a974a01p+4",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0"
+],
+"w": []
+},
+"N6a3 small scale": {
+"err": "'V' must be a symmetric matrix.",
+"w": []
+},
+"N6b": {
+"err": "'W' must be a symmetric matrix.",
+"w": []
+},
+"N6b2 1e-13": {
+"err": "'W' must be a symmetric matrix.",
+"w": []
+},
+"N6c uni vi matrix asym": {
+"err": "The object/variable specified for the 'vi' argument is a matrix with multiple rows/columns.",
+"w": []
+},
+"N9": {
+"v": [
+"NA"
+],
+"w": []
+},
+"N9b 1e6": {
+"v": [
+"0x1.40a193eeffc2cp+3"
+],
+"w": []
+},
+"N9c 1e7": {
+"v": [
+"0x1.40a193eeffc2dp+3"
+],
+"w": []
+},
+"N9d 1e8 REML": {
+"v": [
+"0x1.4p+3",
+"0x1.138851fae5f2dp-3",
+"0x1.635ba0c105649p-30",
+"0x1.6ad90bbf53952p-3",
+"0x1.429fa36e97aaep-31",
+"NA",
+"0x1.d60e09e7ee135p-7",
+"0x0p+0",
+"0x0p+0"
+],
+"w": []
+},
+"N9e 1e8 uni": {
+"v": [
+"0x1.40a193eeffc3p+3",
+"0x1.d1a4a2e9ddfe5p-4",
+"0x1.823f61630500ep-30"
+],
+"w": []
+},
+"N9f 1e-8": {
+"err": "Model matrix not of full rank. Cannot fit model.",
+"w": []
+},
+"N9g 1e10 noint": {
+"v": [
+"0x1.503d9a696e29ap+3"
+],
+"w": []
+},
+"LOG mv": {
+"v": [
+"0x1.4p+2",
+"0x1.092bc3a6bfc39p-1",
+"0x1.09b78cfdb5aa4p-2",
+"0x1.cd51f4c1142aap-4",
+"0x1.2e6ded0cd44b2p-3",
+"0x1.f94546ce201f8p+2",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0"
+],
+"w": [
+"NaNs produced",
+"5 rows with NAs omitted from model fitting."
+]
+},
+"LOG uni": {
+"v": [
+"0x1.4p+2",
+"0x1.092bc3a6bfc3ap-1",
+"0x1.09b78cfdb5aa4p-2"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"SQRT uni": {
+"v": [
+"0x1.4p+2",
+"-0x1.2ad7ae1954c42p-4",
+"0x1.219e523f32aa1p-1"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"LOG I": {
+"v": [
+"0x1.4p+2",
+"0x1.092bc3a6bfc3ap-1",
+"0x1.09b78cfdb5aa4p-2"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"GEN 0x": {
+"v": [
+"0x1.4p+3",
+"0x1.963580b075932p-2",
+"0x1.93b92345c9275p-4",
+"0x1.06b67f6a3dc56p+4",
+"0x0p+0",
+"0x1.081ed5500b95p-8"
+],
+"w": []
+},
+"GEN x": {
+"v": [
+"0x1.4p+3",
+"0x1.1cadb81e2414ep-1",
+"0x1.6b809f6e28a54p-4",
+"0x1.06b67f6a3dc56p+4",
+"0x0p+0",
+"0x1.35037e35316dfp-2",
+"0x1.75dc1c18a5ac4p-6",
+"-0x1.fffffffffffa7p-1"
+],
+"w": []
+},
+"GEN 0x ML": {
+"v": [
+"0x1.4p+3",
+"0x1.a2298ab11693dp-2",
+"0x1.811931ed5158cp-4",
+"0x1.06b67f6a3dc56p+4",
+"0x0p+0",
+"0x1.9375a26556cdap-9"
+],
+"w": []
+},
+"GDIAG 0x": {
+"v": [
+"0x1.4p+3",
+"0x1.9635827c0658bp-2",
+"0x1.93b9206175c58p-4",
+"0x1.06b67f6a3dc56p+4",
+"0x0p+0",
+"0x1.081ecaeace472p-8",
+"0x0p+0"
+],
+"w": []
+},
+"GEN 0x two terms": {
+"v": [
+"0x1.081ecac12e4c5p-8",
+"0x1.40cbda14a3a68p-65"
+],
+"w": []
+},
+"W sing none": {
+"err": "error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 2 is not positive",
+"w": []
+},
+"W sing s1": {
+"err": "error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 2 is not positive",
+"w": []
+},
+"uni ~ I(x > 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x > 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x >= 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x >= 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x < 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.a3579205d8616p-2",
+"0x1.446cdfd1883cp-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x < 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.a3579205d861ep-2",
+"0x1.446cdfd1883b2p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x == 0.3)": {
+"v": [
+"0x1.2p+3",
+"0x1.1b44872b47b76p-1",
+"-0x1.d022a7f029089p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x == 0.3)": {
+"v": [
+"0x1.2p+3",
+"0x1.1b44872b47b79p-1",
+"-0x1.d022a7f029091p-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x != 0.3)": {
+"v": [
+"0x1.2p+3",
+"0x1.9999999999982p-4",
+"0x1.d022a7f0290a2p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x != 0.3)": {
+"v": [
+"0x1.2p+3",
+"0x1.99999999999b7p-4",
+"0x1.d022a7f02909p-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x > 0 & xc > 2)": {
+"v": [
+"0x1.2p+3",
+"0x1.835bf0fb1f84bp-2",
+"0x1.8db52015f18c4p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x > 0 & xc > 2)": {
+"v": [
+"0x1.2p+3",
+"0x1.835bf0fb1f852p-2",
+"0x1.8db52015f18c3p-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x > 0 | xc > 2)": {
+"v": [
+"0x1.4p+3",
+"0x1.5555555555556p-1",
+"-0x1.f6ba5b997f84fp-3"
+],
+"w": []
+},
+"mv ~ I(x > 0 | xc > 2)": {
+"v": [
+"0x1.4p+3",
+"0x1.5555555555558p-1",
+"-0x1.f6ba5b997f848p-3"
+],
+"w": []
+},
+"uni ~ I(!(x > 0))": {
+"v": [
+"0x1.2p+3",
+"0x1.a3579205d8616p-2",
+"0x1.446cdfd1883cp-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(!(x > 0))": {
+"v": [
+"0x1.2p+3",
+"0x1.a3579205d861ep-2",
+"0x1.446cdfd1883b2p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I((x > 0) * 1)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I((x > 0) * 1)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x > xc)": {
+"v": [
+"0x1.2p+3",
+"0x1.027e4ea3b53f2p-1",
+"-0x1.382fd07a9db23p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x > xc)": {
+"v": [
+"0x1.2p+3",
+"0x1.027e4ea3b53f5p-1",
+"-0x1.382fd07a9db1cp-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ ifelse(x > 0, 1, 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ ifelse(x > 0, 1, 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ ifelse(x > 0, xc, -xc)": {
+"v": [
+"0x1.2p+3",
+"0x1.d944bc609d0dep-2",
+"0x1.c17b7be17415bp-7"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ ifelse(x > 0, xc, -xc)": {
+"v": [
+"0x1.2p+3",
+"0x1.d944bc609d0e3p-2",
+"0x1.c17b7be17415bp-7"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(is.na(x))": {
+"v": [
+"0x1.4p+3",
+"0x1.e375b4dfea016p-2",
+"0x1.d2ae2fd9c5951p-3"
+],
+"w": []
+},
+"mv ~ I(is.na(x))": {
+"v": [
+"0x1.4p+3",
+"0x1.e375b4dfea017p-2",
+"0x1.d2ae2fd9c5969p-3"
+],
+"w": []
+},
+"uni ~ I(x %in% c(1.2, 0.3, 0.8))": {
+"v": [
+"0x1.4p+3",
+"0x1.1aad5502fb39fp-1",
+"-0x1.5eb9af8d8f38p-3"
+],
+"w": []
+},
+"mv ~ I(x %in% c(1.2, 0.3, 0.8))": {
+"v": [
+"0x1.4p+3",
+"0x1.1aad5502fb39ep-1",
+"-0x1.5eb9af8d8f386p-3"
+],
+"w": []
+},
+"uni ~ I(f == 'p')": {
+"v": [
+"0x1.2p+3",
+"0x1.157bd6f8352e3p-1",
+"-0x1.16b9c35f267ep-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(f == 'p')": {
+"v": [
+"0x1.2p+3",
+"0x1.157bd6f8352e5p-1",
+"-0x1.16b9c35f267e1p-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(f != 'p')": {
+"v": [
+"0x1.2p+3",
+"0x1.143dea9143de2p-2",
+"0x1.16b9c35f267e9p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(f != 'p')": {
+"v": [
+"0x1.2p+3",
+"0x1.143dea9143de8p-2",
+"0x1.16b9c35f267e2p-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(f %in% c('p', 'q'))": {
+"v": [
+"0x1.4p+3",
+"0x1.d0d229481be11p-2",
+"0x1.c73ee3233b6fep-5"
+],
+"w": []
+},
+"mv ~ I(f %in% c('p', 'q'))": {
+"v": [
+"0x1.4p+3",
+"0x1.d0d229481be1p-2",
+"0x1.c73ee3233b721p-5"
+],
+"w": []
+},
+"uni ~ I(f == 'p') + xc": {
+"v": [
+"0x1.2p+3",
+"0x1.96ff5dab398fbp-3",
+"-0x1.330ae09a86d98p-3",
+"0x1.f2f11f761f624p-4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(f == 'p') + xc": {
+"v": [
+"0x1.2p+3",
+"0x1.96ff5dab39937p-3",
+"-0x1.330ae09a86da8p-3",
+"0x1.f2f11f761f61ap-4"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ x > 0": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ x > 0": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ bn": {
+"v": [
+"0x1.2p+3",
+"0x1.0c7b6f4ca06bp-1",
+"0x1.510ca0e97e5cap-4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ bn": {
+"v": [
+"0x1.2p+3",
+"0x1.0c7b6f4ca06b1p-1",
+"0x1.510ca0e97e5bdp-4"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(bn & b)": {
+"v": [
+"0x1.2p+3",
+"0x1.0c7b6f4ca06bp-1",
+"0x1.510ca0e97e5cap-4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(bn & b)": {
+"v": [
+"0x1.2p+3",
+"0x1.0c7b6f4ca06b1p-1",
+"0x1.510ca0e97e5bdp-4"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(bn | b)": {
+"v": [
+"0x1.4p+3",
+"0x1.0c7b6f4ca06b4p-1",
+"-0x1.2d81ae61dcc16p-4"
+],
+"w": []
+},
+"mv ~ I(bn | b)": {
+"v": [
+"0x1.4p+3",
+"0x1.0c7b6f4ca06b4p-1",
+"-0x1.2d81ae61dcc1dp-4"
+],
+"w": []
+},
+"uni ~ I(!bn)": {
+"v": [
+"0x1.2p+3",
+"0x1.369d0369d0364p-1",
+"-0x1.510ca0e97e598p-4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(!bn)": {
+"v": [
+"0x1.2p+3",
+"0x1.369d0369d0365p-1",
+"-0x1.510ca0e97e594p-4"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(is.na(bn))": {
+"v": [
+"0x1.4p+3",
+"0x1.1fe1447cad11dp-1",
+"-0x1.d95c2292f3bd8p-2"
+],
+"w": []
+},
+"mv ~ I(is.na(bn))": {
+"v": [
+"0x1.4p+3",
+"0x1.1fe1447cad11cp-1",
+"-0x1.d95c2292f3bd3p-2"
+],
+"w": []
+},
+"uni ~ I(abs(x) > 0.5)": {
+"v": [
+"0x1.2p+3",
+"0x1.cea76f198757ap-3",
+"0x1.984d4da4f39cap-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(abs(x) > 0.5)": {
+"v": [
+"0x1.2p+3",
+"0x1.cea76f1987585p-3",
+"0x1.984d4da4f39bbp-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(time == 2) + x": {
+"v": [
+"0x1.2p+3",
+"0x1.15c572567d395p-1",
+"-0x1.e752d65fecb45p-3",
+"-0x1.b6c4bbb26eae4p-4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(time == 2) + x": {
+"v": [
+"0x1.2p+3",
+"0x1.15c572567d398p-1",
+"-0x1.e752d65fecb4fp-3",
+"-0x1.b6c4bbb26eae9p-4"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(xc > 2):x": {
+"v": [
+"0x1.2p+3",
+"0x1.a0af4016c52f2p-2",
+"-0x1.fff7a03edd1cep-3",
+"0x1.eca519e065dddp-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(xc > 2):x": {
+"v": [
+"0x1.2p+3",
+"0x1.a0af4016c52f4p-2",
+"-0x1.fff7a03edd1cfp-3",
+"0x1.eca519e065dd7p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(x > 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3f7p-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(x > 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.22c700f74e3fdp-1",
+"-0x1.446cdfd1883b5p-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ I(x > 0) + I(f == 'q')": {
+"v": [
+"0x1.2p+3",
+"0x1.fec56c811313dp-2",
+"-0x1.01fcc645c57e3p-2",
+"0x1.a0d61aa17e94p-2"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ I(x > 0) + I(f == 'q')": {
+"v": [
+"0x1.2p+3",
+"0x1.fec56c8113145p-2",
+"-0x1.01fcc645c57e8p-2",
+"0x1.a0d61aa17e93cp-2"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(time, levels = c(3, 2, 1))": {
+"v": [
+"0x1.4p+3",
+"0x1.ee91f976bd8c8p-2",
+"-0x1.b6bff3fabdb3ap-4",
+"0x1.d7238fb20c11ep-5"
+],
+"w": []
+},
+"mv ~ factor(time, levels = c(3, 2, 1))": {
+"v": [
+"0x1.4p+3",
+"0x1.ee91f976bd8c8p-2",
+"-0x1.b6bff3fabdb35p-4",
+"0x1.d7238fb20c12bp-5"
+],
+"w": []
+},
+"uni ~ factor(time, labels = c('a', 'b', 'c'))": {
+"v": [
+"0x1.4p+3",
+"0x1.14bb35b67f873p-1",
+"-0x1.5128dde9e1dd5p-3",
+"-0x1.d7238fb20c0ebp-5"
+],
+"w": []
+},
+"mv ~ factor(time, labels = c('a', 'b', 'c'))": {
+"v": [
+"0x1.4p+3",
+"0x1.14bb35b67f877p-1",
+"-0x1.5128dde9e1dep-3",
+"-0x1.d7238fb20c106p-5"
+],
+"w": []
+},
+"uni ~ factor(time, levels = c(1, 2))": {
+"v": [
+"0x1.cp+2",
+"0x1.14bb35b67f874p-1",
+"-0x1.5128dde9e1dd6p-3"
+],
+"w": [
+"3 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(time, levels = c(1, 2))": {
+"v": [
+"0x1.cp+2",
+"0x1.14bb35b67f878p-1",
+"-0x1.5128dde9e1de9p-3"
+],
+"w": [
+"3 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(time, exclude = 2)": {
+"v": [
+"0x1.cp+2",
+"0x1.14bb35b67f876p-1",
+"-0x1.d7238fb20c126p-5"
+],
+"w": [
+"3 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(time, exclude = 2)": {
+"v": [
+"0x1.cp+2",
+"0x1.14bb35b67f876p-1",
+"-0x1.d7238fb20c123p-5"
+],
+"w": [
+"3 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(time, ordered = TRUE)": {
+"v": [
+"0x1.4p+3",
+"0x1.dda375c94393cp-2",
+"-0x1.4d2540bd8aa86p-5",
+"0x1.c66896e8b9ab9p-4"
+],
+"w": []
+},
+"mv ~ factor(time, ordered = TRUE)": {
+"v": [
+"0x1.4p+3",
+"0x1.dda375c94393cp-2",
+"-0x1.4d2540bd8aa67p-5",
+"0x1.c66896e8b9acp-4"
+],
+"w": []
+},
+"uni ~ factor(f, levels = c('r', 'q', 'p'))": {
+"v": [
+"0x1.2p+3",
+"0x1.b1b1b1b1b1b1ap-2",
+"0x1.24029e71ec5bfp-2",
+"-0x1.3ae78e40dba62p-3"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(f, levels = c('r', 'q', 'p'))": {
+"v": [
+"0x1.2p+3",
+"0x1.b1b1b1b1b1b1bp-2",
+"0x1.24029e71ec5bdp-2",
+"-0x1.3ae78e40dba5ep-3"
+],
+"w": [
+"1 row with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(f, levels = c('p', 'q'))": {
+"v": [
+"0x1.8p+2",
+"0x1.143dea9143de8p-2",
+"0x1.c17665925a2e8p-2"
+],
+"w": [
+"4 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(f, levels = c('p', 'q'))": {
+"v": [
+"0x1.8p+2",
+"0x1.143dea9143de7p-2",
+"0x1.c17665925a2ecp-2"
+],
+"w": [
+"4 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ factor(time, levels = c(3, 2, 1), labels = c('late', 'mid', 'early'))": {
+"v": [
+"0x1.4p+3",
+"0x1.ee91f976bd8c8p-2",
+"-0x1.b6bff3fabdb3ap-4",
+"0x1.d7238fb20c11ep-5"
+],
+"w": []
+},
+"mv ~ factor(time, levels = c(3, 2, 1), labels = c('late', 'mid', 'early'))": {
+"v": [
+"0x1.4p+3",
+"0x1.ee91f976bd8c8p-2",
+"-0x1.b6bff3fabdb35p-4",
+"0x1.d7238fb20c12bp-5"
+],
+"w": []
+},
+"uni ~ factor(f, exclude = 'q')": {
+"v": [
+"0x1.cp+2",
+"0x1.143dea9143de8p-2",
+"0x1.3ae78e40dba65p-3",
+"0x1.b88ee23b88ee2p-2"
+],
+"w": [
+"3 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ factor(f, exclude = 'q')": {
+"v": [
+"0x1.cp+2",
+"0x1.143dea9143de4p-2",
+"0x1.3ae78e40dba6ap-3",
+"0x1.b88ee23b88ee4p-2"
+],
+"w": [
+"3 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ log(x)": {
+"v": [
+"0x1.4p+2",
+"0x1.092bc3a6bfc3ap-1",
+"0x1.09b78cfdb5aa4p-2"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ log(x)": {
+"v": [
+"0x1.4p+2",
+"0x1.092bc3a6bfc39p-1",
+"0x1.09b78cfdb5aa4p-2"
+],
+"w": [
+"NaNs produced",
+"5 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ sqrt(x)": {
+"v": [
+"0x1.4p+2",
+"-0x1.2ad7ae1954c42p-4",
+"0x1.219e523f32aa1p-1"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ sqrt(x)": {
+"v": [
+"0x1.4p+2",
+"-0x1.2ad7ae1954c29p-4",
+"0x1.219e523f32aafp-1"
+],
+"w": [
+"NaNs produced",
+"5 rows with NAs omitted from model fitting."
+]
+},
+"uni ~ I(log(x) > 0)": {
+"v": [
+"0x1.4p+2",
+"0x1.a8b54c615d2aep-2",
+"-0x1.e37658f8722fap-7"
+],
+"w": [
+"NaNs produced",
+"5 studies with NAs omitted from model fitting."
+]
+},
+"mv ~ I(log(x) > 0)": {
+"v": [
+"0x1.4p+2",
+"0x1.a8b54c615d2afp-2",
+"-0x1.e37658f8722e6p-7"
+],
+"w": [
+"NaNs produced",
+"5 rows with NAs omitted from model fitting."
+]
+},
+"scale ~ I(x > 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.eff1dfd03bb4ap-2",
+"-0x1.064f0c92117a8p+2",
+"0x1.3a9604facac2bp+0"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"scale ~ I(f == 'p')": {
+"v": [
+"0x1.2p+3",
+"0x1.a7af26045ca92p-2",
+"-0x1.615a715ed4fbap+1",
+"-0x1.6c74cbfe4c698p+4"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"scale ~ ifelse(x > 0, 1, 0)": {
+"v": [
+"0x1.2p+3",
+"0x1.eff1dfd03bb4ap-2",
+"-0x1.064f0c92117a8p+2",
+"0x1.3a9604facac2bp+0"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"scale ~ bn": {
+"v": [
+"0x1.2p+3",
+"0x1.17f686f00d1a3p-1",
+"-0x1.4683196fbc107p+2",
+"0x1.8cd5cdf7e5a4bp+0"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"scale ~ factor(time, levels = c(3, 2, 1))": {
+"v": [
+"0x1.4p+3",
+"0x1.dd282acf6f514p-2",
+"-0x1.429869d6ba0f5p+1",
+"-0x1.76937ed80f8dfp+4",
+"-0x1.dfe9f713843fap-1"
+],
+"w": []
+},
+"scale ~ I(x > 0 & xc > 2)": {
+"v": [
+"0x1.2p+3",
+"0x1.b4a7b467626d7p-2",
+"-0x1.c7462d5dd4c25p+1",
+"0x1.2573614f8bdc5p+0"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"names I(x > 0)": {
+"v": [
+"intrcpt",
+"I(x",
+">",
+"0)TRUE",
+"I(f",
+"==",
+"\"p\")TRUE"
+],
+"w": [
+"1 study with NAs omitted from model fitting."
+]
+},
+"names factor levels": {
+"v": [
+"intrcpt",
+"factor(time,",
+"levels",
+"=",
+"c(3,",
+"2,",
+"1),",
+"labels",
+"=",
+"c(\"late\",",
+"\"mid\",",
+"\"early\"))mid",
+"factor(time,",
+"levels",
+"=",
+"c(3,",
+"2,",
+"1),",
+"labels",
+"=",
+"c(\"late\",",
+"\"mid\",",
+"\"early\"))early"
+],
+"w": []
+},
+"F3": {
+"v": [
+"Inf",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": []
+},
+"F3 both0": {
+"v": [
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": []
+},
+"F3 both0 zero v": {
+"v": [
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": []
+},
+"F3 inv0": {
+"v": [
+"Inf",
+"Inf",
+"NaN",
+"NaN",
+"NaN",
+"Inf"
+],
+"w": []
+},
+"F3 log0": {
+"v": [
+"-Inf",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": [
+"NaNs produced",
+"NaNs produced"
+]
+},
+"F3 log0 v0": {
+"v": [
+"-Inf",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": [
+"NaNs produced",
+"NaNs produced"
+]
+},
+"F3 sqrtneg": {
+"v": [
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": [
+"NaNs produced",
+"NaNs produced",
+"NaNs produced",
+"NaNs produced",
+"NaNs produced",
+"NaNs produced",
+"NaNs produced"
+]
+},
+"F3 sqrt0": {
+"v": [
+"0x0p+0",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": [
+"NaNs produced",
+"NaNs produced"
+]
+},
+"F3 exphuge": {
+"v": [
+"Inf",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": []
+},
+"F3 vec": {
+"v": [
+"Inf",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN"
+],
+"w": []
+},
+"F3 asym vcov": {
+"err": "Argument 'vcov' must be a symmetric matrix.",
+"w": []
+},
+"M r_y_1 x=one": {
+"v": [
+"0x1p+0",
+"0x0p+0",
+"Inf",
+"0x1.38p+5",
+"0x0p+0",
+"0x1p+0",
+"0x1p+0",
+"0x1p+0"
+],
+"w": []
+},
+"M r_y_1 x=two": {
+"v": [
+"0x1.07d3c27ae62dep+0",
+"0x1.5fc89d7c8ba4bp-4",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1.3p+5",
+"0x1.3p+5",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1.01a623f02f0ep+0"
+],
+"w": [
+"NaNs produced",
+"NaNs produced",
+"NaNs produced"
+]
+},
+"M nonpd n=50": {
+"v": [
+"0x1.2000000000003p+3",
+"-0x1.2000000000002p+3",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1.8p+5",
+"0x1.8p+5",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1.0333333333336p+4"
+],
+"w": [
+"NaNs produced",
+"NaNs produced",
+"NaNs produced"
+]
+},
+"M nonpd n=4": {
+"v": [
+"0x1.2000000000003p+3",
+"-0x1.2000000000002p+3",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1p+1",
+"0x1p+1",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x1.0333333333336p+4"
+],
+"w": [
+"NaNs produced",
+"NaNs produced",
+"NaNs produced"
+]
+},
+"M near1 V0": {
+"v": [
+"0x1.2f3900f176292p+18",
+"-0x1.2f38ff0e22218p+18",
+"0x0p+0",
+"0x0p+0",
+"Inf",
+"-Inf",
+"0x0p+0",
+"0x0p+0",
+"0x1.2f3900f176292p+18",
+"-0x1.2f38ff0e22218p+18",
+"0x1.2f3900f176292p+18",
+"-0x1.2f38ff0e22218p+18",
+"0x1.789a401c43c97p+17",
+"NA",
+"NA"
+],
+"w": []
+},
+"M ident V0": {
+"v": [
+"0x0p+0",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0",
+"NaN",
+"NaN",
+"NaN",
+"NaN",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0",
+"0x0p+0",
+"NA",
+"NA"
+],
+"w": []
+},
+"M perfect V": {
+"v": [
+"0x1p+0",
+"0x1.999999999999ap-4",
+"0x1.4p+3",
+"0x1.26c75e84fb10ep-76",
+"0x1.9ba65c2d0334cp-1",
+"0x1.322cd1e97e65ap+0",
+"0x1p+0",
+"0x1.9p+6",
+"0x1.26c75e84fb10ep-76"
+],
+"w": []
+},
+"L2 trimfill L0": {
+"v": [
+"0x0p+0",
+"NaN",
+"0x1.8p+1",
+"0x1.9999a04f96406p-3",
+"0x1.7ba0041886991p-21"
+],
+"w": [
+"NaNs produced"
+]
+},
+"L2 trimfill R0": {
+"v": [
+"0x0p+0",
+"0x1.6a09e667f3bcdp+0",
+"0x1.8p+1",
+"0x1.9999a04f96406p-3",
+"0x1.7ba0041886991p-21"
+],
+"w": []
+},
+"L2 trimfill Q0": {
+"v": [
+"0x0p+0",
+"NaN",
+"0x1.8p+1",
+"0x1.9999a04f96406p-3",
+"0x1.7ba0041886991p-21"
+],
+"w": [
+"NaNs produced"
+]
+},
+"trimfill L0 left": {
+"v": [
+"0x0p+0",
+"0x1.f367ed61471d6p+0",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill L0 right": {
+"v": [
+"0x0p+0",
+"0x1.d7edd1f8f73eap+0",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill R0 left": {
+"v": [
+"0x0p+0",
+"0x1.6a09e667f3bcdp+0",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill R0 right": {
+"v": [
+"0x0p+0",
+"0x1.6a09e667f3bcdp+0",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill Q0 left": {
+"v": [
+"0x0p+0",
+"0x1.032e9995453f3p+1",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill Q0 right": {
+"v": [
+"0x0p+0",
+"0x1.c8494e4ab9e9dp+0",
+"0x1p+3",
+"0x1.e8519e120a026p-6",
+"0x1.0921b11156818p-3"
+],
+"w": []
+},
+"trimfill6 L0": {
+"v": [
+"0x1p+1",
+"0x1.c8a1c121358bfp+0",
+"0x1p+3",
+"0x1.c7c2112495ab7p-2",
+"0x1.7d3c27b3b9341p-1"
+],
+"w": []
+},
+"trimfill6 R0": {
+"v": [
+"0x1p+1",
+"0x1.3988e1409212ep+1",
+"0x1p+3",
+"0x1.c7c2112495ab7p-2",
+"0x1.7d3c27b3b9341p-1"
+],
+"w": []
+},
+"trimfill6 Q0": {
+"v": [
+"0x1p+1",
+"0x1.5ec7e3d1a4ddp+1",
+"0x1p+3",
+"0x1.c7c2112495ab7p-2",
+"0x1.7d3c27b3b9341p-1"
+],
+"w": []
+},
+"trimfill2 L0": {
+"err": "Number of parameters to be estimated is larger than the number of observations.",
+"w": []
+},
+"trimfill2 R0": {
+"err": "Number of parameters to be estimated is larger than the number of observations.",
+"w": []
+},
+"trimfill2 Q0": {
+"err": "Number of parameters to be estimated is larger than the number of observations.",
+"w": []
+},
+"L1 regtest": {
+"v": [
+"0x1.2ca907757bee9p-34",
+"0x1.9999a04f96402p-3",
+"0x1.99985e208d667p-3",
+"0x1.999ae27e9f19dp-3"
+],
+"w": [
+"Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results."
+]
+},
+"fsn General y3": {
+"v": [
+"0x1.8p+1",
+"0x0p+0",
+"0x1.9999a04f96406p-3",
+"0x0p+0"
+],
+"w": [
+"Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results."
+]
+},
+"fsn General negvi": {
+"err": "Cannot use function when there are non-positive sampling variances in the data.",
+"w": []
+},
+"fsn General fit": {
+"v": [
+"0x1.8p+1",
+"0x0p+0",
+"0x1.9999a04f96406p-3",
+"0x0p+0"
+],
+"w": [
+"Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results."
+]
+},
+"fsn General yi": {
+"v": [
+"0x1.a8p+5",
+"0x1.02cd56a99b78bp-49",
+"0x1.07a146784828p+0",
+"0x1.a980fc285a9e9p-5"
+],
+"w": []
+},
+"fsn Rosenthal y3": {
+"v": [
+"0x1.b89c899dep+35",
+"0x0p+0",
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 norm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 norm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 norm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F norm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F norm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 lnorm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 lnorm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 lnorm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F lnorm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F lnorm 0": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 norm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 norm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 norm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F norm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F norm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 lnorm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 lnorm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 lnorm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F lnorm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F lnorm 1": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 norm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 norm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 norm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F norm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F norm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 lnorm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 lnorm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 lnorm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F lnorm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F lnorm 2": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 norm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 norm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 norm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F norm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F norm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1 lnorm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv2 lnorm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3 lnorm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv1F lnorm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv3F lnorm 3": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv big lnorm": {
+"v": [
+"Inf",
+"NaN"
+],
+"w": []
+},
+"cv unordered": {
+"err": "Found 'min <= q1 <= median <= q3 <= max' not true in row 1.",
+"w": []
+},
+"cv unordered lnorm": {
+"err": "Found 'min <= q1 <= median <= q3 <= max' not true in row 1.",
+"w": []
+},
+"cv neg n": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv NA n": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv huge n": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"cv frac n": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank eq yi": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank eq vi": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank eq both": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank k2": {
+"v": [
+"0x1.ffffffffffffep-1",
+"0x1p+0"
+],
+"w": []
+},
+"rank k1": {
+"err": "not enough finite observations",
+"w": []
+},
+"rank k3 ties": {
+"v": [
+"0x1p+0",
+"0x1.4226162fbddd6p-3"
+],
+"w": []
+},
+"rank exact F": {
+"v": [
+"0x0p+0",
+"0x1p+0"
+],
+"w": []
+},
+"rank eq yi exact F": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank fit eq": {
+"v": [
+"NA",
+"NA"
+],
+"w": []
+},
+"rank zero vi": {
+"err": "not enough finite observations",
+"w": []
+},
+"rank neg vi": {
+"v": [
+"-0x1p+0",
+"0x1.5555555555555p-4"
+],
+"w": []
+},
+"hc eq yi": {
+"v": [
+"0x1p-1",
+"0x1.314c3d92a9e91p-4",
+"0x1.764a0943f3fafp-2",
+"0x1.44dafb5e06028p-1",
+"0x0p+0"
+],
+"w": []
+},
+"hc k2": {
+"v": [
+"0x1.ddddddddddddep-3",
+"0x1.a795620879a5p-3",
+"-0x1.16f4186a0a3a4p-1",
+"0x1.02f183ac7c949p+0",
+"0x1.0a3d70a3d70a3p-4"
+],
+"w": []
+},
+"hc k1": {
+"err": "Stopped because k = 1.",
+"w": []
+},
+"hc eq vi": {
+"v": [
+"0x1.199999999999ap-2",
+"0x1.43d136248490fp-3",
+"-0x1.016a770012cp-6",
+"0x1.21a4ed519a2fap-1",
+"0x0p+0"
+],
+"w": []
+},
+"tes eq yi": {
+"v": [
+"0x1.8p+1",
+"0x1.7389c8ee32fd8p+1",
+"0x1.0896253f30d9cp+0",
+"0x1.6e55004e8e863p-1",
+"0x1p-1",
+"0x1.fc31fa73973f5p-3"
+],
+"w": []
+},
+"tes zero": {
+"v": [
+"0x0p+0",
+"0x1.99999999999a2p-3",
+"0x0p+0",
+"0x1p+0",
+"0x0p+0",
+"NA"
+],
+"w": []
+},
+"tes k2": {
+"v": [
+"0x1p+0",
+"0x1.062409003ba9ap+0",
+"0x1.f40194b64dc85p-1",
+"0x1.8f33ebcba556ep-1",
+"0x1.ddddddddddddep-3",
+"0x1.9548bf6e3aa53p-7"
+],
+"w": []
+},
+"tes H0": {
+"v": [
+"0x1p+0",
+"0x1.1cfb3a3675a9cp-2",
+"0x1.cbee8d173bfacp+1",
+"0x1.0104316514188p-2",
+"0x1.e93e93e93e93fp-3",
+"NA"
+],
+"w": []
+},
+"tes huge": {
+"v": [
+"0x1p+2",
+"0x1p+2",
+"0x1p+0",
+"0x1p+0",
+"0x1.7e38e38e38e39p+4",
+"0x1.ab210e6ccf629p-2"
+],
+"w": []
+},
+"tes tiny vi": {
+"v": [
+"0x1p+2",
+"0x1p+2",
+"0x1p+0",
+"0x1p+0",
+"0x1.e93e93e93e93fp-3",
+"0x0p+0"
+],
+"w": []
+},
+"tes theta": {
+"v": [
+"0x1p+0",
+"0x1.99999999999a2p-3",
+"0x1.3fffffffffff9p+2",
+"0x1.7be425aee6328p-3",
+"0x0p+0",
+"NA"
+],
+"w": []
+},
+"tes binom": {
+"v": [
+"0x1p+0",
+"0x1.5d4d9b4e72e62p+0",
+"0x1.773d102125968p-1",
+"0x1.9f8146ee45d0ep-1",
+"0x1.e93e93e93e93fp-3",
+"NA"
+],
+"w": []
+},
+"tes exact": {
+"v": [
+"0x1p+0",
+"0x1.5d4d9b4e72e62p+0",
+"0x1.773d102125968p-1",
+"0x1.b5a0f563ffa13p-1",
+"0x1.e93e93e93e93fp-3",
+"NA"
+],
+"w": []
+},
+"tes fit FE": {
+"v": [
+"0x1p+0",
+"0x1.5d4d9b4e72e5ep+0",
+"0x1.773d10212596dp-1",
+"0x1.b5a0f563ffa13p-1",
+"0x1.e93e93e93e93dp-3",
+"NA"
+],
+"w": []
+},
+"regtest k3": {
+"v": [
+"0x1.c4d0f6dd5e286p-2",
+"0x1.511235178fb9fp-1"
+],
+"w": []
+},
+"regtest k2": {
+"err": "Number of parameters to be estimated is larger than the number of observations.",
+"w": []
+},
+"regtest eq yi": {
+"v": [
+"0x1.da83eb78463e7p-49",
+"0x1.fffffffffffe8p-1"
+],
+"w": []
+},
+"regtest eq yi lm": {
+"v": [
+"0x1.9e7a08f3f0f4ep-1",
+"0x1.01a5095714794p-1"
+],
+"w": [
+"essentially perfect fit: summary may be unreliable"
+]
+},
+"regtest k3 lm": {
+"v": [
+"0x1.5d8601e990864p-1",
+"0x1.3cc202d086898p-1",
+"0x1p+0"
+],
+"w": []
+},
+"fsn eq yi": {
+"v": [
+"0x1.a8p+5",
+"0x1.68989069b5158p-32"
+],
+"w": []
+},
+"fsn zero yi": {
+"v": [
+"0x0p+0",
+"0x1p-1"
+],
+"w": []
+},
+"fsn zero yi Rosenberg": {
+"v": [
+"0x0p+0",
+"0x1p+0"
+],
+"w": []
+},
+"fsn zero yi General": {
+"v": [
+"0x0p+0",
+"0x1p+0"
+],
+"w": []
+},
+"fsn neg General": {
+"v": [
+"0x1p+1",
+"0x1.56f3279aa644dp-6"
+],
+"w": []
+},
+"fsn General target": {
+"v": [
+"0x1.cp+2",
+"0x1.56f3279aa644dp-6"
+],
+"w": []
+},
+"fsn General target 0": {
+"v": [
+"Inf",
+"0x1.56f3279aa644dp-6"
+],
+"w": []
+},
+"fsn alpha 0": {
+"v": [
+"0x0p+0",
+"0x1.2971e1ee76c2bp-11"
+],
+"w": []
+},
+"fsn alpha 1": {
+"v": [
+"0x0p+0",
+"0x1.2971e1ee76c2bp-11"
+],
+"w": []
+},
+"fsn Rosenberg alpha 0": {
+"v": [
+"0x0p+0",
+"0x1.6205353fd10ap-10"
+],
+"w": []
+},
+"fsn Binomial": {
+"v": [
+"0x0p+0",
+"0x1p-3"
+],
+"w": []
+},
+"fsn Binomial zero": {
+"v": [
+"0x0p+0",
+"0x1p-3"
+],
+"w": []
+}
+}
+}
