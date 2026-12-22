@@ -142,7 +142,10 @@ def test_stage1_evaluations_match_r_live(run):
     np.testing.assert_allclose(pyx[:len(rx)], rx, rtol=0, atol=1e-12)
 
 
-@pytest.mark.xfail(not EXACT, strict=True, reason=DEV0_GAP + "; stage 2 then stops at another point (540 evaluations)")
+# The 540 evaluations were measured on arm64 macOS with METAFOR_GLMM_EXACT=0.  On x86-64 Linux (Totoro, 21 Dec 2026) the earlier path
+# parts from R's bobyqa points at evaluation 13 (theta 6.08e-8 away) and stage 2 still takes R's 556 evaluations: logLik 5.7e-7, beta
+# 3.9e-9 and tau2 1.93e-8 from R (kind B limit for tau2 3.53e-8), so the test passes there; strict only where the failure was measured.
+@pytest.mark.xfail(not EXACT, strict=_ARM64_MAC, reason=DEV0_GAP + "; stage 2 then stops at another point (540 evaluations, arm64 macOS)")
 def test_fit_matches_r_kind_b_live(run):
     fit, rec = run
     assert rec["nm"][0]["feval"] == ORACLE["nm_feval"]

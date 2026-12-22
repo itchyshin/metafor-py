@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Bit-level checks of the RTET building blocks against values produced by R 4.6 / metafor 5.3-4 / mvtnorm 1.4-1."""
 import math
+import platform
+import sys
+
+import pytest
 
 from metafor._rtet import _cell_probs, rtet
 from metafor._rtet_pnorm import pnorm, qnorm
@@ -14,6 +18,15 @@ def test_pnorm_qnorm_exact():
     assert qnorm(15 / 262) == -1.5782690334906646
 
 
+# Strict xfail on x86-64 Linux: the constants are R's on arm64 macOS.  mvtnorm 1.4-2 under R 4.6.1 on x86-64 Linux (Totoro, 21 Dec 2026)
+# gives 0.14272867109146639 for the last one (oracle 0.14272867109146642), and the port, which fuses multiply-adds as R does on arm64, gives
+# 0.3048990785580608 for the second (R on both platforms 0.30489907855806075); without the fusion the port equals R on Linux in all 8 cells.
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+
+
+@pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "constants recorded from R on arm64 macOS; on x86-64 Linux R itself gives 0.14272867109146639 for the last cell and the port differs "
+    "from R by one unit in the last place in another"))
 def test_cell_probs_exact():
     # pmvnorm(upper=c(0.2, -0.3), corr=rho 0.3) etc. (R values, printed with 17 digits)
     p = _cell_probs(0.3, -0.3, 0.2)  # rho on the NG boundary (single-precision 0.3 in the Fortran source)

@@ -14,6 +14,7 @@ same algorithm, so the call-by-call tests are skipped there and only the outcome
 import json
 import os
 import platform
+import sys
 
 import numpy as np
 import pytest
@@ -95,7 +96,16 @@ def _leading_equal(log, calls):
     return m
 
 
-@pytest.mark.parametrize("name", sorted(ORACLE["cases"]))
+# Strict xfail on x86-64 Linux: the stored convergence code is R's on arm64 macOS (4, zero step from line search, 445 calls).  R 4.6.1 with
+# ucminf 1.2.3 on x86-64 Linux (Totoro, 21 Dec 2026) stops by small gradient instead: convergence 1, 425 calls, value
+# 2.6449626495719286e-09, maxgradient 5.5995194941031664e-07, and the port gives exactly these numbers there.
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+_WOOD_LINUX = pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "reference recorded from R on arm64 macOS (convergence 4 after 445 calls); R on x86-64 Linux stops with convergence 1 after 425 calls, "
+    "value 2.6449626495719286e-09, and so does the port"))
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=[_WOOD_LINUX] if n == "wood" else []) for n in sorted(ORACLE["cases"])])
 def test_ucminf_matches_r(name):
     case = ORACLE["cases"][name]
     fn = FUNS[name.split("_")[0]]

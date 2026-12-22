@@ -13,7 +13,9 @@ and attributes are compared as well.  R's NA and NaN are not told apart in outpu
 """
 import json
 import math
+import platform
 import re
+import sys
 import warnings
 
 import numpy as np
@@ -572,7 +574,18 @@ def _norm(m):
     return " ".join(str(m).split())
 
 
-@pytest.mark.parametrize("case", _O["cases"], ids=[c["id"] for c in _O["cases"]])
+# Strict xfail on x86-64 Linux: for xi = 0 the mode is 0 and optimize() returns rounding noise, which the oracle stores from R on arm64
+# macOS (1.11e-15 for tau2 = 0.01, 1.11e-16 for 0.05).  R 4.6.1 on x86-64 Linux (Totoro, 21 Dec 2026) returns 1.5543122344752192e-15 and
+# 2.2204460492503131e-16, the port 9.43689570931383e-16 and 5.551115123125783e-17 there; the comparison is relative, so it fails.
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+_ZTOR_MODE_NOISE = pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "the value compared is the rounding noise optimize() returns for a mode at 0, recorded from R on arm64 macOS; R on x86-64 Linux "
+    "returns other noise (1.55e-15 and 2.2e-16) and so does the port"))
+_LINUX_OFF = {"transf.ztor.mode.tau2-0.01": _ZTOR_MODE_NOISE, "transf.ztor.mode.tau2-0.05": _ZTOR_MODE_NOISE}
+
+
+@pytest.mark.parametrize("case", [pytest.param(c, id=c["id"], marks=[_LINUX_OFF[c["id"]]] if c["id"] in _LINUX_OFF else [])
+                                  for c in _O["cases"]])
 def test_helpers_case(case):
     got, err, wl = run_case(case)
     if "warnings" in case:
