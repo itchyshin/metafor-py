@@ -30,6 +30,15 @@ from . import _mvlinalg as _rl
 
 _EPS = np.finfo(float).eps
 _SP = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH")
+
+
+def _rexp(x):
+    """R: exp(x) for a numeric array.  R's exp() (Rexp() in arithmetic.c) returns 1 + x for |x| <= sqrt(DBL_EPSILON) = 2^-26
+    and calls the C library otherwise.  The two differ in the last bit for about 5 percent of the x near 1e-8, which occur
+    in exp(-d/rho) when the range rho is in the millions; with a nearly singular marginal matrix that bit moves the
+    objective by 1e-12 and nlminb() leaves R's path (22 December 2026)."""
+    x = np.asarray(x, dtype=float)
+    return np.where(np.abs(x) <= 1.4901161193847656e-08, 1.0 + x, np.exp(x))
 _STRUCTS = ("CS", "HCS", "UN", "ID", "DIAG", "AR", "HAR", "CAR") + _SP + ("GEN", "GDIAG")
 
 
@@ -369,9 +378,9 @@ class Term:
             D = self.Dmat
             with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
                 if st == "SPEXP":
-                    Rm = np.exp(-D / r[0])
+                    Rm = _rexp(-D / r[0])
                 elif st == "SPGAU":
-                    Rm = np.exp(-D ** 2 / r[0] ** 2)
+                    Rm = _rexp(-D ** 2 / r[0] ** 2)
                 elif st == "SPLIN":
                     Rm = (1 - D / r[0]) * (D < r[0])
                 elif st == "SPRAT":
