@@ -92,6 +92,8 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
         al = alias_columns(X)
     kept = np.where(~al)[0]
     Xk = X[:, kept]
+    if fam == "binomial" and not np.any(n > 0):
+        raise GlmError("no observations informative at iteration 1")      # glm.fit(): every weight is zero
     if fam == "binomial":
         mu = (x + 0.5) / (n + 1.0)  # glm's binomial mustart
         eta = np.log(mu / (1 - mu))
@@ -129,6 +131,8 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
     # at the mean before the last update).  That matrix is symmetric to the bit; a general inverse of X'WX is not,
     # and with rare events its two triangles differ enough to change a Cholesky factor taken from one of them.
     try:
+        if np.count_nonzero(w > 0) < len(kept):
+            raise GlmError("fewer rows with a positive weight than coefficients")
         Vk = _gl_chol2inv_qr(Xk, w)
     except GlmError:
         Vk = np.linalg.inv(Xk.T @ (w[:, None] * Xk))
@@ -151,7 +155,9 @@ def cell_saturated_ll(cl):
     x, n = cl.x, cl.n
     if cl.fam == "poisson":
         return float(np.sum(xlogy(x, x) - x - gammaln(x + 1)))
-    return float(np.sum(cl.choose + xlogy(x, x / n) + xlogy(n - x, (n - x) / n)))
+    pos = n > 0                      # a cell without observations (n = 0) has probability one: no contribution
+    nn = np.where(pos, n, 1.0)
+    return float(np.sum(cl.choose + xlogy(x, np.where(pos, x / nn, 1.0)) + xlogy(n - x, np.where(pos, (n - x) / nn, 1.0))))
 
 
 def _deviance(x, n, eta, fam="binomial"):
