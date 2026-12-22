@@ -38,6 +38,7 @@ from ._chksum import Rma
 import numpy as np
 from ._rhelp import qt_exact as _qt_exact
 from ._rhelp import quantile7 as _q7
+from ._fma import R_FUSES as _R_FUSES, fma as _fma
 from scipy import linalg as _sla
 from scipy import stats
 
@@ -486,9 +487,9 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
     Cmat = np.column_stack(Cmat)
     if callable(distspec):
         return np.asarray(distspec(Cmat), dtype=float)
-    diff = np.abs(Cmat[:, None, :] - Cmat[None, :, :])
     if distspec == "euclidean":
-        return np.sqrt((diff ** 2).sum(axis=2))
+        return _euclidean_r(Cmat)
+    diff = np.abs(Cmat[:, None, :] - Cmat[None, :, :])
     if distspec == "maximum":
         return diff.max(axis=2)
     if distspec == "manhattan":
@@ -496,6 +497,31 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
     if distspec == "gcd":
         return _gcd_matrix(Cmat)
     raise ValueError("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'.")
+
+
+def _euclidean_r(Cmat):
+    """R: as.matrix(dist(Cmat, method="euclidean")), bit for bit.  R's C code (R_euclidean in distance.c) adds the squared
+    differences one column after the other, ``dist += dev * dev``, and the compiler contracts that into a fused
+    multiply-add where R is built that way (arm64 macOS); elsewhere the product is rounded before it is added.  Without
+    the fusion about 7 percent of the distances differ from R's in the last bit on arm64 macOS, which is enough to send
+    nlminb() down another path for the spatial structures (22 December 2026)."""
+    n, nc = Cmat.shape
+    if not _R_FUSES:
+        acc = np.zeros((n, n))
+        for j in range(nc):                                # one column after the other, as R; no pairwise summation
+            dev = Cmat[:, None, j] - Cmat[None, :, j]
+            acc = acc + dev * dev
+        return np.sqrt(acc)
+    D = np.zeros((n, n))
+    cols = [Cmat[:, j].tolist() for j in range(nc)]
+    for i in range(1, n):
+        for k in range(i):
+            dist = 0.0
+            for c in cols:
+                dev = c[i] - c[k]
+                dist = _fma(dev, dev, dist)
+            D[i, k] = D[k, i] = math.sqrt(dist)
+    return D
 
 
 def _gcd_matrix(Cmat):
