@@ -873,8 +873,17 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     """glmer(~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ); by glmer()'s own sequence of steps when gk
     is given, otherwise (or when that breaks down) the exact maximum with the study intercepts profiled out."""
     # a study without events (or, for proportions, without non-events) in both groups has no finite study effect;
-    # glmer() fits the model all the same, and so does the translation (same steps, same data)
-    if gk is not None:
+    # glmer() fits the model all the same, and so does the translation where it runs lme4's own arithmetic (same
+    # steps, same data).  Elsewhere glmer()'s result for such a study is not reproduced (whether its covariance
+    # matrix comes from the Hessian or from RX is decided by rounding), and the maximum of the likelihood is
+    # returned, with the covariance matrix of the parameters that have a finite estimate.
+    no_mle = bool(np.any(cl.x.sum(axis=1) == 0) or (cl.fam != "poisson" and np.any((cl.n - cl.x).sum(axis=1) == 0)))
+    no_mle = no_mle and gk is not None and not _on_exact_path(cl, D, lambda th: Zg[:, None] * th[0], [1.0], nagq)
+    if no_mle:
+        warnings.warn("A study has no finite study effect (no events, or no non-events, in both groups); the maximum "
+                      "of the likelihood is returned, which can differ from R's glmer() result in the third to "
+                      "fifth digit.", MetaforWarning, stacklevel=2)
+    if gk is not None and not no_mle:
         try:
             f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
         except _GlmerStop:

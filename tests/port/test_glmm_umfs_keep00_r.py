@@ -96,6 +96,7 @@ def test_the_standard_error_does_not_depend_on_the_study_order(nm):
     np.testing.assert_allclose(np.ravel(a.beta), np.ravel(b.beta), rtol=1e-3, atol=1e-6)
 
 
+@pytest.mark.skipif(not L._EXACT, reason="off the exact glmer path the maximum of the likelihood is returned, and said so")
 @pytest.mark.parametrize("nm", CASES)
 def test_no_message_about_the_maximum_of_the_likelihood(nm):
     _, _, msgs = _fit(nm)
