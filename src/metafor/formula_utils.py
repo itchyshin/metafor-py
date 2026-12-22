@@ -771,7 +771,7 @@ _RFUN = {
     "as.integer": lambda a, n: _RV("num", np.trunc(_as_numeric(a, n).a), True),
     "as.logical": lambda a, n: _RV("lgl", _as_lgl(_one(a, n))),
     "as.character": lambda a, n: _RV("chr", _as_chr(_one(a, n))),
-    "nchar": _nchar, "I": _one,
+    "nchar": _nchar, "I": _one, "offset": _one,
 }
 
 
@@ -853,6 +853,8 @@ def _ev(n, data, k):
                     raise FormulaError("Operator '%s' is not supported in formulas." % op)
                 return _RV("num", np.asarray(f(a, b), dtype=float))
             # a function call
+            if n[1] == "offset":
+                _check_offset(_dep(n), data, k)
             f = _RFUN.get(n[1])
             if f is None:
                 raise FormulaError("Function '%s()' is not supported in formulas." % n[1])
@@ -863,6 +865,20 @@ def _ev(n, data, k):
         raise
     except Exception as e:  # noqa
         raise FormulaError("Cannot evaluate '%s': %s" % (_dep(n), e))
+
+
+def _check_offset(token, data, k):
+    """R's model.frame() evaluates ``offset(object)``: one argument, found, of the length of the data (NAs stay)."""
+    node = _parse_expr(token)
+    args = node[2]
+    if not args:
+        raise FormulaError('argument "object" is missing, with no default')
+    if len(args) > 1:
+        raise FormulaError("unused argument (%s)" % ", ".join(_dep(a) if nm is None else "%s = %s" % (nm, _dep(a))
+                                                              for nm, a in args[1:]))
+    v = _ev(args[0][1], data, k)
+    if len(v.a) != k:
+        raise FormulaError("variable lengths differ (found for '%s')" % _dep(node))
 
 
 def _rv_term(v, k, label):
@@ -1124,12 +1140,15 @@ def _power_of(tok):
     return int(v)
 
 
-def _expand_terms(rhs):
+def _expand_terms(rhs, offsets=None):
     """-> (has_intercept, [term tuple of atom strings, ...] in R order).
 
     Handles ``+ - * / : %in% ^`` and parentheses with R's precedence.  As in R's ``terms()``, the atoms of a term
     are written in the order in which the variables first appear in the formula, and the terms are ordered by
-    degree (ties in order of appearance)."""
+    degree (ties in order of appearance).
+
+    As in R, a term with an ``offset(...)`` variable in it is dropped from the terms (it is no model-matrix column);
+    the offset atoms met are appended to the list ``offsets`` when one is given."""
     rhs = _nospace(rhs)
     if rhs.startswith("~"):
         rhs = rhs[1:]
@@ -1160,6 +1179,8 @@ def _expand_terms(rhs):
             return [("marker", t)]
         if t not in order:
             order.append(t)
+        if t.startswith("offset(") and offsets is not None and t not in offsets:
+            offsets.append(t)
         return [frozenset([t])]
 
     def split(r):
@@ -1184,12 +1205,29 @@ def _expand_terms(rhs):
             return r + marks
         return r
 
+    def signed(f, plain):
+        """The right-hand operand of a binary operator.  R reads a leading unary + or - there too: the sign binds
+        looser than ``:`` and ``%in%``, tighter than ``*`` and ``/``.  A unary + changes nothing; a unary - has no
+        terms (it deletes from nothing) and only flips the intercept marker of what it holds (x*-1 drops the
+        intercept)."""
+        if peek() not in ("+", "-"):
+            return plain()
+        nneg = 0
+        while peek() in ("+", "-"):
+            if take() == "-":
+                nneg += 1
+        r = f()
+        if not nneg:
+            return r
+        flip = nneg % 2 == 1                     # every minus deletes the terms; only the intercept flips with parity
+        return [("marker", ("0" if t[1] == "1" else "1") if flip else t[1]) for t in r if isinstance(t, tuple)]
+
     def inop():
         r = power()
         while peek() in ("%in%", ":"):
             op = take()
             A, ma = split(r)
-            B, mb = split(power())
+            B, mb = split(signed(inop, power))
             if not A:                            # R: no terms on the left, no terms
                 terms = []
             elif B:
@@ -1204,7 +1242,7 @@ def _expand_terms(rhs):
         while peek() in ("*", "/"):
             op = take()
             A, ma = split(r)
-            B, mb = split(inop())
+            B, mb = split(signed(inop, inop))
             if not A:
                 terms = []
             elif op == "*":
@@ -1247,7 +1285,8 @@ def _expand_terms(rhs):
     for t in items:
         if isinstance(t, tuple):
             has_int = t[1] == "1"
-    terms = [tuple(sorted(t, key=order.index)) for t in items if not isinstance(t, tuple)]
+    terms = [tuple(sorted(t, key=order.index)) for t in items if not isinstance(t, tuple)
+             and not any(a.startswith("offset(") for a in t)]
     terms.sort(key=len)          # stable: main effects, then 2-way, ... in order of appearance
     return has_int, terms
 
@@ -1256,10 +1295,10 @@ def model_matrix_rhs(rhs, data, k):
     """Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).
 
     Internal helper used by the fitters; R's ``model.matrix()`` of a fitted model is ``metafor.model_matrix``."""
-    try:
-        has_int, terms = _expand_terms(rhs)
-    except FormulaError:
-        raise
+    offs = []
+    has_int, terms = _expand_terms(rhs, offs)
+    for o in offs:                               # R evaluates an offset in the model frame, then leaves it out of X
+        _check_offset(o, data, k)
     cols, names = [], []
     if has_int:
         cols.append(np.ones(k))
