@@ -35,4 +35,5 @@ def test_star_column_equals_r(fit, i):
     finally:
         fit.pval = keep
     lines = text[text.index("Model Results"):].split("\n")[2:6]
-    assert lines == CASES[i]["lines"]
+    # without the row labels (the moderators are named in R's call and unnamed here); all else in full
+    assert [l[7:] for l in lines] == [l[7:] for l in CASES[i]["lines"]]
