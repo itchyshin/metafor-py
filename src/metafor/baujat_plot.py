@@ -129,10 +129,12 @@ def baujat(x, xlim=None, ylim=None, xlab=None, ylab=None, cex=None, symbol="ids"
             xlab = "Squared Pearson Residual"
     if ylab is None:
         ylab = "Influence on Overall Result" if x.int_only else "Influence on Fitted Value"
+    def _range(v):   # R: range(v, na.rm=TRUE), which is c(Inf, -Inf) when no value is left
+        return rng(v) if np.any(~np.isnan(np.asarray(v, float))) else (np.inf, -np.inf)
     if xlim is None:
-        xlim = rng(xhati)
+        xlim = _range(xhati)
     if ylim is None:
-        ylim = rng(yhati)
+        ylim = _range(yhati)
 
     tr = Trace()
     tr.plot(np.nan, xlab=xlab, ylab=ylab, xlim=list(xlim), ylim=list(ylim), **ddd)

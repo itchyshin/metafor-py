@@ -59,6 +59,10 @@ _TEXT_FNS = ("text", "mtext", "axis", "title", "legend")     # primitives that d
 def rseq(a, b, n):
     """R: seq(a, b, length.out=n) (from + i*by, last element exactly b)."""
     n = int(n)
+    if not math.isfinite(a):   # R: seq.default() stops for a missing or infinite end point
+        raise ValueError("'from' must be a finite number")
+    if not math.isfinite(b):
+        raise ValueError("'to' must be a finite number")
     if n == 1:
         return np.array([float(a)])
     by = (b - a) / (n - 1)
@@ -358,6 +362,9 @@ class Trace:
             ylim = rng(a["y"])
         if xlim is None or ylim is None:
             raise ValueError("plot(): need xlim and ylim (or x and y) to determine par('usr').")
+        for nm, lim in (("xlim", xlim), ("ylim", ylim)):   # R: plot.window()
+            if not np.all(np.isfinite(np.asarray(lim, float))):
+                raise ValueError("need finite '%s' values" % nm)
         logax = a.get("log") or ""
         if "x" in logax:
             xlim = [math.log10(v) for v in xlim]
@@ -390,6 +397,8 @@ class Trace:
         rec = self._add("qqnorm", (y,), kw)
         y = np.asarray(y, float)
         n = int(np.sum(~np.isnan(y)))
+        if n == 0:   # R: qqnorm.default()
+            raise ValueError("y is empty or has only NAs")
         x = np.full(len(y), np.nan)
         ok = ~np.isnan(y)
         x[ok] = norm.ppf(ppoints(n))[np.argsort(np.argsort(y[ok], kind="stable"), kind="stable")]

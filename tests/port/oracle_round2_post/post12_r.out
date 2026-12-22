@@ -1,0 +1,95 @@
+regplot.noint	missing value where TRUE/FALSE needed
+regplot.noint.nomod	missing value where TRUE/FALSE needed
+regplot.fac0	missing value where TRUE/FALSE needed
+regplot.int	OK
+regplot.int2	OK
+A0.OR.radial	need finite 'ylim' values
+A0.OR.labbe	OK
+A0.OR.baujat	need finite 'xlim' values
+A0.OR.forest	'from' must be of length 1
+A0.OR.qqnorm	y is empty or has only NAs
+A0.OR.funnel	OK
+A0.RR.radial	need finite 'ylim' values
+A0.RR.labbe	'to' must be a finite number
+A0.RR.baujat	need finite 'xlim' values
+A0.RR.forest	'from' must be of length 1
+A0.RR.qqnorm	y is empty or has only NAs
+A0.RR.funnel	OK
+A0.RD.radial	OK
+A0.RD.labbe	OK
+A0.RD.baujat	OK
+A0.RD.forest	OK
+A0.RD.qqnorm	OK
+A0.RD.funnel	OK
+BIG.OR.radial	OK
+BIG.OR.labbe	OK
+BIG.OR.baujat	OK
+BIG.OR.forest	OK
+BIG.OR.qqnorm	OK
+BIG.OR.funnel	OK
+BIG.RR.radial	OK
+BIG.RR.labbe	OK
+BIG.RR.baujat	OK
+BIG.RR.forest	OK
+BIG.RR.qqnorm	OK
+BIG.RR.funnel	OK
+BIG.RD.radial	OK
+BIG.RD.labbe	OK
+BIG.RD.baujat	OK
+BIG.RD.forest	OK
+BIG.RD.qqnorm	OK
+BIG.RD.funnel	OK
+K1.OR.radial	need finite 'ylim' values
+K1.OR.labbe	OK
+K1.OR.baujat	Stopped because k = 1.
+K1.OR.forest	'from' must be of length 1
+K1.OR.qqnorm	Stopped because k = 1.
+K1.OR.funnel	OK
+K1.RR.radial	need finite 'ylim' values
+K1.RR.labbe	'to' must be a finite number
+K1.RR.baujat	Stopped because k = 1.
+K1.RR.forest	'from' must be of length 1
+K1.RR.qqnorm	Stopped because k = 1.
+K1.RR.funnel	OK
+K1.RD.radial	OK
+K1.RD.labbe	OK
+K1.RD.baujat	Stopped because k = 1.
+K1.RD.forest	OK
+K1.RD.qqnorm	Stopped because k = 1.
+K1.RD.funnel	OK
+T3.OR.radial	need finite 'ylim' values
+T3.OR.labbe	OK
+T3.OR.baujat	Stopped because k = 1.
+T3.OR.forest	'from' must be of length 1
+T3.OR.qqnorm	Stopped because k = 1.
+T3.OR.funnel	OK
+T3.RR.radial	need finite 'ylim' values
+T3.RR.labbe	'to' must be a finite number
+T3.RR.baujat	Stopped because k = 1.
+T3.RR.forest	'from' must be of length 1
+T3.RR.qqnorm	Stopped because k = 1.
+T3.RR.funnel	OK
+T3.RD.radial	OK
+T3.RD.labbe	OK
+T3.RD.baujat	Stopped because k = 1.
+T3.RD.forest	OK
+T3.RD.qqnorm	Stopped because k = 1.
+T3.RD.funnel	OK
+T21.OR.radial	need finite 'ylim' values
+T21.OR.labbe	OK
+T21.OR.baujat	need finite 'xlim' values
+T21.OR.forest	'from' must be of length 1
+T21.OR.qqnorm	y is empty or has only NAs
+T21.OR.funnel	OK
+T21.RR.radial	OK
+T21.RR.labbe	OK
+T21.RR.baujat	need finite 'ylim' values
+T21.RR.forest	OK
+T21.RR.qqnorm	OK
+T21.RR.funnel	OK
+T21.RD.radial	OK
+T21.RD.labbe	OK
+T21.RD.baujat	need finite 'ylim' values
+T21.RD.forest	OK
+T21.RD.qqnorm	OK
+T21.RD.funnel	OK

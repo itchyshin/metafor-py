@@ -81,10 +81,11 @@ def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None
     xaxismax = xlims[1]
 
     if zlim is None:
-        zlims = [min(-5, 1.10 * zi.min(), 1.10 * ci_lb * ci_xpos, 1.10 * atyis.min() * ya_xpos,
-                     1.10 * yi.min() * ya_xpos, -1.10 * zcrit + xaxismax * beta),
-                 max(5, 1.10 * zi.max(), 1.10 * ci_ub * ci_xpos, 1.10 * atyis.max() * ya_xpos,
-                     1.10 * yi.max() * ya_xpos, 1.10 * zcrit + xaxismax * beta)]
+        # numpy's min/max keep a missing value, as R's min() and max() do (the built-ins would drop it)
+        zlims = [float(np.min([-5, 1.10 * zi.min(), 1.10 * ci_lb * ci_xpos, 1.10 * atyis.min() * ya_xpos,
+                               1.10 * yi.min() * ya_xpos, -1.10 * zcrit + xaxismax * beta])),
+                 float(np.max([5, 1.10 * zi.max(), 1.10 * ci_ub * ci_xpos, 1.10 * atyis.max() * ya_xpos,
+                               1.10 * yi.max() * ya_xpos, 1.10 * zcrit + xaxismax * beta]))]
     else:
         zlims = sorted(float(v) for v in np.ravel(zlim))
         if len(zlims) != 2:

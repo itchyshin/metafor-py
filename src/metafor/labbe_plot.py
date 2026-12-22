@@ -188,19 +188,21 @@ def labbe(x, xlim=None, ylim=None, lim=None, xlab=None, ylab=None, flip=False, c
     intrcpt = scalar(x.beta)
     if llim is None:
         m = x.measure
+
+        def ifpos(yes, no):   # R: ifelse(intrcpt > 0, yes, no), which is NA for a missing intercept
+            return np.nan if np.isnan(intrcpt) else (yes if intrcpt > 0 else no)
         if m == "RD":
-            x_vals = rseq(0 if intrcpt > 0 else -intrcpt, 1 - intrcpt if intrcpt > 0 else 1, ln)
+            x_vals = rseq(ifpos(0, -intrcpt), ifpos(1 - intrcpt, 1), ln)
         elif m == "RR":
-            x_vals = rseq(min_yi - rng_yi, -intrcpt if intrcpt > 0 else 0, ln)
+            x_vals = rseq(min_yi - rng_yi, ifpos(-intrcpt, 0), ln)
         elif m == "OR":
             x_vals = rseq(min_yi - rng_yi, max_yi + rng_yi, ln)
         elif m == "AS":
-            x_vals = rseq(0 if intrcpt > 0 else -intrcpt, np.arcsin(np.sqrt(1.0)) - intrcpt if intrcpt > 0
-                          else np.arcsin(np.sqrt(1.0)), ln)
+            x_vals = rseq(ifpos(0, -intrcpt), ifpos(np.arcsin(np.sqrt(1.0)) - intrcpt, np.arcsin(np.sqrt(1.0))), ln)
         elif m == "IRR":
-            x_vals = rseq(min_yi - rng_yi, -intrcpt if intrcpt > 0 else 0, ln)
+            x_vals = rseq(min_yi - rng_yi, ifpos(-intrcpt, 0), ln)
         else:  # IRD, IRSD
-            x_vals = rseq(0 if intrcpt > 0 else -intrcpt, 1 - intrcpt if intrcpt > 0 else 1, ln)
+            x_vals = rseq(ifpos(0, -intrcpt), ifpos(1 - intrcpt, 1), ln)
     else:
         if len(llim) != 2:
             raise ValueError("Argument 'llim' must be of length 2.")

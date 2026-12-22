@@ -662,6 +662,8 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
                 v = pr[n]
             except (KeyError, AttributeError):
                 v = None
+            if v is not None and np.size(v) == 0:   # R: the empty prediction stops seq(beta.ci.lb, beta, ...)
+                raise ValueError("'from' must be of length 1")
             return np.nan if v is None else float(np.ravel(v)[0])
         beta, beta_ci_lb, beta_ci_ub = g("pred"), g("ci_lb"), g("ci_ub")
         beta_pi_lb, beta_pi_ub = g("pi_lb"), g("pi_ub")
