@@ -752,6 +752,7 @@ _RFUN = {
     "log": _log, "log2": _math1(np.log2, True), "log10": _math1(np.log10, True), "log1p": _math1(np.log1p, True),
     "exp": _math1(np.exp), "expm1": _math1(np.expm1), "sqrt": _math1(np.sqrt, True), "abs": _math1(np.abs),
     "sin": _math1(np.sin, True), "cos": _math1(np.cos, True), "tan": _math1(np.tan, True),
+    "tanh": _math1(lambda x: np.array([math.tanh(z) for z in np.ravel(x)], dtype=float).reshape(np.shape(x))),   # libm, as R
     "floor": _math1(np.floor), "ceiling": _math1(np.ceil), "trunc": _math1(np.trunc), "sign": _math1(np.sign),
     "round": _round, "c": _c, "ifelse": _ifelse,
     "is.na": lambda a, n: _RV("lgl", np.array([1.0 if z is None else 0.0 for z in _one(a, n).a]) if _one(a, n).kind == "chr"
@@ -1056,6 +1057,25 @@ def _union(*lists):
     return out
 
 
+def _power_of(tok):
+    """The power of ``x^tok`` as R's terms() reads it: a numeric constant, truncated to an integer, that must be at
+    least 2 (and below 2^31); anything else (``1``, ``0``, ``1.5``, a name, ``(2)``, ``-1``, TRUE, NA) -> None."""
+    if tok is None:
+        return None
+    m = _TOK_RE.fullmatch(tok)
+    if not m or m.lastgroup != "num":
+        return None
+    s = m.group("num")
+    s = s[:-1] if s.endswith("L") else s
+    try:
+        v = float(int(s, 16)) if s[:2] in ("0x", "0X") else float(s)
+    except ValueError:
+        return None
+    if not (2.0 <= v < 2147483648.0):
+        return None
+    return int(v)
+
+
 def _expand_terms(rhs):
     """-> (has_intercept, [term tuple of atom strings, ...] in R order).
 
@@ -1094,55 +1114,81 @@ def _expand_terms(rhs):
             order.append(t)
         return [frozenset([t])]
 
+    def split(r):
+        """-> (terms, intercept markers).  As in R, a constant 0 or 1 has no terms: it only sets the intercept."""
+        return [t for t in r if not isinstance(t, tuple)], [t for t in r if isinstance(t, tuple)]
+
     def power():
         r = primary()
         if peek() == "^":
             take()
             e = take()
-            if e is None or not e.isdigit() or int(e) < 1:
-                raise FormulaError("Unsupported power in formula.")
-            base = r
-            for _ in range(int(e) - 1):          # R: every term of the base with every term so far, in that order
-                r = _cross(base, r)
+            n = _power_of(e)
+            if n is None:
+                raise FormulaError("invalid power in formula")
+            base, marks = split(r)
+            r = base
+            for _ in range(n - 1):               # R: every term of the base with every term so far, in that order
+                nxt = _cross(base, r)
+                if nxt == r:                     # a fixed point: more powers add nothing
+                    break
+                r = nxt
+            return r + marks
         return r
 
     def inop():
         r = power()
         while peek() in ("%in%", ":"):
-            take()
-            r = _cross(r, power())
+            op = take()
+            A, ma = split(r)
+            B, mb = split(power())
+            if not A:                            # R: no terms on the left, no terms
+                terms = []
+            elif B:
+                terms = _cross(A, B)
+            else:                                # nothing on the right: ':' has none, '%in%' keeps the left
+                terms = [] if op == ":" else A
+            r = terms + ma + mb
         return r
 
     def cross():
         r = inop()
         while peek() in ("*", "/"):
             op = take()
-            B = inop()
-            if op == "*":
-                r = _union(r, B, _cross(r, B))
+            A, ma = split(r)
+            B, mb = split(inop())
+            if not A:
+                terms = []
+            elif op == "*":
+                terms = _union(A, B, _cross(A, B))
             else:                                # a/b = a + (all of a):b
-                allA = frozenset().union(*[t for t in r if not isinstance(t, tuple)]) if r else frozenset()
-                r = _union(r, _cross([allA], B))
+                terms = _union(A, _cross([frozenset().union(*A)], B))
+            r = terms + ma + mb
         return r
 
     def sum_():
         items = []                               # terms, with intercept markers
-        sign = "+"
-        if peek() in ("+", "-"):
-            sign = take()
+        bin_ = "+"
         while True:
+            neg = False                          # unary signs: R deletes the term from nothing (it has no terms)
+            while peek() in ("+", "-"):
+                if take() == "-":
+                    neg = not neg
             r = cross()
+            flip = (bin_ == "-") != neg
             for t in r:
                 if isinstance(t, tuple):         # intercept marker
-                    on = (t[1] == "1") == (sign == "+")
+                    on = (t[1] == "1") != flip
                     items = [x for x in items if not isinstance(x, tuple)] + [("marker", "1" if on else "0")]
-                elif sign == "+":
+                elif neg:
+                    pass
+                elif bin_ == "+":
                     if t not in items:
                         items.append(t)
                 else:
                     items = [x for x in items if x != t]
             if peek() in ("+", "-"):
-                sign = take()
+                bin_ = take()
             else:
                 return items
 
