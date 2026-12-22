@@ -18,7 +18,8 @@ R's glmer() does not stop at the maximum of the likelihood.  With the default co
    (``deriv12()``, step ``1e-4``) when the model has fewer than 20 parameters, fewer than 10000 rows and is
    not singular, and otherwise from the weighted least-squares factor ('RX').  When the deviance is flat in a
    coefficient (second difference below the rounding of the deviance), R's choice between the two depends
-   on the last bit of the function values; off the exact path (see below) this module then always takes 'RX'.
+   on the last bit of the function values; off the exact path (see below) this module then takes 'RX' unless
+   a wider step shows that the entry is a real curvature (``_flat_unresolved``).
 
 The stopping point of step 2 is typically 1e-4 to 1e-2 standard errors away from the maximum, and the
 finite-difference Hessian is taken at that point, so results that depend on the fit (coefficients,
@@ -652,6 +653,44 @@ class Deviance:
         return float(devc0.sum() + ldL2 - 2.0 * np.log(mult).sum())
 
 
+def _flat_unresolved(H, fun, x, fx, delta=1e-4):
+    """True when a diagonal entry of the finite-difference Hessian ``H`` (lme4's deriv12(), step ``delta``) is
+    rounding noise, so that vcov() must not be taken from ``H``.  Not in lme4; used off the exact path only (on
+    the exact path the Hessian is R's bit for bit and the choice falls where R's falls).  Same rule as the Julia
+    port (src/port/glmm_lme4.jl, ``_l4_flat_hess``):
+
+    1. An entry is suspect when its second difference is below 64 ulp of the deviance ``fx``.  The deviance of
+       glmer() is not smooth at that scale (PIRLS stops at a relative change of 1e-7), and second differences of
+       pure noise of 60 ulp and more were measured (22 December 2026).
+    2. A suspect entry is resolved when the same second difference taken with a step 16 times wider, divided by
+       256, is at least 4 ulp of the deviance.  A real curvature grows with the square of the step, so this is
+       the second difference that lme4's own step would show without the noise; 4 ulp is what an error of one
+       ulp in each of the three deviance values (weights 1, 2, 1) can add up to.  In the Julia port every fit
+       that this test changed moved closer to R on macOS arm64 and to R on x86-64 Linux (COMPATIBILITY.md).
+    3. With a suspect entry that is not resolved the result is True and the caller returns 'RX' (the branch R
+       takes when its draw of the noise is negative).  Otherwise lme4's own logic runs on ``H`` as it is.
+
+    ``fun`` is called at ``x`` and at two more points per suspect entry; it must leave the fit as it is.
+    Used by glmer().  Until 22 December 2026 glmer() took 'RX' for every entry below 16 ulp and the Hessian
+    above.  glmer_link() off the exact path still uses ``_l4_flat_diag`` (COMPATIBILITY.md says why)."""
+    eps = np.finfo(float).eps
+    noise = 64.0 * eps * abs(fx)
+    f0 = None
+    for j in range(len(x)):
+        if not abs(H[j, j]) * delta ** 2 < noise:
+            continue
+        if f0 is None:
+            f0 = fun(x)
+        h = 16.0 * delta
+        xa, xs = x.copy(), x.copy()
+        xa[j] += h
+        xs[j] -= h
+        d2 = fun(xa) - 2.0 * f0 + fun(xs)
+        if not d2 / 256.0 >= 4.0 * eps * abs(f0):
+            return True
+    return False
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # glmer()
 # ----------------------------------------------------------------------------------------------------------------
@@ -927,12 +966,13 @@ def glmer(cl, Xfull, zl_fn, theta0, lower, nagq=1, beta0=None, calc_derivs=None,
         V_rx = _rx_vcov(cl, Xfull, eta0, ZL)
     V = V_rx
     used_hess = False
-    if H is not None and np.any(np.abs(np.diag(H)) * 1e-8 <= 16.0 * np.finfo(float).eps * abs(fval)):
+    if H is not None and _flat_unresolved(H, devfun, par, fval):
         # A second difference (step 1e-4) that is not larger than the rounding of the deviance itself: the deviance
         # is flat in that coefficient (a cell without events, coefficient running to minus infinity).  In R the
         # sign of such an entry is decided by the last bit of three function values, and with it whether vcov()
         # takes the Hessian or falls back to RX.  Here the decision is fixed: no information, so RX (which is what
         # R 4.6.0 / lme4 2.0-1 on arm64 macOS returns for dat.egger2001, with its "not positive definite" warning).
+        # An entry that a wider step shows to be a real curvature is left to lme4's logic (see _flat_unresolved).
         H = None
     if H is not None:
         try:
@@ -1561,7 +1601,10 @@ def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, st
     g = H = None
     if calc_derivs and not singular:
         g, H = deriv12(fn, par)
-        _l4_flat_diag(H, fn, par)
+        # On the exact path the Hessian is R's bit for bit and lme4's own logic decides (until 22 December 2026 the
+        # rule below ran there as well and put the Hessian where R, with the same Hessian, falls back to RX).
+        if not exact:
+            _l4_flat_diag(H, fn, par)
     fn(par)
     # check.boundary
     par_b = par.copy()
