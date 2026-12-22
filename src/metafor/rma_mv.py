@@ -1518,11 +1518,20 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             par, opt_info = lik.optimise(par0, optimizer=con["optimizer"], optmethod=con["optmethod"], optcontrol=optcontrol)
         else:
             par = par0  # all fixed: nothing to optimise
-        if p == k:
-            pass  # saturated model: R fixes unestimated components to 0; not needed in the dense path
     else:
         par = par0
-    fitres = lik.fit(par, A=A, beta_par=beta_opt)
+    # R, p == k: after the optimisation the components that were estimated are set to 0 (sigma2[is.na(sigma2)] <- 0, and
+    # the same for tau2, rho, gamma2 and phi), so the final fit does not use the optimum
+    saved_args = [(lik, "sigma2_arg")] + [(T_, nm_) for T_ in (Gterm, Hterm) if T_ is not None for nm_ in ("v_arg", "r_arg")]
+    saved_args = [(o_, nm_, getattr(o_, nm_)) for o_, nm_ in saved_args]
+    if p == k and method not in ("FE", "EE", "CE"):
+        for o_, nm_, v_ in saved_args:
+            setattr(o_, nm_, np.where(np.isnan(v_), 0.0, v_))
+    try:
+        fitres = lik.fit(par, A=A, beta_par=beta_opt)
+    finally:
+        for o_, nm_, v_ in saved_args:
+            setattr(o_, nm_, v_)
     beta = fitres["beta"]
     vb = fitres["vb"]
     if optbeta:
