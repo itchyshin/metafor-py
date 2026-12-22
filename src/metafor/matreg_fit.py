@@ -89,6 +89,14 @@ def _dimnames_of(R):
     return None
 
 
+def _nans_produced(out, x):
+    """R's warning when sqrt() or log() makes a NaN from a number."""
+    if np.any(np.isnan(out) & ~np.isnan(x)):
+        warnings.warn("NaNs produced", MetaforWarning)
+    return out
+
+
+@np.errstate(all="ignore")     # R's arithmetic: x/0 is Inf or NaN without a message (a perfect fit has mse = 0)
 def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False, nearpd=False, level=95, digits=None):
     from .rma_uni import _level
     from .robust_methods import _qt_newton
@@ -238,7 +246,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         df = n - m - (1 if cov else 0)
         if df <= 0:
             raise ValueError("Cannot fit model when 'n' is equal to or less than the number of regression coefficients.")
-        sse = 1 - float((b.T @ Rxy)[0, 0])
+        sse = np.float64(1 - float((b.T @ Rxy)[0, 0]))     # a numpy double: division by a zero mse gives Inf, as in R
         mse = sse / df
         vb = mse * invRxx
         R2 = 1 - sse
@@ -268,7 +276,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
                 vb[:, 0] = np.nan
         else:
             XtX = Rxx * (n - 1)
-        se = np.sqrt(np.diag(vb))
+        se = _nans_produced(np.sqrt(np.diag(vb)), np.diag(vb))
         bb = b.ravel()
         tval = bb / se
         pval = 2 * stats.t.sf(np.abs(tval), df)
@@ -279,8 +287,8 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         deviance = mse * df
         sigma2_ml = mse * df / n
         sigma2_reml = mse
-        ll_ML = -n / 2 * np.log(2 * np.pi * sigma2_ml) - 0.5 * deviance / sigma2_ml
-        ll_REML = (-df / 2 * np.log(2 * np.pi * sigma2_reml) - 0.5 * deviance / sigma2_reml
+        ll_ML = -n / 2 * _nans_produced(np.log(2 * np.pi * sigma2_ml), sigma2_ml) - 0.5 * deviance / sigma2_ml
+        ll_REML = (-df / 2 * _nans_produced(np.log(2 * np.pi * sigma2_reml), sigma2_reml) - 0.5 * deviance / sigma2_reml
                    - 0.5 * np.linalg.slogdet(XtX)[1])
         def _aicc(ll, nn):
             return -2 * ll + 2 * parms * max(nn, parms + 2) / (max(nn, parms + 2) - parms - 1)
@@ -331,7 +339,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
             b[0, :] = np.nan
             vb[0, :] = np.nan
             vb[:, 0] = np.nan
-    se = np.sqrt(np.diag(vb))
+    se = _nans_produced(np.sqrt(np.diag(vb)), np.diag(vb))
     bb = b.ravel()
     zval = bb / se
     pval = 2 * stats.norm.sf(np.abs(zval))

@@ -300,6 +300,23 @@ def _fit(yi, vi, **kw):
         return rma_uni(yi, vi, **kw)
 
 
+def _r_sqrt(v):
+    """R: sqrt(v) of one number, with R's warning when a negative number gives NaN."""
+    v = float(v)
+    if v < 0:
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
+        return float("nan")
+    return math.sqrt(v)
+
+
+def _fit_loud(yi, vi, **kw):
+    """rma_uni() where R calls rma.uni() without suppressWarnings(): the warnings of the refit reach the user (numpy's own
+    floating-point warnings are not R's and stay hidden)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        return rma_uni(yi, vi, **kw)
+
+
 # ----------------------------------------------------------------------------------------------------------
 # R's RNG (Mersenne-Twister with set.seed() scrambling, inversion normals); used by hettest(boot=...)
 # ----------------------------------------------------------------------------------------------------------
@@ -517,14 +534,13 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
             Sr = float(np.sum(yi_c_r_s[yi_c_r_s > 0]))
             k0 = (4 * Sr - k * (k + 1)) / (2 * k - 1)
             varSr = 1 / 24 * (k * (k + 1) * (2 * k + 1) + 10 * k0 ** 3 + 27 * k0 ** 2 + 17 * k0 - 18 * k * k0 ** 2 - 18 * k * k0 + 6 * k ** 2 * k0)
-            with np.errstate(all="ignore"):
-                se_k0 = 4 * float(np.sqrt(varSr)) / (2 * k - 1)
+            se_k0 = 4 * _r_sqrt(varSr) / (2 * k - 1)
         if estimator == "Q0":
             Sr = float(np.sum(yi_c_r_s[yi_c_r_s > 0]))
-            with np.errstate(all="ignore"):
-                k0 = k - 1 / 2 - float(np.sqrt(2 * k ** 2 - 4 * Sr + 1 / 4))
-                varSr = 1 / 24 * (k * (k + 1) * (2 * k + 1) + 10 * k0 ** 3 + 27 * k0 ** 2 + 17 * k0 - 18 * k * k0 ** 2 - 18 * k * k0 + 6 * k ** 2 * k0)
-                se_k0 = 2 * float(np.sqrt(varSr)) / float(np.sqrt((k - 1 / 2) ** 2 - k0 * (2 * k - k0 - 1)))
+            k0 = k - 1 / 2 - _r_sqrt(2 * k ** 2 - 4 * Sr + 1 / 4)
+            varSr = 1 / 24 * (k * (k + 1) * (2 * k + 1) + 10 * k0 ** 3 + 27 * k0 ** 2 + 17 * k0 - 18 * k * k0 ** 2 - 18 * k * k0 + 6 * k ** 2 * k0)
+            with np.errstate(all="ignore"):       # numpy doubles: x/0 is Inf or NaN as in R
+                se_k0 = float(2 * np.float64(_r_sqrt(varSr)) / np.float64(_r_sqrt((k - 1 / 2) ** 2 - k0 * (2 * k - k0 - 1))))
         k0 = _rmax(0.0, float(np.round(k0)))  # R round(): half to even, as numpy
         se_k0 = _rmax(0.0, se_k0)
         if math.isnan(k0):
@@ -593,6 +609,11 @@ def _lm_wls(X, y, w):
     if df == 0:     # R: summary(lm) has 0 residual df, so the standard errors, statistics and p-values are NaN
         nan = np.full(len(b), np.nan)
         return b, nan, nan, nan, df, f["residuals"]
+    with np.errstate(all="ignore"):      # R: summary.lm()'s check of the residual variance against the fitted values
+        fv = np.asarray(y, dtype=float) - f["residuals"]
+        resvar = np.float64(np.sum(np.asarray(w, dtype=float) * f["residuals"] ** 2)) / df
+        if np.isfinite(resvar) and resvar < (np.mean(fv) ** 2 + (np.var(fv, ddof=1) if len(fv) > 1 else np.nan)) * 1e-30:
+            warnings.warn("essentially perfect fit: summary may be unreliable", MetaforWarning, stacklevel=3)
     p = 2 * _sp_stats.t.sf(np.abs(t), df)
     return b, se, t, p, df, f["residuals"]
 
@@ -615,6 +636,18 @@ def _lm_effects(X, y, w):
             A[j:, c] -= (A[j:, j] @ A[j:, c]) / A[j, j] * A[j:, j]
         e[j:] -= (A[j:, j] @ e[j:]) / A[j, j] * A[j:, j]
     return e
+
+
+def _lm_rank(X):
+    """Rank of X as R's lm(y ~ 0 + X) finds it: LINPACK dqrdc2 with tol = 1e-7, which compares the norm of each column
+    after removal of the earlier ones with its own norm, so the scale of a column does not matter."""
+    from . import _rlm
+    X = np.array(X, dtype=float, order="F")
+    if X.size == 0:
+        return 0
+    if not np.all(np.isfinite(X)):
+        raise ValueError("NA/NaN/Inf in 'x'")        # R: lm.fit()
+    return int(_rlm._dqrdc2(X, 1e-7)[2])
 
 
 def _lm_rank_deficient(X, y):
@@ -792,7 +825,11 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
     xnames = (list(x.X_names) if _is_rma(x) and not isinstance(x, RmaMh) else [""]) + \
         [{"sqrtni": "ni", "sqrtninv": "ni"}.get(predictor, predictor)]
     if predictor == "sei":
-        X = np.column_stack([X, np.sqrt(vi)])
+        with np.errstate(invalid="ignore"):
+            sei_x = np.sqrt(vi)
+        if np.any(np.isnan(sei_x) & ~np.isnan(vi)):     # R: sqrt() of a negative sampling variance
+            warnings.warn("NaNs produced", MetaforWarning)
+        X = np.column_stack([X, sei_x])
     if predictor == "vi":
         X = np.column_stack([X, vi])
     if predictor in ("ni", "ninv", "sqrtni", "sqrtninv"):
@@ -800,9 +837,12 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
             raise ValueError("No sample size information available to use this predictor.")
         f = {"ni": lambda v: v, "ninv": lambda v: 1 / v, "sqrtni": np.sqrt, "sqrtninv": lambda v: 1 / np.sqrt(v)}[predictor]
         with np.errstate(invalid="ignore", divide="ignore"):
-            X = np.column_stack([X, f(ni)])
-    if _is_rma(x) and np.any(np.isnan(X)):
-        # R: the refit of the model omits studies with a missing value in the model matrix
+            ni_x = f(ni)
+        if np.any(np.isnan(ni_x) & ~np.isnan(ni)):       # R: sqrt() of a negative sample size
+            warnings.warn("NaNs produced", MetaforWarning)
+        X = np.column_stack([X, ni_x])
+    if np.any(np.isnan(X)):
+        # R: lm() and the refit of the model omit studies with a missing value in the model matrix
         bad = np.isnan(X).any(axis=1)
         keep = ~bad
         if model == "rma":
@@ -813,7 +853,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         if weights is not None and np.ndim(weights) == 1 and len(weights) == len(keep):
             weights = np.asarray(weights)[keep]
         k = len(yi)
-    if np.linalg.matrix_rank(X, tol=1e-7 * np.max(np.abs(X)) if X.size else None) < X.shape[1]:
+    if _lm_rank(X) < X.shape[1]:
         raise ValueError("Model matrix no longer of full rank after addition of predictor. Cannot fit model.")
     if model == "rma":
         if isinstance(x, RmaMh):  # R: tau2=ifelse(x$tau2.fix, ...) is logical(0) for rma.mh / rma.peto
@@ -824,7 +864,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
                         intercept=False, method=method, weighted=weighted, test=test, level=level, tau2=tau2,
                         control=control, **({} if fit_ni is None else {"ni": fit_ni}))
         try:
-            fit = _fit(yi, vi, **fit_args)
+            fit = _fit_loud(yi, vi, **fit_args)
         except ZeroDivisionError:     # pseudo R^2 with a zero total sum of squares (all yi equal): R gives NaN, not an error
             fit = _fit(yi, vi, skipr2=True, **fit_args)
         zval = float(fit.zval[p])
@@ -1008,11 +1048,13 @@ def ranktest(x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd):
         _chkviarg(vi_arg)   # R: .chkviarg(mf$vi) (only a column name can be checked)
         yi, vi_ = _apply_subset(_subset_arg(subset, data), len(yi), yi, vi_)
         yi, vi_, _, _ = _na_omit(yi, vi_)
-    wi = 1 / vi_
-    theta = _wmean(yi, wi)
-    vb = 1 / float(np.sum(wi))
-    vi_star = vi_ - vb
-    with np.errstate(invalid="ignore"):
+    with np.errstate(all="ignore"):               # R's arithmetic: 1/0 is Inf and Inf/Inf is NaN without a message
+        wi = 1 / vi_
+        theta = _wmean(yi, wi)
+        vb = 1 / np.float64(np.sum(wi))
+        vi_star = vi_ - vb
+        if np.any(vi_star < 0):
+            warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)      # R: sqrt(vi.star)
         yi_star = (yi - theta) / np.sqrt(vi_star)
     tau, pval = _kendall_test(yi_star, vi_, exact=exact)
     if math.isnan(pval):
@@ -1033,6 +1075,8 @@ def _rnd_fsn(v):
 def _fsn_fisher(fsnum, pi, alpha):
     k = len(pi)
     X2 = -2 * float(np.sum(np.log(np.concatenate([pi, np.full(int(fsnum), 0.5)]))))
+    if k + int(fsnum) == 0:      # R: pchisq(x, df = 0, lower.tail = FALSE) is 1 for x <= 0 and 0 otherwise
+        return (1.0 if X2 <= 0 else 0.0) - alpha
     return float(_sp_stats.chi2.sf(X2, df=2 * (k + int(fsnum)))) - alpha
 
 
@@ -1259,9 +1303,10 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
     qn = _sp_stats.norm
     if type == "Rosenthal" and pool == "stouffer":
         zi = yi / np.sqrt(vi)
-        z_avg = abs(float(np.sum(zi)) / math.sqrt(k))
+        with np.errstate(invalid="ignore"):      # R: 0/0 is NaN when no study is left, and max(0, NaN) is NaN
+            z_avg = abs(float(np.sum(zi) / np.sqrt(np.float64(k))))
         pval = float(qn.sf(z_avg))
-        fsnum = max(0, k * (z_avg / float(qn.isf(alpha))) ** 2 - k)
+        fsnum = _rmax(0, k * (z_avg / float(qn.isf(alpha))) ** 2 - k)
         fsnum = _rnd_fsn(fsnum)
         target = float("nan")
     if type == "Rosenthal" and pool == "fisher":
@@ -1294,23 +1339,28 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
         target = float("nan")
     if type == "Orwin":
         wi = 1 / vi
-        est = _wmean(yi, wi)
+        with np.errstate(invalid="ignore"):      # no study left: 0/0 is NaN as in R
+            est = _wmean(yi, wi)
         if target is None:
             target = est / 2
         if target == 0:
             fsnum = float("inf")
         else:
+            if math.isnan(np.sign(target)) or math.isnan(np.sign(est)):      # R: if (sign(target) != sign(est)) with NA
+                raise ValueError("missing value where TRUE/FALSE needed")
             if np.sign(target) != np.sign(est):
                 target = -1 * target
             fsnum = max(0, k * (est - target) / target)
         fsnum = _rnd_fsn(fsnum)
     if type == "Rosenberg":
         wi = 1 / vi
-        est = _wmean(yi, wi)
-        zval = est / math.sqrt(1 / float(np.sum(wi)))
+        with np.errstate(invalid="ignore", divide="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)      # (numpy's "Mean of empty slice")
+            est = _wmean(yi, wi)                 # R: NaN throughout when no study is left
+            zval = float(est / np.sqrt(1 / np.sum(wi)))
+            vt = float(1 / np.mean(1 / vi))
         pval = 2 * float(qn.sf(abs(zval)))
-        vt = 1 / float(np.mean(1 / vi))
-        fsnum = max(0, ((float(np.sum(wi * yi)) / float(qn.isf(alpha / 2))) ** 2 - float(np.sum(wi))) * vt)
+        fsnum = _rmax(0, ((float(np.sum(wi * yi)) / float(qn.isf(alpha / 2))) ** 2 - float(np.sum(wi))) * vt)
         fsnum = _rnd_fsn(fsnum)
         target = float("nan")
     if type == "General":
@@ -1331,7 +1381,7 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
         if ddd.get("weighted") is not None:
             weighted = bool(ddd["weighted"] is True)
         try:
-            tmp = _fit(yi, vi, method=method, tau2=tau2fix, test=test, weighted=weighted)
+            tmp = _fit_loud(yi, vi, method=method, tau2=tau2fix, test=test, weighted=weighted)   # R: try(rma(...))
         except Exception:
             raise ValueError("Could not fit random-effects model (use verbose=TRUE for more info).")
         vt = 1 / float(np.mean(1 / vi))
@@ -1374,6 +1424,8 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
                 tmp2 = _fsn_gen(fsnum, target=target, newest=True, **gen)
         if fsnum == 0:
             est_fsn, tau2_fsn, pval_fsn = est, tau2, pval
+        elif tmp2 is None:                        # target = 0: fsnum is Inf and R's tmp$est.fsn etc. are NULL
+            est_fsn = tau2_fsn = pval_fsn = None
         else:
             est_fsn, tau2_fsn, pval_fsn = tmp2["est_fsn"], tmp2["tau2_fsn"], tmp2["pval_fsn"]
         if fsnum >= maxint:
@@ -1431,6 +1483,21 @@ def _prop_test(x, n, p, alternative, correct):
 # ----------------------------------------------------------------------------------------------------------
 # tes
 # ----------------------------------------------------------------------------------------------------------
+
+def _tes_pow_r(theta, H0, sei, crit, alternative):
+    """The power of each study by R's own pnorm() (nmath pnorm5), so that a p-value that sits exactly on 'tes.alpha'
+    (one study, theta = H0) falls on the same side as in R."""
+    from ._nmath_gamma import pnorm as _rpnorm
+    mu = (np.asarray(theta, dtype=float) - H0) / sei
+    out = np.empty(len(mu))
+    for i, m in enumerate(mu):
+        m = float(m)
+        if alternative == "two.sided":
+            out[i] = _rpnorm(crit, m, 1.0, False, False) + _rpnorm(-crit, m, 1.0, True, False)
+        else:
+            out[i] = _rpnorm(crit, m, 1.0, alternative != "greater", False)
+    return out
+
 
 def _tes_pow(theta, H0, sei, crit, alternative):
     mu = (np.asarray(theta, dtype=float) - H0) / sei
@@ -1587,12 +1654,13 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
         raise ValueError("Value of 'alpha' needs to be > 0 and < 1.")
     if tes_alpha <= 0 or tes_alpha >= 1:
         raise ValueError("Value of 'tes.alpha' needs to be > 0 and < 1.")
+    from ._nmath_gamma import qnorm as _rqnorm      # R's qnorm() (nmath qnorm5), see _tes_pow_r
     if alternative == "two.sided":
-        crit = float(_sp_stats.norm.isf(alpha / 2))
+        crit = float(_rqnorm(alpha / 2, 0.0, 1.0, False, False))
     elif alternative == "greater":
-        crit = float(_sp_stats.norm.isf(alpha))
+        crit = float(_rqnorm(alpha, 0.0, 1.0, False, False))
     else:
-        crit = float(_sp_stats.norm.ppf(alpha))
+        crit = float(_rqnorm(alpha, 0.0, 1.0, True, False))
     _ok = ("correct", "rel.tol", "subdivisions", "tau2.lb", "find.lim", "rel_tol", "tau2_lb", "find_lim")
     _chkdots(ddd.keys(), _ok)
     ddd = {kk: vv for kk, vv in ddd.items() if kk in _ok}   # R does not pass unknown arguments on
@@ -1637,7 +1705,7 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
         theta_1 = _wmean(yi, wi)
         theta_v = np.repeat(theta_1, k)
     if no_tau2:
-        pw = _tes_pow(theta_v, H0, sei_, crit, alternative)
+        pw = _tes_pow_r(theta_v, H0, sei_, crit, alternative)
     else:
         tau = math.sqrt(tau2)
         pw = np.full(k, np.nan)
@@ -2360,6 +2428,12 @@ def _cov2cor(V):
     return r
 
 
+def _nonempty(v):
+    """A correlation vector as an argument; the empty one of a 1 x 1 GEN matrix is passed as NA (nothing to estimate)."""
+    v = np.atleast_1d(np.asarray(v, dtype=float))
+    return v if v.size else np.array([np.nan])
+
+
 def _mv_fixed_M(x, base, sigma2, Rkw):
     """Marginal variance-covariance matrix of the model of ``x`` with all variance components fixed (``sigma2``
     as given, the others at their estimates) and the known correlation matrices given by ``Rkw``."""
@@ -2368,9 +2442,9 @@ def _mv_fixed_M(x, base, sigma2, Rkw):
     kw.update(Rkw)
     kw.update(sigma2=sigma2,
               tau2=np.atleast_1d(np.asarray(x.tau2, dtype=float)) if x.withG else None,
-              rho=np.atleast_1d(np.asarray(x.rho, dtype=float)) if x.withG else None,
+              rho=_nonempty(x.rho) if x.withG else None,
               gamma2=np.atleast_1d(np.asarray(x.gamma2, dtype=float)) if x.withH else None,
-              phi=np.atleast_1d(np.asarray(x.phi, dtype=float)) if x.withH else None)
+              phi=_nonempty(x.phi) if x.withH else None)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         tmp = rma_mv(np.array(x.yi, dtype=float), x.V, mods=np.array(x.X, dtype=float), **kw)

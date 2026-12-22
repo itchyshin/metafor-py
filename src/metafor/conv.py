@@ -1027,6 +1027,15 @@ def _is_unsorted_narm(vals):
     return any(v[i] > v[i + 1] for i in range(len(v) - 1))
 
 
+def _r_sqrt(v):
+    """R: sqrt(v) of one number: NaN with the warning "NaNs produced" for a negative number, Inf for Inf."""
+    v = np.float64(v)
+    if v < 0:
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
+        return np.float64("nan")
+    return np.sqrt(v)
+
+
 def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data=None, include=None,
                  method="default", dist="norm", transf=True, test=True, var_names=("mean", "sd"), append=True,
                  replace="ifna", **ddd):
@@ -1308,7 +1317,8 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
             if any((v == v and v <= 0) for v in vals):
                 raise ValueError("Cannot assume a log-normal distribution with non-positive values (found in row %d)." % (i + 1))
             with np.errstate(all="ignore"):
-                mn, a1, md, a3, mx = [math.log(v) if v == v else v for v in vals]
+                # numpy doubles, so that 0/0 below is NaN as in R (a Python float would stop with ZeroDivisionError)
+                mn, a1, md, a3, mx = [np.float64(math.log(v)) if v == v else v for v in vals]
             min_[i], q1_[i], med_[i], q3_[i], max_[i] = mn, a1, md, a3, mx
             dists[i] = "lnorm"
         with np.errstate(all="ignore"):
@@ -1362,10 +1372,10 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 if dist_[i] == "lnorm" and transf:
                     s41 = ((mx - mn) / xi) ** 4 / (1 + 2.23 / math.log(ns) ** 2)
                     phi1 = 1 + 0.565 * sds[i] ** 2 / ns + 0.37 * s41 / ns
-                    btmean = math.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi1)
+                    btmean = np.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi1)
                     phi11 = 1 + 2.26 * sds[i] ** 2 / ns + 5.92 * s41 / ns
                     phi12 = 1 + 2.26 * sds[i] ** 2 / ns + 1.48 * s41 / ns
-                    btsd = math.sqrt(math.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi11) - math.exp(2 * means[i] + sds[i] ** 2) * (1 / phi12))
+                    btsd = _r_sqrt(np.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi11) - np.exp(2 * means[i] + sds[i] ** 2) * (1 / phi12))
                     means[i], sds[i] = btmean, btsd
             if case2[i]:
                 tval[i] = abs((a1 + a3 - 2 * md) / (a3 - a1))
@@ -1389,10 +1399,10 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 if dist_[i] == "lnorm" and transf:
                     s42 = ((a3 - a1) / eta) ** 4 / (1 + 19.2 / ns ** 1.2)
                     phi2 = 1 + 0.57 * sds[i] ** 2 / ns + 0.75 * s42 / ns
-                    btmean = math.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi2)
+                    btmean = np.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi2)
                     phi21 = 1 + 2.28 * sds[i] ** 2 / ns + 12 * s42 / ns
                     phi22 = 1 + 2.28 * sds[i] ** 2 / ns + 3 * s42 / ns
-                    btsd = math.sqrt(math.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi21) - math.exp(2 * means[i] + sds[i] ** 2) * (1 / phi22))
+                    btsd = _r_sqrt(np.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi21) - np.exp(2 * means[i] + sds[i] ** 2) * (1 / phi22))
                     means[i], sds[i] = btmean, btsd
             if case3[i]:
                 tval[i] = max_r(2.65 * math.log(0.6 * ns) / math.sqrt(ns) * abs((mn + mx - 2 * md) / (mx - mn)),
@@ -1427,10 +1437,10 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 if dist_[i] == "lnorm" and transf:
                     s43 = (weight * (mx - mn) / xi + (1 - weight) * (a3 - a1) / eta) ** 4 / (1 + 3.93 / ns)
                     phi3 = 1 + 0.405 * sds[i] ** 2 / ns + 0.315 * s43 / ns
-                    btmean = math.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi3)
+                    btmean = np.exp(means[i] + sds[i] ** 2 / 2) * (1 / phi3)
                     phi31 = 1 + 1.62 * sds[i] ** 2 / ns + 5.04 * s43 / ns
                     phi32 = 1 + 1.62 * sds[i] ** 2 / ns + 1.26 * s43 / ns
-                    btsd = math.sqrt(math.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi31) - math.exp(2 * means[i] + sds[i] ** 2) * (1 / phi32))
+                    btsd = _r_sqrt(np.exp(2 * means[i] + 2 * sds[i] ** 2) * (1 / phi31) - np.exp(2 * means[i] + sds[i] ** 2) * (1 / phi32))
                     means[i], sds[i] = btmean, btsd
 
     if has_data and append:

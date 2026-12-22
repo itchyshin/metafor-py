@@ -64,7 +64,9 @@ def _profile_mv(val, x, comp, pos, objective, verbose=False):
         fx = _fix(x, nm)
         if fx is None:  # R: ifelse(NA, ., NA) -> NA, i.e. the argument is not used
             continue
-        a = np.where(fx, _vals(x, nm), np.nan)
+        v_ = _vals(x, nm)
+        # R: ifelse(vc.fix, value, NA); an empty stored vector (rho or phi of a 1 x 1 GEN matrix) gives NA
+        a = np.where(fx, v_, np.nan) if v_.size else np.full(fx.shape, np.nan)
         if nm == comp:
             a[pos - 1] = val
         args[nm] = a
@@ -187,7 +189,8 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
         pos = int(pos)  # R indexes with as.integer truncation
         if f_[pos - 1]:
             raise ConfintMvError("Specified '%s' component was fixed." % comp)
-        vc = float(_vals(x, comp)[pos - 1])
+        v_ = _vals(x, comp)
+        vc = float(v_[pos - 1]) if pos <= v_.size else np.nan   # R: x$rho[1] of an empty vector is NA
         struct = list(x.struct) if isinstance(x.struct, (list, tuple)) else [x.struct, x.struct]
 
         con = {"tol": _EPS ** 0.25, "maxiter": 1000, "verbose": False, "eptries": 10}
@@ -223,6 +226,8 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
             raise ConfintMvError("argument is of length zero")
         vc_lb = vc_ub = np.nan
         lb_conv = ub_conv = False
+        if np.isnan(vc):   # R: if (con$vc.min > vc) with vc NA
+            raise ConfintMvError("missing value where TRUE/FALSE needed")
         if con["vc.min"] > vc:
             raise ConfintMvError("Lower bound of interval to be searched must be <= estimated value of component.")
         if con["vc.max"] < vc:

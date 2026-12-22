@@ -968,9 +968,10 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         raise ValueError("The object/variable specified for the 'vi' argument is not numeric.")
     vi = vi.astype(float)
     if vi.ndim == 2:
+        from .tr_deltamethod_and_se_generics import _is_symmetric as _r_is_symmetric      # R: isSymmetric()
         if vi.shape[0] == 1 or vi.shape[1] == 1:
             vi = vi.ravel()
-        elif vi.shape[0] == vi.shape[1] and np.allclose(vi, vi.T):
+        elif vi.shape[0] == vi.shape[1] and _r_is_symmetric(vi):
             if np.any(vi[~np.eye(vi.shape[0], dtype=bool)] != 0):
                 warnings.warn("Using only the diagonal elements from the 'vi' argument as the sampling variances.", MetaforWarning)
             vi = np.diag(vi)
@@ -1402,7 +1403,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     # tau2 = Inf: chol2inv(chol(diag(Inf))) is a zero matrix in R, hence QM = 0
     QM = 0.0 if tau2_inf else _chol_quad(vb[np.ix_(bsel, bsel)], beta[bsel])
     se = np.sqrt(np.diag(vb))
-    zval = beta / se
+    with np.errstate(divide="ignore", invalid="ignore"):     # R: x/0 is Inf or NaN without a message
+        zval = beta / se
     if test in ("knha", "adhoc", "t"):
         QM = QM / m
         QMdf = (m, ddf)

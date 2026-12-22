@@ -279,14 +279,22 @@ def _parse_random(random, data, k, structs):
     return s_terms, g_terms
 
 
-def _is_sym(a):
-    na = np.isnan(a)
-    if (na != na.T).any():   # R: isSymmetric() compares with all.equal(), so NAs must sit at mirrored positions
+def _solve_stops(A):
+    """Whether R's solve(A, .) stops with 'system is computationally singular': La_solve() compares the reciprocal
+    condition number of A (LAPACK dgecon on the LU factors, 1-norm) with .Machine$double.eps."""
+    A = np.asarray(A, dtype=float)
+    if A.size == 0 or not np.all(np.isfinite(A)):
         return False
-    a = np.where(na, 0.0, a)
-    d = np.abs(a - a.T)
-    sc = np.mean(np.abs(a))
-    return bool(np.mean(d) <= 100 * _EPS * (sc if sc > 0 else 1.0))
+    lu, _piv, info = _sla.lapack.dgetrf(A)
+    if info > 0:
+        return True
+    rcond, _info = _sla.lapack.dgecon(lu, np.linalg.norm(A, 1), norm="1")
+    return bool(rcond < _EPS)
+
+
+def _is_sym(a):
+    from .tr_deltamethod_and_se_generics import _is_symmetric      # R: isSymmetric() (all.equal() of the matrix and its transpose)
+    return _is_symmetric(a)
 
 
 def _prep_R(R, s_names, s_labels):
@@ -457,7 +465,8 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
             raise ValueError("No missing values allowed in matrices specified via 'dist'.")
         if D.ndim != 2 or D.shape[0] != D.shape[1]:
             raise ValueError("Distance matrices specified via 'dist' must be square matrices.")
-        if not np.allclose(D, D.T, rtol=1.5e-8, atol=0):
+        from .tr_deltamethod_and_se_generics import _is_symmetric      # R: isSymmetric()
+        if not _is_symmetric(D):
             raise ValueError("Distance matrices specified via 'dist' must be symmetric matrices.")
         keys = [t[0] for t in _row_keys([info["inner_cols"][0]])]
         if dn is None:  # R: a matrix without dimension names has no rows/columns to match the levels of the inner variable
@@ -837,7 +846,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         V = np.diag(vv)
     if V.shape[0] != V.shape[1]:
         raise ValueError("'V' must be a square matrix.")
-    if not V0 and not np.allclose(V, V.T, rtol=1e-12, atol=1e-14, equal_nan=True):
+    from .tr_deltamethod_and_se_generics import _is_symmetric      # R: isSymmetric()
+    if not V0 and not _is_symmetric(V):
         raise ValueError("'V' must be a symmetric matrix.")
     if V.shape[0] != k:
         raise ValueError("Length of 'yi' (%d) and the length/dimensions of 'V' (%d) are not the same." % (k, V.shape[0]))
@@ -857,7 +867,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             A = W
         if A.shape[0] != A.shape[1]:
             raise ValueError("'W' must be a square matrix.")
-        if not np.allclose(A, A.T, equal_nan=True):
+        if not _is_symmetric(A):
             raise ValueError("'W' must be a symmetric matrix.")
         if A.shape[0] != k:
             raise ValueError("Length of 'yi' (%d) and length/dimensions of 'W' (%d) are not the same." % (k, A.shape[0]))
@@ -1311,7 +1321,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             sX = _mvl.mm(U, X)
             sY = _mvl.mm(U, Ym)
             try:
-                beta_fe = _mvl.solve(_mvl.crossprod(sX), _mvl.crossprod(sX, sY))
+                sXX = _mvl.crossprod(sX)
+                beta_fe = None if _solve_stops(sXX) else _mvl.solve(sXX, _mvl.crossprod(sX, sY))
             except _mvl.RLinAlgError:
                 beta_fe = None
             if beta_fe is None:
@@ -1331,6 +1342,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 raise np.linalg.LinAlgError
             XtVi = X.T @ Vi
             try:
+                if _solve_stops(XtVi @ X):      # R: solve() stops, so QE stays NA and the start value is var(Y)
+                    raise np.linalg.LinAlgError
                 beta_fe = np.linalg.solve(XtVi @ X, XtVi @ Y)
                 with np.errstate(divide="ignore"):
                     total = max(0.001 * (sigma2s + tau2s + gamma2s),
@@ -1551,6 +1564,12 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     rho_est = parts["rho"] if withG else np.array([0.0])
     gamma2_est = parts["gamma2"] if withH else np.array([0.0])
     phi_est = parts["phi"] if withH else np.array([0.0])
+    # R (.con.E, Cholesky parameterisation): r <- cov2cor(E)[lower.tri(E)] has length 0 for a 1 x 1 matrix (GEN with a
+    # single inner term); a value given by the user is then put back, an estimated one stays empty
+    if withG and chol_flag[0] and len(tau2_est) == 1:
+        rho_est = G_info["r_fix"][~np.isnan(G_info["r_fix"])]
+    if withH and chol_flag[1] and len(gamma2_est) == 1:
+        phi_est = H_info["r_fix"][~np.isnan(H_info["r_fix"])]
     G_mat = parts.get("G")
     H_mat = parts.get("H")
 

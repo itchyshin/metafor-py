@@ -61,6 +61,7 @@ def _all_equal_num(target, current, tol):
     out = np.isnan(t) | np.isnan(c)
     if np.any(np.isnan(t) != np.isnan(c)):
         return False
+    out = out | (t == c)             # R (countEQ = FALSE): only the elements that differ enter the mean difference
     t, c = t[~out], c[~out]
     if t.size == 0:
         return True
@@ -349,7 +350,27 @@ def _as_atomic(val):
 
 _FUN_MISSING = object()   # 'fun' not given at all (R: missing(fun)); fun=None is R's fun=NULL
 
+_NAN_FUNS = (" in sqrt", " in log", " in log2", " in log10", " in log1p")
 
+
+def _r_arith(f):
+    """f() under R's arithmetic: x/0, 0/0 and overflow pass without a message; a NaN made by sqrt() or log() gives
+    R's warning "NaNs produced" (once for each call of these functions that makes one)."""
+    with warnings.catch_warnings(record=True) as rec:
+        warnings.simplefilter("always")
+        with np.errstate(divide="ignore", over="ignore", under="ignore", invalid="warn"):
+            out = f()
+    for w in rec:
+        msg = str(w.message)
+        if issubclass(w.category, RuntimeWarning) and msg.startswith("invalid value encountered"):
+            if msg.endswith(_NAN_FUNS):
+                warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
+        else:
+            warnings.warn_explicit(w.message, w.category, w.filename, w.lineno)
+    return out
+
+
+@np.errstate(all="ignore")     # R's arithmetic is silent (Inf and NaN results carry no message)
 def deltamethod(x, vcov=None, fun=_FUN_MISSING, order=1, level=None, H0=0, digits=None):
     """R: deltamethod(x, vcov, fun, order = 1, level, H0 = 0, digits).
 
@@ -417,14 +438,15 @@ def deltamethod(x, vcov=None, fun=_FUN_MISSING, order=1, level=None, H0=0, digit
     args = _fun_params(fun)
     if len(args) == 1:
         def call(v):
-            return fun(np.array(v) if np.asarray(v).dtype.kind in "US" else np.array(v, dtype=float))
+            return _r_arith(lambda: fun(np.array(v) if np.asarray(v).dtype.kind in "US" else np.array(v, dtype=float)))
     else:
         if len(args) != p:
             raise ValueError("Number of function arguments (%d) does not match the number of coefficients (%d)."
                              % (len(args), p))
 
         def call(v):
-            return fun(**{a: float(b) for a, b in zip(args, v)})
+            # numpy doubles, so that b1 / b2 with b2 = 0 is Inf or NaN as in R (Python floats would stop)
+            return _r_arith(lambda: fun(**{a: np.float64(b) for a, b in zip(args, v)}))
 
     try:
         res0 = call(coef)
