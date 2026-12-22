@@ -1,0 +1,423 @@
+{
+  "8071-OR-UM.FS-rand17-dz-drop00F": {
+    "r": {
+      "beta": ["-0x1.237237da2a714p-4"],
+      "se": ["0x1.f44c1a994f4f2p-2"],
+      "tau2": ["0x1.36f86511e6195p-1"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.2331028288b3cp-3"],
+      "QEp.Wld": ["0x1.ffcd7a7972223p-1"],
+      "QE.LRT": ["0x1.0e59390a88cd4p+4"],
+      "QEp.LRT": ["0x1.3401085a12317p-8"],
+      "I2": ["0x1.6da9b5f13eb0ep+5"],
+      "H2": ["0x1.d785efd66fa2ap+0"],
+      "ll": ["-0x1.273f5145d8fe8p+4"],
+      "dev": ["0x1.78a29ac4474ep+2"]
+    },
+    "QE.df": [5],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0222-OR-CM.AL-dz1-drop00F": {
+    "r": {
+      "beta": ["-0x1.07e18c24005bp+0"],
+      "se": ["0x1.a622f13b1be2p-3"],
+      "tau2": ["0x1.f7538cffcf32bp-7"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.34ae719a4adaap+2"],
+      "QEp.Wld": ["0x1.c059da88cdbc7p-2"],
+      "QE.LRT": ["0x1.306dcba701068p+2"],
+      "QEp.LRT": ["0x1.c8ffce119c612p-2"],
+      "I2": ["0x1.1ca9347844ccbp+2"],
+      "H2": ["0x1.0bea9d3fee21dp+0"],
+      "ll": ["-0x1.5103b9069babdp+3"],
+      "dev": ["0x1.ff79f8d0c57a8p+1"]
+    },
+    "QE.df": [5],
+    "warnings": []
+  },
+  "0226-OR-CM.AL-dz2-drop00F": {
+    "r": {
+      "beta": ["-0x1.a34750b9acd42p-4"],
+      "se": ["0x1.4cc4ecf4b7dfap-3"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.cf57ec714550bp+0"],
+      "QEp.Wld": ["0x1.bfe1ba04df263p-1"],
+      "QE.LRT": ["0x1.d20cefc0b26p+0"],
+      "QEp.LRT": ["0x1.bf2bd8df69f29p-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.228e3e180af2fp+3"],
+      "dev": ["0x1.d20cefc0b25fp+0"]
+    },
+    "QE.df": [5],
+    "warnings": []
+  },
+  "0238-OR-CM.AL-dz_and_allev-drop00F": {
+    "r": {
+      "beta": ["-0x1.45d1508cf689ep-2"],
+      "se": ["0x1.fe8925e636e1dp-3"],
+      "tau2": ["0x1.ac2a02a328c35p-4"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.a6adeff264f94p+2"],
+      "QEp.Wld": ["0x1.44439ef2ae56ap-3"],
+      "QE.LRT": ["0x1.d3135f02b303p+2"],
+      "QEp.LRT": ["0x1.ef6a3e0de298ep-4"],
+      "I2": ["0x1.56f4845fa7487p+4"],
+      "H2": ["0x1.45d7f513ad36dp+0"],
+      "ll": ["-0x1.1ebad2e123ebfp+3"],
+      "dev": ["0x1.65bbb9aa12438p+1"]
+    },
+    "QE.df": [4],
+    "warnings": []
+  },
+  "0702-IRR-CM.EL-dz1-drop00F": {
+    "r": {
+      "beta": ["-0x1.15e70653b57c2p-2"],
+      "se": ["0x1.23daacbae310fp-3"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.bc5c57c58c49dp+1"],
+      "QEp.Wld": ["0x1.41611cfa25f63p-1"],
+      "QE.LRT": ["0x1.f021d571fe6c8p+1"],
+      "QEp.LRT": ["0x1.22821b3fc6801p-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.7bc95eb2da544p+3"],
+      "dev": ["0x1.f021d571fe6cp+1"]
+    },
+    "QE.df": [5],
+    "warnings": []
+  },
+  "0058-OR-UM.RS-ci_all0": {
+    "r": {
+      "beta": ["0x1.9ad783c696198p+4"],
+      "se": ["0x1.43eae82721bd2p+10"],
+      "tau2": ["0x1.e03732b8e52e4p-2"],
+      "sigma2": ["0x1.5dfd32b372d29p-5"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x1.1dc280835a43ap+4"],
+      "H2": ["0x1.37a9b7c9e3b3p+0"],
+      "ll": ["-0x1.c9ecd7f342c31p+3"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", " Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "W2B1-S1-UM.RS-FE": {
+    "r": {
+      "beta": ["0x1.97818a1d2ac5fp+4"],
+      "se": ["0x1.0eafb1b75525fp+16"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.1f15979d5b72dp-4"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.540b6a12e41dbp+1"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "W2B1-IRR-x2zero-UMRS": {
+    "r": {
+      "beta": ["0x1.8fc489ab49728p+4"],
+      "se": ["0x1.b39d24e0b8789p+15"],
+      "tau2": ["0x1.2bf8a72776b85p-1"],
+      "sigma2": ["0x1.5e042bfc71c5ep-5"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x1.53854b1692f21p+4"],
+      "H2": ["0x1.44f4abd6199bp+0"],
+      "ll": ["-0x1.58d3df3261148p+3"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0053-OR-UM.FS-ai_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0057-OR-UM.FS-ci_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0109-OR-UM.FS-ident": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0110-OR-UM.RS-ident": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "0193-OR-UM.RS-k1-FE": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0773-PLO-equal-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0774-IRLN-equal-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0091-OR-CM.AL-unbal": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0672-IRR-CM.EL-unbal": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred"]
+  },
+  "0645-IRR-UM.FS-x1_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0690-IRR-UM.FS-ident": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0691-IRR-UM.RS-ident": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "0749-PLO-all0-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0753-PLO-alln-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0750-IRLN-all0-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0055-OR-CM.AL-ai_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0059-OR-CM.AL-ci_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0232-OR-UM.FS-dz_all-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0703-IRR-UM.FS-dz_all-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0233-OR-UM.RS-dz_all-drop00F": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "0704-IRR-UM.RS-dz_all-drop00F": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "W2B1-IRR-x2zero-CMAL": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0647-IRR-CM.EL-x1_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0234-OR-CM.AL-dz_all-drop00F": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["no observations informative at iteration 1", "glm.fit: algorithm did not converge"]
+  },
+  "0705-IRR-CM.EL-dz_all-drop00F": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["no observations informative at iteration 1", "glm.fit: algorithm did not converge"]
+  },
+  "P3-0115b": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "P3-0115-UMFS": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0114-OR-UM.RS-zero_eff": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "0692-IRR-CM.EL-ident": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0060-OR-CM.EL-ci_all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "W2B1-S1-CM.EL": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "B1-F1-CM.EL": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "P3-0235b": {
+    "error": ["Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["no observations informative at iteration 1", "glm.fit: algorithm did not converge"]
+  },
+  "0240-OR-UM.FS-k2_dz-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0706-IRR-UM.FS-k2_dz-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0242-OR-CM.AL-k2_dz-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0708-IRR-CM.EL-k2_dz-drop00F": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "0770-IRLN-k2_all0-ML": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "item1-umrs-ci0": {
+    "r": {
+      "beta": ["0x1.97cf25db2bda3p+4"],
+      "se": ["0x1.0f0a9aa889ee8p+16"],
+      "tau2": ["0x1.18c00c587b398p-2"],
+      "sigma2": ["0x1.dd79a620562bcp-11"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x1.5c6ca3c8e5606p+3"],
+      "H2": ["0x1.1f479f3cf7dfbp+0"],
+      "ll": ["-0x1.2ddac1cab95e3p+3"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "item1-umrs-ci0-fe": {
+    "r": {
+      "beta": ["0x1.97818a1d2ac5fp+4"],
+      "se": ["0x1.0eafb1b75525fp+16"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.1f15979d5b72dp-4"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.540b6a12e41dbp+1"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "item1-umrs-ci0-rev": {
+    "r": {
+      "beta": ["0x1.97cfea7e03d8p+4"],
+      "se": ["0x1.0040383c26b5dp+11"],
+      "tau2": ["0x1.18bd16f343d3ap-2"],
+      "sigma2": ["0x1.de1cce3f40f1p-11"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x1.5c695e29b589bp+3"],
+      "H2": ["0x1.1f474ada5c8f8p+0"],
+      "ll": ["-0x1.2ddac1cab82e9p+3"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", " Hessian is numerically singular: parameters are not uniquely determined", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", " Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "p3-8888-cmal": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": []
+  },
+  "b1-k1-umfs": {
+    "error": ["Number of parameters to be estimated is larger than the number of observations."],
+    "warnings": []
+  },
+  "b1-k1-plo": {
+    "error": ["Number of parameters to be estimated is larger than the number of observations."],
+    "warnings": []
+  },
+  "b1-k1-irln": {
+    "error": ["Number of parameters to be estimated is larger than the number of observations."],
+    "warnings": []
+  },
+  "sib-rr-all0": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["The use of this 'measure' is experimental - treat results with caution."]
+  },
+  "sib-pr-equal": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["The use of this 'measure' is experimental - treat results with caution."]
+  },
+  "sib-pln-equal": {
+    "error": ["Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."],
+    "warnings": ["The use of this 'measure' is experimental - treat results with caution."]
+  },
+  "sib-plo-all0-fe": {
+    "r": {
+      "beta": ["-0x1.b57153fbd91a1p+4"],
+      "se": ["0x1.48096a2896734p+15"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.ea19cbda53187p-35"],
+      "QEp.Wld": ["0x1.fffffffffffffp-1"],
+      "QE.LRT": ["0x1.799p-36"],
+      "QEp.LRT": ["0x1p+0"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.cad98p-33"],
+      "dev": ["0x1.799p-36"]
+    },
+    "QE.df": [3],
+    "warnings": []
+  },
+  "sib-umfs-ai0-fe": {
+    "r": {
+      "beta": ["-0x1.b43740c7b1b9ap+4"],
+      "se": ["0x1.28a37efc60dfap+15"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.78cafcd021cd2p-35"],
+      "QEp.Wld": ["0x1p+0"],
+      "QE.LRT": ["0x1.e8cp-37"],
+      "QEp.LRT": ["0x1.fffffffffffffp-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.436fc11a7b9bp+3"],
+      "dev": ["0x1.e8cp-37"]
+    },
+    "QE.df": [4],
+    "warnings": []
+  },
+  "session": {
+    "R": ["R version 4.6.0 (2026-04-24)"],
+    "platform": ["aarch64-apple-darwin23"],
+    "metafor": ["5.3.4"],
+    "lme4": ["2.0.1"],
+    "Matrix": ["1.7.5"]
+  }
+}
