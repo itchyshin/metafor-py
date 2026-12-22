@@ -35,7 +35,7 @@ are about the first 87 ids.
 ## Limits of these marks (added after an independent review on 21 December 2026)
 
 * **The GitHub check stays red with this branch.** Left unmarked on purpose (section "Left unmarked"): five ids that fail only on GitHub,
-  six ids that fail on GitHub and on Totoro (added to this list on 22 December after a review; they were in no list before), and others that
+  six ids that fail on GitHub and on Totoro (added to this list on 21 December after a review; they were in no list before), and others that
   differ between machines. No GitHub run with the marks exists yet, so a strict mark could also pass there and turn red.
 * **Any exception counts.** No mark sets `raises=`, so off arm64 macOS an unrelated error in a marked test is also reported as the expected
   failure. Off that platform the 98 ids no longer guard against regressions.
@@ -217,7 +217,7 @@ Fail on Totoro only (pass on GitHub; pass on arm64 macOS with the defaults and w
 * `tests/port/test_helpers.py::test_helpers_case[transf.ztor.mode.tau2-1]`
 
 Fail on Totoro and on the Mac with the switch off (pass on GitHub and on arm64 macOS with the defaults). An earlier version of this list
-called these six "Totoro only" (the switch-off result was measured on 21 and 22 December):
+called these six "Totoro only" (the switch-off result was measured on 21 December):
 
 * `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[DL-nan]`
 * `tests/port/test_sweep19_uni_k_eq_p.py::test_fixed_tau2_k_equals_p_se_tau2[HS-nan]`
@@ -234,8 +234,9 @@ None of the six is a last-digit difference:
 * `tests/port/test_permutest.py::test_permutest[LSA6/btt=2]`
 * `tests/port/test_permutest.py::test_permutest[LSA6/exact]`
 * `tests/port/test_permutest.py::test_permutest[LSA6/skip.alpha]`
-  The permutation p-values differ from the reference by about 1.5e-2 relative (1.47e-2 measured on Totoro; 5.8e-3 and 1.6e-3 on the Mac
-  with the switch off), so this is not rounding. Some
+  The permutation p-values differ from the reference by up to about 1.5e-2 relative, so this is not rounding. The gap depends on the
+  machine. For the test of the location coefficients (QM) and of the scale coefficients (QS): 1.47e-2 and 9.76e-3 in the GitHub run,
+  1.18e-2 and 1.61e-3 on Totoro (measured again at ea4e2ca7), 5.78e-3 and 1.61e-3 on the Mac with the switch off. Some
   of the permuted refits fail, and which ones fail is not reproducible in R either: the number of missing permuted statistics is 12, 16 and
   16 (QM) and 93, 97 and 99 (QS) for Linux R, Mac R and the archived reference, with 16 to 104 positions differing between any two of them;
   the port has 20 and 100 on Linux. Twenty runs of R with the data moved by 1e-12 give 8 to 17 and 82 to 105. There is no stable reference
@@ -296,7 +297,7 @@ and lme4 2.0.6 installed, the two files give 63 failed, 278 passed, 11 xfailed (
 All 63 pass on arm64 macOS with the defaults. The comparison is with R on the same Linux machine, at 1e-10 relative.
 
 * **`gl.` (11 ids in each file, 22): forest of `rma.glmm(model="UM.FS")` on BCG.** One number differs, the lower confidence limit of the
-  summary polygon: R -1.0891173582811, port -1.08909822722112 (1.76e-5 relative). Measured on Totoro on 22 December: the port and R stop at
+  summary polygon: R -1.0891173582811, port -1.08909822722112 (1.76e-5 relative). Measured on Totoro on 21 December: the port and R stop at
   the same point (both after 1684 evaluations; beta agrees to 1.3e-9, tau2 to 3.8e-8) and differ only in the standard error (port
   0.175558129, R 0.175567890, 5.6e-5 relative). The standard error comes from glmer's finite-difference Hessian of the deviance (lme4's
   `deriv12`, step 1e-4). The evaluated deviance is rough at about 3e-11, against a second difference of 6.5e-7, so this Hessian is not

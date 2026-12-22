@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""XFAIL-OFF-ARM64-21dec.md names every id that is known to stay red off arm64 macOS (22 December 2026).
+"""XFAIL-OFF-ARM64-21dec.md names every id that is known to stay red off arm64 macOS (21 December 2026).
 
 A review found ids that fail on GitHub and on Totoro but were in no list of that document, 63 live-R forest ids that fail on Linux when R
 is installed, and ids called "Totoro only" that also fail on arm64 macOS with METAFOR_MV_RLINALG=0.  This file checks the document's lists,
@@ -63,3 +63,18 @@ def test_every_id_in_the_document_names_an_existing_test_file():
     assert len(paths) >= 20
     for path in sorted(paths):
         assert os.path.isfile(os.path.join(ROOT, path)), path
+
+
+# ---- second review (22 December 2026) ----------------------------------------------------------------------------
+
+
+def test_the_permutest_gap_is_given_for_the_machine_it_was_measured_on():
+    assert "1.47e-2 measured on Totoro" not in DOC
+    assert "1.47e-2 and 9.76e-3 in the GitHub run" in DOC
+    assert "1.18e-2 and 1.61e-3 on Totoro" in DOC
+    assert "5.78e-3 and 1.61e-3 on the Mac" in DOC
+
+
+def test_dates_are_those_of_the_commits():
+    for late in ("on 22 December after a review", "21 and 22 December", "Measured on Totoro on 22 December"):
+        assert late not in DOC, late
