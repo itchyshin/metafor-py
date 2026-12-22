@@ -498,11 +498,15 @@ def _cumul_data(x, sub, o, show):
         if not isinstance(d, pd.DataFrame):
             d = pd.DataFrame(d)
     except Exception:
-        if not isinstance(d, dict):
-            return None
-        # without pandas: a dict of columns stays a dict of columns, with the same rows picked
+        # without pandas: a dict of columns stays a dict of columns, with the same rows picked; an escalc object or
+        # another data frame of this package (to_dict()) is read as its columns, and a single value is repeated for
+        # every row (as pandas does with a dict)
         try:
-            cols = {kk: np.asarray(v) for kk, v in d.items()}
+            if not isinstance(d, dict):
+                d = d.to_dict()
+            cols = {kk: np.asarray(v.as_list() if hasattr(v, "as_list") else v) for kk, v in d.items()}
+            n = max([len(v) for v in cols.values() if v.ndim == 1], default=1)
+            cols = {kk: (np.repeat(v, n) if v.ndim == 0 else v) for kk, v in cols.items()}
             if sub is not None:
                 cols = {kk: v[np.asarray(sub)] for kk, v in cols.items()}
             return {kk: v[np.asarray(o)][np.flatnonzero(show)] for kk, v in cols.items()}
