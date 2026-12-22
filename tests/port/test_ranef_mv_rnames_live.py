@@ -14,7 +14,7 @@ import tempfile
 import numpy as np
 import pytest
 
-from metafor import rma_mv
+from metafor import _mv_optim, rma_mv
 from metafor import tr_other_rma_mv_extractor_diagnostic_methods as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,14 +66,27 @@ def _check(py, rt):
         assert "pi.lb" in fr and "pi_lb" in fr
 
 
+# Strict xfail off the R-order path (the rule of tests/port/XFAIL-OFF-ARM64-21dec.md) for the three ranef() checks of the three-level fit on
+# dat.konstantopoulos2011.  They compare with R on the same machine at 1e-8, which is tighter than the optimiser's accuracy: the port
+# stops 2.6e-7 (x86-64 Linux) or 8.1e-7 (arm64 macOS with METAFOR_MV_RLINALG=0) from R's sigma2, and the district effects move by 1.9e-7
+# or 6.6e-7.  R's own nlminb, BFGS and Nelder-Mead differ from each other by 1.3e-7 to 3.7e-7 in sigma2, R on Linux differs from R on
+# arm64 macOS by 7.7e-7, and R's log-likelihood at all these points lies within 1.4e-11.  On the R-order path sigma2 is R's double.
+_KON_OFF_R_ORDER = pytest.mark.xfail(not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG), strict=True, reason=(
+    "compared with live R at 1e-8, tighter than the optimiser's accuracy off the R-order path: sigma2 is 2.6e-7 to 8.1e-7 from R's, "
+    "while R's own optimisers differ by 1.3e-7 to 3.7e-7 and R's log-likelihood at all these points lies within 1.4e-11"))
+
+
+@_KON_OFF_R_ORDER
 def test_kon(R, fits):
     _check(T.ranef_mv(fits[0]), R["kon"])
 
 
+@_KON_OFF_R_ORDER
 def test_kon_level(R, fits):
     _check(T.ranef_mv(fits[0], level=90), R["kon_l90"])
 
 
+@_KON_OFF_R_ORDER
 def test_kon_transf(R, fits):
     py = T.ranef_mv(fits[0], transf=np.exp)
     _check(py, R["kon_exp"])

@@ -15,6 +15,7 @@ Skipped when Rscript or the R library with metafor 5.3.4 is not available (env M
 /Users/z3437171/metafor-work/Rlib-5.3-4)."""
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -260,7 +261,28 @@ def _check(name, oracle):
     assert not errs, "; ".join(errs[:5])
 
 
-@pytest.mark.parametrize("name", sorted(set(CASES) - set(SELMODEL_FOREST)))
+# Strict xfails for the live-R forests off arm64 macOS (added 22 December 2026; the rule of tests/port/XFAIL-OFF-ARM64-21dec.md).
+# gl. (forest of rma.glmm(model = "UM.FS") on BCG), x86-64 Linux: one number differs, the lower confidence limit of the summary polygon
+# (R -1.0891173582811, port -1.08909822722112, 1.76e-5 relative; tolerance 1e-10).  The port and R stop at the same point (beta agrees to
+# 1.3e-9) and differ in the standard error (5.6e-5), which comes from glmer's finite-difference Hessian (step 1e-4); R's own deriv12
+# gives standard errors spread over 6.8e-5 at 20 points within 1e-9 of its stopping point, so R does not reproduce it either.
+# mvM. (forest of rma.mv(mods = ~ ablat)), off the R-order path: gaps 2.85e-10 to 7.2e-10 relative in the fitted-value polygons (x86-64
+# Linux and arm64 macOS with METAFOR_MV_RLINALG=0); the optimiser stops at a point that differs from R's in the last digits.
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+_OFF_R_ORDER = not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG)
+_GL_LINUX = pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "the standard error of rma.glmm(model='UM.FS') comes from glmer's finite-difference Hessian, which R itself does not reproduce beyond "
+    "about 5e-5; on x86-64 Linux the lower limit of the summary polygon is 1.76e-5 from live R (tolerance 1e-10)"))
+_MVM_OFF_R_ORDER = pytest.mark.xfail(_OFF_R_ORDER, strict=True, reason=(
+    "off the R-order path the rma.mv optimiser stops at a point that differs from R's in the last digits: the fitted-value polygons are "
+    "2.85e-10 to 7.2e-10 from live R (tolerance 1e-10)"))
+
+
+def _live_marks(name):
+    return [_GL_LINUX] if name.startswith("gl.") else [_MVM_OFF_R_ORDER] if name.startswith("mvM.") else []
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_live_marks(n)) for n in sorted(set(CASES) - set(SELMODEL_FOREST))])
 def test_dots_and_na_action_equal_live_r(name, oracle):
     _check(name, oracle)
 

@@ -228,8 +228,23 @@ def _run(x, ni, kw):
     return r, sorted(set(str(w.message) for w in wrec))
 
 
+# Strict xfail off the R-order path (the rule of tests/port/XFAIL-OFF-ARM64-21dec.md).  There only the original oracle is used, and for
+# hack/stepcon/default it holds no R fit: the R library that made it had no Rsolnp, so it stores R's error "Please install the 'Rsolnp'
+# package to use this optimizer.", while the port fits the model.  The test cannot pass there whatever the port returns.  Measured on
+# x86-64 Linux (21 Dec 2026) against R 4.6.1 with Rsolnp 2.0.1 on the same machine: beta 0.142735587215 (port) / 0.142713523216 (R Linux)
+# / 0.142713604183 (R arm64 macOS), log-likelihood -8.62137422864 / -8.62137429528 / -8.62137419040.
+_NO_R_FIT_OFF_R_ORDER = {"hack/stepcon/default"}
+
+
 def _param(f):
-    return pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])(f) if pytest else f
+    if not pytest:
+        return f
+    off = not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)
+    mark = pytest.mark.xfail(off, strict=True, reason=(
+        "off the R-order path the original oracle is used, and for this case it holds R's error from a library without Rsolnp "
+        "instead of a fit; the port fits the model"))
+    return pytest.mark.parametrize("case", [pytest.param(c, id=c["id"], marks=[mark] if c["id"] in _NO_R_FIT_OFF_R_ORDER else [])
+                                            for c in CASES])(f)
 
 
 @_param

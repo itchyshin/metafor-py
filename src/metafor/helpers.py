@@ -23,6 +23,8 @@ def _is_na_elem(v):
 
 def _fill(xa, ya):
     """x[is.na(x)] <- y[is.na(x)] for equal-length plain arrays."""
+    if xa.dtype == object and xa.size and all(v is None for v in xa.ravel()):
+        xa = np.full(xa.shape, np.nan)                     # R: a vector of NA only has no type of its own and takes that of y
     m = is_na_arr(xa)
     if xa.dtype.kind in "fiu" and ya.dtype.kind in "fiu":
         out = np.array(xa, dtype=float, copy=True)

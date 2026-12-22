@@ -38,6 +38,7 @@ from ._chksum import Rma
 import numpy as np
 from ._rhelp import qt_exact as _qt_exact
 from ._rhelp import quantile7 as _q7
+from ._fma import R_FUSES as _R_FUSES, fma as _fma
 from scipy import linalg as _sla
 from scipy import stats
 
@@ -486,16 +487,74 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
     Cmat = np.column_stack(Cmat)
     if callable(distspec):
         return np.asarray(distspec(Cmat), dtype=float)
-    diff = np.abs(Cmat[:, None, :] - Cmat[None, :, :])
     if distspec == "euclidean":
-        return np.sqrt((diff ** 2).sum(axis=2))
-    if distspec == "maximum":
-        return diff.max(axis=2)
-    if distspec == "manhattan":
-        return diff.sum(axis=2)
+        return _euclidean_r(Cmat)
+    if distspec in ("maximum", "manhattan"):
+        return _dist_columns_r(Cmat, distspec)
     if distspec == "gcd":
         return _gcd_matrix(Cmat)
     raise ValueError("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'.")
+
+
+def _euclidean_r(Cmat):
+    """R: as.matrix(dist(Cmat, method="euclidean")), bit for bit.  R's C code (R_euclidean in distance.c) adds the squared
+    differences one column after the other, ``dist += dev * dev``, and the compiler contracts that into a fused
+    multiply-add where R is built that way (arm64 macOS); elsewhere the product is rounded before it is added.  Without
+    the fusion about 7 percent of the distances differ from R's in the last bit on arm64 macOS, which is enough to send
+    nlminb() down another path for the spatial structures (22 December 2026).  As in R nothing stops here: a sum that
+    overflows is Inf, and a column whose difference is NaN is left out as described in _dist_columns_r()."""
+    n, nc = Cmat.shape
+    if not _R_FUSES:
+        return _dist_columns_r(Cmat, "euclidean")
+    D = np.zeros((n, n))
+    cols = [Cmat[:, j].tolist() for j in range(nc)]
+    for i in range(1, n):
+        for k in range(i):
+            dist = 0.0
+            count = 0
+            for c in cols:
+                dev = c[i] - c[k]
+                if dev == dev:
+                    try:
+                        dist = _fma(dev, dev, dist)
+                    except OverflowError:                  # math.fma raises where C's fma() returns Inf
+                        dist = math.inf
+                    count += 1
+            if count != nc:
+                dist = dist / (count / nc) if count else math.nan
+            D[i, k] = D[k, i] = math.sqrt(dist)
+    return D
+
+
+def _dist_columns_r(Cmat, method):
+    """R: as.matrix(dist(Cmat, method=method)) for "euclidean" (without fusion), "manhattan" and "maximum".  R's C code
+    (distance.c) goes through the columns one after the other, so the sum is a plain running sum (numpy's sum() adds
+    pairwise from 8 columns on, which differs in the last bit).  A column whose difference is NaN (a missing coordinate,
+    or Inf minus Inf) is left out; the Euclidean and Manhattan sums are then divided by (columns used) / (columns), and a
+    pair without any usable column is NA.  The diagonal is 0."""
+    n, nc = Cmat.shape
+    acc = np.full((n, n), -np.inf) if method == "maximum" else np.zeros((n, n))
+    count = np.zeros((n, n), dtype=int)
+    with np.errstate(all="ignore"):
+        for j in range(nc):
+            dev = Cmat[:, None, j] - Cmat[None, :, j]
+            ok = ~np.isnan(dev)
+            if method == "euclidean":
+                new = acc + dev * dev
+            elif method == "manhattan":
+                new = acc + np.abs(dev)
+            else:
+                new = np.maximum(acc, np.abs(dev))
+            acc = np.where(ok, new, acc)
+            count += ok
+        if method != "maximum":
+            part = (count > 0) & (count != nc)
+            acc[part] = acc[part] / (count[part] / nc)
+        acc[count == 0] = np.nan
+        if method == "euclidean":
+            acc = np.sqrt(acc)
+    np.fill_diagonal(acc, 0.0)
+    return acc
 
 
 def _gcd_matrix(Cmat):

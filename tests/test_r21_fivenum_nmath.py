@@ -8,6 +8,7 @@ import json
 import math
 import os
 import platform
+import sys
 
 import pytest
 
@@ -67,8 +68,17 @@ def test_dnorm_qnorm():
     _check([G.qnorm(v, 0., 1., True, False) for v in qp], [fx(v) for v in N["q"]], "qnorm")
 
 
-@pytest.mark.parametrize("key,lower,logp", [("lower", True, False), ("upper", False, False),
-                                            ("lower_log", True, True), ("upper_log", False, True)])
+# Strict xfail on x86-64 Linux: one of the 4000 values (index 333, x = 0x1.ec91204f70f77p-1, shape = 0x1.bf78465a1d797p+6) is
+# -4.8125946914940226e-185 in R on arm64 macOS (the oracle) and -4.8125946914942963e-185 in R 4.6.1 on x86-64 Linux (Totoro, 21 Dec 2026);
+# the port gives the Linux value bit for bit there (5.7e-14 relative from the oracle, above the 1e-14 of this file).
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+_PGAMMA_LINUX = pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "reference recorded from R on arm64 macOS; R on x86-64 Linux gives -4.8125946914942963e-185 for value 333 where the oracle has "
+    "-4.8125946914940226e-185, and the port equals the Linux R value"))
+
+
+@pytest.mark.parametrize("key,lower,logp", [("lower", True, False), ("upper", False, False), ("lower_log", True, True),
+                                            pytest.param("upper_log", False, True, marks=[_PGAMMA_LINUX])])
 def test_pgamma(key, lower, logp):
     P = ORACLE["pgamma"]
     x = [fx(v) for v in P["x"]]

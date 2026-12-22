@@ -297,6 +297,8 @@ def _infer_kind(a):
     if k == "f":
         return "double"
     vals = [v for v in a.ravel() if v is not None and not (isinstance(v, float) and math.isnan(v))]
+    if a.size and all(v is None for v in a.ravel()):
+        return "logical"                                   # R: a vector of NA only is logical (class(c(NA, NA)))
     if vals and all(isinstance(v, (bool, np.bool_)) for v in vals):
         return "logical"
     if vals and all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in vals):
