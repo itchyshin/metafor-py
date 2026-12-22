@@ -30,9 +30,6 @@ ATOL = 0.0 if R_ARITH else 1e-12
 PLATFORM = ("lsconf.all", "lsconfint", "x.ls.confint", "mv.confint", "mv2.confint.all", "mv2.confint.rho", "mv2.confint.tau2",
             "mv3.confint.s1", "mv3.confint.s2", "x.mv.confint", "x.mv2.confint")
 PARAMS = [(name, lv) for lv in rc.LEVELS for name, _ in rc.cases(lv)]
-# permutest(permci=2) with 30 permutations gives a bound only at these levels, and there the search differs from R
-# (open; the same fits with the default permci=False agree).
-OPEN = {("permci2", 40), ("permci2", 50), ("permci2", 60)}
 
 
 def test_every_case_has_an_r_value():
@@ -40,8 +37,7 @@ def test_every_case_has_an_r_value():
     assert sorted("%s.%g" % p for p in PARAMS) == sorted(RV)
 
 
-@pytest.mark.parametrize("name,lv", [pytest.param(*p, marks=pytest.mark.xfail(strict=True, reason="permci search differs from R"))
-                                     if p in OPEN else p for p in PARAMS], ids=["%s.%g" % p for p in PARAMS])
+@pytest.mark.parametrize("name,lv", PARAMS, ids=["%s.%g" % p for p in PARAMS])
 def test_level(name, lv):
     if not R_ARITH and name in PLATFORM:
         pytest.skip("profile-likelihood bounds: compared where the fits follow R's arithmetic")

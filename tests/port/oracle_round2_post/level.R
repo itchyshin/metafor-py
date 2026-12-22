@@ -29,7 +29,7 @@ for (l in c(0, 1, 10, 40, 50, 60, 95, 99.9, 100)) {
   p(paste0("robustm.", l), { q <- robust(fm, cluster=dd$g, clubSandwich=FALSE); u <- predict(q, newmods=3); c(q$ci.lb, q$ci.ub, u$ci.lb, u$pi.lb) })
   p(paste0("coefsum.", l), { q <- coef(summary(fm)); c(q$ci.lb, q$ci.ub) })
   p(paste0("permci.", l), { set.seed(1); q <- permutest(fm, exact=FALSE, iter=30, progbar=FALSE); c(q$ci.lb, q$ci.ub) })
-  p(paste0("permci2.", l), { set.seed(1); q <- permutest(fm, exact=FALSE, iter=30, progbar=FALSE, permci=2); c(q$ci.lb, q$ci.ub) })
+  p(paste0("permci2.", l), { q <- permutest(fm, exact=FALSE, iter=30, progbar=FALSE, permci=2, seed=1); c(q$ci.lb, q$ci.ub) })
   p(paste0("delta.", l), { q <- deltamethod(fm, fun=function(b1, b2) b1 + 2*b2); c(q$tab$ci.lb, q$tab$ci.ub) })
   p(paste0("forest.", l), { q <- forest(f); c(q$xlim, q$alim, q$at) })
   p(paste0("forestcu.", l), { q <- forest(cumul(f)); c(q$xlim, q$alim, q$at) })
