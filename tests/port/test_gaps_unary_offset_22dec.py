@@ -114,5 +114,10 @@ def test_matches_r(case):
     assert len(got) == len(want)
     if R_ARITH:
         assert got == want
+    elif label == "scale: offset(o)":
+        # tau^2 = exp(alpha) is 7e-10 in R: the likelihood is flat in alpha there, so off macOS arm64 the last digits of
+        # alpha depend on the linear algebra library.  The estimate is compared, and tau^2 must be 0 for all purposes.
+        np.testing.assert_allclose(got[0], want[0], rtol=1e-6, atol=1e-9)
+        assert np.exp(got[1]) < 1e-8
     else:
         np.testing.assert_allclose(got, want, rtol=1e-6, atol=1e-9)
