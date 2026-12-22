@@ -199,6 +199,15 @@ def _to_array(v):
     return np.array([v], dtype=object)
 
 
+def _only_none(v):
+    """True when every element of a data column is None (R's logical NA), as opposed to NaN or a number."""
+    if hasattr(v, "to_numpy") and not isinstance(v, np.ndarray):
+        v = v.to_numpy()
+    if isinstance(v, np.ndarray):
+        return v.dtype == object and all(x is None for x in v.ravel())
+    return isinstance(v, (list, tuple)) and all(x is None for x in v)
+
+
 def _make_frame(data):
     """Turn the ``data`` argument (dict, Escalc, pandas-like, 2-d ndarray) into a _Frame."""
     if data is None:
@@ -227,7 +236,10 @@ def _make_frame(data):
                 if getattr(getattr(v, "dtype", None), "categories", None) is not None:   # pandas categorical
                     from .formula_utils import categorical_column
                     v, levels[str(n)] = categorical_column(v)
-            cols[str(n)] = _to_array(v)
+            arr = _to_array(v)
+            if arr.dtype.kind == "f" and arr.size and _only_none(v):
+                arr = np.full(arr.size, None, dtype=object)   # R: a column of NA only is logical, not numeric (class(c(NA, NA)))
+            cols[str(n)] = arr
         rn = None
         from ._rhelp import is_default_index, pandas_row_names
         if hasattr(data, "index") and not is_default_index(data.index):
