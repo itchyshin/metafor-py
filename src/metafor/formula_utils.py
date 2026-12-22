@@ -954,6 +954,52 @@ def _factor_call(node, data, k):
     return ("fac", arr, miss, ulab, label, ordered)
 
 
+def _level_call(node, data, k):
+    """R: droplevels(f) and relevel(f, ref) of a factor column of the data (anything else stops, as in R)."""
+    fname, label = node[1], _dep(node)
+    pos = [arg for nm, arg in node[2] if nm is None]
+    named = {nm: arg for nm, arg in node[2] if nm is not None}
+    if fname == "droplevels":
+        if len(pos) != 1 or named:
+            raise FormulaError("Unsupported arguments in '%s'." % label)
+    else:
+        if set(named) - {"ref"} or len(pos) + len(named) != 2 or len(pos) < 1 or (len(pos) == 2 and named):
+            raise FormulaError("Unsupported arguments in '%s'." % label)
+    x = pos[0]
+    known, ordered = (None, False)
+    if x[0] == "name":
+        known, ordered = factor_info(data, x[1], _colvals(data, x[1]))
+    if known is None:
+        if fname == "relevel":
+            raise FormulaError("'relevel' only for (unordered) factors")
+        cls = "character"
+        if x[0] == "name":
+            v = _colvals(data, x[1])
+            if not _is_char(v):
+                a = np.asarray(v)
+                cls = ("logical" if _is_logical(v) else "c('integer', 'numeric')" if a.dtype.kind in "iu"
+                       else "c('double', 'numeric')")
+        raise FormulaError("no applicable method for 'droplevels' applied to an object of class \"%s\"" % cls)
+    arr, miss, levels = _factor_levels(_colvals(data, x[1]), known)
+    if fname == "droplevels":
+        levels = [lv for lv in levels if any(not mm and z == lv for z, mm in zip(arr, miss))]
+        return ("fac", arr, miss, levels, label, ordered)
+    if ordered:
+        raise FormulaError("'relevel' only for unordered factors")
+    ref = named["ref"] if "ref" in named else pos[1]
+    if ref[0] == "str":
+        if ref[1] not in [str(lv) for lv in levels]:
+            raise FormulaError("'ref' must be an existing level")
+        i = [str(lv) for lv in levels].index(ref[1])
+    elif ref[0] == "num" and re.fullmatch(r"[0-9]+L?", ref[1]):
+        i = int(ref[1].rstrip("L")) - 1
+        if not 0 <= i < len(levels):
+            raise FormulaError("ref = %d must be in 1L:%d" % (i + 1, len(levels)))
+    else:
+        raise FormulaError("Unsupported arguments in '%s'." % label)
+    return ("fac", arr, miss, [levels[i]] + levels[:i] + levels[i + 1:], label, False)
+
+
 def _atom(token, data, k):
     """-> ('num', matrix (k x m), [names]) or ('fac', arr, miss, levels, label, ordered)."""
     t = token.strip()
@@ -979,6 +1025,8 @@ def _atom(token, data, k):
                 levels = [lv for lv in levels if any(not mm and z == lv for z, mm in zip(arr, miss))]
             return ("fac", arr, miss, levels, _dep(node), ordered)
         return _factor_call(node, data, k)
+    if fname in ("droplevels", "relevel"):
+        return _level_call(node, data, k)
     if fname == "poly":
         return _poly_term(t[5:-1], data, k)
     if fname == "scale":
