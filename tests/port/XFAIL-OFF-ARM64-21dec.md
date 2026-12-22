@@ -46,6 +46,13 @@ are about the first 87 ids.
   only. On Totoro (Linux x86-64, glibc 2.39), with `metafor._bobyqa.FUSED` forced on and `--runxfail`, `three_d_npt7` passes and `three_d`
   still fails (`tests/test_r19_bobyqa_minqa.py`: 3 failed, 17 passed; the other two are `three_d_npt10` and `zero_start`, which carry an
   older mark). For the two selmodel path ids a further last-bit factor was not isolated.
+* **Not a complete list for every configuration.** The lists name every id that failed in the last full run on Totoro (22a4cf5a, with R
+  installed: 90 ids, all named below) and every failure of GitHub run 50668623591 that no later commit of this branch addresses. They
+  do not name: (a) 38 ids that failed in that GitHub run, which was made at 0eb779cd, before the commits meant to repair them (a missing
+  `metadat`, a missing `Rscript`, the density record in the plot traces and others); on Totoro at 22a4cf5a 37 of the 38 pass and one no
+  longer exists, but no GitHub run confirms it; (b) ids that fail only on arm64 macOS with `METAFOR_MV_RLINALG=0` or only on the proxy, beyond
+  the ones found so far: the whole suite was not run in either configuration (the three `test_kon` ids of the section "Five ids of the
+  full Totoro run" were found to fail with the switch off only on 22 December); (c) tests that are skipped on GitHub because they need R and that were run on Totoro only.
 * **Evidence outside this branch.** `planning/w5/p100-pytests-20dec` is a local folder and is not in the repository. The GitHub log is in the
   Actions run named above.
 
@@ -288,6 +295,52 @@ Fail on the proxy (and, for the last 15, on arm64 macOS with `METAFOR_MV_RLINALG
 * `tests/test_r21_infl_bias.py::test_regtest_lm_values[eq10b/ninv]`
 * `tests/test_r21_infl_bias.py::test_regtest_lm_values[eq10b/sei]`
 * `tests/test_rma_mv_dfoptim.py::test_dfoptim_rma_mv_is_rs[...]`: the 15 cases other than `berkey_mads` (marked), `kon_hjk_badname` and `kon_nmk_nested` (pass)
+
+## Five ids of the full Totoro run that were in no list (unmarked; added 22 December 2026)
+
+The full suite at 22a4cf5a on Totoro (Linux x86-64; R 4.6.1 with OpenBLAS 0.3.26, metafor 5.3.4) gave 90 failures; five of them were in no
+list of this document. Their causes were measured on Totoro at ea4e2ca7 on 22 December 2026, with the inputs passed between R and the port
+as hexadecimal doubles. In none of the five does a user get a wrong result. None of the five is red on GitHub: four run R and are skipped
+there, and the fifth passes there. All five pass on arm64 macOS with the defaults (the fifth only where the package is installed or `src`
+is on `PYTHONPATH`).
+
+Run R when the test runs (skipped on GitHub). Fail on Totoro and on the Mac with the switch off:
+
+* `tests/port/test_ranef_mv_rnames_live.py::test_kon`
+* `tests/port/test_ranef_mv_rnames_live.py::test_kon_level`
+* `tests/port/test_ranef_mv_rnames_live.py::test_kon_transf`
+  `ranef()` of `rma.mv(yi, vi, mods = ~ year, random = ~ 1 | district/school)` on `dat.konstantopoulos2011`, compared with R on the same
+  machine at 1e-8 relative. On Totoro the district effects differ from R's by 1.9e-7 relative (3.0e-8 absolute, which is 2.5e-7 of their
+  smallest standard error). The cause is the point where the optimiser stops: the port has sigma2 = 0.0722655683 and 0.0326502009, R
+  0.0722655873 and 0.0326501970 (2.6e-7 relative). The likelihood does not separate these points: R's own log-likelihood at its nlminb,
+  BFGS and Nelder-Mead stop points and at the port's point lies within 1.4e-11, which is the size of the rounding error of the evaluation (at one and the same point R and the port differ by 7.7e-12). R's three
+  optimisers differ from each other by 1.3e-7 to 3.7e-7 in sigma2 and by 1.0e-7 to 2.6e-7 in the district effects, and R on Totoro differs
+  from R on the Mac by 7.7e-7 and 6.3e-7. With sigma2 fixed at the port's values R and the port agree to 2.3e-11 (coefficients) and
+  2.2e-10 (district effects). So the port's result is as good as R's; the test's 1e-8 is tighter than the optimiser's own accuracy. On
+  arm64 macOS with the defaults the port stops at the same point as R (sigma2 is the identical double) and the ids pass; with the switch
+  off the gap is 8.1e-7 in sigma2 and 6.6e-7 in the district effects, and the three ids fail. `test_berkey` of the same file passes
+  on Totoro and on the Mac with the switch on and off.
+
+Runs R when the test runs (skipped on GitHub). Red on Totoro only, as the unexpected pass of an older strict xfail:
+
+* `tests/port/test_r14_small.py::test_cumul_decimal_tie_print_matches_r`
+  The test carries a strict xfail off the R-order path (commit 6b88ccae), written for arm64 macOS with the switch off. On Totoro the
+  R-order path is also off, but the test passes, so pytest reports `XPASS(strict)`. The case is a decimal tie: tau2 of the second
+  cumulative step is 0.01705 up to the last bit. R on the Mac has 0.01705000000000000612 and prints 0.0171; R on Totoro has
+  0.01704999999999999918 and prints 0.0170. The port has the same double as the R of its own machine on both (with the defaults) and
+  prints the same digit, so on Totoro the printed text equals R's. With the switch off on the Mac the port has the lower double and
+  prints 0.0170 where the Mac's R prints 0.0171: the case the mark was written for. In every case the two numbers differ by 4.4e-16
+  relative and the print differs by one unit of the fourth decimal. To make the id green on Linux the condition of the older mark would
+  have to name the platform as well; not changed here.
+
+Fails wherever the package is not installed (not a platform difference):
+
+* `tests/test_bcg.py::test_table_adapter_example_emits_rows_and_matrix_parity`
+  The test starts `examples/bcg.py` in a new Python process. The setting `pythonpath = ["src"]` of `pyproject.toml` reaches pytest only,
+  not that process, so without an installed package the example stops with `ModuleNotFoundError: No module named 'metafor_pilot'`. The
+  Totoro run used the source tree without installing it. With `src` on `PYTHONPATH` the same test passes on Totoro (1 passed); on GitHub
+  the package is installed (`pip install -e`) and the test is not among the failures of run 50668623591. On arm64 macOS it behaves the
+  same: 1 passed with `src` on `PYTHONPATH`, the same error without. No number is compared before the failure.
 
 ## Live-R forest ids that fail on Linux when R is installed (63, in two files; unmarked)
 

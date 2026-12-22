@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""XFAIL-OFF-ARM64-21dec.md names every id that is known to stay red off arm64 macOS (21 December 2026).
+"""XFAIL-OFF-ARM64-21dec.md names the ids found red off arm64 macOS in the runs it cites (21 December 2026; five more on 22 December).
 
 A review found ids that fail on GitHub and on Totoro but were in no list of that document, 63 live-R forest ids that fail on Linux when R
-is installed, and ids called "Totoro only" that also fail on arm64 macOS with METAFOR_MV_RLINALG=0.  This file checks the document's lists,
-not the tests themselves: nothing is run."""
+is installed, and ids called "Totoro only" that also fail on arm64 macOS with METAFOR_MV_RLINALG=0.  A second review (22 December) found
+five more ids of the full Totoro run in no list, a permutest gap given for the wrong machine and dates one day late.  The document does
+not claim to be complete for every configuration, and says so.  This file checks the document's lists, not the tests themselves: nothing
+is run."""
 import os
 import re
 
@@ -67,6 +69,28 @@ def test_every_id_in_the_document_names_an_existing_test_file():
 
 # ---- second review (22 December 2026) ----------------------------------------------------------------------------
 
+FIVE = ["tests/port/test_ranef_mv_rnames_live.py::test_kon", "tests/port/test_ranef_mv_rnames_live.py::test_kon_level",
+        "tests/port/test_ranef_mv_rnames_live.py::test_kon_transf", "tests/port/test_r14_small.py::test_cumul_decimal_tie_print_matches_r",
+        "tests/test_bcg.py::test_table_adapter_example_emits_rows_and_matrix_parity"]
+FIVE_HEAD = "## Five ids of the full Totoro run that were in no list"
+
+
+def _section(head):
+    """The text of the section whose heading starts with `head`, up to the next heading of the same level."""
+    body = DOC[DOC.index("\n" + head) + 1:]
+    return body[:body.index("\n## ", 1)]
+
+
+def test_the_five_ids_of_the_totoro_run_that_were_in_no_list_are_listed_with_a_cause():
+    sec = _section(FIVE_HEAD)
+    assert sorted(re.findall(r"^\* `(tests/[^`]+)`", sec, flags=re.M)) == sorted(FIVE)
+    assert _block("Run R when the test runs (skipped on GitHub). Fail on Totoro and on the Mac with the switch off") == FIVE[:3]
+    assert _block("Runs R when the test runs (skipped on GitHub). Red on Totoro only") == FIVE[3:4]
+    assert _block("Fails wherever the package is not installed") == FIVE[4:]
+    for words in ("In none of the five does a user get a wrong result", "XPASS(strict)", "No module named 'metafor_pilot'",
+                  "2.6e-7 relative", "0.01704999999999999918"):
+        assert words in sec, words
+
 
 def test_the_permutest_gap_is_given_for_the_machine_it_was_measured_on():
     assert "1.47e-2 measured on Totoro" not in DOC
@@ -76,5 +100,23 @@ def test_the_permutest_gap_is_given_for_the_machine_it_was_measured_on():
 
 
 def test_dates_are_those_of_the_commits():
+    """The first review's entries were committed on 21 December; only the second review's section and the note on it are of 22 December."""
+    sec = _section(FIVE_HEAD)
+    rest = DOC.replace(sec, "")
+    assert rest.count("22 December") == 1 and "only on 22 December" in rest
+    assert "22 December" in sec
     for late in ("on 22 December after a review", "21 and 22 December", "Measured on Totoro on 22 December"):
         assert late not in DOC, late
+
+
+def test_the_document_does_not_claim_to_be_complete():
+    assert "**Not a complete list for every configuration.**" in DOC
+    assert "no GitHub run confirms it" in DOC
+    assert "names every id that is known to stay red" not in DOC
+
+
+def test_the_five_ids_name_test_functions_of_their_files():
+    for tid in FIVE:
+        path, func = tid.split("::")
+        with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+            assert re.search(r"^def %s\(" % re.escape(func), fh.read(), flags=re.M), tid
