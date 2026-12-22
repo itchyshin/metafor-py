@@ -396,6 +396,9 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         _warn("Redundant predictors dropped from the model.")
         X, X_f = X[:, ~al], X_f[:, ~al]
         names = [n for n, a in zip(names, al) if not a]
+    if k_yi == 0:
+        # R: tmp <- lm(yi ~ 0 + X.yi) has no cases when every yi/vi is NA
+        raise ValueError("0 (non-NA) cases")
     alyi = _glmm.alias_columns(Xyi)
     if alyi.any():
         Xyi = Xyi[:, ~alyi]
