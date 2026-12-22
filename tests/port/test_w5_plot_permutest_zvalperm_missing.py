@@ -37,10 +37,13 @@ write(toJSON(list(data = d6[c("yi", "vi", "ablat")], msg = msg, msg_qm = msg2), 
 @pytest.fixture(scope="module")
 def rres():
     d = pathlib.Path(tempfile.mkdtemp(prefix="rpp"))
-    (d / "s.R").write_text(R_SCRIPT)
-    p = subprocess.run([RSCRIPT, str(d / "s.R"), str(d / "out.json")], capture_output=True, text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB), timeout=900)
-    assert p.returncode == 0, p.stderr
-    return json.loads((d / "out.json").read_text())
+    try:
+        (d / "s.R").write_text(R_SCRIPT)
+        p = subprocess.run([RSCRIPT, str(d / "s.R"), str(d / "out.json")], capture_output=True, text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB), timeout=900)
+        assert p.returncode == 0, p.stderr
+        return json.loads((d / "out.json").read_text())
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 def _perm(r):

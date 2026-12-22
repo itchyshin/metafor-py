@@ -107,6 +107,7 @@ def test_multivariate_unbalanced_strong_correlation():
 
 def test_forest_smoke_draws_and_saves(tmp_path=None):
     """Smoke only: the statistical checks come first, then forest() on the fitted model draws and saves a file."""
+    import shutil
     import tempfile
 
     import matplotlib.pyplot as plt
@@ -115,12 +116,16 @@ def test_forest_smoke_draws_and_saves(tmp_path=None):
     _close("beta", f.beta, OR["phylo-y1"]["beta"], 1e-6, 1e-8)
     _close("se", f.se, OR["phylo-y1"]["se"], 1e-6, 1e-8)
     d = str(tmp_path) if tmp_path is not None else tempfile.mkdtemp()
-    path = os.path.join(d, "forest_smoke.png")
-    plt.close("all")
-    _quiet(mf.forest, f)
-    plt.gcf().savefig(path)
-    plt.close("all")
-    assert os.path.getsize(path) > 1000
+    try:
+        path = os.path.join(d, "forest_smoke.png")
+        plt.close("all")
+        _quiet(mf.forest, f)
+        plt.gcf().savefig(path)
+        plt.close("all")
+        assert os.path.getsize(path) > 1000
+    finally:
+        if tmp_path is None:
+            shutil.rmtree(d, ignore_errors=True)     # the folder made here; a folder handed in is the caller's
 
 
 if __name__ == "__main__":

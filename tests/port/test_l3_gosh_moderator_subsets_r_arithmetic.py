@@ -46,12 +46,15 @@ write(toJSON(res, auto_unbox = TRUE, digits = NA), commandArgs(TRUE)[2])
 @pytest.fixture(scope="module")
 def rres():
     d = pathlib.Path(tempfile.mkdtemp(prefix="rgosh"))
-    (d / "s.R").write_text(R_SCRIPT)
-    (d / "in.json").write_text(json.dumps({"ks": KS, "ai": AI, "bi": BI, "ci": CI, "di": DI, "ablat": ABLAT}))
-    p = subprocess.run([RSCRIPT, str(d / "s.R"), (d / "in.json").read_text(), str(d / "out.json")], capture_output=True,
-                       text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB, R_LIBS_SITE="", R_LIBS=RLIB), timeout=900)
-    assert p.returncode == 0, p.stderr
-    return json.loads((d / "out.json").read_text())
+    try:
+        (d / "s.R").write_text(R_SCRIPT)
+        (d / "in.json").write_text(json.dumps({"ks": KS, "ai": AI, "bi": BI, "ci": CI, "di": DI, "ablat": ABLAT}))
+        p = subprocess.run([RSCRIPT, str(d / "s.R"), (d / "in.json").read_text(), str(d / "out.json")], capture_output=True,
+                           text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB, R_LIBS_SITE="", R_LIBS=RLIB), timeout=900)
+        assert p.returncode == 0, p.stderr
+        return json.loads((d / "out.json").read_text())
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 def _cv(v):

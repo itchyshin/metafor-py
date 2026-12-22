@@ -102,16 +102,19 @@ jsonlite::write_json(list(cases=cases), Sys.getenv("PORT_ORACLE_OUT"), auto_unbo
 @pytest.fixture(scope="module")
 def oracle():
     d = tempfile.mkdtemp(prefix="forest_dots_live_")
-    out = os.path.join(d, "oracle.json")
-    script = os.path.join(d, "run.R")
-    with open(script, "w") as fh:
-        fh.write(R_CODE)
-    env = dict(os.environ, PORT_TESTS_DIR=HERE, METAFOR_R_LIB=RLIB, PORT_ORACLE_OUT=out, R_LIBS_SITE="", R_LIBS=RLIB, OPENBLAS_NUM_THREADS="1")
-    p = subprocess.run([RSCRIPT, script], env=env, capture_output=True, text=True, timeout=900)
-    if p.returncode != 0 or not os.path.exists(out):
-        pytest.skip("the R run failed: " + p.stderr[-400:])
-    with open(out) as fh:
-        return json.load(fh)["cases"]
+    try:
+        out = os.path.join(d, "oracle.json")
+        script = os.path.join(d, "run.R")
+        with open(script, "w") as fh:
+            fh.write(R_CODE)
+        env = dict(os.environ, PORT_TESTS_DIR=HERE, METAFOR_R_LIB=RLIB, PORT_ORACLE_OUT=out, R_LIBS_SITE="", R_LIBS=RLIB, OPENBLAS_NUM_THREADS="1")
+        p = subprocess.run([RSCRIPT, script], env=env, capture_output=True, text=True, timeout=900)
+        if p.returncode != 0 or not os.path.exists(out):
+            pytest.skip("the R run failed: " + p.stderr[-400:])
+        with open(out) as fh:
+            return json.load(fh)["cases"]
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 # ---- the port side ----------------------------------------------------------------------------------------------------------------------

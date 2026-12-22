@@ -16,6 +16,7 @@ prints through the user path (``repr``/``str``), and a note.
 import io
 import os
 import re
+import shutil
 import tempfile
 import warnings
 from contextlib import redirect_stdout
@@ -191,7 +192,11 @@ def call_row(gen, cls):
     if gen == "robust":
         return _r("robust")(obj, cluster=CL)
     if gen == "reporter":
-        return _r("reporter")(obj, dir=tempfile.mkdtemp(), open=False, verbose=False)
+        d = tempfile.mkdtemp()
+        try:
+            return _r("reporter")(obj, dir=d, open=False, verbose=False)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)     # the returned path is only printed; the report is not read again
     if gen == "simulate":
         return _r("simulate")(obj, nsim=2)
     if gen == "update":

@@ -49,13 +49,16 @@ write(toJSON(res, auto_unbox = TRUE, digits = NA), commandArgs(TRUE)[2])
 @pytest.fixture(scope="module")
 def rres():
     d = pathlib.Path(tempfile.mkdtemp(prefix="rgcl"))
-    (d / "s.R").write_text(R_SCRIPT)
-    cases = [{"id": k, "method": v["method"], "mods": v["mods"]} for k, v in CASES.items()]
-    (d / "in.json").write_text(json.dumps({"ai": AI, "bi": BI, "ci": CI, "di": DI, "ablat": ABLAT, "cases": cases}))
-    p = subprocess.run([RSCRIPT, str(d / "s.R"), (d / "in.json").read_text(), str(d / "out.json")], capture_output=True,
-                       text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB, R_LIBS_SITE="", R_LIBS=RLIB), timeout=900)
-    assert p.returncode == 0, p.stderr
-    return json.loads((d / "out.json").read_text())
+    try:
+        (d / "s.R").write_text(R_SCRIPT)
+        cases = [{"id": k, "method": v["method"], "mods": v["mods"]} for k, v in CASES.items()]
+        (d / "in.json").write_text(json.dumps({"ai": AI, "bi": BI, "ci": CI, "di": DI, "ablat": ABLAT, "cases": cases}))
+        p = subprocess.run([RSCRIPT, str(d / "s.R"), (d / "in.json").read_text(), str(d / "out.json")], capture_output=True,
+                           text=True, env=dict(os.environ, METAFOR_R_LIB=RLIB, R_LIBS_SITE="", R_LIBS=RLIB), timeout=900)
+        assert p.returncode == 0, p.stderr
+        return json.loads((d / "out.json").read_text())
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 def _cv(v):
