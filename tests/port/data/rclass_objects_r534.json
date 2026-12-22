@@ -1,0 +1,165 @@
+{
+  "rma.uni": [
+    "rma.uni",
+    "rma"
+  ],
+  "rma.mv": [
+    "rma.mv",
+    "rma"
+  ],
+  "rma.ls": [
+    "rma.ls",
+    "rma.uni",
+    "rma"
+  ],
+  "rma.mh": [
+    "rma.mh",
+    "rma"
+  ],
+  "rma.peto": [
+    "rma.peto",
+    "rma"
+  ],
+  "rma.glmm": [
+    "rma.glmm",
+    "rma"
+  ],
+  "selmodel": [
+    "rma.uni.selmodel",
+    "rma.uni",
+    "rma"
+  ],
+  "trimfill": [
+    "rma.uni.trimfill",
+    "rma.uni",
+    "rma"
+  ],
+  "robust.uni": [
+    "robust.rma",
+    "rma",
+    "rma.uni"
+  ],
+  "robust.mv": [
+    "robust.rma",
+    "rma",
+    "rma.mv"
+  ],
+  "robust.ls": {
+    "error": "Method not available for objects of class \"rma.ls\"."
+  },
+  "summary.uni": [
+    "summary.rma",
+    "rma.uni",
+    "rma"
+  ],
+  "summary.mv": [
+    "summary.rma",
+    "rma.mv",
+    "rma"
+  ],
+  "summary.ls": [
+    "summary.rma",
+    "rma.ls",
+    "rma.uni",
+    "rma"
+  ],
+  "summary.mh": [
+    "summary.rma",
+    "rma.mh",
+    "rma"
+  ],
+  "summary.peto": [
+    "summary.rma",
+    "rma.peto",
+    "rma"
+  ],
+  "summary.glmm": [
+    "summary.rma",
+    "rma.glmm",
+    "rma"
+  ],
+  "summary.selmodel": [
+    "summary.rma",
+    "rma.uni.selmodel",
+    "rma.uni",
+    "rma"
+  ],
+  "summary.trimfill": [
+    "summary.rma",
+    "rma.uni.trimfill",
+    "rma.uni",
+    "rma"
+  ],
+  "summary.robust.uni": [
+    "summary.rma",
+    "robust.rma",
+    "rma",
+    "rma.uni"
+  ],
+  "summary.robust.mv": [
+    "summary.rma",
+    "robust.rma",
+    "rma",
+    "rma.mv"
+  ],
+  "logLik.uni": [
+    "logLik"
+  ],
+  "logLik.uni.REML": [
+    "logLik"
+  ],
+  "logLik.mv": [
+    "logLik"
+  ],
+  "logLik.ls": [
+    "logLik"
+  ],
+  "logLik.mh": [
+    "logLik"
+  ],
+  "logLik.glmm": [
+    "logLik"
+  ],
+  "logLik.selmodel": [
+    "logLik"
+  ],
+  "logLik.robust": [
+    "logLik"
+  ],
+  "col.alloc": [
+    "character"
+  ],
+  "col.author": [
+    "character"
+  ],
+  "col.yi": [
+    "numeric"
+  ],
+  "col.year": [
+    "integer"
+  ],
+  "col.trial": [
+    "integer"
+  ],
+  "escalc": [
+    "escalc",
+    "data.frame"
+  ],
+  "AIC": [
+    "numeric"
+  ],
+  "coef": [
+    "numeric"
+  ],
+  "vcov": [
+    "matrix",
+    "array"
+  ],
+  "nobs": [
+    "integer"
+  ],
+  "session": {
+    "R": "R version 4.6.0 (2026-04-24)",
+    "metafor": "5.3.4"
+  }
+}

@@ -1791,8 +1791,9 @@ def rclass(x):
     """Return the R class vector for a supported container, scalar or fitted model."""
     from ._rhelp import RDataFrame, RFactor
     from .plot_common import rclass as model_rclass
+    from .rma_uni import SummaryRma
     from .tr_rma_model_object_utilities import _rclass
-    from .uni_methods import NamedVec
+    from .uni_methods import LogLik, NamedVec
 
     if isinstance(x, RFrame):
         return list(x.r_class)
@@ -1802,6 +1803,10 @@ def rclass(x):
         return ["list"]
     if isinstance(x, (Factor, RFactor)):
         return ["ordered", "factor"] if getattr(x, "ordered", False) else ["factor"]
+    if isinstance(x, LogLik):
+        return ["logLik"]
+    if isinstance(x, SummaryRma):                          # R: c("summary.rma", class(object))
+        return ["summary.rma"] + rclass(x._obj)
     if isinstance(x, NamedVec):
         x = np.asarray(x)
     if isinstance(x, np.ndarray) and x.ndim > 1:
@@ -1812,9 +1817,14 @@ def rclass(x):
                    "c": "complex", "U": "character", "S": "character"}
         if kind in classes:
             return [classes[kind]]
+        if kind == "O" and np.size(x) and all(isinstance(v, str) or v is None for v in np.ravel(x)):
+            return ["character"]                           # a character column of an escalc object (object dtype)
     classes = _rclass(x)
     if classes:
-        return model_rclass(x) or classes
+        classes = model_rclass(x) or classes
+        if classes[0] == "robust.rma":                     # R: c("robust.rma", "rma", "rma.uni") / (..., "rma.mv")
+            classes = ["robust.rma", "rma"] + [c for c in classes[1:] if c != "rma"]
+        return classes
     raise TypeError(f"No R class mapping for {type(x).__name__}.")
 
 

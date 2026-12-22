@@ -1680,11 +1680,17 @@ def _matreg_stat(x, REML, row, what):
     return float(x["fit.stats"]["REML" if REML else "ML"][row])
 
 
+class LogLik(float):
+    """The value of logLik(): a float in every respect, marked so that rclass() gives R's class "logLik"."""
+    __slots__ = ()
+
+
 def logLik(x, REML=None):
     if _klass(x) == "matreg":
-        return _matreg_stat(x, bool(REML), "ll", "log-likelihood")
+        ll = _matreg_stat(x, bool(REML), "ll", "log-likelihood")
+        return ll if ll is None else LogLik(ll)
     _chk_rma_any(x)
-    return x.fit_stats["REML" if _use_reml(x, REML) else "ML"]["ll"]
+    return LogLik(x.fit_stats["REML" if _use_reml(x, REML) else "ML"]["ll"])
 
 
 def sigma(x, REML=None, **ddd):
