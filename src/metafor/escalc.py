@@ -200,12 +200,15 @@ def _to_array(v):
 
 
 def _only_none(v):
-    """True when every element of a data column is None (R's logical NA), as opposed to NaN or a number."""
+    """True when every element of a data column is None or pandas' NA (R's logical NA), as opposed to NaN or a number.
+    A column of the pandas string dtype is R's character vector, also when all of it is missing."""
+    if str(getattr(v, "dtype", "")).startswith("str"):
+        return False
     if hasattr(v, "to_numpy") and not isinstance(v, np.ndarray):
         v = v.to_numpy()
     if isinstance(v, np.ndarray):
-        return v.dtype == object and all(x is None for x in v.ravel())
-    return isinstance(v, (list, tuple)) and all(x is None for x in v)
+        return v.dtype == object and all(x is None or type(x).__name__ == "NAType" for x in v.ravel())
+    return isinstance(v, (list, tuple)) and all(x is None or type(x).__name__ == "NAType" for x in v)
 
 
 def _make_frame(data):
@@ -237,7 +240,7 @@ def _make_frame(data):
                     from .formula_utils import categorical_column
                     v, levels[str(n)] = categorical_column(v)
             arr = _to_array(v)
-            if arr.dtype.kind == "f" and arr.size and _only_none(v):
+            if arr.dtype.kind in "fO" and arr.size and _only_none(v):
                 arr = np.full(arr.size, None, dtype=object)   # R: a column of NA only is logical, not numeric (class(c(NA, NA)))
             cols[str(n)] = arr
         rn = None
