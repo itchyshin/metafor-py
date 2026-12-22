@@ -1995,7 +1995,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
             if struct == "CS*CAR":
                 if ob is None:
                     raise ValueError("Must specify an 'obs' variable for this var-cov structure.")
-                ob = np.asarray(ob, dtype=float)
+                ob = np.asarray(ob, dtype=float) if np.asarray(ob).dtype.kind in "biuf" else np.asarray(ob, dtype=object)   # R: any labels, compared with ==
                 if len(ob) != k:
                     raise ValueError("Length of the variable specified via 'obs' (%d) does not match the length of "
                                      "the data (%d)." % (len(ob), k))
