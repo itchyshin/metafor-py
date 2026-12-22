@@ -177,7 +177,11 @@ def model_matrix_rma(x, asdf=False, na_action=None, **ddd):
     if asdf:   # R: X of rma.mh / rma.peto fits has no column names (the data frame column is then V1)
         out = _asdf(out, None if ("rma.mh" in cls or "rma.peto" in cls) else _colnames(x))
     if "rma.ls" in cls:
-        Z = x.Z if na_action == "na.omit" else x.Z_f
+        if na_action == "na.omit":
+            Z = x.Z
+        else:
+            from .uni_methods import _Z_f
+            Z = _Z_f(x)
         Z = np.asarray(Z, dtype=float)
         if asdf:
             Z = _asdf(Z, _colnames(x, scale=True))

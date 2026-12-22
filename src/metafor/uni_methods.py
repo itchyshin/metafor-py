@@ -1423,7 +1423,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
     tau2_f = None
     if newmods is None:
         if newscale is None:
-            k_new, X_new, Z_new = x.k_f, x.X_f, x.Z_f
+            k_new, X_new, Z_new = x.k_f, x.X_f, _Z_f(x)
             tau2_f = np.asarray(x.tau2_f, dtype=float)
         else:
             k_new = Z_k_new
@@ -2360,6 +2360,23 @@ def vcov(x, type="fixed", **ddd):
     return _vcov_na(x, ImH @ np.asarray(x.M, dtype=float) @ ImH.T, "resid", _na_of(x, ddd))
 
 
+def _Z_f(x):
+    """R's ``Z.f`` of a location-scale fit: the scale matrix for all studies with the redundant columns dropped
+    and the intercept column first, as rma.uni() does for ``Z`` and ``Z.f`` alike.  The stored ``Z_f`` has the
+    columns as they were given."""
+    from .rma_uni import _is_intercept
+    Zf = np.asarray(x.Z_f, dtype=float)
+    cna = getattr(x, "coef_na_Z", None)
+    if cna is not None and np.any(cna) and Zf.shape[1] == len(cna):
+        Zf = Zf[:, ~np.asarray(cna, dtype=bool)]
+    if getattr(x, "Z_int_incl", False):
+        rows = Zf[np.asarray(x.not_na, dtype=bool)]   # R looks for the intercept in Z (the studies of the fit)
+        is_int = np.array([_is_intercept(rows[:, j]) for j in range(Zf.shape[1])], dtype=bool)
+        if is_int.any():
+            Zf = np.column_stack([np.ones(Zf.shape[0]), Zf[:, ~is_int]])
+    return Zf
+
+
 def fitted(x, **ddd):
     """R: fitted.rma() (rma.ls: dict(location, scale)).  ``na_action`` plays R's ``options(na.action)``; by
     default the value of ``get_na_action()`` when fitted() is called."""
@@ -2367,7 +2384,7 @@ def fitted(x, **ddd):
     na = _na_of(x, ddd)
     out = _na_vec(x.X_f @ x.beta, _nn(x), na)
     if isinstance(x, RmaLs):
-        return {"location": _named(x, out), "scale": _named(x, _na_vec(x.Z_f @ x.alpha, _nn(x), na))}
+        return {"location": _named(x, out), "scale": _named(x, _na_vec(_Z_f(x) @ x.alpha, _nn(x), na))}
     return _named(x, out)
 
 
