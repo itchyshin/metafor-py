@@ -92,21 +92,37 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
         al = alias_columns(X)
     kept = np.where(~al)[0]
     Xk = X[:, kept]
+    if fam == "binomial" and not np.any(n > 0):
+        raise GlmError("no observations informative at iteration 1")      # glm.fit(): every weight is zero
     if fam == "binomial":
         mu = (x + 0.5) / (n + 1.0)  # glm's binomial mustart
         eta = np.log(mu / (1 - mu))
     else:
         mu = x + 0.1                # glm's poisson mustart
         eta = np.log(mu)
-    devold = _deviance(x, n, eta, fam)
+    # R's binomial()$linkinv and $mu.eta (C code, family.c) do not follow the logit beyond |eta| = 30: the mean is
+    # held at eps / (1 + eps) or 1 / (1 + eps) and mu.eta at eps (eps = .Machine$double.eps).  A cell without events
+    # sends its coefficient towards infinity by one unit per iteration, so this is where glm.fit() stops for such a
+    # cell, with the weights that enter its covariance matrix.  ee is the linear predictor that gives R's mean.
+    leps = math.log(np.finfo(float).eps)
+    eps_ = np.finfo(float).eps
+
+    def r_eta(e):
+        return np.where(e < -30.0, leps, np.where(e > 30.0, -leps, e)) if fam == "binomial" else e
+
+    devold = _deviance(x, n, r_eta(eta), fam)
     beta = np.zeros(len(kept))
     w = None
     conv = False
     for it in range(maxit):
         if fam == "binomial":
-            mu = expit(eta)
+            mu = expit(r_eta(eta))
             w = n * mu * (1 - mu)
             z = (eta - off) + np.where(w > 0, (x - n * mu) / np.where(w > 0, w, 1.0), 0.0)
+            cl = (np.abs(eta) > 30.0) & (n > 0)
+            if np.any(cl):                           # w = n mu.eta^2 / V(mu), z = eta + (y - mu) / mu.eta
+                w = np.where(cl, n * eps_ ** 2 / (mu * (1 - mu)), w)
+                z = np.where(cl, (eta - off) + (x / np.where(n > 0, n, 1.0) - mu) / eps_, z)
         else:
             mu = np.exp(eta)
             w = mu
@@ -114,24 +130,39 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
         A = Xk.T @ (w[:, None] * Xk)
         beta = np.linalg.solve(A, Xk.T @ (w * z))
         eta = Xk @ beta + off
-        dev = _deviance(x, n, eta, fam)
+        dev = _deviance(x, n, r_eta(eta), fam)
         conv = abs(dev - devold) / (abs(dev) + 0.1) < epsilon
         if conv:
             break
         devold = dev
     if not conv:
         warnings.warn("glm.fit: algorithm did not converge", MetaforWarning, stacklevel=2)
+    e10 = 10 * np.finfo(float).eps                     # glm.fit(): eps <- 10 * .Machine$double.eps, at the final mean
     if fam == "binomial":
-        ll = binom_loglik(x, n, eta)
+        mu = expit(r_eta(eta))
+        if np.any(mu > 1 - e10) or np.any(mu < e10):
+            warnings.warn("glm.fit: fitted probabilities numerically 0 or 1 occurred", MetaforWarning, stacklevel=2)
+    elif np.any(np.exp(eta) < e10):
+        warnings.warn("glm.fit: fitted rates numerically 0 occurred", MetaforWarning, stacklevel=2)
+    if fam == "binomial":
+        ll = binom_loglik(x, n, r_eta(eta))
     else:
         ll = pois_loglik(x, eta)
-    A = Xk.T @ (w[:, None] * Xk)          # working weights of the last iteration, as summary.glm()
-    Vk = np.linalg.inv(A)
+    # summary.glm(): chol2inv() of the QR factor of the weighted design of the last iteration (the working weights
+    # at the mean before the last update).  That matrix is symmetric to the bit; a general inverse of X'WX is not,
+    # and with rare events its two triangles differ enough to change a Cholesky factor taken from one of them.
+    try:
+        if np.count_nonzero(w > 0) < len(kept):
+            raise GlmError("fewer rows with a positive weight than coefficients")
+        Vk = _gl_chol2inv_qr(Xk, w)
+    except GlmError:
+        Vk = np.linalg.inv(Xk.T @ (w[:, None] * Xk))
+        Vk = (Vk + Vk.T) / 2
     coef = np.full(q, np.nan)
     coef[kept] = beta
     V = np.full((q, q), np.nan)
     V[np.ix_(kept, kept)] = Vk
-    return dict(coef=coef, vcov=V, ll=ll, dev=_deviance(x, n, eta, fam), kept=kept, eta=eta, conv=conv)
+    return dict(coef=coef, vcov=V, ll=ll, dev=_deviance(x, n, r_eta(eta), fam), kept=kept, eta=eta, conv=conv)
 
 
 def glm_binomial(X, x, n, maxit=25, tol=1e-8):
@@ -145,7 +176,9 @@ def cell_saturated_ll(cl):
     x, n = cl.x, cl.n
     if cl.fam == "poisson":
         return float(np.sum(xlogy(x, x) - x - gammaln(x + 1)))
-    return float(np.sum(cl.choose + xlogy(x, x / n) + xlogy(n - x, (n - x) / n)))
+    pos = n > 0                      # a cell without observations (n = 0) has probability one: no contribution
+    nn = np.where(pos, n, 1.0)
+    return float(np.sum(cl.choose + xlogy(x, np.where(pos, x / nn, 1.0)) + xlogy(n - x, np.where(pos, (n - x) / nn, 1.0))))
 
 
 def _deviance(x, n, eta, fam="binomial"):
@@ -334,13 +367,17 @@ def numgrad(fun, par, lower, upper, eps=1e-5):
     return g
 
 
-def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3):
+def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3, flat=None):
     """Inverse of the observed information (Hessian of -log marginal likelihood) over (par, nu).
 
     par: global parameters (fixed effects, then variance parameters); nu: per-cluster nuisance shifts
     (eta0 = base_fn(par) + nu_i * s) or None.  Finite differences with step h (as lme4's deriv12).
     Returns the full (G + k) x (G + k) covariance matrix (G = len(par)); lme4's vcov() of a glmer fit
-    with nAGQ >= 1 is the fixed-effects block of this matrix."""
+    with nAGQ >= 1 is the fixed-effects block of this matrix.
+
+    flat: boolean mask of clusters whose shift has no finite maximum (the likelihood of such a cluster tends to a
+    constant, so the shift carries no information).  Their rows and columns are left out of the Hessian, whose
+    entries there are rounding noise, and come back as NaN."""
     par = np.asarray(par, float)
     G = len(par)
     k = cl.k
@@ -371,6 +408,11 @@ def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3):
         for a in range(G):
             v = (f(par + e[a], nu_ + h) - f(par + e[a], nu_ - h) - f(par - e[a], nu_ + h) + f(par - e[a], nu_ - h)) / (4 * h ** 2)
             H[a, G + np.arange(k)] = H[G + np.arange(k), a] = -v
+        if flat is not None and np.any(flat):
+            keep = np.concatenate([np.arange(G), G + np.where(~np.asarray(flat, bool))[0]])
+            V = np.full(H.shape, np.nan)
+            V[np.ix_(keep, keep)] = np.linalg.inv(H[np.ix_(keep, keep)])
+            return V
     return np.linalg.inv(H)
 
 

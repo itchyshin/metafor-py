@@ -1,0 +1,843 @@
+{
+  "or-k3-all-events": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [9, 20, 4],
+      "bi": [57, 0, 29],
+      "ci": [21, 31, 13],
+      "di": [24, 0, 23]
+    },
+    "a": [],
+    "k": [3],
+    "r": {
+      "beta": ["-0x1.9c26ff177e0a3p+0"],
+      "se": ["0x1.83463b6dcdf17p-2"],
+      "zval": ["-0x1.1071f1e70398p+2"],
+      "pval": ["0x1.5bacc4926b2bp-16"],
+      "ci.lb": ["-0x1.2cf4e615c7349p+1"],
+      "ci.ub": ["-0x1.bcc86406db567p-1"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.21f254c25a28fp+4"],
+      "QMp": ["0x1.5bacc4926b2b5p-16"],
+      "QE.Wld": ["0x1.2b94aac96de28p-3"],
+      "QE.LRT": ["0x1.27c8d94edc88p-3"],
+      "ll": ["-0x1.ed93a88ca5fb4p+2"]
+    },
+    "se.dec": ["0.3781976019"],
+    "warnings": []
+  },
+  "or-k3-all-events-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [4, 20, 9],
+      "bi": [29, 0, 57],
+      "ci": [13, 31, 21],
+      "di": [23, 0, 24]
+    },
+    "a": [],
+    "k": [3],
+    "r": {
+      "beta": ["-0x1.9c26ff5001c2cp+0"],
+      "se": ["0x1.83463b7ab3be9p-2"],
+      "zval": ["-0x1.1071f2034c656p+2"],
+      "pval": ["0x1.5bacc1e36ad2ep-16"],
+      "ci.lb": ["-0x1.2cf4e63531fep+1"],
+      "ci.ub": ["-0x1.bcc8646b3f12fp-1"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.21f254fe8e0b3p+4"],
+      "QMp": ["0x1.5bacc1e36ad1ep-16"],
+      "QE.Wld": ["0x1.2b94aac96de34p-3"],
+      "QE.LRT": ["0x1.27c8d94edc9p-3"],
+      "ll": ["-0x1.ed93a88ca5fafp+2"]
+    },
+    "se.dec": ["0.3781976026"],
+    "warnings": []
+  },
+  "or-k6-all-events": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [9, 20, 4, 6, 4, 12],
+      "bi": [57, 0, 29, 51, 29, 37],
+      "ci": [21, 31, 13, 34, 25, 15],
+      "di": [24, 0, 23, 45, 34, 31]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.65ee71c14bd4p+0"],
+      "se": ["0x1.f9a111356d59dp-3"],
+      "zval": ["-0x1.6a70f8722923fp+2"],
+      "pval": ["0x1.feaa73f715b3fp-27"],
+      "ci.lb": ["-0x1.e1ceec4fa0dfp+0"],
+      "ci.ub": ["-0x1.d41bee65ed92p-1"],
+      "tau2": ["0x1.88bed52d6244cp-5"],
+      "QM": ["0x1.0091d83e98ad9p+5"],
+      "QMp": ["0x1.feaa73f715b2p-27"],
+      "QE.Wld": ["0x1.9387ec4378fd2p+2"],
+      "QE.LRT": ["0x1.8f1744f628ed8p+2"],
+      "ll": ["-0x1.5dea680c8cf0cp+4"]
+    },
+    "se.dec": ["0.2468892426"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k6-all-events-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [12, 4, 6, 4, 20, 9],
+      "bi": [37, 29, 51, 29, 0, 57],
+      "ci": [15, 25, 34, 13, 31, 21],
+      "di": [31, 34, 45, 23, 0, 24]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.65ee71c186daep+0"],
+      "se": ["0x1.f9a111213def7p-3"],
+      "zval": ["-0x1.6a70f880dcfa9p+2"],
+      "pval": ["0x1.feaa714b220f7p-27"],
+      "ci.lb": ["-0x1.e1ceec4ae9e78p+0"],
+      "ci.ub": ["-0x1.d41bee70479c7p-1"],
+      "tau2": ["0x1.88bed4718d066p-5"],
+      "QM": ["0x1.0091d8536978p+5"],
+      "QMp": ["0x1.feaa714b220ddp-27"],
+      "QE.Wld": ["0x1.9387ec4378fcdp+2"],
+      "QE.LRT": ["0x1.8f1744f628eep+2"],
+      "ll": ["-0x1.5dea68124adddp+4"]
+    },
+    "se.dec": ["0.246889242"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k6-no-events": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [9, 0, 4, 6, 4, 12],
+      "bi": [57, 20, 29, 51, 29, 37],
+      "ci": [21, 0, 13, 34, 25, 15],
+      "di": [24, 31, 23, 45, 34, 31]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.65ee5ca3550dap+0"],
+      "se": ["0x1.f9a0d729c0da8p-3"],
+      "zval": ["-0x1.6a710cabb0ecep+2"],
+      "pval": ["0x1.fea6c7229052ap-27"],
+      "ci.lb": ["-0x1.e1cec8f91c7aep+0"],
+      "ci.ub": ["-0x1.d41be09b1b40cp-1"],
+      "tau2": ["0x1.88bcd5576fc55p-5"],
+      "QM": ["0x1.0091f4e0e0486p+5"],
+      "QMp": ["0x1.fea6c7229051p-27"],
+      "QE.Wld": ["0x1.9387ec43e9a31p+2"],
+      "QE.LRT": ["0x1.8f1744e3bd298p+2"],
+      "ll": ["-0x1.5dea77b8f655cp+4"]
+    },
+    "se.dec": ["0.2468888101"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k6-no-events-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [12, 4, 6, 4, 0, 9],
+      "bi": [37, 29, 51, 29, 20, 57],
+      "ci": [15, 25, 34, 13, 0, 21],
+      "di": [31, 34, 45, 23, 31, 24]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.65ee5ca3379a7p+0"],
+      "se": ["0x1.f9a0d733d2a9cp-3"],
+      "zval": ["-0x1.6a710ca45b4b2p+2"],
+      "pval": ["0x1.fea6c877c051bp-27"],
+      "ci.lb": ["-0x1.e1cec8fb7694fp+0"],
+      "ci.ub": ["-0x1.d41be095f13fep-1"],
+      "tau2": ["0x1.88bcd5b523765p-5"],
+      "QM": ["0x1.0091f4d67df47p+5"],
+      "QMp": ["0x1.fea6c877c051cp-27"],
+      "QE.Wld": ["0x1.9387ec43e9a25p+2"],
+      "QE.LRT": ["0x1.8f1744e3bd2bp+2"],
+      "ll": ["-0x1.5dea77b6190afp+4"]
+    },
+    "se.dec": ["0.2468888104"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [11, 0, 5, 14, 0, 7, 22],
+      "bi": [60, 41, 33, 48, 25, 39, 51],
+      "ci": [19, 0, 12, 30, 0, 9, 17],
+      "di": [52, 38, 30, 44, 27, 36, 60]
+    },
+    "a": [],
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c2572537de69cp-2"],
+      "se": ["0x1.0100fa021f018p-2"],
+      "zval": ["-0x1.c094da48813f5p+0"],
+      "pval": ["0x1.468ffe5375885p-4"],
+      "ci.lb": ["-0x1.dd078145e3c1ep-1"],
+      "ci.ub": ["0x1.ab05c0e05582p-5"],
+      "tau2": ["0x1.d91b4fa717e7bp-4"],
+      "QM": ["0x1.8904a94571295p+1"],
+      "QMp": ["0x1.468ffe5375885p-4"],
+      "QE.Wld": ["0x1.e45961733577cp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f336a2222baep+4"]
+    },
+    "se.dec": ["0.2509802879"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [22, 7, 0, 14, 5, 0, 11],
+      "bi": [51, 39, 25, 48, 33, 41, 60],
+      "ci": [17, 9, 0, 30, 12, 0, 19],
+      "di": [60, 36, 27, 44, 30, 38, 52]
+    },
+    "a": [],
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c25725380c42ep-2"],
+      "se": ["0x1.0100fa02b26ffp-2"],
+      "zval": ["-0x1.c094da47ad95fp+0"],
+      "pval": ["0x1.468ffe55bb958p-4"],
+      "ci.lb": ["-0x1.dd0781468b296p-1"],
+      "ci.ub": ["0x1.ab05c0e7ee678p-5"],
+      "tau2": ["0x1.d91b4fac8731ep-4"],
+      "QM": ["0x1.8904a943fe45cp+1"],
+      "QMp": ["0x1.468ffe55bb951p-4"],
+      "QE.Wld": ["0x1.e45961733577fp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f336a21f0fcap+4"]
+    },
+    "se.dec": ["0.2509802879"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k8-three-mixed": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [11, 0, 5, 14, 30, 7, 22, 0],
+      "bi": [60, 41, 33, 48, 0, 39, 51, 18],
+      "ci": [19, 0, 12, 30, 26, 9, 17, 0],
+      "di": [52, 38, 30, 44, 0, 36, 60, 22]
+    },
+    "a": [],
+    "k": [8],
+    "r": {
+      "beta": ["-0x1.c257fb75e60dcp-2"],
+      "se": ["0x1.0232e79d6aed1p-2"],
+      "zval": ["-0x1.be822db38a55ap+0"],
+      "pval": ["0x1.4c4db0332b5f5p-4"],
+      "ci.lb": ["-0x1.de33ba3d0341ap-1"],
+      "ci.ub": ["0x1.bdbbec71d33ep-5"],
+      "tau2": ["0x1.d91a109135008p-4"],
+      "QM": ["0x1.8564ecb80441cp+1"],
+      "QMp": ["0x1.4c4db0332b5f4p-4"],
+      "QE.Wld": ["0x1.e457d904d4e11p+2"],
+      "QE.LRT": ["0x1.ec365fd98a48p+2"],
+      "ll": ["-0x1.5f33751c438f5p+4"]
+    },
+    "se.dec": ["0.2521473112"],
+    "warnings": [" Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "or-k8-three-mixed-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [0, 22, 7, 30, 14, 5, 0, 11],
+      "bi": [18, 51, 39, 0, 48, 33, 41, 60],
+      "ci": [0, 17, 9, 26, 30, 12, 0, 19],
+      "di": [22, 60, 36, 0, 44, 30, 38, 52]
+    },
+    "a": [],
+    "k": [8],
+    "r": {
+      "beta": ["-0x1.c257fb766f75cp-2"],
+      "se": ["0x1.0232e9b76f98dp-2"],
+      "zval": ["-0x1.be822a11aab1ep+0"],
+      "pval": ["0x1.4c4dba54b2ed9p-4"],
+      "ci.lb": ["-0x1.de33bc4c877f2p-1"],
+      "ci.ub": ["0x1.bdbc0d6180968p-5"],
+      "tau2": ["0x1.d91a10a17eefap-4"],
+      "QM": ["0x1.8564e66227cf8p+1"],
+      "QMp": ["0x1.4c4dba54b2ecdp-4"],
+      "QE.Wld": ["0x1.e459617334446p+2"],
+      "QE.LRT": ["0x1.ec365fd98a48p+2"],
+      "ll": ["-0x1.5f33751bae764p+4"]
+    },
+    "se.dec": ["0.2521473425"],
+    "warnings": [" Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "or-k6-no-events-mod": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [9, 0, 4, 6, 4, 12],
+      "bi": [57, 20, 29, 51, 29, 37],
+      "ci": [21, 0, 13, 34, 25, 15],
+      "di": [24, 31, 23, 45, 34, 31],
+      "mods": [1, 2, 3, 4, 5, 6]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.1351c3325df27p+1", "0x1.97175be30503p-3"],
+      "se": ["0x1.13cd09ce481c4p-1", "0x1.03e0db65dba12p-3"],
+      "zval": ["-0x1.ff1b263ccdc58p+1", "0x1.91041465edeeep+0"],
+      "pval": ["0x1.11a0efa2a1bfbp-14", "0x1.e035fa4d44b6fp-4"],
+      "ci.lb": ["-0x1.9a7598752cc88p+1", "-0x1.990b38144777cp-5"],
+      "ci.ub": ["-0x1.185bdbdf1e38bp+0", "0x1.ca38c2e58df2p-2"],
+      "tau2": ["0x1.facc9a5b30adap-51"],
+      "QM": ["0x1.3a16e3fbfc1b1p+1"],
+      "QMp": ["0x1.e035fa4d44b69p-4"],
+      "QE.Wld": ["0x1.cdcc702028d82p+1"],
+      "QE.LRT": ["0x1.dedfb7923d9cp+1"],
+      "ll": ["-0x1.59fc0b639493ep+4"]
+    },
+    "se.dec": ["0.5386736931", "0.1268937245"],
+    "warnings": []
+  },
+  "or-k6-no-events-mod-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [12, 4, 6, 4, 0, 9],
+      "bi": [37, 29, 51, 29, 20, 57],
+      "ci": [15, 25, 34, 13, 0, 21],
+      "di": [31, 34, 45, 23, 31, 24],
+      "mods": [6, 5, 4, 3, 2, 1]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.1351c0a216e2bp+1", "0x1.9717576ad14d8p-3"],
+      "se": ["0x1.13cd09509e036p-1", "0x1.03e0dad4e0719p-3"],
+      "zval": ["-0x1.ff1b22635c331p+1", "0x1.910410de85b67p+0"],
+      "pval": ["0x1.11a1125a4e608p-14", "0x1.e0360782b72f3p-4"],
+      "ci.lb": ["-0x1.9a7595a752aap+1", "-0x1.990b45847498p-5"],
+      "ci.ub": ["-0x1.185bd739b636dp+0", "0x1.ca38c01b5fe08p-2"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.3a16de74d37b2p+1"],
+      "QMp": ["0x1.e0360782b72e2p-4"],
+      "QE.Wld": ["0x1.cdd1c27641174p+1"],
+      "QE.LRT": ["0x1.dedfb7923d9cp+1"],
+      "ll": ["-0x1.59fc0b6394aap+4"]
+    },
+    "se.dec": ["0.5386736785", "0.1268937203"],
+    "warnings": []
+  },
+  "or-k7-two-t": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [11, 0, 5, 14, 0, 7, 22],
+      "bi": [60, 41, 33, 48, 25, 39, 51],
+      "ci": [19, 0, 12, 30, 0, 9, 17],
+      "di": [52, 38, 30, 44, 27, 36, 60]
+    },
+    "a": {
+      "test": ["t"]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c2572537de69cp-2"],
+      "se": ["0x1.0100fa021f018p-2"],
+      "zval": ["-0x1.c094da48813f5p+0"],
+      "pval": ["0x1.0ad096a57b6a6p-3"],
+      "ci.lb": ["-0x1.0dcd309c3c218p+0"],
+      "ci.ub": ["0x1.650cf0026764cp-3"],
+      "tau2": ["0x1.d91b4fa717e7bp-4"],
+      "QM": ["0x1.8904a94571295p+1"],
+      "QMp": ["0x1.0ad096a57b6a6p-3"],
+      "QE.Wld": ["0x1.e45961733577cp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f336a2222baep+4"]
+    },
+    "se.dec": ["0.2509802879"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two-t-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [22, 7, 0, 14, 5, 0, 11],
+      "bi": [51, 39, 25, 48, 33, 41, 60],
+      "ci": [17, 9, 0, 30, 12, 0, 19],
+      "di": [60, 36, 27, 44, 30, 38, 52]
+    },
+    "a": {
+      "test": ["t"]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c25725380c42ep-2"],
+      "se": ["0x1.0100fa02b26ffp-2"],
+      "zval": ["-0x1.c094da47ad95fp+0"],
+      "pval": ["0x1.0ad096a6ac8bdp-3"],
+      "ci.lb": ["-0x1.0dcd309ca1c7ep+0"],
+      "ci.ub": ["0x1.650cf004dd334p-3"],
+      "tau2": ["0x1.d91b4fac8731ep-4"],
+      "QM": ["0x1.8904a943fe45cp+1"],
+      "QMp": ["0x1.0ad096a6ac8bfp-3"],
+      "QE.Wld": ["0x1.e45961733577fp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f336a21f0fcap+4"]
+    },
+    "se.dec": ["0.2509802879"],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two-nagq1": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [11, 0, 5, 14, 0, 7, 22],
+      "bi": [60, 41, 33, 48, 25, 39, 51],
+      "ci": [19, 0, 12, 30, 0, 9, 17],
+      "di": [52, 38, 30, 44, 27, 36, 60]
+    },
+    "a": {
+      "nAGQ": [1]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c2531615792e8p-2"],
+      "se": ["0x1.00f6ed955e5e8p-2"],
+      "zval": ["-0x1.c0a259b732363p+0"],
+      "pval": ["0x1.466ae1e52e256p-4"],
+      "ci.lb": ["-0x1.dcfba0c69d044p-1"],
+      "ci.ub": ["0x1.aa88ab123d5b8p-5"],
+      "tau2": ["0x1.d8ba58f095b03p-4"],
+      "QM": ["0x1.891c507b6d851p+1"],
+      "QMp": ["0x1.466ae1e52e256p-4"],
+      "QE.Wld": ["0x1.e45961733577cp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f36e577b78c6p+4"]
+    },
+    "se.dec": ["0.2509419558"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two-nagq1-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [22, 7, 0, 14, 5, 0, 11],
+      "bi": [51, 39, 25, 48, 33, 41, 60],
+      "ci": [17, 9, 0, 30, 12, 0, 19],
+      "di": [60, 36, 27, 44, 30, 38, 52]
+    },
+    "a": {
+      "nAGQ": [1]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.c2531615a7055p-2"],
+      "se": ["0x1.00f6ed95f1c56p-2"],
+      "zval": ["-0x1.c0a259b65e87bp+0"],
+      "pval": ["0x1.466ae1e7740afp-4"],
+      "ci.lb": ["-0x1.dcfba0c744632p-1"],
+      "ci.ub": ["0x1.aa88ab19d5ddp-5"],
+      "tau2": ["0x1.d8ba58f60472ep-4"],
+      "QM": ["0x1.891c5079fa8d8p+1"],
+      "QMp": ["0x1.466ae1e7740bp-4"],
+      "QE.Wld": ["0x1.e45961733577fp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.5f36e57785c5bp+4"]
+    },
+    "se.dec": ["0.2509419558"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "or-k7-two-fe": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [11, 0, 5, 14, 0, 7, 22],
+      "bi": [60, 41, 33, 48, 25, 39, 51],
+      "ci": [19, 0, 12, 30, 0, 9, 17],
+      "di": [52, 38, 30, 44, 27, 36, 60]
+    },
+    "a": {
+      "method": ["FE"]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.aa9ca9b8c4d2cp-2"],
+      "se": ["0x1.8e231f2fa9a3fp-3"],
+      "zval": ["-0x1.124f22672dd42p+1"],
+      "pval": ["0x1.070b508b25ba6p-5"],
+      "ci.lb": ["-0x1.9863be54943aep-1"],
+      "ci.ub": ["-0x1.238eb643097ep-5"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.25ed7e1b1e67fp+2"],
+      "QMp": ["0x1.070b508b25ba9p-5"],
+      "QE.Wld": ["0x1.e45961733577cp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.885577863fe4ap+4"]
+    },
+    "se.dec": ["0.1944029271"],
+    "warnings": []
+  },
+  "or-k7-two-fe-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [22, 7, 0, 14, 5, 0, 11],
+      "bi": [51, 39, 25, 48, 33, 41, 60],
+      "ci": [17, 9, 0, 30, 12, 0, 19],
+      "di": [60, 36, 27, 44, 30, 38, 52]
+    },
+    "a": {
+      "method": ["FE"]
+    },
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.aa9ca9b8c4d31p-2"],
+      "se": ["0x1.8e231f2fa9a3fp-3"],
+      "zval": ["-0x1.124f22672dd45p+1"],
+      "pval": ["0x1.070b508b25b96p-5"],
+      "ci.lb": ["-0x1.9863be54943bp-1"],
+      "ci.ub": ["-0x1.238eb64309808p-5"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.25ed7e1b1e685p+2"],
+      "QMp": ["0x1.070b508b25b96p-5"],
+      "QE.Wld": ["0x1.e45961733577fp+2"],
+      "QE.LRT": ["0x1.ec365fcd7741p+2"],
+      "ll": ["-0x1.885577863fe4ap+4"]
+    },
+    "se.dec": ["0.1944029271"],
+    "warnings": []
+  },
+  "or-k8-het-one": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [30, 2, 0, 25, 3, 40, 6, 18],
+      "bi": [20, 48, 37, 30, 50, 12, 44, 30],
+      "ci": [10, 12, 0, 8, 20, 15, 22, 9],
+      "di": [40, 38, 41, 45, 30, 35, 28, 42]
+    },
+    "a": [],
+    "k": [8],
+    "r": {
+      "beta": ["0x1.6fb7469f6e947p-4"],
+      "se": ["0x1.615be00e6abd3p-1"],
+      "zval": ["0x1.0a66bd3d1bfa6p-3"],
+      "pval": ["0x1.cb02960690213p-1"],
+      "ci.lb": ["-0x1.434d98102ac22p+0"],
+      "ci.ub": ["0x1.714480e41894ap+0"],
+      "tau2": ["0x1.85fd81bd78ac1p+1"],
+      "QM": ["0x1.1539aa7e56b9ep-6"],
+      "QMp": ["0x1.cb02960690214p-1"],
+      "QE.Wld": ["0x1.286a3b546fb02p+6"],
+      "QE.LRT": ["0x1.79a3d9b1a2afdp+6"],
+      "ll": ["-0x1.ba78736f53127p+4"]
+    },
+    "se.dec": ["0.6901540773"],
+    "warnings": [" Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "or-k8-het-one-rev": {
+    "d": {
+      "measure": ["OR"],
+      "ai": [18, 6, 40, 3, 25, 0, 2, 30],
+      "bi": [30, 44, 12, 50, 30, 37, 48, 20],
+      "ci": [9, 22, 15, 20, 8, 0, 12, 10],
+      "di": [42, 28, 35, 30, 45, 41, 38, 40]
+    },
+    "a": [],
+    "k": [8],
+    "r": {
+      "beta": ["0x1.6fb7469ff8c3ep-4"],
+      "se": ["0x1.612eada7b39eap-1"],
+      "zval": ["0x1.0a88d4a8bfca3p-3"],
+      "pval": ["0x1.cafbd7d499c42p-1"],
+      "ci.lb": ["-0x1.43214d47362abp+0"],
+      "ci.ub": ["0x1.7118361b35433p+0"],
+      "tau2": ["0x1.85fd81bc3b4a6p+1"],
+      "QM": ["0x1.1580a3115283fp-6"],
+      "QMp": ["0x1.cafbd7d499c42p-1"],
+      "QE.Wld": ["0x1.286a3b546fbp+6"],
+      "QE.LRT": ["0x1.79a3d9b1a2afep+6"],
+      "ll": ["-0x1.ba78736f5a636p+4"]
+    },
+    "se.dec": ["0.6898092525"],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "irr-k6-one": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [31, 23, 0, 33, 13, 28],
+      "x2i": [26, 22, 0, 7, 45, 5],
+      "t1i": [1818, 1195, 1976, 1196, 761, 1545],
+      "t2i": [1145, 731, 1143, 375, 1575, 217]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e7065641771p-2"],
+      "se": ["0x1.23daacc57255ep-3"],
+      "zval": ["-0x1.e7864081a3c13p+0"],
+      "pval": ["0x1.d1ca34d7d0565p-5"],
+      "ci.lb": ["-0x1.19f507c515596p-1"],
+      "ci.ub": ["0x1.03805bb4f896p-7"],
+      "tau2": ["0x1.983f4c1600ea5p-53"],
+      "QM": ["0x1.d03807ea6a80cp+1"],
+      "QMp": ["0x1.d1ca34d7d056ap-5"],
+      "QE.Wld": ["0x1.bc5c53b32076p+1"],
+      "QE.LRT": ["0x1.f021d5953598p+1"],
+      "ll": ["-0x1.a0528deac5e51p+4"]
+    },
+    "se.dec": ["0.142506933"],
+    "warnings": []
+  },
+  "irr-k6-one-rev": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [28, 13, 33, 0, 23, 31],
+      "x2i": [5, 45, 7, 0, 22, 26],
+      "t1i": [1545, 761, 1196, 1976, 1195, 1818],
+      "t2i": [217, 1575, 375, 1143, 731, 1145]
+    },
+    "a": [],
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e7066888dcp-2"],
+      "se": ["0x1.23daacb87fd61p-3"],
+      "zval": ["-0x1.e78640b7557c4p+0"],
+      "pval": ["0x1.d1ca33f8349f3p-5"],
+      "ci.lb": ["-0x1.19f507c7e0f8cp-1"],
+      "ci.ub": ["0x1.038057d6072ep-7"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.d0380850abc45p+1"],
+      "QMp": ["0x1.d1ca33f8349fp-5"],
+      "QE.Wld": ["0x1.bc5c53b320761p+1"],
+      "QE.LRT": ["0x1.f021d5953596p+1"],
+      "ll": ["-0x1.a0528deac5e57p+4"]
+    },
+    "se.dec": ["0.1425069326"],
+    "warnings": []
+  },
+  "irr-k5-two-mod": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [31, 0, 0, 33, 13],
+      "x2i": [26, 0, 0, 7, 45],
+      "t1i": [1818, 1195, 1976, 1196, 761],
+      "t2i": [1145, 731, 1143, 375, 1575],
+      "mods": [1, 2, 3, 4, 5]
+    },
+    "a": [],
+    "k": [5],
+    "r": {
+      "beta": ["-0x1.aaf1f6fe3aa6bp-3", "-0x1.70881b89ab48p-9"],
+      "se": ["0x1.5d8d2d1316ff2p-2", "0x1.859fc92c71aa6p-4"],
+      "zval": ["-0x1.38ae3c21219bp-1", "-0x1.e4485a8907d66p-6"],
+      "pval": ["0x1.1531c59acfcaep-1", "0x1.f3ed3cab6fecap-1"],
+      "ci.lb": ["-0x1.c14a5a3252eadp-1", "-0x1.83953d9a8a14ap-3"],
+      "ci.ub": ["0x1.d7a2bd666b2eep-2", "0x1.7810fcbe3cba6p-3"],
+      "tau2": ["0x1.f4cb7b62663a3p-58"],
+      "QM": ["0x1.ca10d564995dep-11"],
+      "QMp": ["0x1.f3ed3cab6fecap-1"],
+      "QE.Wld": ["0x1.8a9722896d1c5p+1"],
+      "QE.LRT": ["0x1.b67bba7c14dp+1"],
+      "ll": ["-0x1.082121f90bd41p+4"]
+    },
+    "se.dec": ["0.3413588565", "0.09512308677"],
+    "warnings": []
+  },
+  "irr-k5-two-mod-rev": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [13, 33, 0, 0, 31],
+      "x2i": [45, 7, 0, 0, 26],
+      "t1i": [761, 1196, 1976, 1195, 1818],
+      "t2i": [1575, 375, 1143, 731, 1145],
+      "mods": [5, 4, 3, 2, 1]
+    },
+    "a": [],
+    "k": [5],
+    "r": {
+      "beta": ["-0x1.aaf1f9ec2bb28p-3", "-0x1.7087e20b91eafp-9"],
+      "se": ["0x1.5d8d2d088b723p-2", "0x1.859fc918d44dfp-4"],
+      "zval": ["-0x1.38ae3e4fcbf0bp-1", "-0x1.e4480f148cbccp-6"],
+      "pval": ["0x1.1531c428e4f7cp-1", "0x1.f3ed3e8cdca6p-1"],
+      "ci.lb": ["-0x1.c14a5ae379abp-1", "-0x1.83953ca158d74p-3"],
+      "ci.ub": ["0x1.d7a2bbdac7a38p-2", "0x1.7810fd90fc47ep-3"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.ca1046a7184e2p-11"],
+      "QMp": ["0x1.f3ed3e8cdca5fp-1"],
+      "QE.Wld": ["0x1.8a9c51e0301e5p+1"],
+      "QE.LRT": ["0x1.b67bba7c14d1p+1"],
+      "ll": ["-0x1.082121f90bd3dp+4"]
+    },
+    "se.dec": ["0.3413588559", "0.09512308649"],
+    "warnings": []
+  },
+  "irr-k7-three": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [12, 0, 30, 0, 8, 0, 21],
+      "x2i": [15, 0, 22, 0, 19, 0, 9],
+      "t1i": [900, 400, 1500, 650, 700, 320, 1100],
+      "t2i": [1000, 380, 1300, 700, 820, 300, 640]
+    },
+    "a": [],
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.00d2c5d32ff77p-5"],
+      "se": ["0x1.625e9e831e625p-3"],
+      "zval": ["-0x1.73103294cb076p-3"],
+      "pval": ["0x1.b662f59fe7317p-1"],
+      "ci.lb": ["-0x1.7b60f5b2fad1dp-2"],
+      "ci.ub": ["0x1.3b2c443e2ed3fp-2"],
+      "tau2": ["0x1.d8a42e3e768fap-52"],
+      "QM": ["0x1.0cebf9d0d0879p-5"],
+      "QMp": ["0x1.b662f59fe7317p-1"],
+      "QE.Wld": ["0x1.ea629bf76653cp+1"],
+      "QE.LRT": ["0x1.048d17a6ec75p+2"],
+      "ll": ["-0x1.468d8e0692de5p+4"]
+    },
+    "se.dec": ["0.1730320343"],
+    "warnings": []
+  },
+  "irr-k7-three-rev": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [21, 0, 8, 0, 30, 0, 12],
+      "x2i": [9, 0, 19, 0, 22, 0, 15],
+      "t1i": [1100, 320, 700, 650, 1500, 400, 900],
+      "t2i": [640, 300, 820, 700, 1300, 380, 1000]
+    },
+    "a": [],
+    "k": [7],
+    "r": {
+      "beta": ["-0x1.00d2c3470ba43p-5"],
+      "se": ["0x1.625e9e899bf15p-3"],
+      "zval": ["-0x1.73102edfc50eap-3"],
+      "pval": ["0x1.b662f65a1fc3p-1"],
+      "ci.lb": ["-0x1.7b60f567d2939p-2"],
+      "ci.ub": ["0x1.3b2c44960faa9p-2"],
+      "tau2": ["0x1.160138e91f713p-53"],
+      "QM": ["0x1.0cebf4713cdb2p-5"],
+      "QMp": ["0x1.b662f65a1fc3p-1"],
+      "QE.Wld": ["0x1.ea629bf766569p+1"],
+      "QE.LRT": ["0x1.048d17a6ec75p+2"],
+      "ll": ["-0x1.468d8e0692de6p+4"]
+    },
+    "se.dec": ["0.1730320345"],
+    "warnings": []
+  },
+  "irr-k6-one-t": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [31, 23, 0, 33, 13, 28],
+      "x2i": [26, 22, 0, 7, 45, 5],
+      "t1i": [1818, 1195, 1976, 1196, 761, 1545],
+      "t2i": [1145, 731, 1143, 375, 1575, 217]
+    },
+    "a": {
+      "test": ["t"]
+    },
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e7065641771p-2"],
+      "se": ["0x1.23daacc57255ep-3"],
+      "zval": ["-0x1.e7864081a3c13p+0"],
+      "pval": ["0x1.d7e8aefc5fbadp-4"],
+      "ci.lb": ["-0x1.46828f148d288p-1"],
+      "ci.ub": ["0x1.84dc45f25d8b4p-4"],
+      "tau2": ["0x1.983f4c1600ea5p-53"],
+      "QM": ["0x1.d03807ea6a80cp+1"],
+      "QMp": ["0x1.d7e8aefc5fbadp-4"],
+      "QE.Wld": ["0x1.bc5c53b32076p+1"],
+      "QE.LRT": ["0x1.f021d5953598p+1"],
+      "ll": ["-0x1.a0528deac5e51p+4"]
+    },
+    "se.dec": ["0.142506933"],
+    "warnings": []
+  },
+  "irr-k6-one-t-rev": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [28, 13, 33, 0, 23, 31],
+      "x2i": [5, 45, 7, 0, 22, 26],
+      "t1i": [1545, 761, 1196, 1976, 1195, 1818],
+      "t2i": [217, 1575, 375, 1143, 731, 1145]
+    },
+    "a": {
+      "test": ["t"]
+    },
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e7066888dcp-2"],
+      "se": ["0x1.23daacb87fd61p-3"],
+      "zval": ["-0x1.e78640b7557c4p+0"],
+      "pval": ["0x1.d7e8ae7d610bep-4"],
+      "ci.lb": ["-0x1.46828f155ecebp-1"],
+      "ci.ub": ["0x1.84dc4566af958p-4"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.d0380850abc45p+1"],
+      "QMp": ["0x1.d7e8ae7d610bap-4"],
+      "QE.Wld": ["0x1.bc5c53b320761p+1"],
+      "QE.LRT": ["0x1.f021d5953596p+1"],
+      "ll": ["-0x1.a0528deac5e57p+4"]
+    },
+    "se.dec": ["0.1425069326"],
+    "warnings": []
+  },
+  "irr-k6-one-fe": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [31, 23, 0, 33, 13, 28],
+      "x2i": [26, 22, 0, 7, 45, 5],
+      "t1i": [1818, 1195, 1976, 1196, 761, 1545],
+      "t2i": [1145, 731, 1143, 375, 1575, 217]
+    },
+    "a": {
+      "method": ["FE"]
+    },
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e70653b233ep-2"],
+      "se": ["0x1.23daacba9c3a2p-3"],
+      "zval": ["-0x1.e786408f40344p+0"],
+      "pval": ["0x1.d1ca349f21716p-5"],
+      "ci.lb": ["-0x1.19f507be7e6e1p-1"],
+      "ci.ub": ["0x1.03805ab30e8cp-7"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.d03808045643p+1"],
+      "QMp": ["0x1.d1ca349f2170bp-5"],
+      "QE.Wld": ["0x1.bc5c53b32076p+1"],
+      "QE.LRT": ["0x1.f021d5953598p+1"],
+      "ll": ["-0x1.a0528decf957cp+4"]
+    },
+    "se.dec": ["0.1425069327"],
+    "warnings": []
+  },
+  "irr-k6-one-fe-rev": {
+    "d": {
+      "measure": ["IRR"],
+      "x1i": [28, 13, 33, 0, 23, 31],
+      "x2i": [5, 45, 7, 0, 22, 26],
+      "t1i": [1545, 761, 1196, 1976, 1195, 1818],
+      "t2i": [217, 1575, 375, 1143, 731, 1145]
+    },
+    "a": {
+      "method": ["FE"]
+    },
+    "k": [6],
+    "r": {
+      "beta": ["-0x1.15e70653b2332p-2"],
+      "se": ["0x1.23daacba9c3a1p-3"],
+      "zval": ["-0x1.e786408f40331p+0"],
+      "pval": ["0x1.d1ca349f21769p-5"],
+      "ci.lb": ["-0x1.19f507be7e6dap-1"],
+      "ci.ub": ["0x1.03805ab30ea2p-7"],
+      "tau2": ["0x0p+0"],
+      "QM": ["0x1.d03808045640dp+1"],
+      "QMp": ["0x1.d1ca349f21767p-5"],
+      "QE.Wld": ["0x1.bc5c53b320761p+1"],
+      "QE.LRT": ["0x1.f021d5953596p+1"],
+      "ll": ["-0x1.a0528decf957ap+4"]
+    },
+    "se.dec": ["0.1425069327"],
+    "warnings": []
+  },
+  "session": {
+    "R": ["R version 4.6.0 (2026-04-24)"],
+    "platform": ["aarch64-apple-darwin23"],
+    "metafor": ["5.3.4"],
+    "lme4": ["2.0.1"],
+    "Matrix": ["1.7.5"]
+  }
+}

@@ -842,9 +842,9 @@ def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, max
     if calc_derivs is None:
         calc_derivs = nobs < _NOBSMAX and (nth + q) < _NPARMAX
     singular = bool(np.min(par - lower_all) < _SING_TOL)
-    H = None
+    g = H = None
     if calc_derivs and not singular:
-        _, H = deriv12(devfun, par, fx=fval)
+        g, H = deriv12(devfun, par, fx=fval)
     devfun(par)                                       # optwrap(): fn(opt$par), the state of the fitted model
     dl = par[:nth] - lo
     wl = np.where((dl > 0) & (dl < _BOUNDARY_TOL))[0]
@@ -858,6 +858,9 @@ def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, max
         par = par0
         fval = devfun(par)
     theta, beta = par[:nth].copy(), par[nth:].copy()
+    # checkConv(): glmer() passes the lower bounds of all parameters (-Inf for the fixed effects), so lme4's separate
+    # check of the fixed-effect block never runs; hence nth + q below
+    warns = _l4_checkconv(g, H, par, lower_all, nth + q) if H is not None else []
     # deviance(): sum of the squared deviance residuals at the final state (residuals.glmResp, R's sum)
     dres = np.sqrt(np.maximum(M.devResid(), 0.0))
     dev_cond = 0.0
@@ -874,6 +877,7 @@ def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, max
     # No flat-coefficient rule here (removed 21 December 2026): on this path the Hessian is formed in R's order of
     # operations, so the choice between it and RX falls where R's falls (tests/port/test_glmm_umrs_zero_cell_r.py).
     # The rule stays on the other path, in glmer() below.
+    vcov_warning = None
     if H is not None:
         try:
             hinv = np.linalg.inv(H)[nth:, nth:]
@@ -882,11 +886,15 @@ def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, max
                 V, used_hess = Vh, True
         except np.linalg.LinAlgError:
             pass
+        if not used_hess:                             # vcov.merMod(): the message R gives when vcov() is called
+            vcov_warning = ("variance-covariance matrix computed from finite-difference Hessian is\nnot positive "
+                            "definite or contains NA values: falling back to var-cov estimated from RX")
     if nagq > 1:
         fval = fval - 2.0 * _glmm.cell_saturated_ll(cl)     # to the scale of the likelihood with its constants
     return dict(theta=theta, beta=beta, vcov=V, fval=float(fval), ll=-0.5 * float(fval), dev_cond=float(dev_cond),
                 feval=opt["feval"], status=opt["status"], hessian=used_hess, singular=singular,
-                stage1=dict(theta=theta1, beta=beta1, betaSD=betaSD), par=par)
+                stage1=dict(theta=theta1, beta=beta1, betaSD=betaSD), par=par, warnings=warns,
+                vcov_warning=vcov_warning)
 
 
 def zl_from_re(re, theta, m):

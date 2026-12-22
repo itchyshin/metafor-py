@@ -590,12 +590,13 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     W = np.diag(wi)
     stXWX = np.linalg.inv(Xyi.T @ W @ Xyi)
     P = W - W @ Xyi @ stXWX @ Xyi.T @ W
-    if i2def == "1":
-        vt = (k_yi - p) / np.trace(P)
-    else:
-        vt = 1 / np.mean(wi)
-    I2 = 100 * tau2 / (vt + tau2)
-    H2 = tau2 / vt + 1
+    with np.errstate(all="ignore"):          # R: 0/0 and x/0 give NaN and Inf without a message
+        if i2def == "1":
+            vt = (k_yi - p) / np.trace(P)
+        else:
+            vt = 1 / np.mean(wi)
+        I2 = 100 * tau2 / (vt + tau2)
+        H2 = tau2 / vt + 1
 
     # ---- Wald test of the moderators --------------------------------------------------------------------------------
     bi_ = np.array(btt_) - 1
@@ -804,8 +805,10 @@ def _fit_two_group_um(c):
             parms, p_eff, k_eff = p + k, p + k, 2 * k
             ll_ML = ll_FE
         else:
+            if pkg == "lme4" and _cl_constant(cl):
+                _cannot("ML")          # glmer() stops: "Response is constant"
             # glmer()'s own sequence of steps (the simplex search runs in p + k + 1 dimensions); the exact maximum
-            # for package="glmmTMB", other second-stage optimizers and studies without a finite study effect
+            # for package="glmmTMB" and other second-stage optimizers
             f = _fit_um_fs(cl, X, Zg, fe["coef"], k, p, nAGQ, c["glmer_kw"] if pkg != "glmmTMB" else None,
                            np.hstack([Xfit, study_d]) if k > 1 else np.hstack([Xfit, const]))
             beta, vb, tau2 = f["beta"], f["vb"], f["tau2"]
@@ -822,24 +825,31 @@ def _fit_two_group_um(c):
     else:
         nagq_fe = nAGQ
         gk = c["glmer_kw"]
+        if pkg == "lme4" and _cl_constant(cl):
+            _cannot("FE")              # glmer() stops: "Response is constant"
         fe = _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq_fe, fam, glm, gk)
         ll_FE = fe["ll"]
         sh = _cellsat_shift(cl, nagq_fe, pkg)
         if not c["skiphet"]:
             if k > 1:
                 qe = _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq_fe, fe, glm, gk)
-                ll_QE = qe["ll"]
-                b2, vb2 = qe["b2"], qe["vb2"]
+                if qe is None:
+                    _warn("Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).")
+                else:
+                    ll_QE = qe["ll"]
+                    b2, vb2 = qe["b2"], qe["vb2"]
+                    QEconv = True
             else:
                 ll_QE = ll_FE
                 b2, vb2 = np.zeros(0), np.zeros((0, 0))
-            QEconv = True
+                QEconv = True
         if sh:
             res["ll_marginal"] = ll_FE
             ll_FE = ll_FE - sh
             if QEconv:
                 ll_QE = ll_QE - sh
         if method in ("FE", "EE", "CE"):
+            _vcov_msg(fe)                             # R calls vcov(res.FE) here, after the saturated fit
             beta, vb = fe["beta"], fe["vb"]
             tau2, sigma2, rho = 0.0, fe["sigma2"], np.nan
             parms, p_eff, k_eff = p + 2, p + 1, 2 * k
@@ -863,15 +873,23 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     """glmer(~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ); by glmer()'s own sequence of steps when gk
     is given, otherwise (or when that breaks down) the exact maximum with the study intercepts profiled out."""
     # a study without events (or, for proportions, without non-events) in both groups has no finite study effect;
-    # glmer() then works with fitted values held at machine precision, which is not reproduced here
+    # glmer() fits the model all the same, and so does the translation where it runs lme4's own arithmetic (same
+    # steps, same data).  Elsewhere glmer()'s result for such a study is not reproduced (whether its covariance
+    # matrix comes from the Hessian or from RX is decided by rounding), and the maximum of the likelihood is
+    # returned, with the covariance matrix of the parameters that have a finite estimate.
     no_mle = bool(np.any(cl.x.sum(axis=1) == 0) or (cl.fam != "poisson" and np.any((cl.n - cl.x).sum(axis=1) == 0)))
-    if gk is not None and no_mle:
+    no_mle = no_mle and gk is not None and not _on_exact_path(cl, D, lambda th: Zg[:, None] * th[0], [1.0], nagq)
+    if no_mle:
         warnings.warn("A study has no finite study effect (no events, or no non-events, in both groups); the maximum "
                       "of the likelihood is returned, which can differ from R's glmer() result in the third to "
                       "fifth digit.", MetaforWarning, stacklevel=2)
     if gk is not None and not no_mle:
-        f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
+        try:
+            f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
+        except _GlmerStop:
+            _cannot("ML")
         if f is not None:
+            _vcov_msg(f)
             return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], tau2=float(f["theta"][0] ** 2),
                         dev_cond=f["dev_cond"], ll_marginal=f["ll"], optim=_glmer_info(f))
     nu0 = np.nan_to_num(coef_fe[p:p + k]) if len(coef_fe) >= p + k else np.zeros(k)
@@ -885,18 +903,57 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     u = _glmm.conditional_modes(cl, eta0, ZL)
     eta = eta0 + cl.off + u @ ZL.T
     dev_cond = _glmm._deviance(cl.x.reshape(-1), cl.n.reshape(-1), eta.reshape(-1), cl.fam)
-    V = _glmm.observed_vcov(cl, base_fn, zl_fn, par, nu, [1, 1], nagq)
+    flat = cl.x.sum(axis=1) == 0                     # no events, or only events, in both groups: no finite shift
+    if cl.fam != "poisson":
+        flat = flat | ((cl.n - cl.x).sum(axis=1) == 0)
+    V = _glmm.observed_vcov(cl, base_fn, zl_fn, par, nu, [1, 1], nagq, flat=flat)
     return dict(beta=beta, vb=V[:p, :p], tau2=float(theta ** 2), dev_cond=dev_cond, ll_marginal=float(ll.sum()),
                 optim=_optinfo(r, par))
 
 
+class _GlmerStop(Exception):
+    """glmer() stopped with an error (a try-error in rma.glmm(), which then says 'Cannot fit ... model')."""
+
+
+def _response_constant(x, n=None):
+    """lme4's check.response.not.const (default "stop"): fewer than two distinct values of the response, which is
+    the proportion of each cell (0 for a cell without observations, as binomial()$initialize sets it) or the count."""
+    x = np.asarray(x, float)
+    if n is None:
+        y = x
+    else:
+        n = np.asarray(n, float)
+        y = np.where(n > 0, x / np.where(n > 0, n, 1.0), 0.0)
+    return len(np.unique(y)) < 2
+
+
+def _cl_constant(cl):
+    return _response_constant(cl.x, None if cl.fam == "poisson" else cl.n)
+
+
+def _on_exact_path(cl, Xfull, zl_fn, theta0, nagq):
+    """True when _glmm_lme4.glmer() runs lme4's own arithmetic for this model (its own condition, repeated here)."""
+    L = _glmm_lme4
+    return bool(L._EXACT and nagq >= 1 and np.asarray(Xfull).shape[1] < 32
+                and L._re_structure(zl_fn, len(theta0), cl.x.shape[1]) is not None)
+
+
 def _glmer_try(*args, **kwargs):
-    """glmer() by lme4's own sequence of steps; None (with a warning) when that sequence breaks down numerically
-    (cells that drive a coefficient to infinity), in which case the caller returns the exact maximum instead."""
+    """glmer() by lme4's own sequence of steps.
+
+    Raises _GlmerStop where lme4 stops: a constant response (on every platform), and, on the path that runs lme4's
+    own arithmetic, a failure of pwrssUpdate or of the simplex set-up.  On the other path such a failure need not
+    be lme4's, so None is returned (with a warning) and the caller returns the exact maximum instead; the same when
+    the result is not finite."""
+    if _cl_constant(args[0]):
+        raise _GlmerStop("Response is constant")
     f = None
     try:
         f = _glmm_lme4.glmer(*args, **kwargs)
-    except (np.linalg.LinAlgError, FloatingPointError, ValueError):
+    except (FloatingPointError, ValueError) as err:
+        if _on_exact_path(args[0], args[1], args[2], args[3], kwargs.get("nagq", 1)):
+            raise _GlmerStop(str(err))
+    except np.linalg.LinAlgError:
         pass
     if f is not None and not (np.all(np.isfinite(f["par"])) and np.isfinite(f["fval"])
                               and np.all(np.isfinite(f["vcov"]))):
@@ -905,7 +962,16 @@ def _glmer_try(*args, **kwargs):
         warnings.warn("The fitting sequence of glmer() broke down numerically for this model; the maximum of the "
                       "likelihood is returned instead, which can differ from R's result in the third to fifth digit.",
                       MetaforWarning, stacklevel=2)
+    else:
+        for w in f.get("warnings", ()):               # lme4's checkConv() messages, given when the fit is made
+            _warn(w)
     return f
+
+
+def _vcov_msg(f):
+    """The message of lme4's vcov() (fall back to RX); R gives it where rma.glmm() calls vcov() on the fit."""
+    if f is not None and f.get("vcov_warning"):
+        _warn(f["vcov_warning"])
 
 
 def _glmer_info(f):
@@ -924,12 +990,15 @@ def _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq, fam, glm, gk=None):
     beta0, b0 = _rs_start(Xfit, const, glm)
     f = None
     if gk is not None:
-        f = _glmer_try(cl, np.hstack([Xfit, const]), lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq,
-                       beta0=np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0]]), **gk)
+        try:
+            f = _glmer_try(cl, np.hstack([Xfit, const]), lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq,
+                           beta0=np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0]]), **gk)
+        except _GlmerStop:
+            _cannot("FE")
     if f is not None:
         return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], sigma2=float(f["theta"][0] ** 2), b0=f["beta"][p],
                     theta=float(f["theta"][0]), ll=f["ll"], par=np.concatenate([f["beta"], f["theta"]]),
-                    optim=_glmer_info(f))
+                    optim=_glmer_info(f), vcov_warning=f.get("vcov_warning"))
     base_fn = lambda par: np.column_stack([X @ par[:p] + par[p], np.full(k, par[p])])
     zl_fn = lambda par: Zi * par[p + 1]
     par0 = np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0, 1.0]])
@@ -949,8 +1018,12 @@ def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm, gk=None):
     XQEk = XQE[:, kept]
     f = None
     if gk is not None:
-        f = _glmer_try(cl, XQEk, lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq, start=[fe["theta"]], **gk)
+        try:
+            f = _glmer_try(cl, XQEk, lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq, start=[fe["theta"]], **gk)
+        except _GlmerStop:
+            return None                # R: "Cannot fit saturated model"; QE.Wld and QE.LRT are then missing
     if f is not None:
+        _vcov_msg(f)
         return dict(ll=f["ll"], b2=f["beta"][p + 1:].copy(), vb2=f["vcov"][p + 1:, p + 1:], coef=f["beta"], par=f["par"])
     a, c = cl.x[:, 0], cl.x[:, 1]
     if cl.fam == "poisson":
@@ -985,8 +1058,12 @@ def _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor, gk=None):
         else:
             zl = lambda th: Zm * np.array([th[0], th[1]])[None, :]
             th0, low = [1.0, 1.0], [0.0, 0.0]
-        f = _glmer_try(cl, np.hstack([Xfit, const]), zl, th0, low, nagq=1, beta0=fe["par"][:p + 1], **gk)
+        try:
+            f = _glmer_try(cl, np.hstack([Xfit, const]), zl, th0, low, nagq=1, beta0=fe["par"][:p + 1], **gk)
+        except _GlmerStop:
+            _cannot("ML")
     if gk is not None and f is not None:
+        _vcov_msg(f)
         th = f["theta"]
         if cor:
             Lm = np.array([[th[0], 0.0], [th[1], th[2]]])
@@ -1062,6 +1139,8 @@ def _fit_link(c):
 
     def l4try(x, n, D, Z, lamfn, theta0, lower, grp, nagq, start=None):
         """glmer(); its warnings are passed on; None stands for R's try-error."""
+        if _response_constant(x, n):
+            return None                # lme4: "Response is constant"
         try:
             r = _glmm_lme4.glmer_link(link, x, n, D, Z, lamfn, theta0, lower, grp, None, nagq=nagq, start=start,
                                       calc_derivs=go["calc_derivs"], optimizer=go["optimizer"])
@@ -1246,7 +1325,10 @@ def _fit_one_cell(c):
         nAGQ = 1
     x, n, off, fam = _one_cell_data(c)
     cl = _glmm.Clusters(x[:, None], None if n is None else n[:, None], None if off is None else off[:, None], fam)
-    fe = _glmm.glm_fit(X, x, n, fam, off, **c["glm_kw"])
+    try:
+        fe = _glmm.glm_fit(X, x, n, fam, off, **c["glm_kw"])
+    except (_glmm.GlmError, np.linalg.LinAlgError):
+        _cannot("FE")                  # glm() stops, e.g. "no observations informative at iteration 1"
     ll_FE = fe["ll"]
     ll_QE = np.nan
     QEconv = False
@@ -1256,7 +1338,10 @@ def _fit_one_cell(c):
     if not c["skiphet"]:
         if k > 1:
             XQE = np.hstack([X, np.eye(k)])
-            qe = _glmm.glm_fit(XQE, x, n, fam, off, **c["glm_kw"])
+            with warnings.catch_warnings():
+                if c["measure"] in ("PLO", "IRLN"):   # R: suppressWarnings(glm()) for these measures
+                    warnings.simplefilter("ignore", MetaforWarning)
+                qe = _glmm.glm_fit(XQE, x, n, fam, off, **c["glm_kw"])
             b2, vb2 = _qe_wald(qe, p)
         else:
             qe = fe
@@ -1271,10 +1356,16 @@ def _fit_one_cell(c):
                    parms=p, p_eff=p, k_eff=k)
         return out
     f = None
+    if pkg == "lme4" and _cl_constant(cl):
+        _cannot("ML")                  # glmer() stops: "Response is constant"
     if c["glmer_kw"] is not None and pkg == "lme4":
-        f = _glmer_try(cl, X, lambda th: np.array([[th[0]]]), [1.0], [0.0], nagq=nAGQ, beta0=fe["coef"][:p],
-                       **c["glmer_kw"])
+        try:
+            f = _glmer_try(cl, X, lambda th: np.array([[th[0]]]), [1.0], [0.0], nagq=nAGQ, beta0=fe["coef"][:p],
+                           **c["glmer_kw"])
+        except _GlmerStop:
+            _cannot("ML")
     if f is not None:
+        _vcov_msg(f)
         if QEconv:
             ll_ML = ll_QE - 0.5 * f["dev_cond"]
         else:

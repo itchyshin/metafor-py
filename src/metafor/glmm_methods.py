@@ -166,7 +166,7 @@ def render_rma_glmm(x, digits=None, showfit=False, signif_stars=True, signif_leg
     if x.int_only:
         out.append(table_text(vector_lines(names, [c[0] for c in cols], gap=2)))
     else:
-        out.append(table_text(df_lines(rn, names, cols, gap=2, left_cols={len(cols) - 1} if signif_stars else ())))
+        out.append(table_text(df_lines(rn, names, cols, gap=2)))
     if signif_legend:
         out.append("\n---")
         out.append("\nSignif. codes:  " + _LEGEND + "\n")

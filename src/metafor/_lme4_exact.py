@@ -144,6 +144,19 @@ def _cumsum_last(P, axis):
     return np.take(np.add.accumulate(P, axis=axis), -1, axis=axis)
 
 
+
+def _cdiv(a, b):
+    """a / b as C++ computes it for doubles: Inf or NaN for a zero divisor, Inf on overflow, without an exception or
+    a warning (pwrssUpdate divides by a penalised deviance that is exactly zero for some tables, and its first pass
+    divides the largest double)."""
+    a, b = float(a), float(b)
+    if b == 0.0:
+        if a == 0.0 or a != a:
+            return math.nan
+        return math.copysign(math.inf, a) * math.copysign(1.0, b)
+    return a / b
+
+
 class Lme4Glmm:
     """merPredD + glmResp of one glmer() model, with lme4's PIRLS and deviance functions.
 
@@ -699,7 +712,7 @@ class Lme4Glmm:
         for _ in range(maxit):
             olddelu, olddelb = self.delu.copy(), self.delb.copy()
             pdev = self.wrkIter(uOnly)
-            if abs((oldpdev - pdev) / pdev) < tol:
+            if abs(_cdiv(oldpdev - pdev, pdev)) < tol:
                 cvgd = True
                 break
             if math.isnan(pdev) or pdev > oldpdev:
