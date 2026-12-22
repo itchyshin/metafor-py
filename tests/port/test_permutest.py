@@ -172,8 +172,22 @@ def _get(r, nm):
     return np.nan if v is None else v
 
 
+# Strict xfail off the R-order path (the rule of tests/port/XFAIL-OFF-ARM64-21dec.md) for the four permutation tests of the location-scale
+# model LSA6.  Some of the permuted refits fail, and which ones fail is not reproducible in R either: the number of missing permuted
+# statistics is 12, 16 and 16 (QM) and 93, 97 and 99 (QS) for R on x86-64 Linux, R on arm64 macOS and the archived reference; twenty R runs
+# with the data moved by 1e-12 give 8 to 17 and 82 to 105.  Off the R-order path the port's p-values are 5.8e-3 to 1.5e-2 (QM) and 1.6e-3
+# to 9.8e-3 (QS) from the reference (GitHub run 50668623591, Totoro, arm64 macOS with METAFOR_MV_RLINALG=0); on it they pass.
+_LSA6_OFF_R_ORDER = {"LSA6/exact", "LSA6/skip.alpha", "LSA6/att=2", "LSA6/btt=2"}
+
+
 def _param(f):
-    return pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])(f) if pytest else f
+    if not pytest:
+        return f
+    mark = pytest.mark.xfail(not (_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG), strict=True, reason=(
+        "which permuted refits of this location-scale model fail is not reproducible in R itself (12 to 16 missing statistics between R "
+        "on Linux, R on arm64 macOS and the reference), so the permutation p-value has a stable reference only on the R-order path"))
+    return pytest.mark.parametrize("case", [pytest.param(c, id=c["id"], marks=[mark] if c["id"] in _LSA6_OFF_R_ORDER else [])
+                                            for c in CASES])(f)
 
 
 @_param

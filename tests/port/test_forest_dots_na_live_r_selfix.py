@@ -17,6 +17,7 @@ Skipped when Rscript or the R library with metafor 5.3.4 is not available (env M
 /Users/z3437171/metafor-work/Rlib-5.3-4)."""
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,8 @@ sys.path.insert(0, HERE)
 
 import plot_compare  # noqa: E402
 import metafor as mf  # noqa: E402
+import metafor._mv_optim as mvo  # noqa: E402
+from metafor import _fma  # noqa: E402
 from metafor.cumul_plot import cumul  # noqa: E402
 from metafor.forest_plot import forest_cumul, forest_default, forest_rma  # noqa: E402
 from metafor.rma_util import set_na_action  # noqa: E402
@@ -252,11 +255,38 @@ def _check(name, oracle):
     assert not errs, "; ".join(errs[:5])
 
 
-@pytest.mark.parametrize("name", sorted(set(CASES) - set(SELMODEL_MEASURE)))
+# Strict xfails for the live-R forests off arm64 macOS (added 22 December 2026; the rule of tests/port/XFAIL-OFF-ARM64-21dec.md).
+# gl. (forest of rma.glmm(model = "UM.FS") on BCG), x86-64 Linux: one number differs, the lower confidence limit of the summary polygon
+# (R -1.0891173582811, port -1.08909822722112, 1.76e-5 relative; tolerance 1e-10).  The port and R stop at the same point (beta agrees to
+# 1.3e-9) and differ in the standard error (5.6e-5), which comes from glmer's finite-difference Hessian (step 1e-4); R's own deriv12
+# gives standard errors spread over 6.8e-5 at 20 points within 1e-9 of its stopping point, so R does not reproduce it either.
+# mvM. (forest of rma.mv(mods = ~ ablat)), off the R-order path: gaps 2.85e-10 to 7.2e-10 relative in the fitted-value polygons (x86-64
+# Linux and arm64 macOS with METAFOR_MV_RLINALG=0); the optimiser stops at a point that differs from R's in the last digits.
+_LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
+_OFF_R_ORDER = not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG)
+_GL_LINUX = pytest.mark.xfail(_LINUX_X86_64, strict=True, reason=(
+    "the standard error of rma.glmm(model='UM.FS') comes from glmer's finite-difference Hessian, which R itself does not reproduce beyond "
+    "about 5e-5; on x86-64 Linux the lower limit of the summary polygon is 1.76e-5 from live R (tolerance 1e-10)"))
+_MVM_OFF_R_ORDER = pytest.mark.xfail(_OFF_R_ORDER, strict=True, reason=(
+    "off the R-order path the rma.mv optimiser stops at a point that differs from R's in the last digits: the fitted-value polygons are "
+    "2.85e-10 to 7.2e-10 from live R (tolerance 1e-10)"))
+
+
+def _live_marks(name):
+    return [_GL_LINUX] if name.startswith("gl.") else [_MVM_OFF_R_ORDER] if name.startswith("mvM.") else []
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_live_marks(n)) for n in sorted(set(CASES) - set(SELMODEL_MEASURE))])
 def test_dots_and_na_action_equal_live_r(name, oracle):
     _check(name, oracle)
 
 
+# The same 11 cases and the same mark as SELMODEL_OFF_ARM64 of test_forest_dots_na_live_r.py: R's BFGS does not converge for
+# selmodel(type="stepfun") on BCG, so last-bit differences grow about 1e4-fold into the plotted polygon (x86-64 Linux: 1.03e-10 in
+# 3:polygon.x; arm64 macOS with the defaults 4.97e-14, with one of the two arm64-only pieces off 1.96e-11 or 4.5e-11, with both off it fails).
+@pytest.mark.xfail(_OFF_R_ORDER and not _fma.R_FUSES, strict=True, reason=(
+    "R's BFGS does not converge for selmodel(type='stepfun') on BCG, so last-bit differences in the DL fit and the likelihood grow about "
+    "1e4-fold into the plotted polygon: without both R's LAPACK call order and the fused multiply-add the first gap is 1.03e-10 (rtol 1e-10)"))
 @pytest.mark.parametrize("name", SELMODEL_MEASURE)
 def test_selmodel_measure_kept(name, oracle):
     _check(name, oracle)
