@@ -8,6 +8,8 @@ Tolerance as in the comparison lane: |port - R| <= 1e-12 + 1e-10 |R|.
 """
 import json
 import os
+import platform
+import sys
 
 import numpy as np
 import pytest
@@ -70,25 +72,39 @@ def _check(got, case):
     assert n > 0
 
 
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_ILL_COND = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R on arm64 macOS; X'WX has condition number about 1e9 (uncentred year), so the other rounding "
+    "of x86-64 (no fused multiply-add, another BLAS) moves the leave-one-out statistics by 1e-10 to 1e-9 relative, above "
+    "the 1e-10 tolerance (x86-64: rstandard resid[4] -0.07150482993460 vs R -0.07150482994930)"))
+
+
+@_ILL_COND
 def test_rstandard_marginal(fit):
     _check(mf.rstandard(fit, type="marginal"), _CASES["rstandard-marg"])
 
 
+@_ILL_COND
 def test_rstandard_conditional(fit):
     _check(mf.rstandard(fit, type="conditional"), _CASES["rstandard-cond"])
 
 
+@_ILL_COND
 def test_rstudent(fit):
     _check(mf.rstudent(fit), _CASES["rstudent"])
 
 
+@_ILL_COND
 def test_influence(fit):
     _check(mf.influence(fit), _CASES["influence"])
 
 
+@_ILL_COND
 def test_influence_btt2(fit):
     _check(mf.influence(fit, btt=2), _CASES["influence-btt2"])
 
 
+@_ILL_COND
 def test_cooks_distance(fit):
     _check(mf.cooks_distance(fit), _CASES["cooks"])

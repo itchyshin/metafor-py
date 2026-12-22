@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 import metafor as mf
-from metafor import _ucminf
+from metafor import _mv_optim, _ucminf
 
 from test_ucminf_r import EXACT
 
@@ -64,6 +64,15 @@ def test_ucminf_bad_control_is_rs_error(calls):
     assert len(calls) == 0
 
 
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.mv: the default on arm64 macOS with Accelerate only
+_OFF_R_ORDER = pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+    "reference recorded from R on arm64 macOS with Accelerate; off the R-order path (other platforms, or "
+    "METAFOR_MV_RLINALG=0) the objective differs in the last bits and ucminf stops at a point that differs from R's by "
+    "more than the 1e-10 tolerance (Linux x86-64, kon_ml: 0.057738296864 vs R 0.057738296946, 1.4e-9 relative)"))
+
+
+@_OFF_R_ORDER
 @pytest.mark.parametrize("name", ["kon_ml", "kon_ctl", "berkey_un"])
 def test_ucminf_fit_is_rs(name, calls):
     case = ORACLE[name]

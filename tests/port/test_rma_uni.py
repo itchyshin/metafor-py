@@ -8,6 +8,7 @@ override in ORACLE_TOL (measured gap in PROVENANCE-rma-uni.md).
 import json
 import os
 from pathlib import Path
+import platform
 import sys
 import warnings
 
@@ -241,7 +242,21 @@ _MATCHED_LS_FILES = {
 }
 
 
-@pytest.mark.parametrize("case", _CASES, ids=[c["id"] for c in _CASES])
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.ls: the default on arm64 macOS with Accelerate only
+_LS_OFF = {
+    "ls-norm": pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+        "location-scale fit with a nearly unidentified scale coefficient (se.alpha about 4.5e4): off the R-order path (other "
+        "platforms, or METAFOR_MV_RLINALG=0) the optimiser stops at alpha -24.16167229 where R has -24.16168301 and se.alpha "
+        "differs by 4 percent; on arm64 macOS the fit is R's (oracle_uni/oracle-e1-ls-norm-live.json)")),
+    "ls-scale-int": pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+        "reference recorded from R on arm64 macOS; on x86-64 the location-scale fit stops a little elsewhere and ci.ub.alpha "
+        "differs by 1.2e-8 relative, above the tolerance")),
+}
+
+
+@pytest.mark.parametrize("case", [pytest.param(c, marks=[_LS_OFF[c["id"]]] if c["id"] in _LS_OFF else [], id=c["id"]) for c in _CASES])
 def test_rma_case(case, monkeypatch):
     filename = _MATCHED_LS_FILES.get(case["id"])
     if filename and _mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG:

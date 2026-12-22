@@ -4,6 +4,7 @@ reach (axis limits, vector pch/psize/col, level/digits, add/to, flip, llim, symb
 subsets, slab style) and the errors R raises, against real-R traces: oracle_plots/oracle-cov-plots2.json.gz, made by
 data/make_cov_plots2_oracle.R with metafor 5.3-4 (R 4.6.0).  Comparison as in test_cov_forest.py (rtol 1e-10)."""
 import os
+import platform
 import sys
 import warnings
 
@@ -120,7 +121,15 @@ def _check(name):
     assert not errs, "; ".join(errs[:6])
 
 
-@pytest.mark.parametrize("name", sorted(set(CASES) - set(KNOWN_BUG)))
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_COLORRAMP = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R on arm64 macOS, where colorRamp()'s interpolation (approx1) is one fused multiply-add; "
+    "elsewhere a colour channel that sits on a rounding boundary differs by 1 (x86-64: segments.col R '#D70026' vs port '#D70027')"))
+
+
+@pytest.mark.parametrize("name", [pytest.param(n, marks=_COLORRAMP) if n == "cum.tau" else n
+                                  for n in sorted(set(CASES) - set(KNOWN_BUG))])
 def test_plot_trace_equals_r(name):
     _check(name)
 

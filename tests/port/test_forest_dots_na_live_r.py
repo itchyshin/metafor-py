@@ -7,8 +7,9 @@ fap_trace_lib.R).  Values are compared (the recorded drawing calls: names, coord
 Why this file exists (16 December 2026, py-forest-16dec): the documentation of the port still listed "forest_default(zzz=1) and
 forest_default(na_action='na.fail') do not forward graphics arguments" as a difference from R.  This file runs those calls, and the same
 calls on every model class forest.rma takes, live against R.  They match; the fix of 9 December (Trace.dots) is what makes them match.
-The file is the evidence and the guard.  The one divergence it found is a different cause (selmodel() drops the measure, so the x label of
-a forest of a selmodel fit differs); it is a strict xfail below and is the same with or without the dots.
+The file is the evidence and the guard.  The one divergence it found had a different cause (selmodel() dropped the measure, so the x label
+of a forest of a selmodel fit differed); that is fixed and the 11 selmodel cases now equal R on arm64 macOS.  They keep their own test
+because they are a strict xfail off arm64 macOS (see the comment at SELMODEL_FOREST), with or without the dots.
 
 Skipped when Rscript or the R library with metafor 5.3.4 is not available (env METAFOR_R_LIB, default
 /Users/z3437171/metafor-work/Rlib-5.3-4)."""
@@ -28,6 +29,8 @@ sys.path.insert(0, HERE)
 
 import plot_compare  # noqa: E402
 import metafor as mf  # noqa: E402
+import metafor._mv_optim as mvo  # noqa: E402
+from metafor import _fma  # noqa: E402
 from metafor.cumul_plot import cumul  # noqa: E402
 from metafor.forest_plot import forest_cumul, forest_default, forest_rma  # noqa: E402
 from metafor.rma_util import set_na_action  # noqa: E402
@@ -99,16 +102,19 @@ jsonlite::write_json(list(cases=cases), Sys.getenv("PORT_ORACLE_OUT"), auto_unbo
 @pytest.fixture(scope="module")
 def oracle():
     d = tempfile.mkdtemp(prefix="forest_dots_live_")
-    out = os.path.join(d, "oracle.json")
-    script = os.path.join(d, "run.R")
-    with open(script, "w") as fh:
-        fh.write(R_CODE)
-    env = dict(os.environ, PORT_TESTS_DIR=HERE, METAFOR_R_LIB=RLIB, PORT_ORACLE_OUT=out, R_LIBS_SITE="", R_LIBS=RLIB, OPENBLAS_NUM_THREADS="1")
-    p = subprocess.run([RSCRIPT, script], env=env, capture_output=True, text=True, timeout=900)
-    if p.returncode != 0 or not os.path.exists(out):
-        pytest.skip("the R run failed: " + p.stderr[-400:])
-    with open(out) as fh:
-        return json.load(fh)["cases"]
+    try:
+        out = os.path.join(d, "oracle.json")
+        script = os.path.join(d, "run.R")
+        with open(script, "w") as fh:
+            fh.write(R_CODE)
+        env = dict(os.environ, PORT_TESTS_DIR=HERE, METAFOR_R_LIB=RLIB, PORT_ORACLE_OUT=out, R_LIBS_SITE="", R_LIBS=RLIB, OPENBLAS_NUM_THREADS="1")
+        p = subprocess.run([RSCRIPT, script], env=env, capture_output=True, text=True, timeout=900)
+        if p.returncode != 0 or not os.path.exists(out):
+            pytest.skip("the R run failed: " + p.stderr[-400:])
+        with open(out) as fh:
+            return json.load(fh)["cases"]
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 # ---- the port side ----------------------------------------------------------------------------------------------------------------------
@@ -216,9 +222,17 @@ def _cases():
 
 
 CASES = _cases()
-# the divergence found by this file that is not about '...': selmodel() returns a fit whose measure is "GEN" (R keeps "RR"), so the x label
-# of the forest of that fit reads "Observed Outcome" / "Estimate [95% CI]" where R has "Log Risk Ratio" / "Log[RR] [95% CI]".  Same without dots.
-SELMODEL_MEASURE = sorted(k for k in CASES if k.startswith("sm."))
+# The forests of the selmodel fit (11 cases).  selmodel() now keeps the measure ("RR"), so the labels equal R's; the cases are kept apart
+# because their numbers equal R's only with R's own arithmetic.  R's BFGS does not converge for selmodel(type="stepfun") on BCG (delta about
+# 96.8), so last-bit differences in the DL fit and in the likelihood grow about 1e4-fold into the plotted polygon.  Measured (rtol 1e-10):
+# arm64 macOS with the defaults, largest gap 4.97e-14; with one of the two arm64-only pieces off, 1.96e-11 and 4.5e-11 (still passes);
+# with both off (METAFOR_MV_RLINALG=0 and no fused multiply-add) and on Linux x86-64, all 11 fail (first gap 1.03e-10, 3:polygon.x).
+SELMODEL_FOREST = sorted(k for k in CASES if k.startswith("sm."))
+SELMODEL_OFF_ARM64 = pytest.mark.xfail(
+    not (mvo._DEFAULT_R_LINALG and mvo._R_LINALG) and not _fma.R_FUSES, strict=True,
+    reason="R's BFGS does not converge for selmodel(type='stepfun') on BCG (delta about 96.8), so last-bit differences in the DL fit and the "
+           "likelihood grow about 1e4-fold into the plotted polygon: without both R's LAPACK call order (arm64 macOS default) and the fused "
+           "multiply-add the first gap is 1.03e-10 in 3:polygon.x (rtol 1e-10); with both it is 4.97e-14, with one 1.96e-11 or 4.5e-11")
 
 
 def _norm(s):
@@ -246,12 +260,13 @@ def _check(name, oracle):
     assert not errs, "; ".join(errs[:5])
 
 
-@pytest.mark.parametrize("name", sorted(set(CASES) - set(SELMODEL_MEASURE)))
+@pytest.mark.parametrize("name", sorted(set(CASES) - set(SELMODEL_FOREST)))
 def test_dots_and_na_action_equal_live_r(name, oracle):
     _check(name, oracle)
 
 
-@pytest.mark.parametrize("name", SELMODEL_MEASURE)
+@SELMODEL_OFF_ARM64
+@pytest.mark.parametrize("name", SELMODEL_FOREST)
 def test_selmodel_forest_matches_live_r(name, oracle):
     _check(name, oracle)
 

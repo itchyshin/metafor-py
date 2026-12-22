@@ -19,6 +19,8 @@ What is exact and what is not:
   xfail(strict), as before 15 December 2026."""
 import json
 import os
+import platform
+import sys
 
 import numpy as np
 import pytest
@@ -79,6 +81,11 @@ def run():
     return _fit()
 
 
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+@pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from lme4's bobyqa (minqa) on arm64 macOS, where the compiled Fortran fuses multiply-adds; without "
+    "that the replayed trial point 7 differs from R's in the last bits (x86-64: 0.10785294467703699)"))
 def test_stage1_replay_is_bitwise():
     rx, rf = np.array(ORACLE["x"], float), np.array(ORACLE["f"], float)
     k = [0]

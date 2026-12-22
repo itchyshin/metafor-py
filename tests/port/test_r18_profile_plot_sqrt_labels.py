@@ -1,6 +1,7 @@
 """plot.profile.rma() of profile(fit, sqrt=TRUE): R's default main and xlab say tau, not tau^2 (live R 5.3-4)."""
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 
@@ -12,7 +13,8 @@ import pytest
 import metafor as mf
 
 RSCRIPT = "Rscript"
-R_ENV = dict(os.environ, R_LIBS_SITE="", R_LIBS="/Users/z3437171/metafor-work/Rlib-5.3-4")
+RLIB = os.environ.get("METAFOR_R_LIB", "/Users/z3437171/metafor-work/Rlib-5.3-4")
+R_ENV = dict(os.environ, R_LIBS_SITE="", R_LIBS=RLIB)
 R_CODE = r'''
 suppressMessages(library(metafor))
 d <- escalc("RR", ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
@@ -28,6 +30,8 @@ cat(jsonlite::toJSON(out, auto_unbox=TRUE, digits=NA))
 
 @pytest.fixture(scope="module")
 def ref():
+    if shutil.which(RSCRIPT) is None:
+        pytest.skip("needs Rscript")
     with tempfile.NamedTemporaryFile("w", suffix=".R", delete=False) as fh:
         fh.write(R_CODE)
     r = subprocess.run([RSCRIPT, "--vanilla", fh.name], capture_output=True, text=True, env=R_ENV)

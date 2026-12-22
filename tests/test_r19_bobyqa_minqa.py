@@ -6,6 +6,8 @@ call of fn, including minqa's check call at the start and its fval call at the e
 import json
 import math
 import os
+import platform
+import sys
 
 import numpy as np
 import pytest
@@ -69,7 +71,18 @@ def _arr(v):
 # point (zero_start point 15, three_d_npt10 point 25), so the objectives differ and the paths then part.
 # The optimiser itself is checked bit for bit on all cases by test_points_bitwise_when_fed_r_values.
 _POW_ULP = pytest.mark.xfail(strict=True, reason="objective differs from R by 1 ulp (pow); optimiser checked by replay")
-_SEQ_CASES = [pytest.param(n, marks=_POW_ULP) if n in ("zero_start", "three_d_npt10") else n for n in sorted(CASES)]
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_ARM64_MAC = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_NO_FMA_SEQ = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R's minqa on arm64 macOS, where the compiled Fortran fuses multiply-adds; without that the "
+    "trial points differ from R's in the last bit and the path then parts (x86-64: rosen_box 191 evaluations where R has 234, "
+    "rosen_free 290 vs 412)"))
+_NO_FMA_REPLAY = pytest.mark.xfail(not _ARM64_MAC, strict=True, reason=(
+    "reference recorded from R's minqa on arm64 macOS, where the compiled Fortran fuses multiply-adds; without that a trial "
+    "point differs from R's in the last bit between the 6th and the 13th evaluation (x86-64: rosen_box point 8)"))
+_SEQ_OFF_ARM64 = {"bound_active", "rosen_box", "rosen_free", "three_d", "three_d_npt7"}
+_SEQ_CASES = [pytest.param(n, marks=_POW_ULP) if n in ("zero_start", "three_d_npt10")
+              else pytest.param(n, marks=_NO_FMA_SEQ) if n in _SEQ_OFF_ARM64 else n for n in sorted(CASES)]
 
 
 @pytest.mark.parametrize("name", _SEQ_CASES)
@@ -97,6 +110,7 @@ def test_evaluation_sequence_matches_minqa(name):
     assert res["fval"] == pytest.approx(c["fval"], rel=1e-12, abs=1e-12)
 
 
+@_NO_FMA_REPLAY
 @pytest.mark.parametrize("name", sorted(CASES))
 def test_points_bitwise_when_fed_r_values(name):
     """Replay: fn checks that the k-th point equals R's k-th point bit for bit and returns R's k-th f.

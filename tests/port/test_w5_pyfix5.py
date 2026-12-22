@@ -16,9 +16,18 @@ def _quiet(f, *a, **k):
         return f(*a, **k)
 
 
+def _columns(name):
+    """Columns of a metadat dataset as arrays: the metadat package if it is installed, else the copy bundled with
+    metafor (src/metafor/data, metadat 1.6-0: same values and column types as R's dataset, compared exactly)."""
+    try:
+        import metadat
+    except ImportError:
+        return {k: np.asarray(v) for k, v in mf.load_dataset(name).items()}
+    return {k: np.asarray(v) for k, v in getattr(metadat, name.replace(".", "_")).items()}
+
+
 def _kon():
-    import metadat
-    d = {k: np.asarray(v) for k, v in metadat.dat_konstantopoulos2011.items()}
+    d = _columns("dat.konstantopoulos2011")
     d["yearc"] = d["year"].astype(float) - 1976
     return d
 

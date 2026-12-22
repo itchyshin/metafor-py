@@ -64,15 +64,18 @@ write(toJSON(res, auto_unbox = TRUE, null = "null", digits = NA), commandArgs(TR
 @pytest.fixture(scope="module")
 def rres():
     d = pathlib.Path(tempfile.mkdtemp(prefix="rjt16"))
-    (d / "in.json").write_text(json.dumps({"D": D, "cases": [
-        dict(id=k, cls=v[0], mods=v[1], extra=v[2], op=v[3], spec=v[4], by=v[5]) for k, v in CASES.items()]}))
-    (d / "run.R").write_text(R_SCRIPT)
-    env = dict(os.environ, R_LIBS_SITE="", R_LIBS=RLIB, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
-    p = subprocess.run([RSCRIPT, "--vanilla", str(d / "run.R"), str(d / "in.json"), str(d / "out.json")],
-                       capture_output=True, text=True, env=env, timeout=900)
-    if p.returncode != 0:
-        pytest.skip("R run failed: " + p.stderr[-500:])
-    return json.loads((d / "out.json").read_text())
+    try:
+        (d / "in.json").write_text(json.dumps({"D": D, "cases": [
+            dict(id=k, cls=v[0], mods=v[1], extra=v[2], op=v[3], spec=v[4], by=v[5]) for k, v in CASES.items()]}))
+        (d / "run.R").write_text(R_SCRIPT)
+        env = dict(os.environ, R_LIBS_SITE="", R_LIBS=RLIB, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
+        p = subprocess.run([RSCRIPT, "--vanilla", str(d / "run.R"), str(d / "in.json"), str(d / "out.json")],
+                           capture_output=True, text=True, env=env, timeout=900)
+        if p.returncode != 0:
+            pytest.skip("R run failed: " + p.stderr[-500:])
+        return json.loads((d / "out.json").read_text())
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 def _col(v):

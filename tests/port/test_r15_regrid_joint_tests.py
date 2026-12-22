@@ -58,15 +58,18 @@ def rres():
     import pathlib
     import tempfile
     d = pathlib.Path(tempfile.mkdtemp(prefix="rjt"))
-    (d / "in.json").write_text(json.dumps({"D": D, "cases": [
-        dict(id=k, mods=v[0], extra=v[1], spec=v[3], by=v[4]) for k, v in CASES.items()]}))
-    (d / "run.R").write_text(R_SCRIPT)
-    env = dict(os.environ, R_LIBS_SITE="", R_LIBS=RLIB, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
-    p = subprocess.run([RSCRIPT, "--vanilla", str(d / "run.R"), str(d / "in.json"), str(d / "out.json")],
-                       capture_output=True, text=True, env=env, timeout=600)
-    if p.returncode != 0:
-        pytest.skip("R run failed: " + p.stderr[-500:])
-    return json.loads((d / "out.json").read_text())
+    try:
+        (d / "in.json").write_text(json.dumps({"D": D, "cases": [
+            dict(id=k, mods=v[0], extra=v[1], spec=v[3], by=v[4]) for k, v in CASES.items()]}))
+        (d / "run.R").write_text(R_SCRIPT)
+        env = dict(os.environ, R_LIBS_SITE="", R_LIBS=RLIB, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
+        p = subprocess.run([RSCRIPT, "--vanilla", str(d / "run.R"), str(d / "in.json"), str(d / "out.json")],
+                           capture_output=True, text=True, env=env, timeout=600)
+        if p.returncode != 0:
+            pytest.skip("R run failed: " + p.stderr[-500:])
+        return json.loads((d / "out.json").read_text())
+    finally:
+        shutil.rmtree(d, ignore_errors=True)     # the folder is not needed once the data are read
 
 
 def _col(v):

@@ -165,7 +165,17 @@ def _using_matched_ls_result(call):
     return call
 
 
-@pytest.mark.parametrize("call", _CALLS, ids=[c["id"] for c in _CALLS])
+# Strict xfail off arm64 macOS (owner ruling of 21 Dec 2026): ids, reasons and evidence in tests/port/XFAIL-OFF-ARM64-21dec.md.
+_R_ORDER = bool(_mv_optim._DEFAULT_R_LINALG and _mv_optim._R_LINALG)   # R's arithmetic for rma.ls: the default on arm64 macOS with Accelerate only
+_LS_OFF = {
+    "predict-ls-scale-only-ns": pytest.mark.xfail(not _R_ORDER, strict=True, reason=(
+        "predict() of a scale-only location-scale fit: off the R-order path (other platforms, or METAFOR_MV_RLINALG=0) the "
+        "fit's vcov of alpha differs and ci.ub differs by 3.3e-3 relative; on arm64 macOS the fit is R's "
+        "(oracle_uni/ls-methods-identical.json)")),
+}
+
+
+@pytest.mark.parametrize("call", [pytest.param(c, marks=[_LS_OFF[c["id"]]] if c["id"] in _LS_OFF else [], id=c["id"]) for c in _CALLS])
 def test_method_call(call):
     probs = check_call(_using_matched_ls_result(call))
     assert not probs, "%s: %s" % (call["id"], "; ".join(probs))
