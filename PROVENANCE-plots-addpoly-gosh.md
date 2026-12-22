@@ -30,19 +30,19 @@ already listed in PROVENANCE-plots-radial-labbe, unchanged); test_s4_oracle 14/1
 
 ## What the cases do NOT verify (gaps)
 
-- plot.profile: only the plot is verified. The profile likelihood (profile.rma) is not ported; the tests build the
-  profile object from the oracle `profile.obj`. The expression labels xlab/main of that object were dropped by the
-  oracle (conv() of an expression), so the port uses R's deparsed default text; profiles of several components
-  (comps > 1) are not ported.
-- plot.gosh: only the intercept-only branch (histograms + densities + scatter). The pairs() display for models with
-  moderators raises NotImplementedInPort; so does `trim=`. gosh(): exact enumeration only; random subsets (more than
-  10^6 subsets, or `subsets=`) depend on R's RNG and raise NotImplementedInPort. gosh() of rma.mh / rma.peto (refit
-  with the port's rma_mh/rma_peto) has no oracle case.
+- plot.profile: only the plot is verified by the cases of this file. profile() itself has been ported since (it runs for
+  rma.uni and rma.mv fits, with several components); the tests here still build the profile object from the oracle
+  `profile.obj`. The expression labels xlab/main of that object were dropped by the oracle (conv() of an expression),
+  so the port uses R's deparsed default text.
+- plot.gosh: only the intercept-only branch (histograms + densities + scatter) has an oracle case here. The pairs()
+  display for models with moderators and `trim=` run now, but have no oracle case in this file. gosh() enumerates all
+  subsets up to 10^6; random subsets (more than 10^6 subsets, or `subsets=`, with `seed=`) run as well and have no
+  oracle case in this file. gosh() of rma.mh / rma.peto (refit with the port's rma_mh/rma_peto) has no oracle case.
 - gosh refit vs R closed form: R's fast path for DL gives H2 = Q/(k-1); rma_uni(DL) gives H2 from tau2 (1/(1-I2/100)).
   They differ for 36 of the 511 DL subsets (max abs difference 1.0). The port's default
   (`fast=True`) follows R's fast path and matches the oracle; this is an inconsistency inside R, not a port error.
-- forest_rma (traced, new): predstyle 'shade'/'dist', `preddist`, rma.mv / rma.glmm / rma.ls / selmodel fits are not
-  ported (addpoly has 'shade'). Options exercised by the oracle only: addfit=FALSE, slab, ylim, rows, atransf, the
+- forest_rma (traced, new): predstyle 'shade'/'dist', `preddist` and rma.mv / rma.glmm / selmodel fits now run, with no
+  oracle case in this file (forest of an rma.ls fit is refused with R's wording; addpoly has 'shade'). Options exercised by the oracle only: addfit=FALSE, slab, ylim, rows, atransf, the
   default int-only and moderator displays inside plot.rma. Untested by an oracle case: showweights, order=, shade=,
   ilab with ilab.lab, header expressions, olim, per-point col/pch/psize, xlab vectors, predstyle line2/polygon/
   diamond/bar (ported from the R code), constarea=TRUE.
@@ -53,12 +53,13 @@ already listed in PROVENANCE-plots-radial-labbe, unchanged); test_s4_oracle 14/1
 - funnel_rma (traced, new): the default path of rma.uni / rma.mh / rma.peto only (no trimfill, selmodel, rma.mv,
   legend, several levels). yaxis 'sei' is verified; 'vi', 'seinv', 'vinv', 'ni', 'ninv', 'sqrtni', 'sqrtninv',
   'lni', 'wi' follow the R code but have no oracle case.
-- addpoly: predstyle 'dist' and `preddist` are not ported (NotImplementedInPort). 'line' and 'shade' are verified;
+- addpoly: predstyle 'dist' and `preddist` run now (no oracle case in this file). 'line' and 'shade' are verified;
   'line2', 'polygon', 'diamond', 'bar' follow the R code without an oracle case. 'shade' with `transf` is not ported.
 - cumul (private, cumul_plot): collapse=TRUE, transf and knha/t tests follow R but have no oracle case. rma.mh /
   rma.peto fits need `x.outdat_f` attached (as in round 1); the `digits` field is the nine-element default (4 each)
   because the port's fits do not store `digits`.
-- plot.infl: only the na.omit path (R's default); na.exclude / na.pass lines (col.na) are not ported.
+- plot.infl: only the na.omit path (R's default) has an oracle case; the port follows the na.action in force and has a
+  `col_na` argument for the na.exclude / na.pass lines, with no oracle case in this file.
 - Rendering (matplotlib) is a faithful redraw of the trace, not a pixel copy: multi-panel layouts (mfrow, layout())
   are reproduced, but fonts, mathtext labels, `las`, `cex` of text and the exact margins are approximate. Only the
   trace and return values are compared with R.

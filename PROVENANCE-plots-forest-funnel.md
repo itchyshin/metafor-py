@@ -41,9 +41,10 @@ exactly (0 skipped labels).
 
 - forest.rma: `order=` given as a vector is always treated as sort keys; R decides by deparsing the call text
   (`order(...)`). For the oracle case (a permutation) the port's result equals R's. predstyle 'shade'/'dist' with
-  `transf` only for exp and tanh; `preddist=` not ported. rma.mv / rma.ls / rma.glmm / selmodel forests not ported.
-- funnel.rma: trimfill / selmodel / rma.ls objects not ported; funnel.rma with moderators for rma.mv not ported;
-  legend for trimfill objects raises NotImplementedInPort.
+  `transf` only for exp and tanh; `preddist=` takes a numeric vector and runs. rma.mv / rma.glmm / selmodel forests run
+  (no oracle case here); forest of an rma.ls fit is refused with R's wording.
+- funnel.rma: trimfill / selmodel / rma.ls objects, funnel.rma with moderators for rma.mv, and the legend for trimfill
+  objects run now (no oracle case in this file).
 - cex.adj (strheight of "O") is the approximation noted in PROVENANCE-plots-addpoly-gosh; no 13-study case reaches the threshold.
 - Rendering (draw=True) was smoke-tested for forest.default, predstyle dist / shade, funnel legend, funnel of rma.mv, but
   the rendered figures were not inspected beyond saving without error.

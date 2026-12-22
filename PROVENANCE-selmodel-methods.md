@@ -123,7 +123,7 @@ fixed in make-w4-selmodel.R, it now matches at the bulk tolerance.
 * profile.rma.ls: Python rma.ls returns se.alpha NaN when another alpha is fixed (LS_fix); one refit at alpha
   516.7 fails in both ports but not in R (LS_mods); Julia rma.ls refits at extreme fixed alpha reach a worse
   optimum (ll -70.2 vs R -22.5; LS_ML, LS_REML, LS_mods; 4 more Julia-only failures).
-* Not ported: selmodel optimizers other than optim/BFGS (Nelder-Mead, nlminb, ...), type="stepcon".
+* Not ported when this was written: selmodel optimizers other than optim/BFGS (Nelder-Mead, nlminb, ...), type="stepcon". They run now.
 
 ## nlminb (2026-11-30)
 * `selmodel(control=list(optimizer="nlminb"))` is available: it calls the translation of R's `nlminb()` (PORT library

@@ -34,5 +34,5 @@ components are fixed at R's estimates, so no optimiser is involved and the defau
 
 ## Not ported here
 
-weights.rma.mv, cumul `data` element, robust.rma objects, rma.mh measures IRR/IRD (pilot does not port them),
+cumul `data` element, robust.rma objects (weights.rma.mv and rma.mh measures IRR/IRD were not ported when this was written and run now),
 parallel / progbar / time / code1 / code2 options, `.digits` / mfopt digit overrides.

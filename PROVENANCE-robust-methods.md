@@ -36,8 +36,8 @@ Oracles: planning/w4/make-w4-robust.R (192 cases), make-w4-profile.R (30 cases).
 * jsonlite writes Inf as null, so the oracle encodes +-Inf as the strings "Inf" / "-Inf".
 
 ## Not ported / not covered
-print.robust.rma; sparse=TRUE meat (same values as dense, not tested); clubSandwich with R= (withR) only gives
-R's error path; profile.rma.ls, profile.rma.uni.selmodel; profile pred/blup/code1/code2/time options; plotting.
+print.robust.rma and profile.rma.ls / profile.rma.uni.selmodel run now (not ported when this was written); sparse=TRUE meat (same values as dense, not tested); clubSandwich with R= (withR) only gives
+R's error path; profile pred/blup/code1/code2/time options; plotting.
 
 ## 2026-11-30, later: t quantile
 

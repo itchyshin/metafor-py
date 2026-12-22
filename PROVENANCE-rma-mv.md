@@ -31,14 +31,14 @@ covering all cases). Output for the Julia comparison: planning/w5/out-py-mv.json
    sp-SPEXP (single start from R's initial value stays on the plateau, ll 0.5643 vs R's 0.5814) but makes SPGAU differ from R.
 3. sp-SPLIN: R's nlminb fails to converge (error). The port returns a fit (ll=0.665735, rho=1.1976) after a Nelder-Mead finish
    (non-smooth likelihood). Not matched by an error. sp-SPLIN-NM (R Nelder-Mead) matches (rel gaps <= 1.3e-5).
-4. kon-opt-ucminf: R error (convergence 4); the port raises NotImplementedInPort (optimizer not ported), for a different reason.
+4. kon-opt-ucminf: R error (convergence 4); the port raised NotImplementedInPort when this was written (ucminf is ported now and runs).
 
 ## Optimisers (control$optimizer)
 None is a bit-for-bit port of R's routine. Reproduced by algorithm family only (scipy, analytic gradient): optim Nelder-Mead,
 BFGS, CG, L-BFGS-B (scipy NM/BFGS/CG/L-BFGS-B); nlm and uobyqa/newuoa/bobyqa/nloptr/subplex are STAND-INS (scipy BFGS, COBYQA, COBYQA,
 COBYQA, Nelder-Mead). nlminb (the default) = BFGS + Newton polishing to the exact optimum (not PORT). All 19 oracle optimiser cases
 (R-successful) reach the same optimum: loglik within 1e-6 (nloptr: 2e-5, R stops short), estimates within 1e-4 (rel.tol=1e-6
-case: 2e-4). Not ported: hjk, nmk, mads, ucminf, lbfgsb3c, BBoptim, Rcgmin, Rvmmin, SANN, Brent, optimParallel.
+case: 2e-4). Not ported: lbfgsb3c, BBoptim, Rcgmin, Rvmmin, SANN, Brent (they raise NotImplementedError); hjk, nmk, mads, ucminf and optimParallel run now.
 
 ## NOT covered
 print()/summary() text for rma.mv (lead's optional print oracle: not done); `vccon`, `optbeta`/`beta`/`lambda`, `UNR`, PHY*

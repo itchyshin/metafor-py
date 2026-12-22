@@ -21,8 +21,9 @@ with fixed `alpha` (NA = estimate, number = fixed; Hessian only over the free co
 - ls-alpha-fixed: p-value gap 1.1e-8.
 
 ## Not matched (8 failures)
-- GENQM x3 (m-GENQM, m-mods-GENQM, m-mods2-GENQM): needs CompQuadForm::farebrother; not ported (NotImplementedInPort).
-- ls-link-identity, ls-optbeta, ls-randhet: not ported (identity link needs constrOptim; optbeta/randhet need the joint
+- GENQM x3 (m-GENQM, m-mods-GENQM, m-mods2-GENQM): needed CompQuadForm::farebrother, which was not ported when this
+  was written; method="GENQM" runs now (the farebrother routine is in the port).
+- ls-link-identity, ls-optbeta, ls-randhet: not ported when this was written (identity link needs constrOptim; optbeta/randhet need the joint
   beta/alpha/omega2 optimisation).
 - ls-norm: flat likelihood. alpha[2] port -34.9 vs R -24.2 (rel 0.445), I2 1.5e-12 vs 6.9e-8. R stops early on a flat
   ridge; no tolerance can cover it, so it stays a documented failure.

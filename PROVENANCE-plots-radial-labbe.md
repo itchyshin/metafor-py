@@ -26,9 +26,8 @@ plausible orderings of Stirling `LnFac` terms were tried and none came closer to
 cases) pass.
 
 ## Not ported
-- `qqnorm(envelope=TRUE)`: raises `NotImplementedInPort` (needs R's RNG, 1000 draws, and supsmu()).  `qqnorm(type="rstudent")`
-  for rma.mh / rma.peto raises too (rstudent of those classes is outside this group).
-- `regplot(pred=<predict() object>)`: raises `NotImplementedInPort`; `pred=True/False` only.
+- `qqnorm(envelope=TRUE)` and `qqnorm(type="rstudent")` for rma.mh run now (they raised `NotImplementedInPort` when this
+  file was written); `regplot(pred=<predict() object>)` runs too. None has an oracle case in this file.
 - `labbe(ci=/pi=)` for rma.mh / rma.peto objects (R has no predict() for them either): raises.
 - Class gates: radial / labbe / baujat / qqnorm accept the classes R accepts (rma.uni, rma.mh, rma.peto where R does),
   others raise; rma.glmm, selmodel, location-scale objects are not supported.
