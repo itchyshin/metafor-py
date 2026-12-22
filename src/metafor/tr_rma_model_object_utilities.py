@@ -29,6 +29,7 @@ import numpy as np
 from scipy.special import ndtri
 
 from . import r_rng
+from ._chksum import Rma
 from ._rhelp import RDataFrame
 from .rma_glmm import RmaGlmm
 from .rma_mh_peto import RmaMh, RmaPeto
@@ -450,7 +451,8 @@ class RmaCall:
         return "%s(%s)" % (_R_CALL_NAMES.get(self.name, self.name), ", ".join(show(k, v) for k, v in self.args.items()))
 
 
-_R_CALL_NAMES = {"rma_uni": "rma", "rma_mv": "rma.mv", "rma_glmm": "rma.glmm", "rma_mh": "rma.mh", "rma_peto": "rma.peto"}
+_R_CALL_NAMES = {"rma_uni": "rma", "rma_mv": "rma.mv", "rma_glmm": "rma.glmm", "rma_mh": "rma.mh", "rma_peto": "rma.peto",
+                 "selmodel": "selmodel.rma.uni"}
 # formal arguments whose value R takes from the data (a symbol in the call)
 _R_VARIABLE_ARGS = frozenset(("yi", "vi", "sei", "weights", "ai", "bi", "ci", "di", "n1i", "n2i", "x1i", "x2i", "t1i", "t2i",
                               "m1i", "m2i", "sd1i", "sd2i", "xi", "mi", "ri", "ti", "fi", "pi", "sdi", "r2i", "mini", "maxi",
@@ -543,9 +545,9 @@ def _call_order(fn, named):
     return out
 
 
-def _data_symbol(obj):
+def _data_symbol(obj, default="data"):
     """The name the caller gave to the data object (R keeps ``data = dat`` in the stored call, not the data itself);
-    the first variable of the calling frames outside the package that holds this very object, else ``data``."""
+    the first variable of the calling frames outside the package that holds this very object, else ``default``."""
     f = sys._getframe(1)
     while f is not None:
         if not f.f_globals.get("__name__", "").startswith("metafor"):
@@ -554,12 +556,15 @@ def _data_symbol(obj):
                     if v is obj and not k.startswith("_"):
                         return k
         f = f.f_back
-    return "data"
+    return default
 
 
 def _symbols_for(args):
     d = args.get("data")
-    return {} if d is None or isinstance(d, str) else {"data": _data_symbol(d)}
+    out = {} if d is None or isinstance(d, str) else {"data": _data_symbol(d)}
+    if isinstance(args.get("x"), Rma):                            # selmodel(x = res, ...): the fit is a symbol in R's call
+        out["x"] = _data_symbol(args["x"], "x")
+    return out
 
 
 def fit_call(fn, *args, **kwargs):

@@ -512,6 +512,7 @@ rma_mv = _record_call(rma_mv)
 rma_glmm = _record_call(rma_glmm)
 rma_mh = _record_call(rma_mh)
 rma_peto = _record_call(rma_peto)
+selmodel = _record_call(selmodel)     # R: res$call is selmodel.rma.uni(x = res, type = ...), res$time its own time
 
 __all__ += ["get_na_action", "set_na_action", "sigma", "model_matrix_rhs", "formula", "update", "summary", "summary_rma", "plot", "head", "tail", "aggregate",
     "cbind", "rbind", "points", "simulate"]

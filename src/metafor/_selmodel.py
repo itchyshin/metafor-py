@@ -1474,6 +1474,10 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
 
     res = RmaUniSelmodel()
     res.__dict__.update(x.__dict__)
+    # R: res$call is the selmodel call and res$time its own time, not those of the fit in 'x'.  The public
+    # metafor.selmodel() records both; a direct call of this function has neither.
+    res.__dict__.pop("_rcall", None)
+    res.__dict__.pop("time", None)
     res.beta = res.b = beta
     res.se, res.zval, res.pval, res.ci_lb, res.ci_ub, res.vb = se, zval, pval_b, ci_lb, ci_ub, vb
     res.betaspec = betaspec
