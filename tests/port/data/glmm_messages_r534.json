@@ -1,0 +1,513 @@
+{
+  "0097-OR-UM.FS-rare": {
+    "r": {
+      "beta": ["0x1.42949d1986839p-1"],
+      "se": ["0x1.31446942950adp-1"],
+      "tau2": ["0x1.ae85435b8155fp+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.75512eaed8edfp+0"],
+      "QEp.Wld": ["0x1.f7aa0e09b8869p-1"],
+      "QE.LRT": ["0x1.bcf92b4a045bcp+4"],
+      "QEp.LRT": ["0x1.f2fee1e239479p-13"],
+      "I2": ["0x1.d5da45de6d5cdp+5"],
+      "H2": ["0x1.362a1dca057b3p+1"],
+      "ll": ["-0x1.6d4b1ac257938p+4"],
+      "dev": ["0x1.b742d21edb54p+2"]
+    },
+    "QE.df": [7],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred", "Model failed to converge with max|grad| = 0.00332376 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "0157-OR-UM.FS-huge": {
+    "r": {
+      "beta": ["0x1.b8163475c483cp-6"],
+      "se": ["0x1.8e79a14365994p-4"],
+      "tau2": ["0x1.35eba5f4f935ap-5"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.a895a737df67fp+13"],
+      "QEp.Wld": ["0x0p+0"],
+      "QE.LRT": ["0x1.a9c12f899c945p+13"],
+      "QEp.LRT": ["0x0p+0"],
+      "I2": ["0x1.8fda7ce50bfc8p+6"],
+      "H2": ["0x1.553913d528ba7p+11"],
+      "ll": ["-0x1.b5e579d1ebc36p+5"],
+      "dev": ["0x1.5cc4efa98p-10"]
+    },
+    "QE.df": [3],
+    "warnings": ["Model failed to converge with max|grad| = 0.00569692 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.", "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?"]
+  },
+  "0862-IRLN-mix0n-nAGQ2": {
+    "r": {
+      "beta": ["-0x1.3183d347486f8p+1"],
+      "se": ["0x1.6e6d4c10ee226p-7"],
+      "tau2": ["0x1.ce7dadd23b5d4p+2"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.1dd5f3849793dp+1"],
+      "QEp.Wld": ["0x1.62cdb4233399bp-1"],
+      "QE.LRT": ["0x1.c6ae566f87226p+6"],
+      "QEp.LRT": ["0x1.d00b7076cdf9ap-77"],
+      "I2": ["0x1.8a7d07accbaafp+6"],
+      "H2": ["0x1.224bf74b9ccddp+6"],
+      "ll": ["-0x1.ef1e8c3bed57fp+2"],
+      "dev": ["0x1.5f791518d1798p+0"]
+    },
+    "QE.df": [4],
+    "warnings": ["Model failed to converge with max|grad| = 0.00629191 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "0837-IRLN-x0-nAGQ1": {
+    "r": {
+      "beta": ["-0x1.edbe9461a9b94p+0"],
+      "se": ["0x1.ccc0fddd5adb4p-8"],
+      "tau2": ["0x1.795861936404bp-2"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.4762142ac65e4p+2"],
+      "QEp.Wld": ["0x1.9b9c88c166e5dp-2"],
+      "QE.LRT": ["0x1.3dc93208bd83p+4"],
+      "QEp.LRT": ["0x1.5bc8ff87e9f7p-10"],
+      "I2": ["0x1.2231a68e2d1f7p+6"],
+      "H2": ["0x1.d246d3982bc39p+1"],
+      "ll": ["-0x1.87096094079c6p+3"],
+      "dev": ["0x1.599959ce2c8e8p+2"]
+    },
+    "QE.df": [5],
+    "warnings": ["Model failed to converge with max|grad| = 0.00995884 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "9035-OR-UM.RS-dz4-drop00F-ML": {
+    "r": {
+      "beta": ["-0x1.b6ed7a59accefp+0"],
+      "se": ["0x1.3089c02e1d647p-2"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.bc70ec2460396p+1"],
+      "QE.Wld": ["0x1.481a9c9106d0ap-2"],
+      "QEp.Wld": ["0x1.e98bc68fe7db6p-1"],
+      "QE.LRT": ["0x1.7d79e26183dp-1"],
+      "QEp.LRT": ["0x1.b9a0d321790d6p-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.5386b4190314bp+4"],
+      "dev": ["0x1.7d78f046e9a4p-1"]
+    },
+    "QE.df": [3],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model failed to converge with max|grad| = 0.0111873 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "8097-OR-UM.FS-rand24": {
+    "r": {
+      "beta": ["0x1.08a4c96874ad7p-4"],
+      "se": ["0x1.36495c11685eap-2"],
+      "tau2": ["0x1.96f8ecc744af6p-2"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.5af6127912424p+0"],
+      "QEp.Wld": ["0x1.f94b0cfc1b0f9p-1"],
+      "QE.LRT": ["0x1.c9b5247e643f8p+4"],
+      "QEp.LRT": ["0x1.65d64e266830fp-13"],
+      "I2": ["0x1.00fea66930a8ep+6"],
+      "H2": ["0x1.66075c82fab22p+1"],
+      "ll": ["-0x1.1128e59eadccep+5"],
+      "dev": ["0x1.42d324989f6bp+3"]
+    },
+    "QE.df": [7],
+    "warnings": ["Model failed to converge with max|grad| = 0.00333311 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "P2-B": {
+    "r": {
+      "beta": ["0x1.42949d1986839p-1"],
+      "se": ["0x1.31446942950adp-1"],
+      "tau2": ["0x1.ae85435b8155fp+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.75512eaed8edfp+0"],
+      "QEp.Wld": ["0x1.f7aa0e09b8869p-1"],
+      "QE.LRT": ["0x1.bcf92b4a045bcp+4"],
+      "QEp.LRT": ["0x1.f2fee1e239479p-13"],
+      "I2": ["0x1.d5da45de6d5cdp+5"],
+      "H2": ["0x1.362a1dca057b3p+1"],
+      "ll": ["-0x1.6d4b1ac257938p+4"],
+      "dev": ["0x1.b742d21edb54p+2"]
+    },
+    "QE.df": [7],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred", "Model failed to converge with max|grad| = 0.00332376 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "P2-B-rot3": {
+    "r": {
+      "beta": ["0x1.42949d16a56p-1"],
+      "se": ["0x1.3144b787ae41dp-1"],
+      "tau2": ["0x1.ae8543de8c8b2p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.75512ee9a39b8p+0"],
+      "QEp.Wld": ["0x1.f7aa0e05d8eaap-1"],
+      "QE.LRT": ["0x1.bcf92b4a045cp+4"],
+      "QEp.LRT": ["0x1.f2fee1e239445p-13"],
+      "I2": ["0x1.d5da46197294ap+5"],
+      "H2": ["0x1.362a1e01782edp+1"],
+      "ll": ["-0x1.6d4b1ab6d4849p+4"],
+      "dev": ["0x1.b742d1c2c2dd8p+2"]
+    },
+    "QE.df": [7],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred", "Model failed to converge with max|grad| = 0.00379563 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."]
+  },
+  "0673-IRR-CM.EL-unbal-FE": {
+    "r": {
+      "beta": ["0x1.08853c4864052p+1"],
+      "se": ["0x1.6a0be148d1e6dp-2"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.9b884b25d68eap-1"],
+      "QEp.Wld": ["0x1.f41e1458b5d6bp-1"],
+      "QE.LRT": ["0x1.2debf8f3d245cp+1"],
+      "QEp.LRT": ["0x1.985edcfcf9c4bp-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.bed9499a3e797p+2"],
+      "dev": ["0x1.2debf8f3d245cp+1"]
+    },
+    "QE.df": [5],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred"]
+  },
+  "8011-OR-UM.FS-rand02-dz-drop00F": {
+    "r": {
+      "beta": ["0x1.0c9df6a68ca0ap-2"],
+      "se": ["0x1.e365027df5b33p-3"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.9fd2a7892d9bap+0"],
+      "QEp.Wld": ["0x1.fb1bc718ca29p-1"],
+      "QE.LRT": ["0x1.a2aa3822f4a8p+0"],
+      "QEp.LRT": ["0x1.fafeba0391a6dp-1"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.61b1cfacbafe4p+4"],
+      "dev": ["0x1.a2aa380e291p+0"]
+    },
+    "QE.df": [8],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred"]
+  },
+  "8047-OR-UM.FS-rand11-dz-drop00F": {
+    "r": {
+      "beta": ["0x1.5a450af81a7ep-1"],
+      "se": ["0x1.c53fe45ef7f07p-3"],
+      "tau2": ["0x1.babf947ce4cd8p-49"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.cb0d8263961e7p+0"],
+      "QEp.Wld": ["0x1.8c2671e87c422p-1"],
+      "QE.LRT": ["0x1.5c792178b46ap+1"],
+      "QEp.LRT": ["0x1.35e8e5e8c966cp-1"],
+      "I2": ["0x1.6dc7fad628c1bp-41"],
+      "H2": ["0x1.000000000001dp+0"],
+      "ll": ["-0x1.de3fb1d0f6829p+3"],
+      "dev": ["0x1.5c79216bdf388p+1"]
+    },
+    "QE.df": [4],
+    "warnings": ["glm.fit: fitted probabilities numerically 0 or 1 occurred"]
+  },
+  "9043-OR-UM.RS-allev3-drop00F-ML": {
+    "r": {
+      "beta": ["-0x1.9b083dbecf06ap+0"],
+      "se": ["0x1.800d502f2a128p-2"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.99ed94bfa2edp+3"],
+      "QE.Wld": ["0x1.077606d3cd80ep-3"],
+      "QEp.Wld": ["0x1.e01aaa454b2p-1"],
+      "QE.LRT": ["0x1.708fce01d1d8p+0"],
+      "QEp.LRT": ["0x1.f282b0771808ep-2"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.e4f40bab78b33p+3"],
+      "dev": ["0x1.708fce035b05p+0"]
+    },
+    "QE.df": [2],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "9051-OR-UM.RS-allev6-drop00F-ML": {
+    "r": {
+      "beta": ["-0x1.64808519b3dbdp+0"],
+      "se": ["0x1.08bee0a58ec15p-2"],
+      "tau2": ["0x1.515321c205684p-4"],
+      "sigma2": ["0x1.0f5de78477acap+2"],
+      "QE.Wld": ["0x1.8edb25e3a23b8p+2"],
+      "QEp.Wld": ["0x1.231b0dd5cfd87p-2"],
+      "QE.LRT": ["0x1.2e942cf8f9aa8p+3"],
+      "QEp.LRT": ["0x1.79b666051252fp-4"],
+      "I2": ["0x1.3f83adac3e3fap+4"],
+      "H2": ["0x1.3fe0ee6f8f835p+0"],
+      "ll": ["-0x1.300d1ba5580edp+5"],
+      "dev": ["0x1.26a3fbebc9d5p+3"]
+    },
+    "QE.df": [5],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "8003-OR-UM.FS-rand00-dz-drop00F": {
+    "r": {
+      "beta": ["0x1.aa5c07698ccb6p-2"],
+      "se": ["0x1.97045e44662e6p-2"],
+      "tau2": ["0x1.5b9a9251f915p-2"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.de7ac102fd6c4p+2"],
+      "QEp.Wld": ["0x1.1dbc2e6b1cep-2"],
+      "QE.LRT": ["0x1.0d506891efdd4p+4"],
+      "QEp.LRT": ["0x1.451251158a0a5p-7"],
+      "I2": ["0x1.9e5777d5b3704p+5"],
+      "H2": ["0x1.09851edc326fep+1"],
+      "ll": ["-0x1.827e400634682p+4"],
+      "dev": ["0x1.199158a20a49p+3"]
+    },
+    "QE.df": [6],
+    "warnings": ["Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "8100-OR-UM.RS-rand24-dz-drop00F": {
+    "r": {
+      "beta": ["-0x1.dfd58988684f7p-5"],
+      "se": ["0x1.cbc051b9d24a6p-2"],
+      "tau2": ["0x1.f91b4c5e046c1p-1"],
+      "sigma2": ["0x1.a3cd09baabbbp+2"],
+      "QE.Wld": ["0x1.30f84ad00281fp+0"],
+      "QEp.Wld": ["0x1.fb74e11bf9d1bp-1"],
+      "QE.LRT": ["0x1.c287da88f8ef8p+4"],
+      "QEp.LRT": ["0x1.afaee49123f24p-13"],
+      "I2": ["0x1.32580ccfb7803p+6"],
+      "H2": ["0x1.115730116c0b1p+2"],
+      "ll": ["-0x1.c9d6122faa02ep+5"],
+      "dev": ["0x1.502ae0d433dfcp+4"]
+    },
+    "QE.df": [7],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "8012-OR-UM.RS-rand02-dz-drop00F": {
+    "r": {
+      "beta": ["0x1.0d32cc95e7154p-2"],
+      "se": ["0x1.e4999882d067p-3"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.3ac83a6dbf77fp+1"],
+      "QE.Wld": ["0x1.f074210500d5ep+0"],
+      "QEp.Wld": ["0x1.f733d5141d8e8p-1"],
+      "QE.LRT": ["0x1.e6c9f2aad328p+2"],
+      "QEp.LRT": ["0x1.e4365510b275dp-2"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.377f33a5a7ceap+5"],
+      "dev": ["0x1.e6c9f2aae677p+2"]
+    },
+    "QE.df": [8],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 2 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "8068-OR-UM.RS-rand16-dz-drop00F": {
+    "r": {
+      "beta": ["-0x1.0551cd7e47ae2p+0"],
+      "se": ["0x1.9a9b99e96890bp-1"],
+      "tau2": ["0x1.2bca93e2076e6p+0"],
+      "sigma2": ["0x1.4e1db6825d6cbp+4"],
+      "QE.Wld": ["0x1.c439bc6d83799p-5"],
+      "QEp.Wld": ["0x1.fe434560f63a3p-1"],
+      "QE.LRT": ["0x1.9ecfda18aab6p+3"],
+      "QEp.LRT": ["0x1.352bfbef8d1d6p-8"],
+      "I2": ["0x1.d1de120aa2ed9p+5"],
+      "H2": ["0x1.3277185be0bc1p+1"],
+      "ll": ["-0x1.983f83e42f1bfp+4"],
+      "dev": ["0x1.53d822347d6b4p+3"]
+    },
+    "QE.df": [3],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 2 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0274-OR-UM.RS-multi0-nAGQ1": {
+    "r": {
+      "beta": ["0x1.4c928b6ce092ap-3"],
+      "se": ["0x1.4e68d748ac15fp-1"],
+      "tau2": ["0x1.3f5665fc5e17cp+1"],
+      "sigma2": ["0x1.a60095686aeb3p-1"],
+      "QE.Wld": ["0x1.159f5da5b21fcp+4"],
+      "QEp.Wld": ["0x1.08997ca216ef6p-7"],
+      "QE.LRT": ["0x1.747f1ffa0ddecp+5"],
+      "QEp.LRT": ["0x1.8909c29d2e03cp-26"],
+      "I2": ["0x1.594a6655366e3p+6"],
+      "H2": ["0x1.d3ed56d366629p+2"],
+      "ll": ["-0x1.85adb3286f6b9p+5"],
+      "dev": ["0x1.baa6592b24a1cp+4"]
+    },
+    "QE.df": [6],
+    "warnings": ["unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0277-OR-UM.RS-multi0-nAGQ25": {
+    "r": {
+      "beta": ["0x1.4c928b6ce092ap-3"],
+      "se": ["0x1.4e68d748ac15fp-1"],
+      "tau2": ["0x1.3f5665fc5e17cp+1"],
+      "sigma2": ["0x1.a60095686aeb3p-1"],
+      "QE.Wld": ["0x1.159f5da5b21fcp+4"],
+      "QEp.Wld": ["0x1.08997ca216ef6p-7"],
+      "QE.LRT": ["0x1.747f1ffa0ddecp+5"],
+      "QEp.LRT": ["0x1.8909c29d2e03cp-26"],
+      "I2": ["0x1.594a6655366e3p+6"],
+      "H2": ["0x1.d3ed56d366629p+2"],
+      "ll": ["-0x1.85adb3286f6b9p+5"],
+      "dev": ["0x1.baa6592b24a1cp+4"]
+    },
+    "QE.df": [6],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0328-OR-UM.RS-multi0-add0.5-all": {
+    "r": {
+      "beta": ["0x1.4c928b6ce092ap-3"],
+      "se": ["0x1.4e68d748ac15fp-1"],
+      "tau2": ["0x1.3f5665fc5e17cp+1"],
+      "sigma2": ["0x1.a60095686aeb3p-1"],
+      "QE.Wld": ["0x1.159f5da5b21fcp+4"],
+      "QEp.Wld": ["0x1.08997ca216ef6p-7"],
+      "QE.LRT": ["0x1.747f1ffa0ddecp+5"],
+      "QEp.LRT": ["0x1.8909c29d2e03cp-26"],
+      "I2": ["0x1.5addf547417cfp+6"],
+      "H2": ["0x1.e1cf5d20fd02bp+2"],
+      "ll": ["-0x1.85adb3286f6b9p+5"],
+      "dev": ["0x1.baa6592b24a1cp+4"]
+    },
+    "QE.df": [6],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0331-OR-UM.RS-multi0-add0.001-only0": {
+    "r": {
+      "beta": ["0x1.4c928b6ce092ap-3"],
+      "se": ["0x1.4e68d748ac15fp-1"],
+      "tau2": ["0x1.3f5665fc5e17cp+1"],
+      "sigma2": ["0x1.a60095686aeb3p-1"],
+      "QE.Wld": ["0x1.159f5da5b21fcp+4"],
+      "QEp.Wld": ["0x1.08997ca216ef6p-7"],
+      "QE.LRT": ["0x1.747f1ffa0ddecp+5"],
+      "QEp.LRT": ["0x1.8909c29d2e03cp-26"],
+      "I2": ["0x1.536d866440e76p+6"],
+      "H2": ["0x1.a6a2e7cb70345p+2"],
+      "ll": ["-0x1.85adb3286f6b9p+5"],
+      "dev": ["0x1.baa6592b24a1cp+4"]
+    },
+    "QE.df": [6],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0058-OR-UM.RS-ci_all0": {
+    "r": {
+      "beta": ["0x1.9ad783c696198p+4"],
+      "se": ["0x1.43eae82721bd2p+10"],
+      "tau2": ["0x1.e03732b8e52e4p-2"],
+      "sigma2": ["0x1.5dfd32b372d29p-5"],
+      "QE.Wld": ["NA"],
+      "QEp.Wld": ["NA"],
+      "QE.LRT": ["NA"],
+      "QEp.LRT": ["NA"],
+      "I2": ["0x1.1dc280835a43ap+4"],
+      "H2": ["0x1.37a9b7c9e3b3p+0"],
+      "ll": ["-0x1.c9ecd7f342c31p+3"],
+      "dev": ["NA"]
+    },
+    "QE.df": ["NA"],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).", " Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "0169-OR-UM.RS-multi0-FE": {
+    "r": {
+      "beta": ["0x1.66aaac497d884p-4"],
+      "se": ["0x1.875e15305b427p-3"],
+      "tau2": ["0x0p+0"],
+      "sigma2": ["0x1.dc190fe7c53a9p-3"],
+      "QE.Wld": ["0x1.158612de43ca6p+4"],
+      "QEp.Wld": ["0x1.09400bed44421p-7"],
+      "QE.LRT": ["0x1.746fd55f0c93fp+5"],
+      "QEp.LRT": ["0x1.8a6317df9a00fp-26"],
+      "I2": ["0x0p+0"],
+      "H2": ["0x1p+0"],
+      "ll": ["-0x1.1dbe95a9e7132p+5"],
+      "dev": ["0x1.746fd55f0c93fp+5"]
+    },
+    "QE.df": [6],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0220-OR-UM.FS-dz1-drop00F": {
+    "r": {
+      "beta": ["-0x1.65ee5ca354484p+0"],
+      "se": ["0x1.f9a0d72a00cd3p-3"],
+      "tau2": ["0x1.88bcd559e0418p-5"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.9387ec4383ce9p+2"],
+      "QEp.Wld": ["0x1.1c4f63ec8d1f7p-2"],
+      "QE.LRT": ["0x1.8f1744f7dcaep+2"],
+      "QEp.LRT": ["0x1.22c2de5ff37abp-2"],
+      "I2": ["0x1.95ef668e032dbp+3"],
+      "H2": ["0x1.25316283473eap+0"],
+      "ll": ["-0x1.5dea77b8dc4d8p+4"],
+      "dev": ["0x1.0ee33e61e208p+2"]
+    },
+    "QE.df": [5],
+    "warnings": ["unable to evaluate scaled gradient", " Hessian is numerically singular: parameters are not uniquely determined", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"]
+  },
+  "0229-OR-UM.RS-allev1-drop00F": {
+    "r": {
+      "beta": ["-0x1.6e6a581c25516p-2"],
+      "se": ["0x1.279301436f0f5p-2"],
+      "tau2": ["0x1.31f0d9d19f2fcp-3"],
+      "sigma2": ["0x1.5623505be2437p+1"],
+      "QE.Wld": ["0x1.e9ba7ef67f51cp+2"],
+      "QEp.Wld": ["0x1.69715d8116542p-3"],
+      "QE.LRT": ["0x1.5437f4640f108p+3"],
+      "QEp.LRT": ["0x1.e4df7e83c1ca9p-5"],
+      "I2": ["0x1.e363c28b72c8cp+4"],
+      "H2": ["0x1.6ed31147266e7p+0"],
+      "ll": ["-0x1.25bb71ccd4e42p+5"],
+      "dev": ["0x1.40b807bda902p+3"]
+    },
+    "QE.df": [5],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", " Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "0001-OR-UM.FS-base6": {
+    "r": {
+      "beta": ["-0x1.439cc38922e2cp-5"],
+      "se": ["0x1.173453672e079p-2"],
+      "tau2": ["0x1.bbec3b920d4e6p-3"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.8014c3ddffdaap+3"],
+      "QEp.Wld": ["0x1.1cb2755a8c0bp-5"],
+      "QE.LRT": ["0x1.92896181ce3cp+3"],
+      "QEp.LRT": ["0x1.c522b9373b648p-6"],
+      "I2": ["0x1.8bbbcc723243p+5"],
+      "H2": ["0x1.fa98bc7529deap+0"],
+      "ll": ["-0x1.a0a47b2af7ab4p+4"],
+      "dev": ["0x1.8deff9cdb1eap+1"]
+    },
+    "QE.df": [5],
+    "warnings": []
+  },
+  "0002-OR-UM.RS-base6": {
+    "r": {
+      "beta": ["-0x1.fe953e744b53p-4"],
+      "se": ["0x1.fa1f7f312e8c4p-3"],
+      "tau2": ["0x1.1aaea42a6f88ep-3"],
+      "sigma2": ["0x1.dec77be35e90ap-6"],
+      "QE.Wld": ["0x1.f605d821e559fp+3"],
+      "QEp.Wld": ["0x1.feb8793613129p-8"],
+      "QE.LRT": ["0x1.10ff676a467p+4"],
+      "QEp.LRT": ["0x1.1f3f4d9bf62f8p-8"],
+      "I2": ["0x1.33307eeaf7feap+5"],
+      "H2": ["0x1.9f935476482d6p+0"],
+      "ll": ["-0x1.120eb42cace29p+5"],
+      "dev": ["0x1.02e9e69f9614p+4"]
+    },
+    "QE.df": [5],
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."]
+  },
+  "0003-OR-CM.AL-base6": {
+    "r": {
+      "beta": ["-0x1.9d906486a283ep-5"],
+      "se": ["0x1.6447cc40df6fep-3"],
+      "tau2": ["0x1.79b234b634bf1p-5"],
+      "sigma2": ["NA"],
+      "QE.Wld": ["0x1.eba5ea517ced8p+2"],
+      "QEp.Wld": ["0x1.65b0f1a257d25p-3"],
+      "QE.LRT": ["0x1.f91367685962p+2"],
+      "QEp.LRT": ["0x1.4c63e24d9e95dp-3"],
+      "I2": ["0x1.13bb43fda4cd1p+4"],
+      "H2": ["0x1.354d869f69922p+0"],
+      "ll": ["-0x1.b26a5418bb8a4p+3"],
+      "dev": ["0x1.11ffd423d2a2p+2"]
+    },
+    "QE.df": [5],
+    "warnings": []
+  },
+  "session": {
+    "R": ["R version 4.6.0 (2026-04-24)"],
+    "platform": ["aarch64-apple-darwin23"],
+    "metafor": ["5.3.4"],
+    "lme4": ["2.0.1"],
+    "Matrix": ["1.7.5"]
+  }
+}
