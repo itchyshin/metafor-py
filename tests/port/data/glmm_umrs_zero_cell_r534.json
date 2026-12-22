@@ -1,0 +1,73 @@
+{
+  "dat.nielweise2007": {
+    "ai": [0, 1, 2, 0, 5, 1, 1, 1, 1, 1, 0, 0, 3, 6, 0, 0, 1, 4],
+    "bi": [116, 43, 206, 130, 146, 97, 173, 73, 96, 112, 66, 70, 185, 181, 118, 252, 344, 60],
+    "ci": [3, 3, 9, 7, 6, 4, 3, 2, 19, 2, 7, 1, 5, 11, 0, 1, 3, 1],
+    "di": [114, 32, 186, 129, 151, 135, 174, 37, 84, 120, 57, 57, 170, 169, 105, 261, 359, 68],
+    "drop00": true,
+    "k": 17,
+    "QE.Wld": "0x1.9d73eb63901a2p+3",
+    "QEp.Wld": "0x1.5b6d5bff6e30ep-1",
+    "QE.LRT": "0x1.c6ecbf397bffp+4",
+    "beta": "-0x1.47fe442f756f4p+0",
+    "se": "0x1.518edcbabe6a8p-2",
+    "tau2": "0x1.73a206c01d553p-1",
+    "QE.Wld.dec": "12.9204003281",
+    "warnings": ["1 study with NAs omitted from model fitting.", "Some yi/vi values are NA.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "bcg00-keep": {
+    "ai": [4, 0, 3, 62, 33, 180, 8, 505, 29, 17, 186, 5, 27],
+    "bi": [119, 306, 228, 13536, 5036, 1361, 2537, 87886, 7470, 1699, 50448, 2493, 16886],
+    "ci": [11, 0, 11, 248, 47, 372, 10, 499, 45, 65, 141, 3, 29],
+    "di": [128, 303, 209, 12619, 5761, 1079, 619, 87892, 7232, 1600, 27197, 2338, 17825],
+    "drop00": false,
+    "k": 13,
+    "QE.Wld": "0x1.340ae4722be3bp+7",
+    "QEp.Wld": "0x1.56ab3780e2fbep-87",
+    "QE.LRT": "0x1.4db5cfdf948f6p+7",
+    "beta": "-0x1.605a4297a7d99p-1",
+    "se": "0x1.6d440c8aa7d46p-3",
+    "tau2": "0x1.25882af8e1d93p-2",
+    "QE.Wld.dec": "154.0212741545",
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "n01": {
+    "ai": [29, 2, 3, 5, 1, 0, 8, 0, 34, 25, 0, 2, 7, 45],
+    "bi": [29, 78, 20, 126, 101, 23, 115, 15, 16, 78, 15, 117, 121, 89],
+    "ci": [23, 3, 15, 0, 7, 4, 5, 15, 32, 6, 3, 6, 3, 17],
+    "di": [49, 74, 104, 35, 98, 125, 116, 69, 27, 60, 17, 123, 51, 48],
+    "drop00": true,
+    "k": 14,
+    "QE.Wld": "0x1.0eb8785c7151cp+4",
+    "QEp.Wld": "0x1.9fb6cc05eed4ep-3",
+    "QE.LRT": "0x1.1106916d528f8p+5",
+    "beta": "0x1.7f806b4cb53d7p-5",
+    "se": "0x1.0761a10631878p-2",
+    "tau2": "0x1.5f7722b782cep-2",
+    "QE.Wld.dec": "16.9200366603",
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"]
+  },
+  "n36-keep00": {
+    "ai": [2, 0, 8, 60, 4, 1, 0, 7, 15],
+    "bi": [17, 68, 120, 55, 84, 127, 34, 140, 93],
+    "ci": [2, 0, 3, 14, 3, 4, 0, 8, 20],
+    "di": [127, 108, 44, 103, 145, 90, 24, 142, 106],
+    "drop00": false,
+    "k": 9,
+    "QE.Wld": "0x1.08877057965a2p+5",
+    "QEp.Wld": "0x1.f6a7bb08f276bp-15",
+    "QE.LRT": "0x1.462cc8624a97p+5",
+    "beta": "0x1.d785f756f2218p-2",
+    "se": "0x1.b1ef0cb899fb8p-2",
+    "tau2": "0x1.be1a03b1f8654p-1",
+    "QE.Wld.dec": "33.0661322444",
+    "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", " Hessian is numerically singular: parameters are not uniquely determined"]
+  },
+  "session": {
+    "R": "R version 4.6.0 (2026-04-24)",
+    "platform": "aarch64-apple-darwin23",
+    "metafor": "5.3.4",
+    "lme4": "2.0.1",
+    "Matrix": "1.7.5"
+  }
+}

@@ -18,7 +18,7 @@ R's glmer() does not stop at the maximum of the likelihood.  With the default co
    (``deriv12()``, step ``1e-4``) when the model has fewer than 20 parameters, fewer than 10000 rows and is
    not singular, and otherwise from the weighted least-squares factor ('RX').  When the deviance is flat in a
    coefficient (second difference below the rounding of the deviance), R's choice between the two depends
-   on the last bit of the function values; this module then always takes 'RX'.
+   on the last bit of the function values; off the exact path (see below) this module then always takes 'RX'.
 
 The stopping point of step 2 is typically 1e-4 to 1e-2 standard errors away from the maximum, and the
 finite-difference Hessian is taken at that point, so results that depend on the fit (coefficients,
@@ -832,8 +832,9 @@ def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, max
         V_rx = _rx_vcov(cl, Xfull, Xfull.reshape(k, m, q) @ beta, zl_from_re(re, theta, m))
     V = V_rx
     used_hess = False
-    if H is not None and np.any(np.abs(np.diag(H)) * 1e-8 <= 16.0 * np.finfo(float).eps * abs(fval)):
-        H = None
+    # No flat-coefficient rule here (removed 21 December 2026): on this path the Hessian is formed in R's order of
+    # operations, so the choice between it and RX falls where R's falls (tests/port/test_glmm_umrs_zero_cell_r.py).
+    # The rule stays on the other path, in glmer() below.
     if H is not None:
         try:
             hinv = np.linalg.inv(H)[nth:, nth:]
