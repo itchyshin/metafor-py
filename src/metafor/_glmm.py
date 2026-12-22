@@ -100,15 +100,29 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
     else:
         mu = x + 0.1                # glm's poisson mustart
         eta = np.log(mu)
-    devold = _deviance(x, n, eta, fam)
+    # R's binomial()$linkinv and $mu.eta (C code, family.c) do not follow the logit beyond |eta| = 30: the mean is
+    # held at eps / (1 + eps) or 1 / (1 + eps) and mu.eta at eps (eps = .Machine$double.eps).  A cell without events
+    # sends its coefficient towards infinity by one unit per iteration, so this is where glm.fit() stops for such a
+    # cell, with the weights that enter its covariance matrix.  ee is the linear predictor that gives R's mean.
+    leps = math.log(np.finfo(float).eps)
+    eps_ = np.finfo(float).eps
+
+    def r_eta(e):
+        return np.where(e < -30.0, leps, np.where(e > 30.0, -leps, e)) if fam == "binomial" else e
+
+    devold = _deviance(x, n, r_eta(eta), fam)
     beta = np.zeros(len(kept))
     w = None
     conv = False
     for it in range(maxit):
         if fam == "binomial":
-            mu = expit(eta)
+            mu = expit(r_eta(eta))
             w = n * mu * (1 - mu)
             z = (eta - off) + np.where(w > 0, (x - n * mu) / np.where(w > 0, w, 1.0), 0.0)
+            cl = (np.abs(eta) > 30.0) & (n > 0)
+            if np.any(cl):                           # w = n mu.eta^2 / V(mu), z = eta + (y - mu) / mu.eta
+                w = np.where(cl, n * eps_ ** 2 / (mu * (1 - mu)), w)
+                z = np.where(cl, (eta - off) + (x / np.where(n > 0, n, 1.0) - mu) / eps_, z)
         else:
             mu = np.exp(eta)
             w = mu
@@ -116,15 +130,22 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
         A = Xk.T @ (w[:, None] * Xk)
         beta = np.linalg.solve(A, Xk.T @ (w * z))
         eta = Xk @ beta + off
-        dev = _deviance(x, n, eta, fam)
+        dev = _deviance(x, n, r_eta(eta), fam)
         conv = abs(dev - devold) / (abs(dev) + 0.1) < epsilon
         if conv:
             break
         devold = dev
     if not conv:
         warnings.warn("glm.fit: algorithm did not converge", MetaforWarning, stacklevel=2)
+    e10 = 10 * np.finfo(float).eps                     # glm.fit(): eps <- 10 * .Machine$double.eps, at the final mean
     if fam == "binomial":
-        ll = binom_loglik(x, n, eta)
+        mu = expit(r_eta(eta))
+        if np.any(mu > 1 - e10) or np.any(mu < e10):
+            warnings.warn("glm.fit: fitted probabilities numerically 0 or 1 occurred", MetaforWarning, stacklevel=2)
+    elif np.any(np.exp(eta) < e10):
+        warnings.warn("glm.fit: fitted rates numerically 0 occurred", MetaforWarning, stacklevel=2)
+    if fam == "binomial":
+        ll = binom_loglik(x, n, r_eta(eta))
     else:
         ll = pois_loglik(x, eta)
     # summary.glm(): chol2inv() of the QR factor of the weighted design of the last iteration (the working weights
@@ -141,7 +162,7 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
     coef[kept] = beta
     V = np.full((q, q), np.nan)
     V[np.ix_(kept, kept)] = Vk
-    return dict(coef=coef, vcov=V, ll=ll, dev=_deviance(x, n, eta, fam), kept=kept, eta=eta, conv=conv)
+    return dict(coef=coef, vcov=V, ll=ll, dev=_deviance(x, n, r_eta(eta), fam), kept=kept, eta=eta, conv=conv)
 
 
 def glm_binomial(X, x, n, maxit=25, tol=1e-8):

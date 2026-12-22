@@ -849,6 +849,7 @@ def _fit_two_group_um(c):
             if QEconv:
                 ll_QE = ll_QE - sh
         if method in ("FE", "EE", "CE"):
+            _vcov_msg(fe)                             # R calls vcov(res.FE) here, after the saturated fit
             beta, vb = fe["beta"], fe["vb"]
             tau2, sigma2, rho = 0.0, fe["sigma2"], np.nan
             parms, p_eff, k_eff = p + 2, p + 1, 2 * k
@@ -879,6 +880,7 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
         except _GlmerStop:
             _cannot("ML")
         if f is not None:
+            _vcov_msg(f)
             return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], tau2=float(f["theta"][0] ** 2),
                         dev_cond=f["dev_cond"], ll_marginal=f["ll"], optim=_glmer_info(f))
     nu0 = np.nan_to_num(coef_fe[p:p + k]) if len(coef_fe) >= p + k else np.zeros(k)
@@ -951,7 +953,16 @@ def _glmer_try(*args, **kwargs):
         warnings.warn("The fitting sequence of glmer() broke down numerically for this model; the maximum of the "
                       "likelihood is returned instead, which can differ from R's result in the third to fifth digit.",
                       MetaforWarning, stacklevel=2)
+    else:
+        for w in f.get("warnings", ()):               # lme4's checkConv() messages, given when the fit is made
+            _warn(w)
     return f
+
+
+def _vcov_msg(f):
+    """The message of lme4's vcov() (fall back to RX); R gives it where rma.glmm() calls vcov() on the fit."""
+    if f is not None and f.get("vcov_warning"):
+        _warn(f["vcov_warning"])
 
 
 def _glmer_info(f):
@@ -978,7 +989,7 @@ def _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq, fam, glm, gk=None):
     if f is not None:
         return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], sigma2=float(f["theta"][0] ** 2), b0=f["beta"][p],
                     theta=float(f["theta"][0]), ll=f["ll"], par=np.concatenate([f["beta"], f["theta"]]),
-                    optim=_glmer_info(f))
+                    optim=_glmer_info(f), vcov_warning=f.get("vcov_warning"))
     base_fn = lambda par: np.column_stack([X @ par[:p] + par[p], np.full(k, par[p])])
     zl_fn = lambda par: Zi * par[p + 1]
     par0 = np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0, 1.0]])
@@ -1003,6 +1014,7 @@ def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm, gk=None):
         except _GlmerStop:
             return None                # R: "Cannot fit saturated model"; QE.Wld and QE.LRT are then missing
     if f is not None:
+        _vcov_msg(f)
         return dict(ll=f["ll"], b2=f["beta"][p + 1:].copy(), vb2=f["vcov"][p + 1:, p + 1:], coef=f["beta"], par=f["par"])
     a, c = cl.x[:, 0], cl.x[:, 1]
     if cl.fam == "poisson":
@@ -1042,6 +1054,7 @@ def _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor, gk=None):
         except _GlmerStop:
             _cannot("ML")
     if gk is not None and f is not None:
+        _vcov_msg(f)
         th = f["theta"]
         if cor:
             Lm = np.array([[th[0], 0.0], [th[1], th[2]]])
@@ -1316,7 +1329,10 @@ def _fit_one_cell(c):
     if not c["skiphet"]:
         if k > 1:
             XQE = np.hstack([X, np.eye(k)])
-            qe = _glmm.glm_fit(XQE, x, n, fam, off, **c["glm_kw"])
+            with warnings.catch_warnings():
+                if c["measure"] in ("PLO", "IRLN"):   # R: suppressWarnings(glm()) for these measures
+                    warnings.simplefilter("ignore", MetaforWarning)
+                qe = _glmm.glm_fit(XQE, x, n, fam, off, **c["glm_kw"])
             b2, vb2 = _qe_wald(qe, p)
         else:
             qe = fe
@@ -1340,6 +1356,7 @@ def _fit_one_cell(c):
         except _GlmerStop:
             _cannot("ML")
     if f is not None:
+        _vcov_msg(f)
         if QEconv:
             ll_ML = ll_QE - 0.5 * f["dev_cond"]
         else:
