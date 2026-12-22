@@ -34,7 +34,11 @@ covering all cases). Output for the Julia comparison: planning/w5/out-py-mv.json
 4. kon-opt-ucminf: R error (convergence 4); the port raised NotImplementedInPort when this was written (ucminf is ported now and runs).
 
 ## Optimisers (control$optimizer)
-None is a bit-for-bit port of R's routine. Reproduced by algorithm family only (scipy, analytic gradient): optim Nelder-Mead,
+**State on 22 December 2026.** Translated from the original routines: nlminb (`_nlminb.py`, the PORT routine; the default), nlm (`_nlm.py`),
+ucminf (`_ucminf.py`), the BOBYQA of nloptr (`_nlopt.py`), and Nelder-Mead and BFGS (`_selmodel.py`) and L-BFGS-B (`_lbfgsb.py`) of optim. Still stand-ins from
+scipy: uobyqa, newuoa, bobyqa, subplex and optimParallel. The rest of this section describes the first version and is kept as history.
+
+First version: none was a bit-for-bit port of R's routine. Reproduced by algorithm family only (scipy, analytic gradient): optim Nelder-Mead,
 BFGS, CG, L-BFGS-B (scipy NM/BFGS/CG/L-BFGS-B); nlm and uobyqa/newuoa/bobyqa/nloptr/subplex are STAND-INS (scipy BFGS, COBYQA, COBYQA,
 COBYQA, Nelder-Mead). nlminb (the default) = BFGS + Newton polishing to the exact optimum (not PORT). All 19 oracle optimiser cases
 (R-successful) reach the same optimum: loglik within 1e-6 (nloptr: 2e-5, R stops short), estimates within 1e-4 (rel.tol=1e-6

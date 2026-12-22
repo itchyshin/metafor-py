@@ -6,10 +6,9 @@
 """permutest(): permutation test for rma.uni models.
 
 Exact enumeration (2^k sign flips for intercept-only models; all distinct row permutations of the
-model matrix otherwise) is bit-for-bit the algorithm of R.  The random-draw version cannot reproduce
-R's ``set.seed()`` streams (R's Mersenne-Twister with its seed scrambling and ``sample()`` rejection
-sampling is not what numpy does); instead it draws from ``rng`` (a ``numpy.random.Generator`` or a seed)
-and so converges to the same p-value only up to Monte Carlo error.  This is a documented gap.
+model matrix otherwise) follows the algorithm of R.  The random-draw version uses a translation of R's own
+generator (``r_rng``: Mersenne-Twister, ``set.seed()`` and ``sample()`` with rejection sampling), so
+``permutest(x, iter=..., seed=s)`` uses R's draws.
 """
 
 import math
