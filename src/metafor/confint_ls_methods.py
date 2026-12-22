@@ -31,6 +31,7 @@ def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, 
     chkdots(ddd.keys(), ("time", "xlim", "extint", "code1", "code2"))
     if getattr(x, "optbeta", False):
         raise ValueError("CI calculation not yet implemented for models fitted with 'optbeta=TRUE'.")
+    level_arg = level   # R evaluates the call again for each component, with the level as given
     level = _level(x.level if level is None else level)
     random = alpha is not None
     digits = _digits_of(x, None)
@@ -43,7 +44,7 @@ def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, 
     if not fixed and not random:
         if (~alpha_fix).sum() == 0:
             raise ValueError("No components for which a CI can be obtained.")
-        allres = [confint_ls(x, level=level, fixed=False, alpha=pos, transf=transf, targs=targs, control=control,
+        allres = [confint_ls(x, level=level_arg, fixed=False, alpha=pos, transf=transf, targs=targs, control=control,
                              verbose=verbose, **ddd)
                   for pos in range(1, x.alphas + 1) if not alpha_fix[pos - 1]]
         if len(allres) == 1:

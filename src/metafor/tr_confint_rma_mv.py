@@ -131,6 +131,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
     if bad:
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     extint = bool(ddd.get("extint", False))
+    level_arg = level   # R evaluates the call again for each component, with the level as given
     level = _level_mv(level, stopon100=extint)
     if ddd.get("xlim") is not None:
         xlim = np.atleast_1d(ddd["xlim"])
@@ -158,7 +159,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
                 if verbose:
                     print("\nObtaining CI for %s = %d " % (nm, pos))
                 kw = {k: v for k, v in ddd.items() if k != "time"}
-                res_all.append(confint_rma_mv(x, level=level, fixed=False, digits=digits_arg, transf=transf,
+                res_all.append(confint_rma_mv(x, level=level_arg, fixed=False, digits=digits_arg, transf=transf,
                                               targs=targs, verbose=verbose, control=control, **{nm: int(pos)}, **kw))
         if len(res_all) == 1:
             return res_all[0]
