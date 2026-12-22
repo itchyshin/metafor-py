@@ -176,6 +176,11 @@ class _Grid:
         raise NotImplementedError
 
 
+class _CouldNotIntegrate(RuntimeError):
+    """R: integrate() stops on a non-finite integrand value ("non-finite function value"), and .dnchg() re-raises it as
+    "Could not integrate over density of non-central hypergeometric distribution in study i."."""
+
+
 class _RObjective:
     """R's .dnchg() as nlminb() sees it (optimizer="nlminb", the default).  For the random-effects model the integral
     of pmf_i(exp(x)) * dnorm(x, mu_i, tau) over (lower, upper) is computed per study by integrate(), i.e. QUADPACK
@@ -217,7 +222,11 @@ class _RObjective:
 
             def g(x, i=i, m=m):
                 z = (x - m) / sd
-                return self.pmf(i, x) * (math.exp(-0.5 * z * z) / (sd * self.c2pi))
+                v = self.pmf(i, x) * (math.exp(-0.5 * z * z) / (sd * self.c2pi))
+                if not math.isfinite(v):
+                    raise _CouldNotIntegrate("Could not integrate over density of non-central hypergeometric "
+                                             "distribution in study %d." % (i + 1))
+                return v
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 val = integrate.quad(g, self.lo, self.hi, epsabs=self.rt, epsrel=self.rt, limit=self.sub)[0]
@@ -325,7 +334,11 @@ def fit_cm_el(c, base):
             f = _RObjective(T, X, p, intCtrl)
             f_hess = _RObjective(T, X, p, dict(intCtrl, **{"rel.tol": _HESS_RELTOL,
                                                            "subdivisions": max(int(intCtrl.get("subdivisions", 100)), _HESS_SUBDIV)}))
-            rn = _nlminb(par0, f, control=c.get("control_ctrl", {}).get("optCtrl") or None, check=False)
+            try:
+                rn = _nlminb(par0, f, control=c.get("control_ctrl", {}).get("optCtrl") or None, check=False)
+            except _CouldNotIntegrate:
+                # R: the try() around nlminb() returns a try-error
+                raise ValueError("Cannot fit ML model (set 'verbose=TRUE' to obtain further details).") from None
             if rn["convergence"] != 0:
                 raise ValueError("Cannot fit ML model. Optimizer (nlminb) did not achieve convergence "
                                  "(convergence = %d)." % rn["convergence"])
