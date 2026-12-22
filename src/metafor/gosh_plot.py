@@ -12,7 +12,6 @@ import threading
 import time as _time
 import warnings
 from ._print import r_formals as _r_formals
-from ._warn import MetaforWarning
 from math import comb
 
 import numpy as np
@@ -76,27 +75,31 @@ def _fit_subset(x, mask, model, kind, fast):
                 est = (wi * yi).sum() / wi.sum()
         return dict(beta=np.array([est]), k=k, QE=Q, I2=I2, H2=H2, tau2=tau2)
     try:
-        if kind == "uni":
-            tau2_fix = bool(getattr(x, "tau2_fix", False))
-            # R refits every subset with rma.uni(); its matrix arithmetic (LINPACK .invcalc, BLAS call order) is what
-            # decides the last digits of QE for an ill-conditioned subset (uncentred moderator), so the refit uses it
-            with _SCOPE_LOCK, _r_linalg_scope():     # the scope is one module flag: a thread executor (cl=) must not leave it half way
-                res = rma_uni(np.asarray(x.yi, float), np.asarray(x.vi, float), weights=getattr(x, "weights", None),
-                              mods=np.asarray(x.X, float), intercept=False, method=x.method, weighted=x.weighted,
-                              test=x.test, level=x.level, control=x.control,
-                              tau2=scalar(x.tau2) if tau2_fix else None, subset=mask, skipr2=True)
-        else:
-            od = x.outdat_f
-            nn = np.asarray(x.not_na, bool)
-            # R (.profile.rma.mh): ai, bi, ci, di for OR, RR, RD; x1i, x2i, t1i, t2i for IRR, IRD
-            names = ("x1i", "x2i", "t1i", "t2i") if (kind == "mh" and x.measure in ("IRR", "IRD")) \
-                else ("ai", "bi", "ci", "di")
-            cnt = {k_: np.asarray(od[k_], float)[nn] for k_ in names}
-            if kind == "mh":
-                res = rma_mh(measure=x.measure, add=x.add, to=x.to, drop00=x.drop00, correct=x.correct,
-                             level=x.level, subset=mask, **cnt)
+        # R: try(suppressWarnings(rma.uni(...))); the warning filter is process-wide, so it is set under the lock
+        with _SCOPE_LOCK, warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if kind == "uni":
+                tau2_fix = bool(getattr(x, "tau2_fix", False))
+                # R refits every subset with rma.uni(); its matrix arithmetic (LINPACK .invcalc, BLAS call order) is
+                # what decides the last digits of QE for an ill-conditioned subset (uncentred moderator), so the
+                # refit uses it.  The scope is one module flag: a thread executor (cl=) must not leave it half way
+                with _r_linalg_scope():
+                    res = rma_uni(np.asarray(x.yi, float), np.asarray(x.vi, float), weights=getattr(x, "weights", None),
+                                  mods=np.asarray(x.X, float), intercept=False, method=x.method, weighted=x.weighted,
+                                  test=x.test, level=x.level, control=x.control,
+                                  tau2=scalar(x.tau2) if tau2_fix else None, subset=mask, skipr2=True)
             else:
-                res = rma_peto(add=x.add, to=x.to, drop00=x.drop00, level=x.level, subset=mask, **cnt)
+                od = x.outdat_f
+                nn = np.asarray(x.not_na, bool)
+                # R (.profile.rma.mh): ai, bi, ci, di for OR, RR, RD; x1i, x2i, t1i, t2i for IRR, IRD
+                names = ("x1i", "x2i", "t1i", "t2i") if (kind == "mh" and x.measure in ("IRR", "IRD")) \
+                    else ("ai", "bi", "ci", "di")
+                cnt = {k_: np.asarray(od[k_], float)[nn] for k_ in names}
+                if kind == "mh":
+                    res = rma_mh(measure=x.measure, add=x.add, to=x.to, drop00=x.drop00, correct=x.correct,
+                                 level=x.level, subset=mask, **cnt)
+                else:
+                    res = rma_peto(add=x.add, to=x.to, drop00=x.drop00, level=x.level, subset=mask, **cnt)
     except Exception as exc:    # R: try(..., silent=TRUE); the failed subset becomes NA and the error is kept
         return _FitFailed(exc)
     coef_na = np.atleast_1d(getattr(res, "coef_na", False))
@@ -258,9 +261,7 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
         if failed:
             why = " First error: %s: %s" % (type(failed[0].exc).__name__, failed[0].exc)
         raise ValueError("All model fits failed." + why)
-    if failed:
-        warnings.warn("%d of %d model fits failed and are missing in the results. First error: %s: %s"
-                      % (len(failed), len(fits), type(failed[0].exc).__name__, failed[0].exc), MetaforWarning, stacklevel=2)
+    # R gives no warning when some of the fits fail (their rows are NA in the result)
     ncoef = len(next(f for f in fits if f is not None)["beta"])
     nrow = len(fits)
     het = np.full((nrow, 5), np.nan)

@@ -1886,7 +1886,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     int_spec = intercept is not None
     if intercept is None:
         intercept = x.intercept
-    lvl = x.level if level is None else _level(level)
+    lvl = _level(x.level if level is None else level)   # R: .level() on the stored value as well
     predtype = predtype.lower()
     spec_pi_ddf = None
     mt = re.fullmatch(r"t([0-9]+)", predtype)

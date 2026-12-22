@@ -1,0 +1,2060 @@
+transf.abt.pinf.1	NaN	W
+transf.abt.ninf.1	-Inf	
+transf.abt.nan.1	NaN	
+transf.abt.na.1	NA	
+transf.abt.zero.1	-0	
+transf.abt.one.1	Inf	
+transf.abt.mone.1	-0.69314718055994529	
+transf.abt.half.1	0.69314718055994529	
+transf.abt.mhalf.1	-0.40546510810816438	
+transf.abt.two.1	NaN	W
+transf.abt.mtwo.1	-1.0986122886681098	
+transf.abt.big.1	NaN	W
+transf.abt.mbig.1	-709.19620864216608	
+transf.abt.tiny.1	-0	
+transf.abt.e3.1	NaN	W
+transf.abt.me3.1	-6.9087547793152204	
+transf.abt.e2.1	NaN	W
+transf.abt.me2.1	-3.713572066704308	
+transf.abt.vec.1	-Inf -0.69314718055994529 -0 0.35667494393873245 Inf NaN NA	W
+transf.abt.vec2.1	0.22314355131420971 NaN 2.3025850929940459	
+transf.ahw.pinf.1	NaN	
+transf.ahw.ninf.1	-Inf	
+transf.ahw.nan.1	NaN	
+transf.ahw.na.1	NA	
+transf.ahw.zero.1	0	
+transf.ahw.one.1	1	
+transf.ahw.mone.1	-0.25992104989487319	
+transf.ahw.half.1	0.20629947401590021	
+transf.ahw.mhalf.1	-0.14471424255333187	
+transf.ahw.two.1	NaN	
+transf.ahw.mtwo.1	-0.4422495703074083	
+transf.ahw.big.1	NaN	
+transf.ahw.mbig.1	-4.6415888336127189e+102	
+transf.ahw.tiny.1	0	
+transf.ahw.e3.1	NaN	
+transf.ahw.me3.1	-9.0033322228390933	
+transf.ahw.e2.1	NaN	
+transf.ahw.me2.1	-2.4482172403827303	
+transf.ahw.vec.1	-Inf -0.25992104989487319 0 0.11209599825739935 1 NaN NA	
+transf.ahw.vec2.1	0.071682233277444163 NaN 0.53584111663872214	
+transf.arcsin.pinf.1	NaN	W
+transf.arcsin.ninf.1	NaN	W
+transf.arcsin.nan.1	NaN	
+transf.arcsin.na.1	NA	
+transf.arcsin.zero.1	0	
+transf.arcsin.one.1	1.5707963267948966	
+transf.arcsin.mone.1	NaN	W
+transf.arcsin.half.1	0.78539816339744839	
+transf.arcsin.mhalf.1	NaN	W
+transf.arcsin.two.1	NaN	W
+transf.arcsin.mtwo.1	NaN	W
+transf.arcsin.big.1	NaN	W
+transf.arcsin.mbig.1	NaN	W
+transf.arcsin.tiny.1	9.9999443357584898e-161	
+transf.arcsin.e3.1	NaN	W
+transf.arcsin.me3.1	NaN	W
+transf.arcsin.e2.1	NaN	W
+transf.arcsin.me2.1	NaN	W
+transf.arcsin.vec.1	NaN NaN 0 0.57963974036370425 1.5707963267948966 NaN NA	W
+transf.arcsin.vec2.1	0.46364760900080609 NaN 1.2490457723982544	
+transf.clestod.pinf.1	NaN	W
+transf.clestod.ninf.1	NaN	W
+transf.clestod.nan.1	NaN	
+transf.clestod.na.1	NA	
+transf.clestod.zero.1	-Inf	
+transf.clestod.one.1	Inf	
+transf.clestod.mone.1	NaN	W
+transf.clestod.half.1	0	
+transf.clestod.mhalf.1	NaN	W
+transf.clestod.two.1	NaN	W
+transf.clestod.mtwo.1	NaN	W
+transf.clestod.big.1	NaN	W
+transf.clestod.mbig.1	NaN	W
+transf.clestod.tiny.1	-54.1207160802727	
+transf.clestod.e3.1	NaN	W
+transf.clestod.me3.1	NaN	W
+transf.clestod.e2.1	NaN	W
+transf.clestod.me2.1	NaN	W
+transf.clestod.vec.1	NaN NaN -Inf -0.7416143171871159 Inf NaN NA	W
+transf.clestod.vec2.1	-1.1902321628999897 NaN 1.8123876048736467	
+transf.dtobesd.pinf.1	NaN	
+transf.dtobesd.ninf.1	NaN	
+transf.dtobesd.nan.1	NaN	
+transf.dtobesd.na.1	NA	
+transf.dtobesd.zero.1	0.5	
+transf.dtobesd.one.1	0.72360679774997894	
+transf.dtobesd.mone.1	0.27639320225002106	
+transf.dtobesd.half.1	0.62126781251816654	
+transf.dtobesd.mhalf.1	0.37873218748183352	
+transf.dtobesd.two.1	0.85355339059327373	
+transf.dtobesd.mtwo.1	0.14644660940672627	
+transf.dtobesd.big.1	0.5	
+transf.dtobesd.mbig.1	0.5	
+transf.dtobesd.tiny.1	0.5	
+transf.dtobesd.e3.1	0.99999900000300002	
+transf.dtobesd.me3.1	9.9999699998409852e-07	
+transf.dtobesd.e2.1	0.99937616943892227	
+transf.dtobesd.me2.1	0.00062383056107773172	
+transf.dtobesd.vec.1	NaN 0.27639320225002106 0.5 0.57417022646512228 0.72360679774997894 NaN NA	
+transf.dtobesd.vec2.1	0.54975185951049943 NaN 0.70518233866439894	
+transf.dtocles.pinf.1	1	
+transf.dtocles.ninf.1	0	
+transf.dtocles.nan.1	NaN	
+transf.dtocles.na.1	NA	
+transf.dtocles.zero.1	0.5	
+transf.dtocles.one.1	0.76024993890652326	
+transf.dtocles.mone.1	0.23975006109347674	
+transf.dtocles.half.1	0.63816319508411845	
+transf.dtocles.mhalf.1	0.36183680491588155	
+transf.dtocles.two.1	0.92135039647485739	
+transf.dtocles.mtwo.1	0.078649603525142581	
+transf.dtocles.big.1	1	
+transf.dtocles.mbig.1	0	
+transf.dtocles.tiny.1	0.5	
+transf.dtocles.e3.1	1	
+transf.dtocles.me3.1	0	
+transf.dtocles.e2.1	1	
+transf.dtocles.me2.1	2.6979328058041421e-176	
+transf.dtocles.vec.1	0 0.23975006109347674 0.5 0.58399798571368167 0.76024993890652326 1 NA	
+transf.dtocles.vec2.1	0.55623145800914242 NaN 0.73774085989346183	
+transf.dtocles.int.pinf.1	0	
+transf.dtocles.int.pinf.2	1	
+transf.dtocles.int.pinf.3	0	
+transf.dtocles.int.pinf.4	0	
+transf.dtocles.int.ninf.1	0	
+transf.dtocles.int.ninf.2	0	
+transf.dtocles.int.ninf.3	0	
+transf.dtocles.int.ninf.4	0	
+transf.dtocles.int.nan.1	NA	
+transf.dtocles.int.nan.2	NaN	
+transf.dtocles.int.nan.3	NA	
+transf.dtocles.int.nan.4	NA	
+transf.dtocles.int.na.1	NA	
+transf.dtocles.int.na.2	NA	
+transf.dtocles.int.na.3	NA	
+transf.dtocles.int.na.4	NA	
+transf.dtocles.int.zero.1	0.49999999999999994	
+transf.dtocles.int.zero.2	0.5	
+transf.dtocles.int.zero.3	0.50000000000000011	
+transf.dtocles.int.zero.4	0.49984698361659252	
+transf.dtocles.int.one.1	0.73645537156351393	
+transf.dtocles.int.one.2	0.76024993890652326	
+transf.dtocles.int.one.3	0.65845430084523004	
+transf.dtocles.int.one.4	0.73414434269943363	
+transf.dtocles.int.mone.1	0.26354462843277987	
+transf.dtocles.int.mone.2	0.23975006109347674	
+transf.dtocles.int.mone.3	0.34154569915477001	
+transf.dtocles.int.mone.4	0.25933569319847494	
+transf.dtocles.int.half.1	0.62408518297707538	
+transf.dtocles.int.half.2	0.63816319508411845	
+transf.dtocles.int.half.3	0.58087175687955517	
+transf.dtocles.int.half.4	0.62387146292605133	
+transf.dtocles.int.mhalf.1	0.37591481702292467	
+transf.dtocles.int.mhalf.2	0.36183680491588155	
+transf.dtocles.int.mhalf.3	0.41912824319292546	
+transf.dtocles.int.mhalf.4	0.37493739646113899	
+transf.dtocles.int.two.1	0.89704839463107788	
+transf.dtocles.int.two.2	0.92135039647485739	
+transf.dtocles.int.two.3	0.79289191087870514	
+transf.dtocles.int.two.4	0.81922179427513908	
+transf.dtocles.int.mtwo.1	0.1029516053652158	
+transf.dtocles.int.mtwo.2	0.078649603525142581	
+transf.dtocles.int.mtwo.3	0.20710808912129511	
+transf.dtocles.int.mtwo.4	0.082668982589889944	
+transf.dtocles.int.big.1	0	
+transf.dtocles.int.big.2	1	
+transf.dtocles.int.big.3	0	
+transf.dtocles.int.big.4	0	
+transf.dtocles.int.mbig.1	0	
+transf.dtocles.int.mbig.2	0	
+transf.dtocles.int.mbig.3	0	
+transf.dtocles.int.mbig.4	0	
+transf.dtocles.int.tiny.1	0.49999999999999994	
+transf.dtocles.int.tiny.2	0.5	
+transf.dtocles.int.tiny.3	0.50000000000000011	
+transf.dtocles.int.tiny.4	0.49984698361659252	
+transf.dtocles.int.e3.1	0.99999999999257783	
+transf.dtocles.int.e3.2	1	
+transf.dtocles.int.e3.3	0.99999999999258471	
+transf.dtocles.int.e3.4	0	
+transf.dtocles.int.me3.1	0	
+transf.dtocles.int.me3.2	0	
+transf.dtocles.int.me3.3	0	
+transf.dtocles.int.me3.4	0	
+transf.dtocles.int.e2.1	0.99999999999258704	
+transf.dtocles.int.e2.2	1	
+transf.dtocles.int.e2.3	0.99999999999258737	
+transf.dtocles.int.e2.4	0	
+transf.dtocles.int.me2.1	1.1419627104630317e-142	
+transf.dtocles.int.me2.2	2.6979328058041421e-176	
+transf.dtocles.int.me2.3	7.7409719774272967e-69	
+transf.dtocles.int.me2.4	0	
+transf.dtocles.int.vec.1	0 0.26354462843277987 0.49999999999999994 0.57524225381748273 0.73645537156351393 0 NA	
+transf.dtocles.int.vec.2	0 0.23975006109347674 0.5 0.58399798571368167 0.76024993890652326 1 NA	
+transf.dtocles.int.vec.3	0 0.34154569915477001 0.50000000000000011 0.5487383749111463 0.65845430084523004 0 NA	
+transf.dtocles.int.vec.4	0 0.25933569319847494 0.49984698361659252 0.57514037019807152 0.73414434269943363 0 NA	
+transf.dtocles.int.vec2.1	0.55032840571931696 NA 0.71539317525897705	
+transf.dtocles.int.vec2.2	0.55623145800914242 NaN 0.73774085989346183	
+transf.dtocles.int.vec2.3	0.53253734417893051 NA 0.64334841306079416	
+transf.dtocles.int.vec2.4	0.55023383677349558 NA 0.71392049608094632	
+transf.dtocliffd.pinf.1	1	
+transf.dtocliffd.ninf.1	-1	
+transf.dtocliffd.nan.1	NaN	
+transf.dtocliffd.na.1	NA	
+transf.dtocliffd.zero.1	0	
+transf.dtocliffd.one.1	0.52049987781304652	
+transf.dtocliffd.mone.1	-0.52049987781304652	
+transf.dtocliffd.half.1	0.2763263901682369	
+transf.dtocliffd.mhalf.1	-0.2763263901682369	
+transf.dtocliffd.two.1	0.84270079294971478	
+transf.dtocliffd.mtwo.1	-0.84270079294971478	
+transf.dtocliffd.big.1	1	
+transf.dtocliffd.mbig.1	-1	
+transf.dtocliffd.tiny.1	0	
+transf.dtocliffd.e3.1	1	
+transf.dtocliffd.me3.1	-1	
+transf.dtocliffd.e2.1	1	
+transf.dtocliffd.me2.1	-1	
+transf.dtocliffd.vec.1	-1 -0.52049987781304652 0 0.16799597142736333 0.52049987781304652 1 NA	
+transf.dtocliffd.vec2.1	0.11246291601828484 NaN 0.47548171978692366	
+transf.dtolnor.logis.pinf.1	Inf	
+transf.dtolnor.logis.ninf.1	-Inf	
+transf.dtolnor.logis.nan.1	NaN	
+transf.dtolnor.logis.na.1	NA	
+transf.dtolnor.logis.zero.1	0	
+transf.dtolnor.logis.one.1	1.8137993642342181	
+transf.dtolnor.logis.mone.1	-1.8137993642342181	
+transf.dtolnor.logis.half.1	0.90689968211710903	
+transf.dtolnor.logis.mhalf.1	-0.90689968211710903	
+transf.dtolnor.logis.two.1	3.6275987284684361	
+transf.dtolnor.logis.mtwo.1	-3.6275987284684361	
+transf.dtolnor.logis.big.1	Inf	
+transf.dtolnor.logis.mbig.1	-Inf	
+transf.dtolnor.logis.tiny.1	1.8147031171748986e-320	
+transf.dtolnor.logis.e3.1	1813.7993642342178	
+transf.dtolnor.logis.me3.1	-1813.7993642342178	
+transf.dtolnor.logis.e2.1	72.551974569368724	
+transf.dtolnor.logis.me2.1	-72.551974569368724	
+transf.dtolnor.logis.vec.1	-Inf -1.8137993642342181 0 0.54413980927026528 1.8137993642342181 Inf NA	
+transf.dtolnor.logis.vec2.1	0.36275987284684358 NaN 1.6324194278107962	
+transf.dtolnor.norm.pinf.1	Inf	
+transf.dtolnor.norm.ninf.1	-Inf	
+transf.dtolnor.norm.nan.1	NaN	
+transf.dtolnor.norm.na.1	NA	
+transf.dtolnor.norm.zero.1	0	
+transf.dtolnor.norm.one.1	1.6499999999999999	
+transf.dtolnor.norm.mone.1	-1.6499999999999999	
+transf.dtolnor.norm.half.1	0.82499999999999996	
+transf.dtolnor.norm.mhalf.1	-0.82499999999999996	
+transf.dtolnor.norm.two.1	3.2999999999999998	
+transf.dtolnor.norm.mtwo.1	-3.2999999999999998	
+transf.dtolnor.norm.big.1	1.6500000000000009e+308	
+transf.dtolnor.norm.mbig.1	-1.6500000000000009e+308	
+transf.dtolnor.norm.tiny.1	1.6501792571097635e-320	
+transf.dtolnor.norm.e3.1	1650	
+transf.dtolnor.norm.me3.1	-1650	
+transf.dtolnor.norm.e2.1	66	
+transf.dtolnor.norm.me2.1	-66	
+transf.dtolnor.norm.vec.1	-Inf -1.6499999999999999 0 0.49499999999999994 1.6499999999999999 Inf NA	
+transf.dtolnor.norm.vec2.1	0.33000000000000002 NaN 1.4849999999999999	
+transf.dtomd.pinf.1	Inf	
+transf.dtomd.ninf.1	-Inf	
+transf.dtomd.nan.1	NaN	
+transf.dtomd.na.1	NA	
+transf.dtomd.zero.1	0	
+transf.dtomd.one.1	2	
+transf.dtomd.mone.1	-2	
+transf.dtomd.half.1	1	
+transf.dtomd.mhalf.1	-1	
+transf.dtomd.two.1	4	
+transf.dtomd.mtwo.1	-4	
+transf.dtomd.big.1	Inf	
+transf.dtomd.mbig.1	-Inf	
+transf.dtomd.tiny.1	1.999977734365366e-320	
+transf.dtomd.e3.1	2000	
+transf.dtomd.me3.1	-2000	
+transf.dtomd.e2.1	80	
+transf.dtomd.me2.1	-80	
+transf.dtomd.vec.1	-Inf -2 0 0.59999999999999998 2 Inf NA	
+transf.dtomd.vec2.1	0.40000000000000002 NaN 1.8	
+transf.dtoovl.pinf.1	0	
+transf.dtoovl.ninf.1	0	
+transf.dtoovl.nan.1	NaN	
+transf.dtoovl.na.1	NA	
+transf.dtoovl.zero.1	1	
+transf.dtoovl.one.1	0.61707507745197387	
+transf.dtoovl.mone.1	0.61707507745197387	
+transf.dtoovl.half.1	0.8025873486341526	
+transf.dtoovl.mhalf.1	0.8025873486341526	
+transf.dtoovl.two.1	0.31731050786291409	
+transf.dtoovl.mtwo.1	0.31731050786291409	
+transf.dtoovl.big.1	0	
+transf.dtoovl.mbig.1	0	
+transf.dtoovl.tiny.1	1	
+transf.dtoovl.e3.1	0	
+transf.dtoovl.me3.1	0	
+transf.dtoovl.e2.1	5.5072482372124675e-89	
+transf.dtoovl.me2.1	5.5072482372124675e-89	
+transf.dtoovl.vec.1	0 0.61707507745197387 1 0.88076461525951499 0.61707507745197387 0 NA	
+transf.dtoovl.vec2.1	0.92034432544594202 NaN 0.65271044057584016	
+transf.dtorbis.pinf.1	NaN	
+transf.dtorbis.ninf.1	NaN	
+transf.dtorbis.nan.1	NaN	
+transf.dtorbis.na.1	NA	
+transf.dtorbis.zero.1	0	
+transf.dtorbis.one.1	0.57096273051540425	
+transf.dtorbis.mone.1	-0.57096273051540425	
+transf.dtorbis.half.1	0.30964801632024164	
+transf.dtorbis.mhalf.1	-0.30964801632024164	
+transf.dtorbis.two.1	0.90277134374880075	
+transf.dtorbis.mtwo.1	-0.90277134374880075	
+transf.dtorbis.big.1	0	
+transf.dtorbis.mbig.1	-0	
+transf.dtorbis.tiny.1	6.3833281442689054e-321	
+transf.dtorbis.e3.1	1.2767089246360417	
+transf.dtorbis.me3.1	-1.2767089246360417	
+transf.dtorbis.e2.1	1.2751185747759632	
+transf.dtorbis.me2.1	-1.2751185747759632	
+transf.dtorbis.vec.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.dtorbis.vec2.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.dtorpb.pinf.1	NaN	
+transf.dtorpb.ninf.1	NaN	
+transf.dtorpb.nan.1	NaN	
+transf.dtorpb.na.1	NA	
+transf.dtorpb.zero.1	0	
+transf.dtorpb.one.1	0.44721359549995793	
+transf.dtorpb.mone.1	-0.44721359549995793	
+transf.dtorpb.half.1	0.24253562503633297	
+transf.dtorpb.mhalf.1	-0.24253562503633297	
+transf.dtorpb.two.1	0.70710678118654746	
+transf.dtorpb.mtwo.1	-0.70710678118654746	
+transf.dtorpb.big.1	0	
+transf.dtorpb.mbig.1	-0	
+transf.dtorpb.tiny.1	4.999944335913415e-321	
+transf.dtorpb.e3.1	0.99999800000600003	
+transf.dtorpb.me3.1	-0.99999800000600003	
+transf.dtorpb.e2.1	0.99875233887784454	
+transf.dtorpb.me2.1	-0.99875233887784454	
+transf.dtorpb.vec.1	ERROR: Length of 'n1i' and 'n2i' does not match the length of 'xi'.	
+transf.dtorpb.vec2.1	ERROR: Length of 'n1i' and 'n2i' does not match the length of 'xi'.	
+transf.dtou1.pinf.1	1	
+transf.dtou1.ninf.1	1	
+transf.dtou1.nan.1	NaN	
+transf.dtou1.na.1	NA	
+transf.dtou1.zero.1	0	
+transf.dtou1.one.1	0.55378989315268179	
+transf.dtou1.mone.1	0.55378989315268179	
+transf.dtou1.half.1	0.32973202870483387	
+transf.dtou1.mhalf.1	0.32973202870483387	
+transf.dtou1.two.1	0.81142658265493972	
+transf.dtou1.mtwo.1	0.81142658265493972	
+transf.dtou1.big.1	1	
+transf.dtou1.mbig.1	1	
+transf.dtou1.tiny.1	0	
+transf.dtou1.e3.1	1	
+transf.dtou1.me3.1	1	
+transf.dtou1.e2.1	1	
+transf.dtou1.me2.1	1	
+transf.dtou1.vec.1	1 0.55378989315268179 0 0.21306578824459144 0.55378989315268179 1 NA	
+transf.dtou1.vec2.1	0.1475575527113476 NaN 0.5155381142752915	
+transf.dtou2.pinf.1	1	
+transf.dtou2.ninf.1	0	
+transf.dtou2.nan.1	NaN	
+transf.dtou2.na.1	NA	
+transf.dtou2.zero.1	0.5	
+transf.dtou2.one.1	0.69146246127401301	
+transf.dtou2.mone.1	0.30853753872598694	
+transf.dtou2.half.1	0.5987063256829237	
+transf.dtou2.mhalf.1	0.4012936743170763	
+transf.dtou2.two.1	0.84134474606854293	
+transf.dtou2.mtwo.1	0.15865525393145705	
+transf.dtou2.big.1	1	
+transf.dtou2.mbig.1	0	
+transf.dtou2.tiny.1	0.5	
+transf.dtou2.e3.1	1	
+transf.dtou2.me3.1	0	
+transf.dtou2.e2.1	1	
+transf.dtou2.me2.1	2.7536241186062337e-89	
+transf.dtou2.vec.1	0 0.30853753872598694 0.5 0.5596176923702425 0.69146246127401301 1 NA	
+transf.dtou2.vec2.1	0.53982783727702899 NaN 0.67364477971207992	
+transf.dtou3.pinf.1	1	
+transf.dtou3.ninf.1	0	
+transf.dtou3.nan.1	NaN	
+transf.dtou3.na.1	NA	
+transf.dtou3.zero.1	0.5	
+transf.dtou3.one.1	0.84134474606854293	
+transf.dtou3.mone.1	0.15865525393145705	
+transf.dtou3.half.1	0.69146246127401301	
+transf.dtou3.mhalf.1	0.30853753872598694	
+transf.dtou3.two.1	0.97724986805182079	
+transf.dtou3.mtwo.1	0.022750131948179212	
+transf.dtou3.big.1	1	
+transf.dtou3.mbig.1	0	
+transf.dtou3.tiny.1	0.5	
+transf.dtou3.e3.1	1	
+transf.dtou3.me3.1	0	
+transf.dtou3.e2.1	1	
+transf.dtou3.me2.1	0	
+transf.dtou3.vec.1	0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA	
+transf.dtou3.vec2.1	0.57925970943910299 NaN 0.81593987465324047	
+transf.exp.int.pinf.1	Inf	
+transf.exp.int.pinf.2	Inf	
+transf.exp.int.pinf.3	Inf	
+transf.exp.int.pinf.4	Inf	
+transf.exp.int.ninf.1	0	
+transf.exp.int.ninf.2	0	
+transf.exp.int.ninf.3	0	
+transf.exp.int.ninf.4	0	
+transf.exp.int.nan.1	NaN	
+transf.exp.int.nan.2	NaN	
+transf.exp.int.nan.3	NaN	
+transf.exp.int.nan.4	NaN	
+transf.exp.int.na.1	NA	
+transf.exp.int.na.2	NA	
+transf.exp.int.na.3	NA	
+transf.exp.int.na.4	NA	
+transf.exp.int.zero.1	1.2840254166877414	
+transf.exp.int.zero.2	1	
+transf.exp.int.zero.3	7.3890560989306504	
+transf.exp.int.zero.4	1.2840254166877414	
+transf.exp.int.one.1	3.4903429574618414	
+transf.exp.int.one.2	2.7182818284590451	
+transf.exp.int.one.3	20.085536923187668	
+transf.exp.int.one.4	3.4903429574618414	
+transf.exp.int.mone.1	0.47236655274101469	
+transf.exp.int.mone.2	0.36787944117144233	
+transf.exp.int.mone.3	2.7182818284590451	
+transf.exp.int.mone.4	0.47236655274101469	
+transf.exp.int.half.1	2.1170000166126748	
+transf.exp.int.half.2	1.6487212707001282	
+transf.exp.int.half.3	12.182493960703473	
+transf.exp.int.half.4	2.1170000166126748	
+transf.exp.int.mhalf.1	0.77880078307140488	
+transf.exp.int.mhalf.2	0.60653065971263342	
+transf.exp.int.mhalf.3	4.4816890703380645	
+transf.exp.int.mhalf.4	0.77880078307140488	
+transf.exp.int.two.1	9.4877358363585262	
+transf.exp.int.two.2	7.3890560989306504	
+transf.exp.int.two.3	54.598150033144236	
+transf.exp.int.two.4	9.4877358363585262	
+transf.exp.int.mtwo.1	0.17377394345044514	
+transf.exp.int.mtwo.2	0.1353352832366127	
+transf.exp.int.mtwo.3	1	
+transf.exp.int.mtwo.4	0.17377394345044514	
+transf.exp.int.big.1	Inf	
+transf.exp.int.big.2	Inf	
+transf.exp.int.big.3	Inf	
+transf.exp.int.big.4	Inf	
+transf.exp.int.mbig.1	0	
+transf.exp.int.mbig.2	0	
+transf.exp.int.mbig.3	0	
+transf.exp.int.mbig.4	0	
+transf.exp.int.tiny.1	1.2840254166877414	
+transf.exp.int.tiny.2	1	
+transf.exp.int.tiny.3	7.3890560989306504	
+transf.exp.int.tiny.4	1.2840254166877414	
+transf.exp.int.e3.1	Inf	
+transf.exp.int.e3.2	Inf	
+transf.exp.int.e3.3	Inf	
+transf.exp.int.e3.4	Inf	
+transf.exp.int.me3.1	0	
+transf.exp.int.me3.2	0	
+transf.exp.int.me3.3	0	
+transf.exp.int.me3.4	0	
+transf.exp.int.e2.1	3.0224066533255981e+17	
+transf.exp.int.e2.2	2.3538526683702e+17	
+transf.exp.int.e2.3	1.739274941520501e+18	
+transf.exp.int.e2.4	3.0224066533255981e+17	
+transf.exp.int.me2.1	5.4549948428879222e-18	
+transf.exp.int.me2.2	4.2483542552915889e-18	
+transf.exp.int.me2.3	3.1391327920480296e-17	
+transf.exp.int.me2.4	5.4549948428879222e-18	
+transf.exp.int.vec.1	0 0.47236655274101469 1.2840254166877414 1.7332530178673953 3.4903429574618414 Inf NA	
+transf.exp.int.vec.2	0 0.36787944117144233 1 1.3498588075760032 2.7182818284590451 Inf NA	
+transf.exp.int.vec.3	0 2.7182818284590451 7.3890560989306504 9.9741824548147182 20.085536923187668 Inf NA	
+transf.exp.int.vec.4	0 0.47236655274101469 1.2840254166877414 1.7332530178673953 3.4903429574618414 Inf NA	
+transf.exp.int.vec2.1	1.5683121854901689 NaN 3.1581929096897672	
+transf.exp.int.vec2.2	1.2214027581601699 NaN 2.4596031111569499	
+transf.exp.int.vec2.3	9.025013499434122 NaN 18.17414536944306	
+transf.exp.int.vec2.4	1.5683121854901689 NaN 3.1581929096897672	
+transf.exp.mode.pinf.1	Inf	
+transf.exp.mode.pinf.2	Inf	
+transf.exp.mode.pinf.3	Inf	
+transf.exp.mode.pinf.4	Inf	
+transf.exp.mode.ninf.1	0	
+transf.exp.mode.ninf.2	0	
+transf.exp.mode.ninf.3	0	
+transf.exp.mode.ninf.4	0	
+transf.exp.mode.nan.1	NaN	
+transf.exp.mode.nan.2	NaN	
+transf.exp.mode.nan.3	NaN	
+transf.exp.mode.nan.4	NaN	
+transf.exp.mode.na.1	NA	
+transf.exp.mode.na.2	NA	
+transf.exp.mode.na.3	NA	
+transf.exp.mode.na.4	NA	
+transf.exp.mode.zero.1	0.60653065971263342	
+transf.exp.mode.zero.2	1	
+transf.exp.mode.zero.3	0.018315638888734179	
+transf.exp.mode.zero.4	0.60653065971263342	
+transf.exp.mode.one.1	1.6487212707001282	
+transf.exp.mode.one.2	2.7182818284590451	
+transf.exp.mode.one.3	0.049787068367863944	
+transf.exp.mode.one.4	1.6487212707001282	
+transf.exp.mode.mone.1	0.22313016014842982	
+transf.exp.mode.mone.2	0.36787944117144233	
+transf.exp.mode.mone.3	0.006737946999085467	
+transf.exp.mode.mone.4	0.22313016014842982	
+transf.exp.mode.half.1	1	
+transf.exp.mode.half.2	1.6487212707001282	
+transf.exp.mode.half.3	0.030197383422318501	
+transf.exp.mode.half.4	1	
+transf.exp.mode.mhalf.1	0.36787944117144233	
+transf.exp.mode.mhalf.2	0.60653065971263342	
+transf.exp.mode.mhalf.3	0.011108996538242306	
+transf.exp.mode.mhalf.4	0.36787944117144233	
+transf.exp.mode.two.1	4.4816890703380645	
+transf.exp.mode.two.2	7.3890560989306504	
+transf.exp.mode.two.3	0.1353352832366127	
+transf.exp.mode.two.4	4.4816890703380645	
+transf.exp.mode.mtwo.1	0.0820849986238988	
+transf.exp.mode.mtwo.2	0.1353352832366127	
+transf.exp.mode.mtwo.3	0.0024787521766663585	
+transf.exp.mode.mtwo.4	0.0820849986238988	
+transf.exp.mode.big.1	Inf	
+transf.exp.mode.big.2	Inf	
+transf.exp.mode.big.3	Inf	
+transf.exp.mode.big.4	Inf	
+transf.exp.mode.mbig.1	0	
+transf.exp.mode.mbig.2	0	
+transf.exp.mode.mbig.3	0	
+transf.exp.mode.mbig.4	0	
+transf.exp.mode.tiny.1	0.60653065971263342	
+transf.exp.mode.tiny.2	1	
+transf.exp.mode.tiny.3	0.018315638888734179	
+transf.exp.mode.tiny.4	0.60653065971263342	
+transf.exp.mode.e3.1	Inf	
+transf.exp.mode.e3.2	Inf	
+transf.exp.mode.e3.3	Inf	
+transf.exp.mode.e3.4	Inf	
+transf.exp.mode.me3.1	0	
+transf.exp.mode.me3.2	0	
+transf.exp.mode.me3.3	0	
+transf.exp.mode.me3.4	0	
+transf.exp.mode.e2.1	1.4276838118129198e+17	
+transf.exp.mode.e2.2	2.3538526683702e+17	
+transf.exp.mode.e2.3	4311231547115195	
+transf.exp.mode.e2.4	1.4276838118129198e+17	
+transf.exp.mode.me2.1	2.576757109154981e-18	
+transf.exp.mode.me2.2	4.2483542552915889e-18	
+transf.exp.mode.me2.3	7.7811322411337966e-20	
+transf.exp.mode.me2.4	2.576757109154981e-18	
+transf.exp.mode.vec.1	0 0.22313016014842982 0.60653065971263342 0.81873075307798182 1.6487212707001282 Inf NA	
+transf.exp.mode.vec.2	0 0.36787944117144233 1 1.3498588075760032 2.7182818284590451 Inf NA	
+transf.exp.mode.vec.3	0 0.006737946999085467 0.018315638888734179 0.024723526470339388 0.049787068367863944 Inf NA	
+transf.exp.mode.vec.4	0 0.22313016014842982 0.60653065971263342 0.81873075307798182 1.6487212707001282 Inf NA	
+transf.exp.mode.vec2.1	0.74081822068171788 NaN 1.4918246976412703	
+transf.exp.mode.vec2.2	1.2214027581601699 NaN 2.4596031111569499	
+transf.exp.mode.vec2.3	0.022370771856165601 NaN 0.045049202393557801	
+transf.exp.mode.vec2.4	0.74081822068171788 NaN 1.4918246976412703	
+transf.iabt.pinf.1	1	
+transf.iabt.ninf.1	0	
+transf.iabt.nan.1	NA	
+transf.iabt.na.1	NA	
+transf.iabt.zero.1	0	
+transf.iabt.one.1	0.63212055882855767	
+transf.iabt.mone.1	0	
+transf.iabt.half.1	0.39346934028736658	
+transf.iabt.mhalf.1	0	
+transf.iabt.two.1	0.8646647167633873	
+transf.iabt.mtwo.1	0	
+transf.iabt.big.1	1	
+transf.iabt.mbig.1	0	
+transf.iabt.tiny.1	0	
+transf.iabt.e3.1	1	
+transf.iabt.me3.1	0	
+transf.iabt.e2.1	1	
+transf.iabt.me2.1	0	
+transf.iabt.vec.1	0 0 0 0.25918177931828212 0.63212055882855767 1 NA	
+transf.iabt.vec2.1	0.18126924692201818 NA 0.59343034025940089	
+transf.iabt.int.pinf.1	0	
+transf.iabt.int.pinf.2	1	
+transf.iabt.int.pinf.3	0	
+transf.iabt.int.pinf.4	0	
+transf.iabt.int.ninf.1	NA	
+transf.iabt.int.ninf.2	0	
+transf.iabt.int.ninf.3	NA	
+transf.iabt.int.ninf.4	NA	
+transf.iabt.int.nan.1	NA	
+transf.iabt.int.nan.2	NA	
+transf.iabt.int.nan.3	NA	
+transf.iabt.int.nan.4	NA	
+transf.iabt.int.na.1	NA	
+transf.iabt.int.na.2	NA	
+transf.iabt.int.na.3	NA	
+transf.iabt.int.na.4	NA	
+transf.iabt.int.zero.1	0.38430965580707416	
+transf.iabt.int.zero.2	0	
+transf.iabt.int.zero.3	0.66379599754444163	
+transf.iabt.int.zero.4	0.38428864622191522	
+transf.iabt.int.one.1	0.61022793908067618	
+transf.iabt.int.one.2	0.63212055882855767	
+transf.iabt.int.one.3	0.73736708586501565	
+transf.iabt.int.one.4	0.60779395649037482	
+transf.iabt.int.mone.1	0.24790044709929909	
+transf.iabt.int.mone.2	0	
+transf.iabt.int.mone.3	0.59575595664460479	
+transf.iabt.int.mone.4	0.24790051317941519	
+transf.iabt.int.half.1	0.4877995095984069	
+transf.iabt.int.half.2	0.39346934028736658	
+transf.iabt.int.half.3	0.70013230563625606	
+transf.iabt.int.half.4	0.48754324560861317	
+transf.iabt.int.mhalf.1	0.30552171202830464	
+transf.iabt.int.mhalf.2	0	
+transf.iabt.int.mhalf.3	0.6288888317361121	
+transf.iabt.int.mhalf.4	0.30552034122530164	
+transf.iabt.int.two.1	0.82877059484023297	
+transf.iabt.int.two.2	0.8646647167633873	
+transf.iabt.int.two.3	0.81142658265493983	
+transf.iabt.int.two.4	0.75288880471717889	
+transf.iabt.int.mtwo.1	0.17458914298595238	
+transf.iabt.int.mtwo.2	0	
+transf.iabt.int.mtwo.3	0.53545859066194557	
+transf.iabt.int.mtwo.4	0.17458941039675732	
+transf.iabt.int.big.1	0	
+transf.iabt.int.big.2	1	
+transf.iabt.int.big.3	0	
+transf.iabt.int.big.4	0	
+transf.iabt.int.mbig.1	NA	
+transf.iabt.int.mbig.2	0	
+transf.iabt.int.mbig.3	NA	
+transf.iabt.int.mbig.4	NA	
+transf.iabt.int.tiny.1	0.38430965580707416	
+transf.iabt.int.tiny.2	0	
+transf.iabt.int.tiny.3	0.66379599754444163	
+transf.iabt.int.tiny.4	0.38428864622191522	
+transf.iabt.int.e3.1	0.99999999999257783	
+transf.iabt.int.e3.2	1	
+transf.iabt.int.e3.3	0.99999999999258471	
+transf.iabt.int.e3.4	0	
+transf.iabt.int.me3.1	NA	
+transf.iabt.int.me3.2	0	
+transf.iabt.int.me3.3	NA	
+transf.iabt.int.me3.4	NA	
+transf.iabt.int.e2.1	0.99999999999258704	
+transf.iabt.int.e2.2	1	
+transf.iabt.int.e2.3	0.99999999999258737	
+transf.iabt.int.e2.4	0	
+transf.iabt.int.me2.1	NA	
+transf.iabt.int.me2.2	0	
+transf.iabt.int.me2.3	-0	
+transf.iabt.int.me2.4	NA	
+transf.iabt.int.vec.1	NA NA NA NA NA NA NA	
+transf.iabt.int.vec.2	0 0 0 0.25918177931828212 0.63212055882855767 1 NA	
+transf.iabt.int.vec.3	NA NA NA NA NA NA NA	
+transf.iabt.int.vec.4	NA 0.24790051317941519 0.38428864622191522 0.44339774237347607 0.60779395649037482 0 NA	
+transf.iabt.int.vec2.1	NA NA NA	
+transf.iabt.int.vec2.2	0.18126924692201818 NA 0.59343034025940089	
+transf.iabt.int.vec2.3	NA NA NA	
+transf.iabt.int.vec2.4	0.42269938258311324 NA 0.58342758912321724	
+transf.iabt.mode.pinf.1	0.9999338930386481	
+transf.iabt.mode.pinf.2	1	
+transf.iabt.mode.pinf.3	0.9999338930386481	
+transf.iabt.mode.pinf.4	0.9999338930386481	
+transf.iabt.mode.ninf.1	0.9999338930386481	W
+transf.iabt.mode.ninf.2	0	
+transf.iabt.mode.ninf.3	0.9999338930386481	W
+transf.iabt.mode.ninf.4	0.9999338930386481	W
+transf.iabt.mode.nan.1	0.9999338930386481	W
+transf.iabt.mode.nan.2	NA	
+transf.iabt.mode.nan.3	0.9999338930386481	W
+transf.iabt.mode.nan.4	0.9999338930386481	W
+transf.iabt.mode.na.1	0.9999338930386481	W
+transf.iabt.mode.na.2	NA	
+transf.iabt.mode.na.3	0.9999338930386481	W
+transf.iabt.mode.na.4	0.9999338930386481	W
+transf.iabt.mode.zero.1	0.39348388766500186	
+transf.iabt.mode.zero.2	0	
+transf.iabt.mode.zero.3	0.98169807986592672	
+transf.iabt.mode.zero.4	0.39348388766500186	
+transf.iabt.mode.one.1	0.77689000135208064	
+transf.iabt.mode.one.2	0.63212055882855767	
+transf.iabt.mode.one.3	0.99326506525849856	
+transf.iabt.mode.one.4	0.77689000135208064	
+transf.iabt.mode.mone.1	6.6106961351896086e-05	
+transf.iabt.mode.mone.2	0	
+transf.iabt.mode.mone.3	0.95021869499889278	
+transf.iabt.mode.mone.4	6.6106961351896086e-05	
+transf.iabt.mode.half.1	0.63213929009145498	
+transf.iabt.mode.half.2	0.39346934028736658	
+transf.iabt.mode.half.3	0.98889716933315785	
+transf.iabt.mode.half.4	0.63213929009145498	
+transf.iabt.mode.mhalf.1	5.3407142222928305e-05	
+transf.iabt.mode.mhalf.2	0	
+transf.iabt.mode.mhalf.3	0.96980579780189968	
+transf.iabt.mode.mhalf.4	5.3407142222928305e-05	
+transf.iabt.mode.two.1	0.91791869718728847	
+transf.iabt.mode.two.2	0.8646647167633873	
+transf.iabt.mode.two.3	0.99750729572553687	
+transf.iabt.mode.two.4	0.91791869718728847	
+transf.iabt.mode.mtwo.1	6.6106961351896086e-05	
+transf.iabt.mode.mtwo.2	0	
+transf.iabt.mode.mtwo.3	0.86464804714305221	
+transf.iabt.mode.mtwo.4	6.6106961351896086e-05	
+transf.iabt.mode.big.1	0.9999338930386481	
+transf.iabt.mode.big.2	1	
+transf.iabt.mode.big.3	0.9999338930386481	
+transf.iabt.mode.big.4	0.9999338930386481	
+transf.iabt.mode.mbig.1	0.9999338930386481	W
+transf.iabt.mode.mbig.2	0	
+transf.iabt.mode.mbig.3	0.9999338930386481	W
+transf.iabt.mode.mbig.4	0.9999338930386481	W
+transf.iabt.mode.tiny.1	0.39348388766500186	
+transf.iabt.mode.tiny.2	0	
+transf.iabt.mode.tiny.3	0.98169807986592672	
+transf.iabt.mode.tiny.4	0.39348388766500186	
+transf.iabt.mode.e3.1	0.9999338930386481	
+transf.iabt.mode.e3.2	1	
+transf.iabt.mode.e3.3	0.9999338930386481	
+transf.iabt.mode.e3.4	0.9999338930386481	
+transf.iabt.mode.me3.1	0.9999338930386481	W
+transf.iabt.mode.me3.2	0	
+transf.iabt.mode.me3.3	0.9999338930386481	W
+transf.iabt.mode.me3.4	0.9999338930386481	W
+transf.iabt.mode.e2.1	0.9999338930386481	
+transf.iabt.mode.e2.2	1	
+transf.iabt.mode.e2.3	0.9999338930386481	
+transf.iabt.mode.e2.4	0.9999338930386481	
+transf.iabt.mode.me2.1	0.9999338930386481	W
+transf.iabt.mode.me2.2	0	
+transf.iabt.mode.me2.3	6.6106961351896086e-05	
+transf.iabt.mode.me2.4	0.9999338930386481	W
+transf.iabt.mode.vec.1	0.9999338930386481 6.6106961351896086e-05 0.39348388766500186 0.55065443715987272 0.77689000135208064 0.9999338930386481 0.9999338930386481	W
+transf.iabt.mode.vec.2	0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA 0 0 0 0.25918177931828212 0.63212055882855767 1 NA	
+transf.iabt.mode.vec.3	0.9999338930386481 0.95021869499889278 0.98169807986592672 0.98643660035913017 0.99326506525849856 0.9999338930386481 0.9999338930386481	W
+transf.iabt.mode.vec.4	0.9999338930386481 6.6106961351896086e-05 0.39348388766500186 0.55065443715987272 0.77689000135208064 0.9999338930386481 0.9999338930386481	W
+transf.iabt.mode.vec2.1	0.50341481908859542 0.9999338930386481 0.75339662530486218	W
+transf.iabt.mode.vec2.2	0.18126924692201818 NA 0.59343034025940089 0.18126924692201818 NA 0.59343034025940089 0.18126924692201818 NA 0.59343034025940089	
+transf.iabt.mode.vec2.3	0.98500979588088777 0.9999338930386481 0.99256616830062139	W
+transf.iabt.mode.vec2.4	0.50341481908859542 0.9999338930386481 0.75339662530486218	W
+transf.iahw.pinf.1	1	
+transf.iahw.ninf.1	0	
+transf.iahw.nan.1	NA	
+transf.iahw.na.1	NA	
+transf.iahw.zero.1	0	
+transf.iahw.one.1	1	
+transf.iahw.mone.1	0	
+transf.iahw.half.1	0.875	
+transf.iahw.mhalf.1	0	
+transf.iahw.two.1	1	
+transf.iahw.mtwo.1	0	
+transf.iahw.big.1	1	
+transf.iahw.mbig.1	0	
+transf.iahw.tiny.1	0	
+transf.iahw.e3.1	1	
+transf.iahw.me3.1	0	
+transf.iahw.e2.1	1	
+transf.iahw.me2.1	0	
+transf.iahw.vec.1	0 0 0 0.65700000000000003 1 1 NA	
+transf.iahw.vec2.1	0.48799999999999988 NA 0.999	
+transf.iahw.int.pinf.1	NA	
+transf.iahw.int.pinf.2	1	
+transf.iahw.int.pinf.3	NA	
+transf.iahw.int.pinf.4	NA	
+transf.iahw.int.ninf.1	NA	
+transf.iahw.int.ninf.2	0	
+transf.iahw.int.ninf.3	NA	
+transf.iahw.int.ninf.4	NA	
+transf.iahw.int.nan.1	NA	
+transf.iahw.int.nan.2	NA	
+transf.iahw.int.nan.3	NA	
+transf.iahw.int.nan.4	NA	
+transf.iahw.int.na.1	NA	
+transf.iahw.int.na.2	NA	
+transf.iahw.int.na.3	NA	
+transf.iahw.int.na.4	NA	
+transf.iahw.int.zero.1	0.68541486157154297	
+transf.iahw.int.zero.2	0	
+transf.iahw.int.zero.3	0.74168456229516366	
+transf.iahw.int.zero.4	0.87204986680307039	
+transf.iahw.int.one.1	0.82309013190158775	
+transf.iahw.int.one.2	1	
+transf.iahw.int.one.3	0.76026316406827577	
+transf.iahw.int.one.4	2.004200617647347	
+transf.iahw.int.mone.1	0.54086626531371373	
+transf.iahw.int.mone.2	0	
+transf.iahw.int.mone.3	0.72264434711280612	
+transf.iahw.int.mone.4	0.57151578371828526	
+transf.iahw.int.half.1	0.75812880780186742	
+transf.iahw.int.half.2	0.875	
+transf.iahw.int.half.3	0.75103855367310746	
+transf.iahw.int.half.4	1.2183533308260308	
+transf.iahw.int.mhalf.1	0.61110998015247409	
+transf.iahw.int.mhalf.2	0	
+transf.iahw.int.mhalf.3	0.73221505065644821	
+transf.iahw.int.mhalf.4	0.68717361375734665	
+transf.iahw.int.two.1	0.91556344124657774	
+transf.iahw.int.two.2	1	
+transf.iahw.int.two.3	0.77827174085662709	
+transf.iahw.int.two.4	11.958582342395182	
+transf.iahw.int.mtwo.1	0.42431836498562953	
+transf.iahw.int.mtwo.2	0	
+transf.iahw.int.mtwo.3	0.70325837304188632	
+transf.iahw.int.mtwo.4	0.42906342723665697	
+transf.iahw.int.big.1	NA	
+transf.iahw.int.big.2	1	
+transf.iahw.int.big.3	NA	
+transf.iahw.int.big.4	NA	
+transf.iahw.int.mbig.1	NA	
+transf.iahw.int.mbig.2	0	
+transf.iahw.int.mbig.3	NA	
+transf.iahw.int.mbig.4	NA	
+transf.iahw.int.tiny.1	0.68541486157154297	
+transf.iahw.int.tiny.2	0	
+transf.iahw.int.tiny.3	0.74168456229516366	
+transf.iahw.int.tiny.4	0.87204986680307039	
+transf.iahw.int.e3.1	NA	
+transf.iahw.int.e3.2	1	
+transf.iahw.int.e3.3	NA	
+transf.iahw.int.e3.4	NA	
+transf.iahw.int.me3.1	NA	
+transf.iahw.int.me3.2	0	
+transf.iahw.int.me3.3	NA	
+transf.iahw.int.me3.4	NA	
+transf.iahw.int.e2.1	NA	
+transf.iahw.int.e2.2	1	
+transf.iahw.int.e2.3	-1.3882446686264924e+61	
+transf.iahw.int.e2.4	NA	
+transf.iahw.int.me2.1	NA	
+transf.iahw.int.me2.2	0	
+transf.iahw.int.me2.3	NA	
+transf.iahw.int.me2.4	NA	
+transf.iahw.int.vec.1	NA NA NA NA NA NA NA	
+transf.iahw.int.vec.2	0 0 0 0.65700000000000003 1 1 NA	
+transf.iahw.int.vec.3	NA NA NA NA NA NA NA	
+transf.iahw.int.vec.4	NA 0.57151578371828526 0.87204986680307039 1.0496529667406405 2.004200617647347 NA NA	
+transf.iahw.int.vec2.1	NA NA NA	
+transf.iahw.int.vec2.2	0.48799999999999988 NA 0.999	
+transf.iahw.int.vec2.3	NA NA NA	
+transf.iahw.int.vec2.4	0.98228056532974539 NA 1.7836826448133996	
+transf.iahw.mode.pinf.1	0.9999338930386481	W
+transf.iahw.mode.pinf.2	1	
+transf.iahw.mode.pinf.3	0.9999338930386481	W
+transf.iahw.mode.pinf.4	0.9999338930386481	W
+transf.iahw.mode.ninf.1	0.9999338930386481	W
+transf.iahw.mode.ninf.2	0	
+transf.iahw.mode.ninf.3	0.9999338930386481	W
+transf.iahw.mode.ninf.4	0.9999338930386481	W
+transf.iahw.mode.nan.1	0.9999338930386481	W
+transf.iahw.mode.nan.2	NA	
+transf.iahw.mode.nan.3	0.9999338930386481	W
+transf.iahw.mode.nan.4	0.9999338930386481	W
+transf.iahw.mode.na.1	0.9999338930386481	W
+transf.iahw.mode.na.2	NA	
+transf.iahw.mode.na.3	0.9999338930386481	W
+transf.iahw.mode.na.4	0.9999338930386481	W
+transf.iahw.mode.zero.1	0.9999338930386481	
+transf.iahw.mode.zero.2	0	
+transf.iahw.mode.zero.3	0.9999338930386481	
+transf.iahw.mode.zero.4	0.9999338930386481	
+transf.iahw.mode.one.1	0.9999338930386481	
+transf.iahw.mode.one.2	1	
+transf.iahw.mode.one.3	0.9999338930386481	
+transf.iahw.mode.one.4	0.9999338930386481	
+transf.iahw.mode.mone.1	0.9999338930386481	
+transf.iahw.mode.mone.2	0	
+transf.iahw.mode.mone.3	0.9999338930386481	
+transf.iahw.mode.mone.4	0.9999338930386481	
+transf.iahw.mode.half.1	0.9999338930386481	
+transf.iahw.mode.half.2	0.875	
+transf.iahw.mode.half.3	0.9999338930386481	
+transf.iahw.mode.half.4	0.9999338930386481	
+transf.iahw.mode.mhalf.1	0.9999338930386481	
+transf.iahw.mode.mhalf.2	0	
+transf.iahw.mode.mhalf.3	0.9999338930386481	
+transf.iahw.mode.mhalf.4	0.9999338930386481	
+transf.iahw.mode.two.1	0.9999338930386481	
+transf.iahw.mode.two.2	1	
+transf.iahw.mode.two.3	0.9999338930386481	
+transf.iahw.mode.two.4	0.9999338930386481	
+transf.iahw.mode.mtwo.1	6.6106961351896086e-05	
+transf.iahw.mode.mtwo.2	0	
+transf.iahw.mode.mtwo.3	0.9999338930386481	
+transf.iahw.mode.mtwo.4	6.6106961351896086e-05	
+transf.iahw.mode.big.1	0.9999338930386481	W
+transf.iahw.mode.big.2	1	
+transf.iahw.mode.big.3	0.9999338930386481	W
+transf.iahw.mode.big.4	0.9999338930386481	W
+transf.iahw.mode.mbig.1	0.9999338930386481	W
+transf.iahw.mode.mbig.2	0	
+transf.iahw.mode.mbig.3	0.9999338930386481	W
+transf.iahw.mode.mbig.4	0.9999338930386481	W
+transf.iahw.mode.tiny.1	0.9999338930386481	
+transf.iahw.mode.tiny.2	0	
+transf.iahw.mode.tiny.3	0.9999338930386481	
+transf.iahw.mode.tiny.4	0.9999338930386481	
+transf.iahw.mode.e3.1	0.9999338930386481	W
+transf.iahw.mode.e3.2	1	
+transf.iahw.mode.e3.3	0.9999338930386481	W
+transf.iahw.mode.e3.4	0.9999338930386481	W
+transf.iahw.mode.me3.1	0.9999338930386481	W
+transf.iahw.mode.me3.2	0	
+transf.iahw.mode.me3.3	0.9999338930386481	W
+transf.iahw.mode.me3.4	0.9999338930386481	W
+transf.iahw.mode.e2.1	0.9999338930386481	W
+transf.iahw.mode.e2.2	1	
+transf.iahw.mode.e2.3	0.9999338930386481	
+transf.iahw.mode.e2.4	0.9999338930386481	W
+transf.iahw.mode.me2.1	0.9999338930386481	W
+transf.iahw.mode.me2.2	0	
+transf.iahw.mode.me2.3	0.9999338930386481	W
+transf.iahw.mode.me2.4	0.9999338930386481	W
+transf.iahw.mode.vec.1	0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iahw.mode.vec.2	0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA 0 0 0 0.65700000000000003 1 1 NA	
+transf.iahw.mode.vec.3	0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iahw.mode.vec.4	0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iahw.mode.vec2.1	0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iahw.mode.vec2.2	0.48799999999999988 NA 0.999 0.48799999999999988 NA 0.999 0.48799999999999988 NA 0.999	
+transf.iahw.mode.vec2.3	0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iahw.mode.vec2.4	0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.pinf.1	1	W
+transf.iarcsin.ninf.1	0	W
+transf.iarcsin.nan.1	NaN	
+transf.iarcsin.na.1	NA	
+transf.iarcsin.zero.1	0	
+transf.iarcsin.one.1	0.70807341827357118	
+transf.iarcsin.mone.1	0	
+transf.iarcsin.half.1	0.22984884706593015	
+transf.iarcsin.mhalf.1	0	
+transf.iarcsin.two.1	1	
+transf.iarcsin.mtwo.1	0	
+transf.iarcsin.big.1	1	
+transf.iarcsin.mbig.1	0	
+transf.iarcsin.tiny.1	0	
+transf.iarcsin.e3.1	1	
+transf.iarcsin.me3.1	0	
+transf.iarcsin.e2.1	1	
+transf.iarcsin.me2.1	0	
+transf.iarcsin.vec.1	0 0 0 0.087332192545160836 0.70807341827357118 1 NA	W
+transf.iarcsin.vec2.1	0.039469502998557456 NaN 0.61360104734654353	
+transf.iarcsin.int.pinf.1	NA	
+transf.iarcsin.int.pinf.2	1	W
+transf.iarcsin.int.pinf.3	NA	
+transf.iarcsin.int.pinf.4	NA	
+transf.iarcsin.int.ninf.1	NA	
+transf.iarcsin.int.ninf.2	0	W
+transf.iarcsin.int.ninf.3	NA	
+transf.iarcsin.int.ninf.4	NA	
+transf.iarcsin.int.nan.1	NA	
+transf.iarcsin.int.nan.2	NaN	
+transf.iarcsin.int.nan.3	NA	
+transf.iarcsin.int.nan.4	NA	
+transf.iarcsin.int.na.1	NA	
+transf.iarcsin.int.na.2	NA	
+transf.iarcsin.int.na.3	NA	
+transf.iarcsin.int.na.4	NA	
+transf.iarcsin.int.zero.1	0.30015291958857365	
+transf.iarcsin.int.zero.2	0	
+transf.iarcsin.int.zero.3	0.46936324533521262	
+transf.iarcsin.int.zero.4	0.32716324261104218	
+transf.iarcsin.int.one.1	0.5585807169324033	
+transf.iarcsin.int.one.2	0.70807341827357118	
+transf.iarcsin.int.one.3	0.50838395909938883	
+transf.iarcsin.int.one.4	0.85008341161496137	
+transf.iarcsin.int.mone.1	0.14222277536987621	
+transf.iarcsin.int.mone.2	0	
+transf.iarcsin.int.mone.3	0.43082907237101725	
+transf.iarcsin.int.mone.4	0.14398858452337707	
+transf.iarcsin.int.half.1	0.42245243268354787	
+transf.iarcsin.int.half.2	0.22984884706593015	
+transf.iarcsin.int.half.3	0.48885126135368945	
+transf.iarcsin.int.half.4	0.51560427115664909	
+transf.iarcsin.int.mhalf.1	0.20664327758159048	
+transf.iarcsin.int.mhalf.2	0	
+transf.iarcsin.int.mhalf.3	0.44999740631934038	
+transf.iarcsin.int.mhalf.4	0.21379483758855286	
+transf.iarcsin.int.two.1	0.78199936729150743	
+transf.iarcsin.int.two.2	1	
+transf.iarcsin.int.two.3	0.54727082535192262	
+transf.iarcsin.int.two.4	3.1909044721923401	
+transf.iarcsin.int.mtwo.1	0.072162104400063903	
+transf.iarcsin.int.mtwo.2	0	
+transf.iarcsin.int.mtwo.3	0.39336781430657486	
+transf.iarcsin.int.mtwo.4	0.072256659054203767	
+transf.iarcsin.int.big.1	NA	
+transf.iarcsin.int.big.2	1	
+transf.iarcsin.int.big.3	NA	
+transf.iarcsin.int.big.4	NA	
+transf.iarcsin.int.mbig.1	NA	
+transf.iarcsin.int.mbig.2	0	
+transf.iarcsin.int.mbig.3	NA	
+transf.iarcsin.int.mbig.4	NA	
+transf.iarcsin.int.tiny.1	0.30015291958857365	
+transf.iarcsin.int.tiny.2	0	
+transf.iarcsin.int.tiny.3	0.46936324533521262	
+transf.iarcsin.int.tiny.4	0.32716324261104218	
+transf.iarcsin.int.e3.1	NA	
+transf.iarcsin.int.e3.2	1	
+transf.iarcsin.int.e3.3	NA	
+transf.iarcsin.int.e3.4	NA	
+transf.iarcsin.int.me3.1	NA	
+transf.iarcsin.int.me3.2	0	
+transf.iarcsin.int.me3.3	NA	
+transf.iarcsin.int.me3.4	NA	
+transf.iarcsin.int.e2.1	NA	
+transf.iarcsin.int.e2.2	1	
+transf.iarcsin.int.e2.3	-5.4550457722858207e+58	
+transf.iarcsin.int.e2.4	NA	
+transf.iarcsin.int.me2.1	NA	
+transf.iarcsin.int.me2.2	0	
+transf.iarcsin.int.me2.3	NA	
+transf.iarcsin.int.me2.4	NA	
+transf.iarcsin.int.vec.1	NA NA NA NA NA NA NA	
+transf.iarcsin.int.vec.2	0 0 0 0.087332192545160836 0.70807341827357118 1 NA	W
+transf.iarcsin.int.vec.3	NA NA NA NA NA NA NA	
+transf.iarcsin.int.vec.4	NA 0.14398858452337707 0.32716324261104218 0.42812808933949764 0.85008341161496137 NA NA	
+transf.iarcsin.int.vec2.1	NA NA NA	
+transf.iarcsin.int.vec2.2	0.039469502998557456 NaN 0.61360104734654353	
+transf.iarcsin.int.vec2.3	NA NA NA	
+transf.iarcsin.int.vec2.4	0.39094069967405615 NA 0.76511436853589254	
+transf.iarcsin.mode.pinf.1	0.9999338930386481	W
+transf.iarcsin.mode.pinf.2	1	W
+transf.iarcsin.mode.pinf.3	0.9999338930386481	W
+transf.iarcsin.mode.pinf.4	0.9999338930386481	W
+transf.iarcsin.mode.ninf.1	0.9999338930386481	W
+transf.iarcsin.mode.ninf.2	0	W
+transf.iarcsin.mode.ninf.3	0.9999338930386481	W
+transf.iarcsin.mode.ninf.4	0.9999338930386481	W
+transf.iarcsin.mode.nan.1	0.9999338930386481	W
+transf.iarcsin.mode.nan.2	NaN	
+transf.iarcsin.mode.nan.3	0.9999338930386481	W
+transf.iarcsin.mode.nan.4	0.9999338930386481	W
+transf.iarcsin.mode.na.1	0.9999338930386481	W
+transf.iarcsin.mode.na.2	NA	
+transf.iarcsin.mode.na.3	0.9999338930386481	W
+transf.iarcsin.mode.na.4	0.9999338930386481	W
+transf.iarcsin.mode.zero.1	6.6106961351896086e-05	
+transf.iarcsin.mode.zero.2	0	
+transf.iarcsin.mode.zero.3	6.6106961351896086e-05	
+transf.iarcsin.mode.zero.4	6.6106961351896086e-05	
+transf.iarcsin.mode.one.1	0.9999338930386481	
+transf.iarcsin.mode.one.2	0.70807341827357118	
+transf.iarcsin.mode.one.3	0.9999338930386481	
+transf.iarcsin.mode.one.4	0.9999338930386481	
+transf.iarcsin.mode.mone.1	6.6106961351896086e-05	
+transf.iarcsin.mode.mone.2	0	
+transf.iarcsin.mode.mone.3	6.6106961351896086e-05	
+transf.iarcsin.mode.mone.4	6.6106961351896086e-05	
+transf.iarcsin.mode.half.1	6.6106961351896086e-05	
+transf.iarcsin.mode.half.2	0.22984884706593015	
+transf.iarcsin.mode.half.3	6.6106961351896086e-05	
+transf.iarcsin.mode.half.4	6.6106961351896086e-05	
+transf.iarcsin.mode.mhalf.1	6.6106961351896086e-05	
+transf.iarcsin.mode.mhalf.2	0	
+transf.iarcsin.mode.mhalf.3	6.6106961351896086e-05	
+transf.iarcsin.mode.mhalf.4	6.6106961351896086e-05	
+transf.iarcsin.mode.two.1	0.9999338930386481	
+transf.iarcsin.mode.two.2	1	
+transf.iarcsin.mode.two.3	0.9999338930386481	
+transf.iarcsin.mode.two.4	0.9999338930386481	
+transf.iarcsin.mode.mtwo.1	6.6106961351896086e-05	
+transf.iarcsin.mode.mtwo.2	0	
+transf.iarcsin.mode.mtwo.3	6.6106961351896086e-05	
+transf.iarcsin.mode.mtwo.4	6.6106961351896086e-05	
+transf.iarcsin.mode.big.1	0.9999338930386481	W
+transf.iarcsin.mode.big.2	1	
+transf.iarcsin.mode.big.3	0.9999338930386481	W
+transf.iarcsin.mode.big.4	0.9999338930386481	W
+transf.iarcsin.mode.mbig.1	0.9999338930386481	W
+transf.iarcsin.mode.mbig.2	0	
+transf.iarcsin.mode.mbig.3	0.9999338930386481	W
+transf.iarcsin.mode.mbig.4	0.9999338930386481	W
+transf.iarcsin.mode.tiny.1	6.6106961351896086e-05	
+transf.iarcsin.mode.tiny.2	0	
+transf.iarcsin.mode.tiny.3	6.6106961351896086e-05	
+transf.iarcsin.mode.tiny.4	6.6106961351896086e-05	
+transf.iarcsin.mode.e3.1	0.9999338930386481	W
+transf.iarcsin.mode.e3.2	1	
+transf.iarcsin.mode.e3.3	0.9999338930386481	W
+transf.iarcsin.mode.e3.4	0.9999338930386481	W
+transf.iarcsin.mode.me3.1	0.9999338930386481	W
+transf.iarcsin.mode.me3.2	0	
+transf.iarcsin.mode.me3.3	0.9999338930386481	W
+transf.iarcsin.mode.me3.4	0.9999338930386481	W
+transf.iarcsin.mode.e2.1	0.9999338930386481	W
+transf.iarcsin.mode.e2.2	1	
+transf.iarcsin.mode.e2.3	0.9999338930386481	
+transf.iarcsin.mode.e2.4	0.9999338930386481	W
+transf.iarcsin.mode.me2.1	0.9999338930386481	W
+transf.iarcsin.mode.me2.2	0	
+transf.iarcsin.mode.me2.3	0.9999338930386481	W
+transf.iarcsin.mode.me2.4	0.9999338930386481	W
+transf.iarcsin.mode.vec.1	0.9999338930386481 6.6106961351896086e-05 6.6106961351896086e-05 6.6106961351896086e-05 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.mode.vec.2	0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA 0 0 0 0.087332192545160836 0.70807341827357118 1 NA	W
+transf.iarcsin.mode.vec.3	0.9999338930386481 6.6106961351896086e-05 6.6106961351896086e-05 6.6106961351896086e-05 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.mode.vec.4	0.9999338930386481 6.6106961351896086e-05 6.6106961351896086e-05 6.6106961351896086e-05 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.mode.vec2.1	6.6106961351896086e-05 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.mode.vec2.2	0.039469502998557456 NaN 0.61360104734654353 0.039469502998557456 NaN 0.61360104734654353 0.039469502998557456 NaN 0.61360104734654353	
+transf.iarcsin.mode.vec2.3	6.6106961351896086e-05 0.9999338930386481 0.9999338930386481	W
+transf.iarcsin.mode.vec2.4	6.6106961351896086e-05 0.9999338930386481 0.9999338930386481	W
+transf.iirft.pinf.1	NA	
+transf.iirft.ninf.1	0	
+transf.iirft.nan.1	NA	
+transf.iirft.na.1	NA	
+transf.iirft.zero.1	0	
+transf.iirft.one.1	0.97515625000000006	
+transf.iirft.mone.1	0	
+transf.iirft.half.1	0.22562500000000002	
+transf.iirft.mhalf.1	0	
+transf.iirft.two.1	3.9750390625000001	
+transf.iirft.mtwo.1	0	
+transf.iirft.big.1	NA	
+transf.iirft.mbig.1	0	
+transf.iirft.tiny.1	0	
+transf.iirft.e3.1	999999.97500000021	
+transf.iirft.me3.1	0	
+transf.iirft.e2.1	1599.9750000976562	
+transf.iirft.me2.1	0	
+transf.iirft.vec.1	0 0 0 0.066736111111111107 0.97515625000000006 NA NA	
+transf.iirft.vec2.1	0.018906249999999999 NA 0.78519290123456797	
+transf.ilogit.pinf.1	1	
+transf.ilogit.ninf.1	0	
+transf.ilogit.nan.1	NaN	
+transf.ilogit.na.1	NA	
+transf.ilogit.zero.1	0.5	
+transf.ilogit.one.1	0.7310585786300049	
+transf.ilogit.mone.1	0.2689414213699951	
+transf.ilogit.half.1	0.62245933120185459	
+transf.ilogit.mhalf.1	0.37754066879814541	
+transf.ilogit.two.1	0.88079707797788231	
+transf.ilogit.mtwo.1	0.11920292202211755	
+transf.ilogit.big.1	1	
+transf.ilogit.mbig.1	0	
+transf.ilogit.tiny.1	0.5	
+transf.ilogit.e3.1	1	
+transf.ilogit.me3.1	0	
+transf.ilogit.e2.1	1	
+transf.ilogit.me2.1	4.2483542552915889e-18	
+transf.ilogit.vec.1	0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA	
+transf.ilogit.vec2.1	0.54983399731247795 NaN 0.71094950262500389	
+transf.ilogit.int.pinf.1	0	
+transf.ilogit.int.pinf.2	1	
+transf.ilogit.int.pinf.3	0	
+transf.ilogit.int.pinf.4	0	
+transf.ilogit.int.ninf.1	0	
+transf.ilogit.int.ninf.2	0	
+transf.ilogit.int.ninf.3	0	
+transf.ilogit.int.ninf.4	0	
+transf.ilogit.int.nan.1	NA	
+transf.ilogit.int.nan.2	NaN	
+transf.ilogit.int.nan.3	NA	
+transf.ilogit.int.nan.4	NA	
+transf.ilogit.int.na.1	NA	
+transf.ilogit.int.na.2	NA	
+transf.ilogit.int.na.3	NA	
+transf.ilogit.int.na.4	NA	
+transf.ilogit.int.zero.1	0.49999999999999994	
+transf.ilogit.int.zero.2	0.5	
+transf.ilogit.int.zero.3	0.5	
+transf.ilogit.int.zero.4	0.49975501783632809	
+transf.ilogit.int.one.1	0.71157316784032443	
+transf.ilogit.int.one.2	0.7310585786300049	
+transf.ilogit.int.one.3	0.64772643851637657	
+transf.ilogit.int.one.4	0.70932536172574556	
+transf.ilogit.int.mone.1	0.28842683215596926	
+transf.ilogit.int.mone.2	0.2689414213699951	
+transf.ilogit.int.mone.3	0.35227356147991712	
+transf.ilogit.int.mone.4	0.28119561977412055	
+transf.ilogit.int.half.1	0.61059960846429773	
+transf.ilogit.int.half.2	0.62245933120185459	
+transf.ilogit.int.half.3	0.57524253182770368	
+transf.ilogit.int.half.4	0.61038344874782258	
+transf.ilogit.int.mhalf.1	0.38940039153570244	
+transf.ilogit.int.mhalf.2	0.37754066879814541	
+transf.ilogit.int.mhalf.3	0.42475746816859017	
+transf.ilogit.int.mhalf.4	0.3877610699552686	
+transf.ilogit.int.two.1	0.86165319850186461	
+transf.ilogit.int.two.2	0.88079707797788231	
+transf.ilogit.int.two.3	0.77520024539929455	
+transf.ilogit.int.two.4	0.78583676134047309	
+transf.ilogit.int.mtwo.1	0.1383468014944291	
+transf.ilogit.int.mtwo.2	0.11920292202211755	
+transf.ilogit.int.mtwo.3	0.22479975459699925	
+transf.ilogit.int.mtwo.4	0.1002402006248384	
+transf.ilogit.int.big.1	0	
+transf.ilogit.int.big.2	1	
+transf.ilogit.int.big.3	0	
+transf.ilogit.int.big.4	0	
+transf.ilogit.int.mbig.1	0	
+transf.ilogit.int.mbig.2	0	
+transf.ilogit.int.mbig.3	0	
+transf.ilogit.int.mbig.4	0	
+transf.ilogit.int.tiny.1	0.49999999999999994	
+transf.ilogit.int.tiny.2	0.5	
+transf.ilogit.int.tiny.3	0.5	
+transf.ilogit.int.tiny.4	0.49975501783632809	
+transf.ilogit.int.e3.1	0.99999999999257783	
+transf.ilogit.int.e3.2	1	
+transf.ilogit.int.e3.3	0.99999999999258471	
+transf.ilogit.int.e3.4	0	
+transf.ilogit.int.me3.1	0	
+transf.ilogit.int.me3.2	0	
+transf.ilogit.int.me3.3	0	
+transf.ilogit.int.me3.4	0	
+transf.ilogit.int.e2.1	0.99999999999258704	
+transf.ilogit.int.e2.2	1	
+transf.ilogit.int.e2.3	0.99999999999258737	
+transf.ilogit.int.e2.4	0	
+transf.ilogit.int.me2.1	5.4549948429531242e-18	
+transf.ilogit.int.me2.2	4.2483542552915889e-18	
+transf.ilogit.int.me2.3	3.1391327921010337e-17	
+transf.ilogit.int.me2.4	0	
+transf.ilogit.int.vec.1	0 0.28842683215596926 0.49999999999999994 0.56701327200651286 0.71157316784032443 0 NA	
+transf.ilogit.int.vec.2	0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA	
+transf.ilogit.int.vec.3	0 0.35227356147991712 0.5 0.54532586861883303 0.64772643851637657 0 NA	
+transf.ilogit.int.vec.4	0 0.28119561977412055 0.49975501783632809 0.56689061416593589 0.70932536172574556 0 NA	
+transf.ilogit.int.vec2.1	0.54481356774601952 NA 0.69253197963722912	
+transf.ilogit.int.vec2.2	0.54983399731247795 NaN 0.71094950262500389	
+transf.ilogit.int.vec2.3	0.53025500461607544 NA 0.63357455129001183	
+transf.ilogit.int.vec2.4	0.54468319107190966 NA 0.69109920024681171	
+transf.ilogit.mode.pinf.1	NA	
+transf.ilogit.mode.pinf.2	1	
+transf.ilogit.mode.pinf.3	NA	
+transf.ilogit.mode.pinf.4	NA	
+transf.ilogit.mode.ninf.1	NA	
+transf.ilogit.mode.ninf.2	0	
+transf.ilogit.mode.ninf.3	NA	
+transf.ilogit.mode.ninf.4	NA	
+transf.ilogit.mode.nan.1	NA	
+transf.ilogit.mode.nan.2	NaN	
+transf.ilogit.mode.nan.3	NA	
+transf.ilogit.mode.nan.4	NA	
+transf.ilogit.mode.na.1	NA	
+transf.ilogit.mode.na.2	NA	
+transf.ilogit.mode.na.3	NA	
+transf.ilogit.mode.na.4	NA	
+transf.ilogit.mode.zero.1	0.5	
+transf.ilogit.mode.zero.2	0.5	
+transf.ilogit.mode.zero.3	NA	
+transf.ilogit.mode.zero.4	0.5	
+transf.ilogit.mode.one.1	0.78293410872176517	
+transf.ilogit.mode.one.2	0.7310585786300049	
+transf.ilogit.mode.one.3	NA	
+transf.ilogit.mode.one.4	0.78293410872176517	
+transf.ilogit.mode.mone.1	0.21706589127823483	
+transf.ilogit.mode.mone.2	0.2689414213699951	
+transf.ilogit.mode.mone.3	NA	
+transf.ilogit.mode.mone.4	0.21706589127823483	
+transf.ilogit.mode.half.1	0.6590450045574705	
+transf.ilogit.mode.half.2	0.62245933120185459	
+transf.ilogit.mode.half.3	NA	
+transf.ilogit.mode.half.4	0.6590450045574705	
+transf.ilogit.mode.mhalf.1	0.34095499544252955	
+transf.ilogit.mode.mhalf.2	0.37754066879814541	
+transf.ilogit.mode.mhalf.3	NA	
+transf.ilogit.mode.mhalf.4	0.34095499544252955	
+transf.ilogit.mode.two.1	0.91820638301023838	
+transf.ilogit.mode.two.2	0.88079707797788231	
+transf.ilogit.mode.two.3	NA	
+transf.ilogit.mode.two.4	0.91820638301023838	
+transf.ilogit.mode.mtwo.1	0.081793616989761633	
+transf.ilogit.mode.mtwo.2	0.11920292202211755	
+transf.ilogit.mode.mtwo.3	NA	
+transf.ilogit.mode.mtwo.4	0.081793616989761633	
+transf.ilogit.mode.big.1	NA	
+transf.ilogit.mode.big.2	1	
+transf.ilogit.mode.big.3	NA	
+transf.ilogit.mode.big.4	NA	
+transf.ilogit.mode.mbig.1	NA	
+transf.ilogit.mode.mbig.2	0	
+transf.ilogit.mode.mbig.3	NA	
+transf.ilogit.mode.mbig.4	NA	
+transf.ilogit.mode.tiny.1	0.5	
+transf.ilogit.mode.tiny.2	0.5	
+transf.ilogit.mode.tiny.3	NA	
+transf.ilogit.mode.tiny.4	0.5	
+transf.ilogit.mode.e3.1	0.99987794458866119	
+transf.ilogit.mode.e3.2	1	
+transf.ilogit.mode.e3.3	NA	
+transf.ilogit.mode.e3.4	0.99987794458866119	
+transf.ilogit.mode.me3.1	0.0001220554113388061	
+transf.ilogit.mode.me3.2	0	
+transf.ilogit.mode.me3.3	NA	
+transf.ilogit.mode.me3.4	0.0001220554113388061	
+transf.ilogit.mode.e2.1	0.99987794458866119	
+transf.ilogit.mode.e2.2	1	
+transf.ilogit.mode.e2.3	NA	
+transf.ilogit.mode.e2.4	0.99987794458866119	
+transf.ilogit.mode.me2.1	0.0001220554113388061	
+transf.ilogit.mode.me2.2	4.2483542552915889e-18	
+transf.ilogit.mode.me2.3	NA	
+transf.ilogit.mode.me2.4	0.0001220554113388061	
+transf.ilogit.mode.vec.1	NA 0.21706589127823483 0.5 0.59827214329166312 0.78293410872176517 NA NA	
+transf.ilogit.mode.vec.2	0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA 0 0.2689414213699951 0.5 0.57444251681165903 0.7310585786300049 1 NA	
+transf.ilogit.mode.vec.3	NA NA NA NA NA NA NA	
+transf.ilogit.mode.vec.4	NA 0.21706589127823483 0.5 0.59827214329166312 0.78293410872176517 NA NA	
+transf.ilogit.mode.vec2.1	0.56614642525738268 NA 0.76162805708560088	
+transf.ilogit.mode.vec2.2	0.54983399731247795 NaN 0.71094950262500389 0.54983399731247795 NaN 0.71094950262500389 0.54983399731247795 NaN 0.71094950262500389	
+transf.ilogit.mode.vec2.3	NA NA NA	
+transf.ilogit.mode.vec2.4	0.56614642525738268 NA 0.76162805708560088	
+transf.ipft.pinf.1	1	
+transf.ipft.ninf.1	0	
+transf.ipft.nan.1	NA	
+transf.ipft.na.1	NA	
+transf.ipft.zero.1	0	
+transf.ipft.one.1	0.71817729482365733	
+transf.ipft.mone.1	0	
+transf.ipft.half.1	0.21679585585889011	
+transf.ipft.mhalf.1	0	
+transf.ipft.two.1	1	
+transf.ipft.mtwo.1	0	
+transf.ipft.big.1	1	
+transf.ipft.mbig.1	0	
+transf.ipft.tiny.1	0	
+transf.ipft.e3.1	1	
+transf.ipft.me3.1	0	
+transf.ipft.e2.1	1	
+transf.ipft.me2.1	0	
+transf.ipft.vec.1	0 0 0 0.068242450977691382 0.71817729482365733 1 NA	
+transf.ipft.vec2.1	0.020071911431778722 NA 0.61913841387999402	
+transf.ipft.hm.pinf.1	1	
+transf.ipft.hm.ninf.1	0	
+transf.ipft.hm.nan.1	NA	
+transf.ipft.hm.na.1	NA	
+transf.ipft.hm.zero.1	0	
+transf.ipft.hm.one.1	0.72003756786691042	
+transf.ipft.hm.mone.1	0	
+transf.ipft.hm.half.1	0.21440705821620359	
+transf.ipft.hm.mhalf.1	0	
+transf.ipft.hm.two.1	1	
+transf.ipft.hm.mtwo.1	0	
+transf.ipft.hm.big.1	1	
+transf.ipft.hm.mbig.1	0	
+transf.ipft.hm.tiny.1	0	
+transf.ipft.hm.e3.1	1	
+transf.ipft.hm.me3.1	0	
+transf.ipft.hm.e2.1	1	
+transf.ipft.hm.me2.1	0	
+transf.ipft.hm.vec.1	0 0 0 0.064938199544594288 0.72003756786691042 1 NA	
+transf.ipft.hm.vec2.1	0.017161363482055825 NA 0.62016256594995378	
+transf.iprobit.pinf.1	1	
+transf.iprobit.ninf.1	0	
+transf.iprobit.nan.1	NaN	
+transf.iprobit.na.1	NA	
+transf.iprobit.zero.1	0.5	
+transf.iprobit.one.1	0.84134474606854293	
+transf.iprobit.mone.1	0.15865525393145705	
+transf.iprobit.half.1	0.69146246127401301	
+transf.iprobit.mhalf.1	0.30853753872598694	
+transf.iprobit.two.1	0.97724986805182079	
+transf.iprobit.mtwo.1	0.022750131948179212	
+transf.iprobit.big.1	1	
+transf.iprobit.mbig.1	0	
+transf.iprobit.tiny.1	0.5	
+transf.iprobit.e3.1	1	
+transf.iprobit.me3.1	0	
+transf.iprobit.e2.1	1	
+transf.iprobit.me2.1	0	
+transf.iprobit.vec.1	0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA	
+transf.iprobit.vec2.1	0.57925970943910299 NaN 0.81593987465324047	
+transf.iprobit.int.pinf.1	0	
+transf.iprobit.int.pinf.2	1	
+transf.iprobit.int.pinf.3	0	
+transf.iprobit.int.pinf.4	0	
+transf.iprobit.int.ninf.1	0	
+transf.iprobit.int.ninf.2	0	
+transf.iprobit.int.ninf.3	0	
+transf.iprobit.int.ninf.4	0	
+transf.iprobit.int.nan.1	NA	
+transf.iprobit.int.nan.2	NaN	
+transf.iprobit.int.nan.3	NA	
+transf.iprobit.int.nan.4	NA	
+transf.iprobit.int.na.1	NA	
+transf.iprobit.int.na.2	NA	
+transf.iprobit.int.na.3	NA	
+transf.iprobit.int.na.4	NA	
+transf.iprobit.int.zero.1	0.5	
+transf.iprobit.int.zero.2	0.5	
+transf.iprobit.int.zero.3	0.5	
+transf.iprobit.int.zero.4	0.49995428062270952	
+transf.iprobit.int.one.1	0.79289191087905908	
+transf.iprobit.int.one.2	0.84134474606854293	
+transf.iprobit.int.one.3	0.67263957699084609	
+transf.iprobit.int.one.4	0.79055468457812805	
+transf.iprobit.int.mone.1	0.20710808912126258	
+transf.iprobit.int.mone.2	0.15865525393145705	
+transf.iprobit.int.mone.3	0.32736042300915386	
+transf.iprobit.int.mone.4	0.2061467512464086	
+transf.iprobit.int.half.1	0.65845430085495371	
+transf.iprobit.int.half.2	0.69146246127401301	
+transf.iprobit.int.half.3	0.58846836312260398	
+transf.iprobit.int.half.4	0.65824779088019758	
+transf.iprobit.int.mhalf.1	0.34154569914134009	
+transf.iprobit.int.mhalf.2	0.30853753872598694	
+transf.iprobit.int.mhalf.3	0.41153163687739608	
+transf.iprobit.int.mhalf.4	0.34131353335398307	
+transf.iprobit.int.two.1	0.94876478253533247	
+transf.iprobit.int.two.2	0.97724986805182079	
+transf.iprobit.int.two.3	0.81445331517723329	
+transf.iprobit.int.two.4	0.87016383783849116	
+transf.iprobit.int.mtwo.1	0.051235217430452958	
+transf.iprobit.int.mtwo.2	0.022750131948179212	
+transf.iprobit.int.mtwo.3	0.18554668476134423	
+transf.iprobit.int.mtwo.4	0.047157346950231604	
+transf.iprobit.int.big.1	0	
+transf.iprobit.int.big.2	1	
+transf.iprobit.int.big.3	0	
+transf.iprobit.int.big.4	0	
+transf.iprobit.int.mbig.1	0	
+transf.iprobit.int.mbig.2	0	
+transf.iprobit.int.mbig.3	0	
+transf.iprobit.int.mbig.4	0	
+transf.iprobit.int.tiny.1	0.5	
+transf.iprobit.int.tiny.2	0.5	
+transf.iprobit.int.tiny.3	0.5	
+transf.iprobit.int.tiny.4	0.49995428062270952	
+transf.iprobit.int.e3.1	0.99999999999257783	
+transf.iprobit.int.e3.2	1	
+transf.iprobit.int.e3.3	0.99999999999258471	
+transf.iprobit.int.e3.4	0	
+transf.iprobit.int.me3.1	0	
+transf.iprobit.int.me3.2	0	
+transf.iprobit.int.me3.3	0	
+transf.iprobit.int.me3.4	0	
+transf.iprobit.int.e2.1	0.99999999999258704	
+transf.iprobit.int.e2.2	1	
+transf.iprobit.int.e2.3	0.99999999999258737	
+transf.iprobit.int.e2.4	0	
+transf.iprobit.int.me2.1	2.4299451887903005e-261	
+transf.iprobit.int.me2.2	0	
+transf.iprobit.int.me2.3	7.0895543367328732e-113	
+transf.iprobit.int.me2.4	0	
+transf.iprobit.int.vec.1	0 0.20710808912126258 0.5 0.59675202975652908 0.79289191087905908 0 NA	
+transf.iprobit.int.vec.2	0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA	
+transf.iprobit.int.vec.3	0 0.32736042300915386 0.5 0.55336358493161175 0.67263957699084609 0 NA	
+transf.iprobit.int.vec.4	0 0.2061467512464086 0.49995428062270952 0.5966761155619793 0.79055468457812805 0 NA	
+transf.iprobit.int.vec2.1	0.56485861386810177 NA 0.76878363677696548	
+transf.iprobit.int.vec2.2	0.57925970943910299 NaN 0.81593987465324047	
+transf.iprobit.int.vec2.3	0.53563496271983879 NA 0.65633909940765178	
+transf.iprobit.int.vec2.4	0.5648069619224757 NA 0.76729474782724205	
+transf.iprobit.mode.pinf.1	0.9999338930386481	
+transf.iprobit.mode.pinf.2	1	
+transf.iprobit.mode.pinf.3	0.9999338930386481	
+transf.iprobit.mode.pinf.4	0.9999338930386481	
+transf.iprobit.mode.ninf.1	0.9999338930386481	
+transf.iprobit.mode.ninf.2	0	
+transf.iprobit.mode.ninf.3	0.9999338930386481	
+transf.iprobit.mode.ninf.4	0.9999338930386481	
+transf.iprobit.mode.nan.1	0.9999338930386481	W
+transf.iprobit.mode.nan.2	NaN	
+transf.iprobit.mode.nan.3	0.9999338930386481	W
+transf.iprobit.mode.nan.4	0.9999338930386481	W
+transf.iprobit.mode.na.1	0.9999338930386481	W
+transf.iprobit.mode.na.2	NA	
+transf.iprobit.mode.na.3	0.9999338930386481	W
+transf.iprobit.mode.na.4	0.9999338930386481	W
+transf.iprobit.mode.zero.1	0.50000000000000011	
+transf.iprobit.mode.zero.2	0.5	
+transf.iprobit.mode.zero.3	6.6106961351896086e-05	
+transf.iprobit.mode.zero.4	0.50000000000000011	
+transf.iprobit.mode.one.1	0.97725906849380506	
+transf.iprobit.mode.one.2	0.84134474606854293	
+transf.iprobit.mode.one.3	0.9999338930386481	
+transf.iprobit.mode.one.4	0.97725906849380506	
+transf.iprobit.mode.mone.1	0.022740945728410372	
+transf.iprobit.mode.mone.2	0.15865525393145705	
+transf.iprobit.mode.mone.3	6.6106961351896086e-05	
+transf.iprobit.mode.mone.4	0.022740945728410372	
+transf.iprobit.mode.half.1	0.84134300746494406	
+transf.iprobit.mode.half.2	0.69146246127401301	
+transf.iprobit.mode.half.3	0.9999338930386481	
+transf.iprobit.mode.half.4	0.84134300746494406	
+transf.iprobit.mode.mhalf.1	0.15865699253507182	
+transf.iprobit.mode.mhalf.2	0.30853753872598694	
+transf.iprobit.mode.mhalf.3	6.6106961351896086e-05	
+transf.iprobit.mode.mhalf.4	0.15865699253507182	
+transf.iprobit.mode.two.1	0.9999338930386481	
+transf.iprobit.mode.two.2	0.97724986805182079	
+transf.iprobit.mode.two.3	0.9999338930386481	
+transf.iprobit.mode.two.4	0.9999338930386481	
+transf.iprobit.mode.mtwo.1	6.6106961351896086e-05	
+transf.iprobit.mode.mtwo.2	0.022750131948179212	
+transf.iprobit.mode.mtwo.3	6.6106961351896086e-05	
+transf.iprobit.mode.mtwo.4	6.6106961351896086e-05	
+transf.iprobit.mode.big.1	0.9999338930386481	
+transf.iprobit.mode.big.2	1	
+transf.iprobit.mode.big.3	0.9999338930386481	
+transf.iprobit.mode.big.4	0.9999338930386481	
+transf.iprobit.mode.mbig.1	0.9999338930386481	
+transf.iprobit.mode.mbig.2	0	
+transf.iprobit.mode.mbig.3	0.9999338930386481	
+transf.iprobit.mode.mbig.4	0.9999338930386481	
+transf.iprobit.mode.tiny.1	0.50000000000000011	
+transf.iprobit.mode.tiny.2	0.5	
+transf.iprobit.mode.tiny.3	6.6106961351896086e-05	
+transf.iprobit.mode.tiny.4	0.50000000000000011	
+transf.iprobit.mode.e3.1	0.9999338930386481	
+transf.iprobit.mode.e3.2	1	
+transf.iprobit.mode.e3.3	0.9999338930386481	
+transf.iprobit.mode.e3.4	0.9999338930386481	
+transf.iprobit.mode.me3.1	0.9999338930386481	
+transf.iprobit.mode.me3.2	0	
+transf.iprobit.mode.me3.3	0.9999338930386481	
+transf.iprobit.mode.me3.4	0.9999338930386481	
+transf.iprobit.mode.e2.1	0.9999338930386481	
+transf.iprobit.mode.e2.2	1	
+transf.iprobit.mode.e2.3	0.9999338930386481	
+transf.iprobit.mode.e2.4	0.9999338930386481	
+transf.iprobit.mode.me2.1	0.9999338930386481	
+transf.iprobit.mode.me2.2	0	
+transf.iprobit.mode.me2.3	6.6106961351896086e-05	
+transf.iprobit.mode.me2.4	0.9999338930386481	
+transf.iprobit.mode.vec.1	0.9999338930386481 0.022740945728410372 0.50000000000000011 0.72574586827098653 0.97725906849380506 0.9999338930386481 0.9999338930386481	W
+transf.iprobit.mode.vec.2	0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA 0 0.15865525393145705 0.5 0.61791142218895267 0.84134474606854293 1 NA	
+transf.iprobit.mode.vec.3	0.9999338930386481 6.6106961351896086e-05 6.6106961351896086e-05 0.9999338930386481 0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iprobit.mode.vec.4	0.9999338930386481 0.022740945728410372 0.50000000000000011 0.72574586827098653 0.97725906849380506 0.9999338930386481 0.9999338930386481	W
+transf.iprobit.mode.vec2.1	0.65543871252630925 0.9999338930386481 0.96406538280313225	W
+transf.iprobit.mode.vec2.2	0.57925970943910299 NaN 0.81593987465324047 0.57925970943910299 NaN 0.81593987465324047 0.57925970943910299 NaN 0.81593987465324047	
+transf.iprobit.mode.vec2.3	0.9999338930386481 0.9999338930386481 0.9999338930386481	W
+transf.iprobit.mode.vec2.4	0.65543871252630925 0.9999338930386481 0.96406538280313225	W
+transf.irft.pinf.1	Inf	
+transf.irft.ninf.1	NaN	W
+transf.irft.nan.1	NaN	
+transf.irft.na.1	NA	
+transf.irft.zero.1	0.11180339887498948	
+transf.irft.one.1	1.0123475382979801	
+transf.irft.mone.1	NaN	W
+transf.irft.half.1	0.72436331494805695	
+transf.irft.mhalf.1	NaN	W
+transf.irft.two.1	1.4229978343503653	
+transf.irft.mtwo.1	NaN	W
+transf.irft.big.1	1.0000000000000003e+154	
+transf.irft.mbig.1	NaN	W
+transf.irft.tiny.1	0.11180339887498948	
+transf.irft.e3.1	31.623171881450379	
+transf.irft.me3.1	NaN	W
+transf.irft.e2.1	6.326531126627728	
+transf.irft.me2.1	NaN	W
+transf.irft.vec.1	NaN NaN 0.11180339887498948 0.56966526790756378 1.0123475382979801 Inf NA	W
+transf.irft.vec2.1	0.47360679774997894 NaN 0.96168136626570511	
+transf.isqrt.pinf.1	Inf	
+transf.isqrt.ninf.1	0	
+transf.isqrt.nan.1	NaN	
+transf.isqrt.na.1	NA	
+transf.isqrt.zero.1	0	
+transf.isqrt.one.1	1	
+transf.isqrt.mone.1	0	
+transf.isqrt.half.1	0.25	
+transf.isqrt.mhalf.1	0	
+transf.isqrt.two.1	4	
+transf.isqrt.mtwo.1	0	
+transf.isqrt.big.1	Inf	
+transf.isqrt.mbig.1	0	
+transf.isqrt.tiny.1	0	
+transf.isqrt.e3.1	1000000	
+transf.isqrt.me3.1	0	
+transf.isqrt.e2.1	1600	
+transf.isqrt.me2.1	0	
+transf.isqrt.vec.1	0 0 0 0.089999999999999997 1 Inf NA	
+transf.isqrt.vec2.1	0.040000000000000008 NaN 0.81000000000000005	
+transf.lnortod.logis.pinf.1	Inf	
+transf.lnortod.logis.ninf.1	-Inf	
+transf.lnortod.logis.nan.1	NaN	
+transf.lnortod.logis.na.1	NA	
+transf.lnortod.logis.zero.1	0	
+transf.lnortod.logis.one.1	0.55132889542179209	
+transf.lnortod.logis.mone.1	-0.55132889542179209	
+transf.lnortod.logis.half.1	0.27566444771089604	
+transf.lnortod.logis.mhalf.1	-0.27566444771089604	
+transf.lnortod.logis.two.1	1.1026577908435842	
+transf.lnortod.logis.mtwo.1	-1.1026577908435842	
+transf.lnortod.logis.big.1	5.5132889542179243e+307	
+transf.lnortod.logis.mbig.1	-5.5132889542179243e+307	
+transf.lnortod.logis.tiny.1	5.5137726075883114e-321	
+transf.lnortod.logis.e3.1	551.32889542179214	
+transf.lnortod.logis.me3.1	-551.32889542179214	
+transf.lnortod.logis.e2.1	22.053155816871683	
+transf.lnortod.logis.me2.1	-22.053155816871683	
+transf.lnortod.logis.vec.1	-Inf -0.55132889542179209 0 0.16539866862653763 0.55132889542179209 Inf NA	
+transf.lnortod.logis.vec2.1	0.11026577908435842 NaN 0.49619600587961288	
+transf.lnortod.norm.pinf.1	Inf	
+transf.lnortod.norm.ninf.1	-Inf	
+transf.lnortod.norm.nan.1	NaN	
+transf.lnortod.norm.na.1	NA	
+transf.lnortod.norm.zero.1	0	
+transf.lnortod.norm.one.1	0.60606060606060608	
+transf.lnortod.norm.mone.1	-0.60606060606060608	
+transf.lnortod.norm.half.1	0.30303030303030304	
+transf.lnortod.norm.mhalf.1	-0.30303030303030304	
+transf.lnortod.norm.two.1	1.2121212121212122	
+transf.lnortod.norm.mtwo.1	-1.2121212121212122	
+transf.lnortod.norm.big.1	6.0606060606060648e+307	
+transf.lnortod.norm.mbig.1	-6.0606060606060648e+307	
+transf.lnortod.norm.tiny.1	6.0621854744720951e-321	
+transf.lnortod.norm.e3.1	606.06060606060612	
+transf.lnortod.norm.me3.1	-606.06060606060612	
+transf.lnortod.norm.e2.1	24.242424242424242	
+transf.lnortod.norm.me2.1	-24.242424242424242	
+transf.lnortod.norm.vec.1	-Inf -0.60606060606060608 0 0.18181818181818182 0.60606060606060608 Inf NA	
+transf.lnortod.norm.vec2.1	0.12121212121212123 NaN 0.54545454545454553	
+transf.lnortord.pinf.1	NaN	
+transf.lnortord.ninf.1	-0.29999999999999999	
+transf.lnortord.nan.1	NaN	
+transf.lnortord.na.1	NA	
+transf.lnortord.zero.1	0	
+transf.lnortord.one.1	0.23810152622444897	
+transf.lnortord.mone.1	-0.16380952857781178	
+transf.lnortord.half.1	0.11403783590263245	
+transf.lnortord.mhalf.1	-0.093687510324512474	
+transf.lnortord.two.1	0.46000412762832671	
+transf.lnortord.mtwo.1	-0.24517883756117406	
+transf.lnortord.big.1	NaN	
+transf.lnortord.mbig.1	-0.29999999999999999	
+transf.lnortord.tiny.1	0	
+transf.lnortord.e3.1	NaN	
+transf.lnortord.me3.1	-0.29999999999999999	
+transf.lnortord.e2.1	0.69999999999999996	
+transf.lnortord.me2.1	-0.29999999999999999	
+transf.lnortord.vec.1	-0.29999999999999999 -0.16380952857781178 0 0.066491552961105926 0.23810152622444897 NaN NA	
+transf.lnortord.vec2.1	0.043598716395006454 NaN 0.21317248614560397	
+transf.lnortorr.pinf.1	NaN	
+transf.lnortorr.ninf.1	0	
+transf.lnortorr.nan.1	NaN	
+transf.lnortorr.na.1	NA	
+transf.lnortorr.zero.1	1	
+transf.lnortorr.one.1	1.7936717540814964	
+transf.lnortorr.mone.1	0.45396823807396064	
+transf.lnortorr.half.1	1.3801261196754413	
+transf.lnortorr.mhalf.1	0.68770829891829155	
+transf.lnortorr.two.1	2.5333470920944223	
+transf.lnortorr.mtwo.1	0.18273720812941976	
+transf.lnortorr.big.1	NaN	
+transf.lnortorr.mbig.1	0	
+transf.lnortorr.tiny.1	1	
+transf.lnortorr.e3.1	NaN	
+transf.lnortorr.me3.1	0	
+transf.lnortorr.e2.1	3.3333333333333335	
+transf.lnortorr.me2.1	6.0690775075594127e-18	
+transf.lnortorr.vec.1	0 0.45396823807396064 1 1.2216385098703531 1.7936717540814964 NaN NA	
+transf.lnortorr.vec2.1	1.1453290546500214 NaN 1.7105749538186796	
+transf.lnortortet.digby.pinf.1	NaN	
+transf.lnortortet.digby.ninf.1	-1	
+transf.lnortortet.digby.nan.1	NaN	
+transf.lnortortet.digby.na.1	NA	
+transf.lnortortet.digby.zero.1	0	
+transf.lnortortet.digby.one.1	0.35835739835078595	
+transf.lnortortet.digby.mone.1	-0.35835739835078584	
+transf.lnortortet.digby.half.1	0.18533319990813954	
+transf.lnortortet.digby.mhalf.1	-0.18533319990813948	
+transf.lnortortet.digby.two.1	0.6351489523872873	
+transf.lnortortet.digby.mtwo.1	-0.63514895238728719	
+transf.lnortortet.digby.big.1	NaN	
+transf.lnortortet.digby.mbig.1	-1	
+transf.lnortortet.digby.tiny.1	0	
+transf.lnortortet.digby.e3.1	NaN	
+transf.lnortortet.digby.me3.1	-1	
+transf.lnortortet.digby.e2.1	0.99999999999981282	
+transf.lnortortet.digby.me2.1	-0.99999999999981293	
+transf.lnortortet.digby.vec.1	-1 -0.35835739835078584 0 0.11202778108923991 0.35835739835078595 NaN NA	
+transf.lnortortet.digby.vec2.1	0.074859690687499078 NaN 0.32524367434016505	
+transf.lnortortet.pearson.pinf.1	1	
+transf.lnortortet.pearson.ninf.1	-1	
+transf.lnortortet.pearson.nan.1	NaN	
+transf.lnortortet.pearson.na.1	NA	
+transf.lnortortet.pearson.zero.1	6.123233995736766e-17	
+transf.lnortortet.pearson.one.1	0.37529714851625418	
+transf.lnortortet.pearson.mone.1	-0.37529714851625406	
+transf.lnortortet.pearson.half.1	0.19409344696199535	
+transf.lnortortet.pearson.mhalf.1	-0.19409344696199524	
+transf.lnortortet.pearson.two.1	0.66380279026224176	
+transf.lnortortet.pearson.mtwo.1	-0.66380279026224154	
+transf.lnortortet.pearson.big.1	1	
+transf.lnortortet.pearson.mbig.1	-1	
+transf.lnortortet.pearson.tiny.1	6.123233995736766e-17	
+transf.lnortortet.pearson.e3.1	1	
+transf.lnortortet.pearson.me3.1	-1	
+transf.lnortortet.pearson.e2.1	1	
+transf.lnortortet.pearson.me2.1	-1	
+transf.lnortortet.pearson.vec.1	-1 -0.37529714851625406 6.123233995736766e-17 0.11731852494596619 0.37529714851625418 1 NA	
+transf.lnortortet.pearson.vec2.1	0.078393912655394624 NaN 0.3406267246137939	
+transf.logit.pinf.1	NaN	W
+transf.logit.ninf.1	NaN	W
+transf.logit.nan.1	NaN	
+transf.logit.na.1	NA	
+transf.logit.zero.1	-Inf	
+transf.logit.one.1	Inf	
+transf.logit.mone.1	NaN	W
+transf.logit.half.1	0	
+transf.logit.mhalf.1	NaN	W
+transf.logit.two.1	NaN	W
+transf.logit.mtwo.1	NaN	W
+transf.logit.big.1	NaN	W
+transf.logit.mbig.1	NaN	W
+transf.logit.tiny.1	-736.82724089097394	
+transf.logit.e3.1	NaN	W
+transf.logit.me3.1	NaN	W
+transf.logit.e2.1	NaN	W
+transf.logit.me2.1	NaN	W
+transf.logit.vec.1	NaN NaN -Inf -0.84729786038720356 Inf NaN NA	W
+transf.logit.vec2.1	-1.3862943611198906 NaN 2.1972245773362196	
+transf.pft.pinf.1	NaN	W
+transf.pft.ninf.1	NaN	W
+transf.pft.nan.1	NaN	
+transf.pft.na.1	NA	
+transf.pft.zero.1	0.10999398869772971	
+transf.pft.one.1	1.4608023380971669	
+transf.pft.mone.1	NaN	W
+transf.pft.half.1	0.78539816339744828	
+transf.pft.mhalf.1	NaN	W
+transf.pft.two.1	NaN	W
+transf.pft.mtwo.1	NaN	W
+transf.pft.big.1	NaN	W
+transf.pft.mbig.1	NaN	W
+transf.pft.tiny.1	0.10999398869772971	
+transf.pft.e3.1	NaN	W
+transf.pft.me3.1	NaN	W
+transf.pft.e2.1	NaN	W
+transf.pft.me2.1	NaN	W
+transf.pft.vec.1	NaN NaN 0.10999398869772971 0.58971117501550807 1.4608023380971669 NaN NA	W
+transf.pft.vec2.1	0.48068655995551934 NaN 1.2201340402365086	
+transf.probit.pinf.1	NaN	W
+transf.probit.ninf.1	NaN	W
+transf.probit.nan.1	NaN	
+transf.probit.na.1	NA	
+transf.probit.zero.1	-Inf	
+transf.probit.one.1	Inf	
+transf.probit.mone.1	NaN	W
+transf.probit.half.1	0	
+transf.probit.mhalf.1	NaN	W
+transf.probit.two.1	NaN	W
+transf.probit.mtwo.1	NaN	W
+transf.probit.big.1	NaN	W
+transf.probit.mbig.1	NaN	W
+transf.probit.tiny.1	-38.269125343032648	
+transf.probit.e3.1	NaN	W
+transf.probit.me3.1	NaN	W
+transf.probit.e2.1	NaN	W
+transf.probit.me2.1	NaN	W
+transf.probit.vec.1	NaN NaN -Inf -0.52440051270804078 Inf NaN NA	W
+transf.probit.vec2.1	-0.84162123357291418 NaN 1.2815515655446006	
+transf.r2toz.pinf.1	Inf	
+transf.r2toz.ninf.1	0	
+transf.r2toz.nan.1	NaN	
+transf.r2toz.na.1	NA	
+transf.r2toz.zero.1	0	
+transf.r2toz.one.1	Inf	
+transf.r2toz.mone.1	0	
+transf.r2toz.half.1	0.88137358701954316	
+transf.r2toz.mhalf.1	0	
+transf.r2toz.two.1	Inf	
+transf.r2toz.mtwo.1	0	
+transf.r2toz.big.1	Inf	
+transf.r2toz.mbig.1	0	
+transf.r2toz.tiny.1	9.9999443357584898e-161	
+transf.r2toz.e3.1	Inf	
+transf.r2toz.me3.1	0	
+transf.r2toz.e2.1	Inf	
+transf.r2toz.me2.1	0	
+transf.r2toz.vec.1	0 0 0 0.61512200465607647 Inf Inf NA	
+transf.r2toz.vec2.1	0.48121182505960342 NaN 1.8184464592320666	
+transf.rpbtod.pinf.1	NaN	W
+transf.rpbtod.ninf.1	NaN	W
+transf.rpbtod.nan.1	NaN	
+transf.rpbtod.na.1	NA	
+transf.rpbtod.zero.1	0	
+transf.rpbtod.one.1	Inf	
+transf.rpbtod.mone.1	-Inf	
+transf.rpbtod.half.1	1.1547005383792517	
+transf.rpbtod.mhalf.1	-1.1547005383792517	
+transf.rpbtod.two.1	NaN	W
+transf.rpbtod.mtwo.1	NaN	W
+transf.rpbtod.big.1	NaN	W
+transf.rpbtod.mbig.1	NaN	W
+transf.rpbtod.tiny.1	1.999977734365366e-320	
+transf.rpbtod.e3.1	NaN	W
+transf.rpbtod.me3.1	NaN	W
+transf.rpbtod.e2.1	NaN	W
+transf.rpbtod.me2.1	NaN	W
+transf.rpbtod.vec.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.rpbtod.vec2.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.rpbtorbis.pinf.1	Inf	
+transf.rpbtorbis.ninf.1	-Inf	
+transf.rpbtorbis.nan.1	NaN	
+transf.rpbtorbis.na.1	NA	
+transf.rpbtorbis.zero.1	0	
+transf.rpbtorbis.one.1	1.31799627251181	
+transf.rpbtorbis.mone.1	-1.31799627251181	
+transf.rpbtorbis.half.1	0.65899813625590498	
+transf.rpbtorbis.mhalf.1	-0.65899813625590498	
+transf.rpbtorbis.two.1	2.6359925450236199	
+transf.rpbtorbis.mtwo.1	-2.6359925450236199	
+transf.rpbtorbis.big.1	1.3179962725118107e+308	
+transf.rpbtorbis.mbig.1	-1.3179962725118107e+308	
+transf.rpbtorbis.tiny.1	1.3181671431044458e-320	
+transf.rpbtorbis.e3.1	1317.99627251181	
+transf.rpbtorbis.me3.1	-1317.99627251181	
+transf.rpbtorbis.e2.1	52.719850900472395	
+transf.rpbtorbis.me2.1	-52.719850900472395	
+transf.rpbtorbis.vec.1	-Inf -1.31799627251181 0 0.39539888175354299 1.31799627251181 Inf NA	
+transf.rpbtorbis.vec2.1	0.26359925450236199 NaN 1.186196645260629	
+transf.rtod.pinf.1	NaN	W
+transf.rtod.ninf.1	NaN	W
+transf.rtod.nan.1	NaN	
+transf.rtod.na.1	NA	
+transf.rtod.zero.1	0	
+transf.rtod.one.1	2.5197787556971649	
+transf.rtod.mone.1	-2.5197787556971649	
+transf.rtod.half.1	0.85125893705278866	
+transf.rtod.mhalf.1	-0.85125893705278866	
+transf.rtod.two.1	NaN	W
+transf.rtod.mtwo.1	NaN	W
+transf.rtod.big.1	NaN	W
+transf.rtod.mbig.1	NaN	W
+transf.rtod.tiny.1	1.5651999660250691e-320	
+transf.rtod.e3.1	NaN	W
+transf.rtod.me3.1	NaN	W
+transf.rtod.e2.1	NaN	W
+transf.rtod.me2.1	NaN	W
+transf.rtod.vec.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.rtod.vec2.1	ERROR: Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.	
+transf.rtorpb.pinf.1	Inf	
+transf.rtorpb.ninf.1	-Inf	
+transf.rtorpb.nan.1	NaN	
+transf.rtorpb.na.1	NA	
+transf.rtorpb.zero.1	0	
+transf.rtorpb.one.1	0.75872748721376937	
+transf.rtorpb.mone.1	-0.75872748721376937	
+transf.rtorpb.half.1	0.37936374360688468	
+transf.rtorpb.mhalf.1	-0.37936374360688468	
+transf.rtorpb.two.1	1.5174549744275387	
+transf.rtorpb.mtwo.1	-1.5174549744275387	
+transf.rtorpb.big.1	7.5872748721376986e+307	
+transf.rtorpb.mbig.1	-7.5872748721376986e+307	
+transf.rtorpb.tiny.1	7.5888483201215469e-321	
+transf.rtorpb.e3.1	758.72748721376945	
+transf.rtorpb.me3.1	-758.72748721376945	
+transf.rtorpb.e2.1	30.349099488550777	
+transf.rtorpb.me2.1	-30.349099488550777	
+transf.rtorpb.vec.1	-Inf -0.75872748721376937 0 0.22761824616413079 0.75872748721376937 Inf NA	
+transf.rtorpb.vec2.1	0.1517454974427539 NaN 0.68285473849239253	
+transf.rtoz.pinf.1	Inf	
+transf.rtoz.ninf.1	-Inf	
+transf.rtoz.nan.1	NaN	
+transf.rtoz.na.1	NA	
+transf.rtoz.zero.1	0	
+transf.rtoz.one.1	Inf	
+transf.rtoz.mone.1	-Inf	
+transf.rtoz.half.1	0.54930614433405489	
+transf.rtoz.mhalf.1	-0.54930614433405489	
+transf.rtoz.two.1	Inf	
+transf.rtoz.mtwo.1	-Inf	
+transf.rtoz.big.1	Inf	
+transf.rtoz.mbig.1	-Inf	
+transf.rtoz.tiny.1	9.9998886718268301e-321	
+transf.rtoz.e3.1	Inf	
+transf.rtoz.me3.1	-Inf	
+transf.rtoz.e2.1	Inf	
+transf.rtoz.me2.1	-Inf	
+transf.rtoz.vec.1	-Inf -Inf 0 0.30951960420311175 Inf Inf NA	
+transf.rtoz.vec2.1	0.20273255405408219 NaN 1.4722194895832204	
+transf.ztor.pinf.1	1	
+transf.ztor.ninf.1	-1	
+transf.ztor.nan.1	NaN	
+transf.ztor.na.1	NA	
+transf.ztor.zero.1	0	
+transf.ztor.one.1	0.76159415595576485	
+transf.ztor.mone.1	-0.76159415595576485	
+transf.ztor.half.1	0.46211715726000974	
+transf.ztor.mhalf.1	-0.46211715726000974	
+transf.ztor.two.1	0.9640275800758169	
+transf.ztor.mtwo.1	-0.9640275800758169	
+transf.ztor.big.1	1	
+transf.ztor.mbig.1	-1	
+transf.ztor.tiny.1	9.9998886718268301e-321	
+transf.ztor.e3.1	1	
+transf.ztor.me3.1	-1	
+transf.ztor.e2.1	1	
+transf.ztor.me2.1	-1	
+transf.ztor.vec.1	-1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA	
+transf.ztor.vec2.1	0.19737532022490401 NaN 0.71629787019902447	
+transf.ztor.int.pinf.1	0	
+transf.ztor.int.pinf.2	1	
+transf.ztor.int.pinf.3	0	
+transf.ztor.int.pinf.4	0	
+transf.ztor.int.ninf.1	0	
+transf.ztor.int.ninf.2	-1	
+transf.ztor.int.ninf.3	0	
+transf.ztor.int.ninf.4	0	
+transf.ztor.int.nan.1	NA	
+transf.ztor.int.nan.2	NaN	
+transf.ztor.int.nan.3	NA	
+transf.ztor.int.nan.4	NA	
+transf.ztor.int.na.1	NA	
+transf.ztor.int.na.2	NA	
+transf.ztor.int.na.3	NA	
+transf.ztor.int.na.4	NA	
+transf.ztor.int.zero.1	0	
+transf.ztor.int.zero.2	0	
+transf.ztor.int.zero.3	0	
+transf.ztor.int.zero.4	0.0022686453539910445	
+transf.ztor.int.one.1	0.63212055882501339	
+transf.ztor.int.one.2	0.76159415595576485	
+transf.ztor.int.one.3	0.35234443770297186	
+transf.ztor.int.one.4	0.62980054268972574	
+transf.ztor.int.mone.1	-0.63212055882501339	
+transf.ztor.int.mone.2	-0.76159415595576485	
+transf.ztor.int.mone.3	-0.35234443770297186	
+transf.ztor.int.mone.4	-0.55517002016506189	
+transf.ztor.int.half.1	0.35011340467290186	
+transf.ztor.int.half.2	0.46211715726000974	
+transf.ztor.int.half.3	0.18078311544501907	
+transf.ztor.int.half.4	0.3501087336694953	
+transf.ztor.int.mhalf.1	-0.35011340467290186	
+transf.ztor.int.mhalf.2	-0.46211715726000974	
+transf.ztor.int.mhalf.3	-0.18078311544501907	
+transf.ztor.int.mhalf.4	-0.33356788737540943	
+transf.ztor.int.two.1	0.9187415021493256	
+transf.ztor.int.two.2	0.9640275800758169	
+transf.ztor.int.two.3	0.6389517914380447	
+transf.ztor.int.two.4	0.84032439299266826	
+transf.ztor.int.mtwo.1	-0.9187415021493256	
+transf.ztor.int.mtwo.2	-0.9640275800758169	
+transf.ztor.int.mtwo.3	-0.6389517914380447	
+transf.ztor.int.mtwo.4	-0.42648837744810764	
+transf.ztor.int.big.1	0	
+transf.ztor.int.big.2	1	
+transf.ztor.int.big.3	0	
+transf.ztor.int.big.4	0	
+transf.ztor.int.mbig.1	-0	
+transf.ztor.int.mbig.2	-1	
+transf.ztor.int.mbig.3	-0	
+transf.ztor.int.mbig.4	0	
+transf.ztor.int.tiny.1	0	
+transf.ztor.int.tiny.2	9.9998886718268301e-321	
+transf.ztor.int.tiny.3	0	
+transf.ztor.int.tiny.4	0.0022686453539910445	
+transf.ztor.int.e3.1	0.99999999999257783	
+transf.ztor.int.e3.2	1	
+transf.ztor.int.e3.3	0.99999999999258471	
+transf.ztor.int.e3.4	0	
+transf.ztor.int.me3.1	-0.99999999999257783	
+transf.ztor.int.me3.2	-1	
+transf.ztor.int.me3.3	-0.99999999999258471	
+transf.ztor.int.me3.4	0	
+transf.ztor.int.e2.1	0.99999999999258704	
+transf.ztor.int.e2.2	1	
+transf.ztor.int.e2.3	0.99999999999258737	
+transf.ztor.int.e2.4	0	
+transf.ztor.int.me2.1	-0.99999999999258704	
+transf.ztor.int.me2.2	-1	
+transf.ztor.int.me2.3	-0.99999999999258737	
+transf.ztor.int.me2.4	0	
+transf.ztor.int.vec.1	0 -0.63212055882501339 0 0.21501332187372976 0.63212055882501339 0 NA	
+transf.ztor.int.vec.2	-1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA	
+transf.ztor.int.vec.3	0 -0.35234443770297186 0 0.10907725250269824 0.35234443770297186 0 NA	
+transf.ztor.int.vec.4	0 -0.55517002016506189 0.0022686453539910445 0.21550306088614662 0.62980054268972574 0 NA	
+transf.ztor.int.vec2.1	0.144404077996033 NA 0.58325831195292499	
+transf.ztor.int.vec2.2	0.19737532022490401 NaN 0.71629787019902447	
+transf.ztor.int.vec2.3	0.072845553204694491 NA 0.31917556324974528	
+transf.ztor.int.vec2.4	0.14527404078604808 NA 0.5817937878282391	
+transf.ztor.mode.pinf.1	0.99985900047587306	
+transf.ztor.mode.pinf.2	1	
+transf.ztor.mode.pinf.3	0.99985900047587306	
+transf.ztor.mode.pinf.4	0.99985900047587306	
+transf.ztor.mode.ninf.1	0.99985900047587306	
+transf.ztor.mode.ninf.2	-1	
+transf.ztor.mode.ninf.3	0.99985900047587306	
+transf.ztor.mode.ninf.4	0.99985900047587306	
+transf.ztor.mode.nan.1	0.99985900047587306	W
+transf.ztor.mode.nan.2	NaN	
+transf.ztor.mode.nan.3	0.99985900047587306	W
+transf.ztor.mode.nan.4	0.99985900047587306	W
+transf.ztor.mode.na.1	0.99985900047587306	W
+transf.ztor.mode.na.2	NA	
+transf.ztor.mode.na.3	0.99985900047587306	W
+transf.ztor.mode.na.4	0.99985900047587306	W
+transf.ztor.mode.zero.1	0.00012221838781819767	
+transf.ztor.mode.zero.2	0	
+transf.ztor.mode.zero.3	-0.99985900047587306	
+transf.ztor.mode.zero.4	0.00012221838781819767	
+transf.ztor.mode.one.1	0.96118159127903469	
+transf.ztor.mode.one.2	0.76159415595576485	
+transf.ztor.mode.one.3	0.99985900047587306	
+transf.ztor.mode.one.4	0.96118159127903469	
+transf.ztor.mode.mone.1	-0.96118159127903746	
+transf.ztor.mode.mone.2	-0.76159415595576485	
+transf.ztor.mode.mone.3	-0.99985900047587306	
+transf.ztor.mode.mone.4	-0.96118159127903746	
+transf.ztor.mode.half.1	0.88120710512763134	
+transf.ztor.mode.half.2	0.46211715726000974	
+transf.ztor.mode.half.3	0.99985900047587306	
+transf.ztor.mode.half.4	0.88120710512763134	
+transf.ztor.mode.mhalf.1	-0.88120710512763678	
+transf.ztor.mode.mhalf.2	-0.46211715726000974	
+transf.ztor.mode.mhalf.3	-0.99985900047587306	
+transf.ztor.mode.mhalf.4	-0.88120710512763678	
+transf.ztor.mode.two.1	0.99500350170967378	
+transf.ztor.mode.two.2	0.9640275800758169	
+transf.ztor.mode.two.3	0.99985900047587306	
+transf.ztor.mode.two.4	0.99500350170967378	
+transf.ztor.mode.mtwo.1	-0.99500350170967378	
+transf.ztor.mode.mtwo.2	-0.9640275800758169	
+transf.ztor.mode.mtwo.3	-0.99985900047587306	
+transf.ztor.mode.mtwo.4	-0.99500350170967378	
+transf.ztor.mode.big.1	0.99985900047587306	
+transf.ztor.mode.big.2	1	
+transf.ztor.mode.big.3	0.99985900047587306	
+transf.ztor.mode.big.4	0.99985900047587306	
+transf.ztor.mode.mbig.1	0.99985900047587306	
+transf.ztor.mode.mbig.2	-1	
+transf.ztor.mode.mbig.3	0.99985900047587306	
+transf.ztor.mode.mbig.4	0.99985900047587306	
+transf.ztor.mode.tiny.1	0.00012221838781819767	
+transf.ztor.mode.tiny.2	9.9998886718268301e-321	
+transf.ztor.mode.tiny.3	-0.99985900047587306	
+transf.ztor.mode.tiny.4	0.00012221838781819767	
+transf.ztor.mode.e3.1	0.99985900047587306	
+transf.ztor.mode.e3.2	1	
+transf.ztor.mode.e3.3	0.99985900047587306	
+transf.ztor.mode.e3.4	0.99985900047587306	
+transf.ztor.mode.me3.1	0.99985900047587306	
+transf.ztor.mode.me3.2	-1	
+transf.ztor.mode.me3.3	0.99985900047587306	
+transf.ztor.mode.me3.4	0.99985900047587306	
+transf.ztor.mode.e2.1	0.99985900047587306	
+transf.ztor.mode.e2.2	1	
+transf.ztor.mode.e2.3	0.99985900047587306	
+transf.ztor.mode.e2.4	0.99985900047587306	
+transf.ztor.mode.me2.1	0.99985900047587306	
+transf.ztor.mode.me2.2	-1	
+transf.ztor.mode.me2.3	-0.99985900047587306	
+transf.ztor.mode.me2.4	0.99985900047587306	
+transf.ztor.mode.vec.1	0.99985900047587306 -0.96118159127903746 0.00012221838781819767 0.80078188367511971 0.96118159127903469 0.99985900047587306 0.99985900047587306	W
+transf.ztor.mode.vec.2	-1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA -1 -0.76159415595576485 0 0.2913126124515909 0.76159415595576485 1 NA	
+transf.ztor.mode.vec.3	0.99985900047587306 -0.99985900047587306 -0.99985900047587306 0.99985900047587306 0.99985900047587306 0.99985900047587306 0.99985900047587306	W
+transf.ztor.mode.vec.4	0.99985900047587306 -0.96118159127903746 0.00012221838781819767 0.80078188367511971 0.96118159127903469 0.99985900047587306 0.99985900047587306	W
+transf.ztor.mode.vec2.1	0.73112714729082717 0.99985900047587306 0.9519465738506494	W
+transf.ztor.mode.vec2.2	0.19737532022490401 NaN 0.71629787019902447 0.19737532022490401 NaN 0.71629787019902447 0.19737532022490401 NaN 0.71629787019902447	
+transf.ztor.mode.vec2.3	0.99985900047587306 0.99985900047587306 0.99985900047587306	W
+transf.ztor.mode.vec2.4	0.73112714729082717 0.99985900047587306 0.9519465738506494	W
+transf.ztor2.pinf.1	1	
+transf.ztor2.ninf.1	1	
+transf.ztor2.nan.1	NaN	
+transf.ztor2.na.1	NA	
+transf.ztor2.zero.1	0	
+transf.ztor2.one.1	0.58002565838597386	
+transf.ztor2.mone.1	0.58002565838597386	
+transf.ztor2.half.1	0.21355226703407257	
+transf.ztor2.mhalf.1	0.21355226703407257	
+transf.ztor2.two.1	0.92934917514683557	
+transf.ztor2.mtwo.1	0.92934917514683557	
+transf.ztor2.big.1	1	
+transf.ztor2.mbig.1	1	
+transf.ztor2.tiny.1	0	
+transf.ztor2.e3.1	1	
+transf.ztor2.me3.1	1	
+transf.ztor2.e2.1	1	
+transf.ztor2.me2.1	1	
+transf.ztor2.vec.1	1 0.58002565838597386 0 0.084863038173370792 0.58002565838597386 1 NA	
+transf.ztor2.vec2.1	0.0389570170338834 NaN 0.5130826388516585	

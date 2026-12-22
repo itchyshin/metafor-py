@@ -1869,7 +1869,7 @@ def hc(object, digits=None, transf=False, targs=None, control=None, **ddd):
                                               "transf_iarcsin_mode", "transf_iahw_mode", "transf_iabt_mode")]
     if targs is None and callable(transf) and any(transf is f_ for f_ in _autot if f_ is not None):
         targs = {"tau2": float(np.ravel(x.tau2)[0])}
-    level = x.level
+    level = _level(x.level)   # R: .level(x$level)
     con = dict(tol=_EPS ** 0.25, maxiter=1000, verbose=False)
     for kk, vv in (control or {}).items():
         hits = [n for n in con if n.startswith(kk)]

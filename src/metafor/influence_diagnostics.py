@@ -116,7 +116,19 @@ def _psort(lb, ub):
 
 
 def _chol2inv(A):
-    L = np.linalg.cholesky(A)
+    try:
+        L = np.linalg.cholesky(A)
+    except np.linalg.LinAlgError:    # R: chol2inv(chol(A)); the text of R's stop, with the same error class as before
+        A = np.asarray(A)
+        order = A.shape[0]
+        for j in range(1, A.shape[0] + 1):
+            try:
+                np.linalg.cholesky(A[:j, :j])
+            except np.linalg.LinAlgError:
+                order = j
+                break
+        raise np.linalg.LinAlgError("error in evaluating the argument 'x' in selecting a method for function 'chol2inv': "
+                                    "the leading minor of order %d is not positive" % order) from None
     Li = np.linalg.inv(L)
     return Li.T @ Li
 
