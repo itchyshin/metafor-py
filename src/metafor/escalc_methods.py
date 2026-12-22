@@ -1988,7 +1988,9 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 raise ValueError("Value(s) of 'phi' must be in [0,1].")
             if tm is None:
                 raise ValueError("Must specify a 'time' variable for this var-cov structure.")
-            tm = np.asarray(tm, dtype=float)
+            tm_text = np.asarray(tm).dtype.kind not in "biuf"   # R: outer() of the times stops further down
+            if not tm_text:
+                tm = np.asarray(tm, dtype=float)
             if len(tm) != k:
                 raise ValueError("Length of the variable specified via 'time' (%d) does not match the length of the "
                                  "data (%d)." % (len(tm), k))
@@ -1999,6 +2001,8 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 if len(ob) != k:
                     raise ValueError("Length of the variable specified via 'obs' (%d) does not match the length of "
                                      "the data (%d)." % (len(ob), k))
+        if struct in ("CAR", "CS+CAR", "CS*CAR") and tm_text:
+            raise ValueError("non-numeric argument to binary operator")
         R = np.zeros((k, k)) if struct != "ID" else np.eye(k)
         for i, u in enumerate(ucl):
             m = np.array([v == u for v in cl])
@@ -2012,10 +2016,16 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 R[blk] = rho[i] + (1 - rho[i]) * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
             elif struct == "CS*CAR":
                 eq = ob[ix][:, None] == ob[ix][None, :]
-                R[blk] = np.where(eq, 1.0, rho[i]) * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
+                na_o = np.array([o is None or (isinstance(o, float) and o != o) for o in ob[ix]])
+                cs = np.where(na_o[:, None] | na_o[None, :], np.nan, np.where(eq, 1.0, rho[i]))   # R: ifelse(NA, 1, rho) is NA
+                R[blk] = cs * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
         np.fill_diagonal(R, 1.0)
         S = np.sqrt(vi)
         Vm = S[:, None] * R * S[None, :]
+        if np.isnan(R).any():
+            # R: S %*% R %*% S with the dense diagonal matrix S, where 0 * NA is NA, so an NA anywhere in R gives NA
+            # in every element of V
+            Vm = np.full((k, k), np.nan)
     else:
         if isinstance(Vg, dict) or isinstance(Vg, Escalc):
             d = Vg.to_dict() if isinstance(Vg, Escalc) else Vg
