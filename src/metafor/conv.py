@@ -67,13 +67,8 @@ def _prep_data(data):
     if has_data:           # always a copy (R has value semantics), with the attributes of the object and its columns
         from .escalc import Escalc
         from .escalc_methods import PANDAS_ESCALC_KEY, _to_rdataframe
-        from .reshape import Factor, RFrame
         if isinstance(data, Escalc) or (hasattr(data, "iloc") and PANDAS_ESCALC_KEY in getattr(data, "attrs", {})):
             data = _to_rdataframe(data)
-        elif isinstance(data, RFrame):
-            cols = {n: RFactor(list(v.values), list(v.levels)) if isinstance(v, Factor) else np.array(v)
-                    for n, v in data.to_dict().items()}
-            data = RDataFrame(cols, data.row_names, data.attrs, data.col_attrs)
         else:
             data = as_frame(data).copy()      # as_frame() can return views of the caller's columns
     return has_data, data

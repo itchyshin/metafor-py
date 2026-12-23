@@ -364,7 +364,12 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         not_na = ~np.isnan(res["resid"])
         yi = np.asarray(res["resid"], float)[not_na]
         sei = np.asarray(res["se"], float)[not_na]
-        ni = None
+        ni = getattr(x, "ni_f", None)      # R: x$ni.f[not.na]
+        if ni is not None:
+            ni = np.asarray(ni, float)
+            if len(ni) != len(not_na):      # residuals of the rows without missing values only
+                ni = ni[np.asarray(x.not_na, bool)]
+            ni = ni[not_na]
         vi = sei ** 2
         mask = np.asarray(x.not_na, bool) if len(slab_) == len(x.not_na) else None
         if mask is not None and len(not_na) != len(slab_):     # residuals of the rows without missing values only
