@@ -128,9 +128,14 @@ def _args(add, to, drop00, fn):
     for t in to:
         if t not in ("all", "only0", "if0all", "none"):
             raise ValueError("Unknown 'to' argument specified.")
-    if not isinstance(drop00[0], (bool, np.bool_)):      # R: escalc() takes drop00[1] only as a logical
+    return [float(a) for a in add], to, drop00
+
+
+def _drop00_flags(drop00):
+    """R: escalc() takes drop00[1] only as a logical; it is called after ``verbose`` was read."""
+    if not isinstance(drop00[0], (bool, np.bool_)):
         raise ValueError("Unknown 'drop00' argument specified.")
-    return [float(a) for a in add], to, [bool(d) for d in drop00]
+    return [bool(d) for d in drop00]
 
 
 def _labels(slab, k, subset, ids_k):
@@ -398,6 +403,7 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
     if verbose:
         sys.stdout.write("\n")
     _vm(verbose, "Extracting the data and computing yi/vi values ...")
+    drop00 = _drop00_flags(drop00)
     nan = _NA
     CO = COp = MH = MHp = BD = BDp = TA = TAp = nan
     k_pos = None
@@ -530,6 +536,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
     if verbose:
         sys.stdout.write("\n")
     _vm(verbose, "Extracting the data and computing yi/vi values ...")
+    drop00 = _drop00_flags(drop00)
     tab = _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, "PETO", add, to, drop00, {}, "rma.peto", verbose, na_action)
     ai, bi, ci, di, yi, vi, k_yi = tab["ai"], tab["bi"], tab["ci"], tab["di"], tab["yi"], tab["vi"], tab["k_yi"]
     n1i, n2i = ai + bi, ci + di

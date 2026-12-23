@@ -2929,7 +2929,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         or more sets the number). Results are stored in ``sim`` and the proportion of simulated
         values at or below the observed (G)VIF in ``prop``. Available for location (``btt``)
         coefficients of ``rma.uni``, ``rma.ls`` and ``rma.mv`` fits (including ``rma.mv`` fits with
-        known correlation matrices via ``R``); the scale part raises ``NotImplementedError``.
+        known correlation matrices via ``R``) and for the scale coefficients (``att``) of location-scale fits.
     progbar : bool, default True
         Only relevant for ``sim``.
     seed : int or None, default None

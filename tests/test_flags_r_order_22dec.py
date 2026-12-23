@@ -181,3 +181,26 @@ def test_confint_of_rma_mv_with_moderators_and_random_effect():
         assert r is not None
         with pytest.raises(Exception, match="No components for which a CI can be obtained."):
             mf.confint(mf.rma_mv("yi", "vi", mods="~x1", data=D, method="REML"))
+
+
+def test_mh_peto_read_verbose_before_drop00():
+    # R 5.3-4: rma.mh() and rma.peto() read 'verbose' before escalc() reads 'drop00'
+    import pytest
+    import metafor as mf
+    kw = dict(ai=[4, 6, 3], bi=[119, 300, 228], ci=[11, 29, 11], di=[128, 274, 209])
+    for f in (mf.rma_mh, mf.rma_peto):
+        with pytest.raises(ValueError, match="argument is not interpretable as logical"):
+            f(verbose="x", drop00="y", **kw)
+        with pytest.raises(ValueError, match="Unknown 'drop00' argument specified"):
+            f(drop00="y", level="q", **kw)
+
+
+def test_vif_sim_works_for_the_scale_part():
+    import numpy as np
+    import metafor as mf
+    rng = np.random.default_rng(3)
+    x, z = rng.normal(size=30), rng.normal(size=30)
+    v = np.full(30, 0.02)
+    r = mf.rma(rng.normal(size=30) * 0.5, v, scale=np.column_stack([x, z]))
+    out = mf.vif(r, sim=5, seed=1)
+    assert out is not None
