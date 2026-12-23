@@ -12,13 +12,24 @@ relative tolerance 1e-8; error messages, the warnings (in R's order) and the pri
 """
 import json
 import os
+import platform
 import re
+import sys
 import warnings
 
 import numpy as np
 import pytest
 
 import metafor as mf
+
+# The stored values come from R on macOS arm64. These calls are close to singular: R 5.3-4 itself (clubSandwich 0.6.1) gives
+# other digits for them on x86-64 Linux (run on 23 December 2026), so they are compared on macOS arm64 only.
+_MAC = sys.platform == "darwin" and platform.machine() == "arm64"
+_OFF_MAC = pytest.mark.xfail(not _MAC, strict=True, reason="near-singular call: R on x86-64 Linux also differs from R on macOS arm64")
+_RUN_DEPENDENT = {
+    "009_bcg_uni_abyr_bttall", "023_bcg_uni_w_default", "024_bcg_uni_w_btt1", "026_bcg_uni_w_btt3", "027_bcg_uni_w_btt23",
+    "028_bcg_uni_w_bttall", "038_kon_mv_year_bttall", "172_kon_mv_year_X_swap", "301_kon_mv_year_coef_none_naive-t",
+    "388_assink_mv_dt_CR3", "459_bcg_uni_w_Xz"}
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oracle_cr2_anova_predict_23dec")
 with open(os.path.join(HERE, "oracle.json")) as fh:
@@ -210,7 +221,7 @@ def compare(res, rres, jit=None, path="", skip=()):
     return diffs
 
 
-@pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
+@pytest.mark.parametrize("case", [pytest.param(c, id=c["id"], marks=_OFF_MAC if c["id"] in _RUN_DEPENDENT else ()) for c in CASES])
 def test_against_r(case):
     orc = ORACLE["results"][case["id"]]
     if "robust_error" in orc:

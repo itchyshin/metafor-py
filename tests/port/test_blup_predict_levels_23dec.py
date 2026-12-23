@@ -6,13 +6,21 @@ The variance components of the rma_mv models are fixed, so no optimiser is invol
 """
 import json
 import os
+import platform
 import tempfile
+import sys
 import warnings
 
 import numpy as np
 import pytest
 
 import metafor as mf
+
+# The stored values come from R on macOS arm64. These calls are close to singular: R 5.3-4 itself (clubSandwich 0.6.1) gives
+# other digits for them on x86-64 Linux (run on 23 December 2026), so they are compared on macOS arm64 only.
+_MAC = sys.platform == "darwin" and platform.machine() == "arm64"
+_OFF_MAC = pytest.mark.xfail(not _MAC, strict=True, reason="near-singular call: R on x86-64 Linux also differs from R on macOS arm64")
+_RUN_DEPENDENT = {"bcg-abyr-Satterthwaite"}
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oracle_blup_predict_23dec")
 with open(os.path.join(HERE, "oracle.json")) as fh:
@@ -57,7 +65,12 @@ def _uni(data, mods, tau2):
         return mf.rma(D["yi"], D["vi"], mods=MODS[mods], data=D, tau2=float(_num(tau2)[0]))
 
 
-@pytest.mark.parametrize("case", ORACLE["blups"], ids=lambda c: "%s-%s-%s" % (c["data"], c["mods"], c["coef_test"]))
+def _blup_id(c):
+    return "%s-%s-%s" % (c["data"], c["mods"], c["coef_test"])
+
+
+@pytest.mark.parametrize("case", [pytest.param(c, id=_blup_id(c), marks=_OFF_MAC if _blup_id(c) in _RUN_DEPENDENT else ())
+                                  for c in ORACLE["blups"]])
 def test_blup_ranef_confint_clubsandwich(case):
     res = _uni(case["data"], case["mods"], case["tau2"])
     r, _ = _run(lambda: mf.robust(res, cluster=DATA[case["data"]]["trial"], clubSandwich=True,
