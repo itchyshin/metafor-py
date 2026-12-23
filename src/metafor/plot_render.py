@@ -305,13 +305,20 @@ def render(trace, ax=None, figsize=(6.4, 6.4)):
     figs, slots, slot_i = [], [], 0
     if ax is None and not multi:
         rr = trace.records if hasattr(trace, "records") else trace
-        wide = any(r["fn"] == "text" and r["args"].get("pos") == 2 and np.size(r["args"].get("labels", 0)) > 5
+        wide = any(r["fn"] == "text" and r["args"].get("pos") == 2 and np.ndim(r["args"].get("labels", 0)) > 0
                    for r in rr)      # forest: a right-aligned text column with one entry per row
         if wide and tuple(figsize) == (6.4, 6.4):
             figsize = (9.0, 6.4)           # R's 700 x 500 device is relatively wider: keep text clear of the CI lines
         fig, ax = plt.subplots(figsize=figsize)
         if wide:
             fig.subplots_adjust(bottom=0.17, top=0.95)
+        # room below the axis for the margin text (points: see mtext, side 1), also when the figure is not high
+        need = [float(r["args"].get("line") or 0) * 10 + 20
+                + (1 + str(_label(r["args"].get("text"))).count("\n")) * 14 * float(np.max(r["args"].get("cex") or 1))
+                for r in rr if r["fn"] == "mtext" and int(r["args"].get("side", 3)) == 1
+                and str(_label(r["args"].get("text"))).strip()]
+        if need and max(need) / (figsize[1] * 72) > fig.subplotpars.bottom:
+            fig.subplots_adjust(bottom=min(max(need) / (figsize[1] * 72), 0.6))
         figs.append(fig)
     elif ax is not None:
         fig = ax.figure
