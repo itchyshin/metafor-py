@@ -526,6 +526,10 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     levels = None
 
     if ylim is None:
+        if len(yi) == 0:      # e.g. rstudent() of an rma_mv model gives only missing values
+            if yaxis in ("sei", "vi"):
+                warnings.warn("no non-missing arguments to max; returning -Inf", MetaforWarning, stacklevel=3)
+            raise ValueError("Setting 'ylim' automatically not possible (must set y-axis limits manually).")
         with np.errstate(divide="ignore"):
             ylim = {"sei": lambda: [sei.max(), 0.0], "vi": lambda: [vi.max(), 0.0],
                     "seinv": lambda: [(1 / sei).min(), (1 / sei).max()],

@@ -20,6 +20,7 @@ Conventions of this version:
   R-compatible stream of :mod:`metafor.r_rng`, so ``seed=s`` gives R's values for ``simulate(x, seed = s)``.
 """
 
+import copy
 import inspect
 import re
 import sys
@@ -641,7 +642,7 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
     call = _getcall(x)
     if call is None and getattr(x, "_refit_call", None) is not None:      # trimfill() results
         c = x._refit_call
-        call = RmaCall(c.fn, c.args, c.symbols)
+        call = RmaCall(c.fn, copy.deepcopy(c.args), c.symbols)
     if call is None:
         raise ValueError("Need an object with call component.")
     call.args = _call_order(call.fn, call.args)                   # R: the stored call is in match.call() order

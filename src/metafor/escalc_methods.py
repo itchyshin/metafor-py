@@ -2037,7 +2037,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 cs = np.where(na_o[:, None] | na_o[None, :], np.nan, np.where(eq, 1.0, rho[i]))   # R: ifelse(NA, 1, rho) is NA
                 R[blk] = cs * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
         np.fill_diagonal(R, 1.0)
-        S = np.sqrt(vi)
+        S = np.sqrt(np.where(np.isnan(vi), np.nan, vi))      # R's NA (from conv_delta()) as an ordinary NaN: no numpy warning
         Vm = S[:, None] * R * S[None, :]
         if np.isnan(R).any():
             # R: S %*% R %*% S with the dense diagonal matrix S, where 0 * NA is NA, so an NA anywhere in R gives NA

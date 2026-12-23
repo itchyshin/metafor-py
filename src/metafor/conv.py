@@ -11,6 +11,7 @@ Contains ``conv_2x2``, ``conv_delta``, ``conv_wald`` and ``conv_fivenum``.
 Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
+import copy
 import inspect
 import math
 import re
@@ -25,7 +26,7 @@ from .escalc_methods import Table, _infer_kind, _make_escalc, _norm, _public_att
 from ._rhelp import (NamedVector, NotImplementedInPort, R_NA, RDataFrame, RFactor, as_frame, check_var_names,
                      chkdots, chksubset, col_attrs_of, dnorm, equal_length, expand1, getx, is_na_arr,
                      is_r_na, match_arg, match_arg_replace, maxlength, optim_bfgs_blas, pnorm, qnorm, r_integrate,
-                     r_round, replmiss_vec, rseq, DBL_EPSILON)
+                     r_round, replmiss_vec, rseq, yi_attributes, DBL_EPSILON)
 
 _DIGITS_NAMES = ["est", "se", "test", "pval", "ci", "var", "sevar", "fit", "het"]
 
@@ -73,7 +74,22 @@ def _prep_data(data):
         data._src = {n: (data[n], k, lv) for n, k, lv in zip(t.names, t.kinds, t.levels)}
     elif has_data:
         data = as_frame(data)
+        if data is not None:
+            data = data.copy()
+    if has_data:
+        data.attrs, data.col_attrs = copy.deepcopy((data.attrs, data.col_attrs))
     return has_data, data
+
+
+def _cbind_col(data, name, vec):
+    """R: ``data <- cbind(data, vec)``.  cbind() of an escalc object is again one, but without its 'digits'; other data
+    become a plain data frame."""
+    data[name] = vec
+    if "escalc" in data.cls:
+        data.attrs.pop("digits", None)
+    else:
+        data.attrs = {}
+        data.cls = ["data.frame"]
 
 
 def _finish(x, src=None):
@@ -395,7 +411,7 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
     vi_ = getx("vi", vi, x if has_data else None, checknumeric=True)
     ni_ = getx("ni", ni, x if has_data else None, checknumeric=True)
     inc = getx("include", include, x if has_data else None)
-    yi_attr_ni = col_attrs_of(yi_arg, x).get("ni") if has_data else None
+    yi_attr_ni = (col_attrs_of(yi_arg, x) if isinstance(yi_arg, str) else yi_attributes(yi_arg)).get("ni")
 
     if len(yi_) != len(vi_):
         raise ValueError("Length of 'yi' and 'vi' are not the same.")
@@ -1036,9 +1052,7 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
                     _set_col(data, nm, val)
                     data.col_attrs.pop(nm, None)
             else:
-                data[nm] = vec
-                data.attrs = {}
-                data.cls = ["data.frame"]
+                _cbind_col(data, nm, vec)
         return _finish(data, src)
     return RDataFrame({nm: vec for nm, vec in zip(var_names, (ai, bi, ci, di))})
 
@@ -1498,9 +1512,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     data.col_attrs.pop(nm, None)
                     data[nm] = vec
             else:
-                data[nm] = vec
-                data.attrs = {}
-                data.cls = ["data.frame"]
+                _cbind_col(data, nm, vec)
     else:
         src = None
         data = RDataFrame({var_names[0]: means, var_names[1]: sds})

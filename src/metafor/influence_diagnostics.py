@@ -176,7 +176,10 @@ def _subset_vec(v, subset):
 def _expandna(out, not_na, keys):
     for kk in keys:
         full = np.full(len(not_na), np.nan)
-        full[not_na] = out[kk]
+        n = int(np.sum(not_na))
+        if len(out[kk]) and n % len(out[kk]):      # a trimfill() result of a fit with 'subset': R's x[i] <- value
+            warnings.warn("number of items to replace is not a multiple of replacement length", MetaforWarning, stacklevel=4)
+        full[not_na] = np.resize(out[kk], n)
         out[kk] = full
     return out
 

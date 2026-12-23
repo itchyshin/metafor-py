@@ -739,7 +739,7 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
     if isinstance(yi, str) and "~" in yi:
         formula_yi = yi
         lhs, rhs = [s.strip() for s in yi.split("~", 1)]
-        yv = np.asarray(_col(data, lhs), dtype=float)
+        yv = np.array(_col(data, lhs), dtype=float)
         a = yi_attributes(data, lhs)
         return yv, vi, a.get("measure", measure) if measure == "GEN" else measure, formula_yi, a.get("ni")
     if isinstance(yi, str):

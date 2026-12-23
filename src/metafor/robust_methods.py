@@ -800,6 +800,8 @@ def _hotelling(Q, q, nu):
 
 def _wald_testing(C, beta, cs, test):
     """clubSandwich:::Wald_testing for one constraint matrix C (q x p), null constant 0."""
+    if np.isnan(cs.vcov).any():      # e.g. type "CR1p" with as many coefficients as clusters: R's chol() (or eigen()) stops
+        raise RobustError("Variance-covariance matrix of the contrast is not positive definite. The test cannot be computed.")
     q = C.shape[0]
     G_list, H = cs.GH()
     J = cs.J
@@ -997,7 +999,7 @@ def linear_contrast(cs, beta, C, test, level=0.95, p_values=False):
     if p_values:
         with np.errstate(divide="ignore", invalid="ignore"):
             t = est / SE
-        if np.any((df <= 0) & ~np.isnan(df)):
+        if np.any((df <= 0) & ~np.isnan(df) & ~np.isnan(t)):
             warnings.warn("NaNs produced", MetaforWarning)   # R: pt() of a non-positive df
         out["p_val"] = _pt2(t, np.where(df <= 0, np.nan, df))
     return out

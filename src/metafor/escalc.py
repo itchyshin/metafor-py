@@ -15,6 +15,7 @@ an NA vi is kept; a NaN in yi or vi wipes both).  ``NA`` below is R's ``NA_real_
 Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
+import copy
 import functools
 import math
 import re
@@ -253,7 +254,10 @@ def _make_frame(data):
                 rn = pandas_row_names(data)
             except TypeError:
                 rn = None
-        return _Frame(cols, rn, levels=levels)
+        from ._rhelp import PANDAS_NI_KEY, PANDAS_MEASURE_KEY, yi_attributes
+        bundled = isinstance(getattr(data, "attrs", None), dict) and (PANDAS_NI_KEY in data.attrs or PANDAS_MEASURE_KEY in data.attrs)
+        cattrs = {n: yi_attributes(data, n) for n in names} if bundled else {}   # an escalc data set of load_dataset()
+        return _Frame(cols, rn, col_attrs={str(n): a for n, a in cattrs.items() if a}, levels=levels)
     raise ValueError("Cannot interpret the 'data' argument.")
 
 
@@ -670,10 +674,10 @@ class Escalc(RDataFrame):
     def head(self, n=6):
         """R: head(<escalc>) -- the first n rows (all attributes kept)."""
         k = len(self)
-        cattrs = {c: {a: (np.asarray(x)[:n] if hasattr(x, "__len__") and not isinstance(x, str) and len(x) == k else x)
+        cattrs = {c: {a: (np.array(x)[:n] if hasattr(x, "__len__") and not isinstance(x, str) and len(x) == k else x)
                       for a, x in d.items()} for c, d in self.col_attrs.items()}
-        out = Escalc({c: v[:n] for c, v in self._cols.items()}, yi_name=self.yi_name, vi_name=self.vi_name,
-                     row_names=self.row_names[:n], attrs=self.attrs, col_attrs=cattrs)
+        out = Escalc({c: v[:n].copy() for c, v in self._cols.items()}, yi_name=self.yi_name, vi_name=self.vi_name,
+                     row_names=self.row_names[:n], attrs=copy.deepcopy(self.attrs), col_attrs=cattrs)
         levels = dict(getattr(self, "_factor_levels", {}))
         meta = getattr(self, "_meta", None)
         if meta is not None:
@@ -1068,7 +1072,8 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
     flip = _getany("flip", flip, frame)
     yi_attrs = {}
     if yi is not None and not isinstance(yi, str):
-        yi_attrs = dict(getattr(yi, "attrs", {}) or {})
+        from ._rhelp import yi_attributes
+        yi_attrs = yi_attributes(yi) if hasattr(yi, "to_frame") else dict(getattr(yi, "attrs", {}) or {})
     elif isinstance(yi, str) and frame is not None:
         yi_attrs = dict(frame.col_attrs.get(yi, {}))
     yi = _getany("yi", yi, frame)
@@ -1228,7 +1233,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
     if has_data and append:
         d = dframe.copy()
         cols = dict(d.cols)
-        col_attrs = {n: dict(v) for n, v in d.col_attrs.items()}
+        col_attrs = copy.deepcopy(d.col_attrs)
         row_names = d.row_names
 
         def _replflag(name):

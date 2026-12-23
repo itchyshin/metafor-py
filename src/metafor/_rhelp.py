@@ -386,7 +386,7 @@ def yi_attributes(obj, name=None):
         a = {"ni": pandas_ni(fr, obj.name), "measure": pandas_measure(fr, obj.name)}
     else:
         a = {}
-    out = {k: a[k] for k in ("ni", "slab") if a.get(k) is not None}
+    out = {k: np.array(a[k], copy=True) for k in ("ni", "slab") if a.get(k) is not None}
     m = a.get("measure")
     if m is not None and np.size(m):
         out["measure"] = str(np.atleast_1d(m)[0])
@@ -436,10 +436,10 @@ def as_frame(data):
     if hasattr(data, "columns") and hasattr(data, "to_dict") and hasattr(data, "index"):  # pandas
         cols = {str(c): np.asarray(data[c]) for c in data.columns}
         fr = RDataFrame(cols, row_names=None if is_default_index(data.index) else pandas_row_names(data))
-        for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni")
-            ni = pandas_ni(data, c)
-            if ni is not None:
-                fr.col_attrs.setdefault(c, {})["ni"] = ni
+        for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni") and attr(yi, "measure")
+            a = yi_attributes(data, c)
+            if a:
+                fr.col_attrs[c] = a
         return fr
     if isinstance(data, dict):
         cols = {}

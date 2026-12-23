@@ -577,7 +577,7 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
         # R: res$call is the call of this refit, so update() refits the model to the filled-in data
         # (kept apart from _rcall: the public ``call`` of these results stays None)
         from .tr_rma_model_object_utilities import RmaCall
-        res._refit_call = RmaCall(rma_uni, dict(yi=yi_fill, vi=vi_fill, measure=x.measure, **kw))
+        res._refit_call = RmaCall(rma_uni, copy.deepcopy(dict(yi=yi_fill, vi=vi_fill, measure=x.measure, **kw)))
         res.fill = np.array([False] * x.k_f + [True] * k0)
         ids = list(np.asarray(x.ids).ravel())
         mx = max(ids)
