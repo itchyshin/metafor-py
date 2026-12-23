@@ -25,9 +25,12 @@ def _profile_ls(val, x, alpha_pos, objective):
     return float(-2 * (logLik(res) - logLik(x)) - objective)
 
 
-def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, control=None, verbose=False, **ddd):
+def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, control=None, verbose=False, parm=None,
+               **ddd):
     from .uni_methods import ListRma, _level, _apply_tf, _psort, _digits_of
     from ._rhelp import chkdots
+    if parm is not None:
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     chkdots(ddd.keys(), ("time", "xlim", "extint", "code1", "code2"))
     if getattr(x, "optbeta", False):
         raise ValueError("CI calculation not yet implemented for models fitted with 'optbeta=TRUE'.")
@@ -41,11 +44,14 @@ def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, 
             raise ValueError("Argument 'xlim' should be a vector of length 2.")
         control["vc.min"], control["vc.max"] = ddd["xlim"]
     alpha_fix = np.asarray(x.alpha_fix, dtype=bool)
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG, IF_K, NOT_NA
+    check_flag(fixed, *NOT_FLAG, **NOT_NA)                 # R: !fixed && !random
     if not fixed and not random:
         if (~alpha_fix).sum() == 0:
             raise ValueError("No components for which a CI can be obtained.")
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) of the first component
         allres = [confint_ls(x, level=level_arg, fixed=False, alpha=pos, transf=transf, targs=targs, control=control,
-                             verbose=verbose, **ddd)
+                             verbose=verbose, parm=parm, **ddd)
                   for pos in range(1, x.alphas + 1) if not alpha_fix[pos - 1]]
         if len(allres) == 1:
             return allres[0]
@@ -88,6 +94,7 @@ def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, 
             hit = [n for n in con if n.startswith(k_)]
             if hit:
                 con[hit[0]] = v_
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) con$verbose <- verbose
         if con["vc.min"] > vc:
             raise ValueError("Lower bound of interval to be searched must be <= estimated value of component.")
         if con["vc.max"] < vc:

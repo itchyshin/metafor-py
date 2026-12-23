@@ -1068,6 +1068,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
             subset_v = subset_v[np.asarray(x.not_na, bool)]
         subset_spec = True
 
+    from ._rhelp import check_flag, IF_FLAG, IF_OR_K
+    check_flag(verbose, *IF_FLAG, **IF_OR_K)                # R: if (verbose) con$verbose <- verbose
     con = dict(verbose=False, delta_init=None, beta_init=None, tau2_init=None, delta_min=None, delta_max=None,
                tau2_max=np.inf, tau2tol=min(float(np.min(vi / 10)), 1e-4), deltatol=1e-4, pval_min=None,
                optimizer="optim", optmethod="BFGS", hes_beta_fix=False, hes_tau2_fix=False, hes_delta_fix=False,

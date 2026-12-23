@@ -130,19 +130,22 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
     fe = x.method in _FE
     dfix = np.asarray(x.delta_fix, bool)
 
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG, IF_K, NOT_NA
+    check_flag(fixed, *NOT_FLAG, **NOT_NA)                 # R: !fixed && !random
     if not fixed and not random:
         comps = (0 if (fe or x.tau2_fix) else 1) + int(np.sum(~dfix))
         if comps == 0:
             raise SelmodelCIError("No components for which a CI can be obtained.")
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) of the first component
         sub = {k: v for k, v in ddd.items() if k != "time"}
         parts = []
         if not (fe or x.tau2_fix):
             parts.append(confint_selmodel(x, level=level_in, tau2=1, digits=digits, transf=transf, targs=targs,
-                                          verbose=verbose, control=control, **sub))
+                                          verbose=verbose, control=control, parm=parm, **sub))
         for pos in range(x.deltas):
             if not dfix[pos]:
                 parts.append(confint_selmodel(x, level=level_in, delta=pos + 1, digits=digits, transf=transf,
-                                              targs=targs, verbose=verbose, control=control, **sub))
+                                              targs=targs, verbose=verbose, control=control, parm=parm, **sub))
         if len(parts) == 1:
             return parts[0]
         out = ListRma(parts=parts, digits=digits_v, type="list.confint.rma")
@@ -195,6 +198,7 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
             hit = [n for n in names if n == k_] or [n for n in names if n.startswith(k_)]
             if len(hit) == 1:
                 con[hit[0]] = v_
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) con$verbose <- verbose
         if verbose:
             con["verbose"] = verbose
         vc_lb = vc_ub = np.nan

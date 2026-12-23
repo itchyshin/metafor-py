@@ -19,7 +19,8 @@ from scipy import stats
 
 from ._optim import uniroot
 from . import transf as _T
-from ._rhelp import r_round
+from ._rhelp import r_round, check_flag, IF_FLAG, NOT_FLAG, IF_K, NOT_NA, NOT_K
+PRED_VCOV_K = dict(IF_K, strT="operations are possible only for numeric, logical or complex types")
 from .rma_mh_peto import RmaMh, RmaPeto, _rmax0, rma_mh, rma_peto
 from .rma_uni import (NotImplementedInPort, RmaLs, RmaUni, _GENQ_func, _QE_func, _chol_quad, _invcalc, _level,
                       _set_btt, _tr, rma_uni)
@@ -350,11 +351,15 @@ def _apply_transf(transf, targs, *vals):
 # confint
 # ---------------------------------------------------------------------------
 
-def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None, **ddd):
+def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None,
+                 verbose=False, **ddd):
     """R: confint.rma.uni(); types 'qp' (default), 'genq', 'pl', 'ht', 'wald', 'wald.log', 'wald.sqrt'.
     ('genq' uses the AS 204 translation of CompQuadForm::farebrother in _farebrother.py.)"""
     _need_uni(x)
     from ._rhelp import chkdots
+    check_flag(fixed, *NOT_FLAG, **NOT_K)                 # R: !fixed && !random
+    if not fixed:
+        check_flag(random, *NOT_FLAG, **NOT_NA)
     chkdots(ddd.keys(), ("time", "xlim", "extint"))
     k, p, yi, vi, X = x.k, x.p, x.yi, x.vi, x.X
     lvl = _level(x.level if level is None else level)
@@ -376,6 +381,7 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
     res = ListRma()
     res_fixed = res_random = None
     ctl = dict(x.control or {})
+    check_flag(random, *IF_FLAG, **IF_K)                  # R: if (random)
     if random:
         if k == 1:
             raise ValueError("Stopped because k = 1.")
@@ -397,6 +403,7 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
             cands = [n for n in con if n == kk or n.startswith(kk)]
             if len(cands) >= 1:
                 con[cands[0]] = val
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) con$verbose <- verbose
         tau2_lb = tau2_ub = np.nan
         ci_null = False
         lb_conv = ub_conv = False
@@ -1073,19 +1080,19 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     model: "na.omit" gives one row per study of the fit, "na.exclude" one row per study of the data with NaN for
     the studies left out, "na.pass" one row per study of the data (a prediction wherever the moderators are
     known).  "na.fail" stops when the fit left out studies."""
-    from ._rhelp import check_flag, IF_FLAG
-    check_flag(addx, *IF_FLAG)
-    check_flag(vcov, *IF_FLAG)
     klass = _klass(x)
     if klass == "mv":   # R's predict.rma() also serves rma.mv fits (its rma.mv branch)
         return _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob, addx, level, adjust,
-                           digits, transf, targs, vcov, ddd)
+                           digits, transf, targs, vcov, ddd, [n for n, v in (("newscale", newscale), ("addz", addz))
+                                                              if v is not None and v is not False])
     if klass == "glmm":
         from . import glmm_methods as _G
         return predict(_G._view(x), newmods=newmods, intercept=intercept, hetvar=hetvar, prob=prob, addx=addx,
                        level=level, adjust=adjust, digits=digits, transf=transf, targs=targs, vcov=vcov, **ddd)
     if klass == "matreg":
         from .tr_matreg_methods import predict_matreg
+        check_flag(addx, *IF_FLAG, **IF_K)
+        check_flag(vcov, *IF_FLAG, **IF_K)
         return predict_matreg(x, newmods=newmods, intercept=intercept, addx=addx, level=level, adjust=adjust,
                               digits=digits, transf=transf, targs=targs, vcov=vcov, **ddd)
     _chk_rma(x)
@@ -1139,6 +1146,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     se = np.sqrt(vpred)
     ci_lb = pred - crit * se
     ci_ub = pred + crit * se
+    check_flag(vcov, *IF_FLAG, **IF_K)                  # R: if (vcov)
     vcovpred = _sym(X_new @ x.vb @ X_new.T) if vcov else None
     vpred_pi = vpred
     if predtype == "simple":
@@ -1211,6 +1219,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     if na == "na.exclude" and per_study:   # R: one row per study of the data, NA for the studies left out
         for nme in list(out.keys()):
             setattr(out, nme, np.where(x_not_na, np.asarray(getattr(out, nme), dtype=float), np.nan))
+    check_flag(addx, *IF_FLAG, **IF_K)                  # R: if (addx)
     if addx:
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.X_names)
@@ -1229,6 +1238,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     if _fe(x) or (do_transf and any(transf is f for f in _INT_FUNS)):
         for nme in ("cr_lb", "cr_ub", "pi_lb", "pi_ub"):
             delattr(out, nme)
+    check_flag(vcov, *IF_FLAG, **PRED_VCOV_K)           # R: vcov & !do.transf
     if vcov and not do_transf:
         vc = vcovpred[np.ix_(not_na, not_na)]
         if na == "na.exclude" and per_study:
@@ -1240,7 +1250,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
 
 
 def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob, addx, level, adjust, digits,
-                transf, targs, vcov, ddd):
+                transf, targs, vcov, ddd, extra=()):
     """R: predict.rma() for rma.mv fits.  The intervals come from rma_mv.predict_rma_mv(); this applies the
     steps of R's predict.rma() after them: prob, transf/targs, na.omit, digits, addx and vcov."""
     from .rma_mv import predict_rma_mv
@@ -1252,6 +1262,9 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
         if not np.issubdtype(np.asarray(hetvar).dtype, np.number):
             raise ValueError("Argument 'hetvar' must be a numeric vector.")
     _check_adjust_logical(adjust)
+    if extra:   # R: .chkdots() of predict.rma(); newscale and addz are formals of predict.rma.ls() only
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
+                                                             ", ".join("'%s'" % n for n in extra)), MetaforWarning)
     na = _na_of(x, ddd)
     predtype, spec_pi_ddf = _parse_predtype(ddd)
     if predtype == "tdf":
@@ -1276,6 +1289,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
             probval = _prob_val(prob, pred, np.asarray(pi_se, dtype=float), r["pi_dist"], r.get("pi_ddf"))
         if probval is None:
             prob = None
+    check_flag(vcov, *IF_FLAG, **IF_K)                  # R: if (vcov)
     vcovpred = _sym(X_new @ x.vb @ X_new.T) if vcov else None
     do_transf = callable(transf)
     if do_transf:
@@ -1309,6 +1323,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     for nm in ("tau2_level", "gamma2_level"):
         if nm in r:
             setattr(out, nm, r[nm])
+    check_flag(addx, *IF_FLAG, **IF_K)                  # R: if (addx)
     if addx:
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.xnames)
@@ -1327,6 +1342,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     if no_pi or (do_transf and any(transf is f for f in _INT_FUNS)):
         for nme in ("cr_lb", "cr_ub", "pi_lb", "pi_ub"):
             delattr(out, nme)
+    check_flag(vcov, *IF_FLAG, **PRED_VCOV_K)           # R: vcov & !do.transf
     if vcov and not do_transf:
         vc = vcovpred[np.ix_(not_na, not_na)]
         if na == "na.exclude" and per_study:
@@ -1489,6 +1505,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
     probval = None
     pi_se = pi_ddf = None
     if pred_mui:
+        check_flag(vcov, *IF_FLAG, **IF_K)                  # R: if (vcov)
         vcovpred = _sym(X_new @ x.vb @ X_new.T) if vcov else None
         vpred_pi = vpred
         if predtype == "simple":
@@ -1525,6 +1542,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
             if probval is None:
                 prob = None
     else:
+        check_flag(vcov, *IF_FLAG, **IF_K)
         vcovpred = _sym(Z_new @ x.va @ Z_new.T) if vcov else None
         pi_lb = np.full(k_new, np.nan)
         pi_ub = np.full(k_new, np.nan)
@@ -1567,6 +1585,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         for nme in list(out.keys()):
             val = np.resize(np.asarray(getattr(out, nme), dtype=float), len(x_not_na))
             setattr(out, nme, np.where(x_not_na, val, np.nan))
+    check_flag(addx, *IF_FLAG, **IF_K)                  # R: if (addx)
     if addx:
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.X_names)
@@ -1589,6 +1608,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         if pi_dist == "t":
             out.pi_ddf = pi_ddf
         out.pi_se = pi_se
+    check_flag(vcov, *IF_FLAG, **PRED_VCOV_K)           # R: vcov & !do.transf
     if vcov and not do_transf:
         vc = vcovpred[np.ix_(not_na, not_na)]
         if na_excl:
@@ -1688,17 +1708,13 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
     if kind == "ls":
         from .confint_ls_methods import confint_ls
         return confint_ls(x, level=level, fixed=fixed, alpha=alpha, transf=transf, targs=targs, control=control,
-                          verbose=verbose, **ddd)
+                          verbose=verbose, parm=parm, **ddd)
     if parm is not None:
         warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
-    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
-    check_flag(fixed, *NOT_FLAG)
-    check_flag(random, *NOT_FLAG)
-    check_flag(verbose, *IF_FLAG)
     transf = transf if callable(transf) else None
     targs = _default_targs(x, transf, targs)
     return _confint_uni(x, level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs,
-                        control=control, **ddd)
+                        control=control, verbose=verbose, **ddd)
 
 
 def _confint_mh(x, level, transf, targs, parm):

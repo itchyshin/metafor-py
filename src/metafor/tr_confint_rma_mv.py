@@ -147,6 +147,8 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
     def nfree(nm):
         return 0 if fix[nm] is None else int(np.sum(~fix[nm]))
 
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG, IF_K, NOT_NA
+    check_flag(fixed, *NOT_FLAG, **NOT_NA)                 # R: !fixed && !random
     if not fixed and not random:
         comps = (nfree("sigma2") if x.withS else 0) + (nfree("tau2") + nfree("rho") if x.withG else 0) + \
                 (nfree("gamma2") + nfree("phi") if x.withH else 0)
@@ -158,11 +160,12 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
             if not on or fix[nm] is None:
                 continue
             for pos in np.nonzero(~fix[nm])[0] + 1:
+                check_flag(verbose, *IF_FLAG, **IF_K)     # R: if (verbose)
                 if verbose:
                     print("\nObtaining CI for %s = %d " % (nm, pos))
                 kw = {k: v for k, v in ddd.items() if k != "time"}
                 res_all.append(confint_rma_mv(x, level=level_arg, fixed=False, digits=digits_arg, transf=transf,
-                                              targs=targs, verbose=verbose, control=control, **{nm: int(pos)}, **kw))
+                                              targs=targs, verbose=verbose, control=control, parm=parm, **{nm: int(pos)}, **kw))
         if len(res_all) == 1:
             return res_all[0]
         out = ListRma(parts=res_all, digits=digits, type="list.confint.rma")
@@ -220,6 +223,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
             hit = exact or [n for n in names if n.startswith(k_)]
             if len(hit) == 1:
                 con[hit[0]] = v_
+        check_flag(verbose, *IF_FLAG, **IF_K)             # R: if (verbose) con$verbose <- verbose
         if verbose:
             con["verbose"] = verbose
         verbose = con["verbose"]
