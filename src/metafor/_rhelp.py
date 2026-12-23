@@ -393,8 +393,8 @@ def yi_attributes(yi, data=None):
         fr.attrs = yi.attrs
         at = {"measure": pandas_measure(fr, yi.name), "ni": pandas_ni(fr, yi.name)}
     at = {k: v for k, v in (at or {}).items() if k in ("measure", "ni", "slab") and v is not None}
-    if "measure" in at:
-        at["measure"] = str(np.atleast_1d(at["measure"])[0])
+    for k in at:                                    # copies: R has value semantics
+        at[k] = str(np.atleast_1d(at[k])[0]) if k == "measure" else np.array(at[k])
     return at
 
 

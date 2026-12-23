@@ -29,6 +29,7 @@ from ._optim import zeroin2
 from .rma_uni import RmaLs, RmaUni, _level, _linpack_invcalc, _set_btt, rma_uni
 from .formula_utils import keep_factor as _keep_factor
 from ._warn import chkviarg as _chkviarg
+from .escalc_methods import AttrArray
 from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, yi_attributes
 
 try:  # classes of the other fitted models (read only)
@@ -858,14 +859,14 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         fit_args = dict(weights=weights, mods=dict(zip(rnames, X.T)) if len(set(rnames)) == len(rnames) else X,
                         intercept=False, method=method, weighted=weighted, test=test, level=level, tau2=tau2,
                         control=control, **({} if fit_ni is None else {"ni": fit_ni}))
-        if yi_at.get("measure") is not None:
-            fit_args["measure"] = yi_at["measure"]
+        # 'measure' goes along on yi, as in R (given as the argument, it would also change the default of 'add')
+        yi_fit = yi if yi_at.get("measure") is None else AttrArray(yi, {"measure": [yi_at["measure"]]})
         if yi_at.get("slab") is not None and len(yi_at["slab"]) == k:
             fit_args["slab"] = yi_at["slab"]
         try:
-            fit = _fit_loud(yi, vi, **fit_args)
+            fit = _fit_loud(yi_fit, vi, **fit_args)
         except ZeroDivisionError:     # pseudo R^2 with a zero total sum of squares (all yi equal): R gives NaN, not an error
-            fit = _fit(yi, vi, skipr2=True, **fit_args)
+            fit = _fit(yi_fit, vi, skipr2=True, **fit_args)
         zval = float(fit.zval[p])
         pval = float(fit.pval[p])
         ddf = fit.ddf

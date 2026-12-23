@@ -15,6 +15,7 @@ an NA vi is kept; a NaN in yi or vi wipes both).  ``NA`` below is R's ``NA_real_
 Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
+import copy
 import functools
 import math
 import re
@@ -224,7 +225,8 @@ def _make_frame(data):
         lv = dict(getattr(data, "_factor_levels", {}))
         if meta is not None:
             lv.update({n: l for n, l in zip(meta.names, meta.levels) if l is not None})
-        return _Frame({n: data[n] for n in data.keys()}, data.row_names, data.attrs, data.col_attrs, lv)
+        return _Frame({n: data[n] for n in data.keys()}, data.row_names, data.attrs, copy.deepcopy(data.col_attrs),
+                      {n: copy.copy(l) for n, l in lv.items()})
     if isinstance(getattr(data, "attrs", None), dict) and hasattr(data, "iloc") and "metafor.escalc" in data.attrs \
             and data.columns.is_unique:
         # a bundled escalc data set from load_dataset(): the attributes of the object and of its yi columns
@@ -262,7 +264,7 @@ def _make_frame(data):
         rn, attrs = None, None
         if isinstance(getattr(data, "col_attrs", None), dict):   # RDataFrame, RFrame
             attrs, rn = data.attrs, data.row_names
-            cattrs.update(data.col_attrs)
+            cattrs.update(copy.deepcopy(data.col_attrs))
         from ._rhelp import is_default_index, pandas_row_names
         if hasattr(data, "index") and not is_default_index(data.index):
             try:

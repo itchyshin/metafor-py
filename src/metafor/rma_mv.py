@@ -783,7 +783,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if isinstance(yi, str):
         yi_at = yi_attributes(yi.split("~", 1)[0].strip(), data)
     elif hasattr(yi, "yi") and not isinstance(yi, np.ndarray) and not hasattr(yi, "iloc"):
-        yi_at = {a: getattr(yi, a) for a in ("measure", "ni", "slab") if getattr(yi, a, None) is not None}
+        yi_at = yi_attributes(yi.yi)
     else:
         yi_at = yi_attributes(yi)
     measure, ni, slab_src = yi_at.get("measure", "GEN"), yi_at.get("ni"), yi_at.get("slab")

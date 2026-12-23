@@ -176,10 +176,10 @@ def _make_unique(strs, sep="."):
 
 def _make_slab_unique(x):
     """R: .make.unique() of metafor (every member of a duplicated set is numbered)."""
-    x = [_rchar(v) if not isinstance(v, str) else v for v in x]
+    x = [v if isinstance(v, str) else (None if v is None or v != v else _rchar(v)) for v in x]
     ux = []
     for v in x:
-        if v not in ux:
+        if v is not None and v not in ux:
             ux.append(v)
     x = list(x)
     for u in ux:
@@ -464,6 +464,7 @@ def _make_escalc(t):
     cols = {}
     for nm, c in zip(t.names, t.cols):
         cols.setdefault(nm, c)
+    t.levels = [_copy.copy(lv) for lv in t.levels]
     try:
         x = Escalc(cols, yi_name=first_yi or "yi", vi_name=first_vi or "vi",
                    row_names=list(t.rn), attrs=_copy.deepcopy(t.attrs), col_attrs=_public_cattrs(t))
@@ -1172,7 +1173,7 @@ def cbind_escalc(*args, **named):
             names = list(t.names)
             if nm is not None and len(names) > 1:
                 names = [nm + "." + s for s in names]
-            parts.append((names, list(t.cols), list(t.kinds), [_copy.deepcopy(c) for c in t.cattrs],
+            parts.append((names, [c.copy() for c in t.cols], list(t.kinds), [_copy.deepcopy(c) for c in t.cattrs],
                           list(t.levels), t, is_e))
             nrows.append(t.n)
         else:
@@ -1180,7 +1181,7 @@ def cbind_escalc(*args, **named):
             if v.ndim == 0:
                 v = v.reshape(1)
             kind = _infer_kind(a)
-            parts.append(([nm], [_norm(v, kind)], [kind], [_copy.deepcopy(getattr(a, "attrs", None)) or None],
+            parts.append(([nm], [_norm(v, kind).copy()], [kind], [_copy.deepcopy(getattr(a, "attrs", None)) or None],
                           [None], None, False))
             nrows.append(len(v))
     n = max(nrows)
@@ -1708,7 +1709,9 @@ def format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80
     cols = []
     for j, (nm, c, k) in enumerate(zip(names, t.cols, t.kinds)):
         c = c[idx]
-        if j in fmt:
+        if j in fmt and k == "character":      # R: formatC() leaves strings alone (e.g. from dfround(drop0=FALSE))
+            cols.append(["NA" if v is None else str(v) for v in c])
+        elif j in fmt:
             kind, d = fmt[j]
             cols.append(fmtp(c, d) if kind == "p" else fmtx(c, d))
         else:
@@ -2079,7 +2082,8 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 cs = np.where(na_o[:, None] | na_o[None, :], np.nan, np.where(eq, 1.0, rho[i]))   # R: ifelse(NA, 1, rho) is NA
                 R[blk] = cs * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
         np.fill_diagonal(R, 1.0)
-        S = np.sqrt(vi)
+        with np.errstate(invalid="ignore"):      # a missing vi
+            S = np.sqrt(vi)
         Vm = S[:, None] * R * S[None, :]
         if np.isnan(R).any():
             # R: S %*% R %*% S with the dense diagonal matrix S, where 0 * NA is NA, so an NA anywhere in R gives NA

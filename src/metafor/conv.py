@@ -87,6 +87,13 @@ def _finish(x):
     return _from_rdataframe(x)
 
 
+def _cbind_col(fr, name, value):
+    """R: ``cbind(fr, value)``, which keeps an escalc object (cbind.escalc) but not its digits; data.frame() keeps no
+    attributes of the object at all."""
+    fr[name] = value
+    fr.attrs = {k: v for k, v in fr.attrs.items() if k != "digits"} if "escalc" in fr.cls else {}
+
+
 def _set_col(fr, name, value):
     """R: ``x[[name]] <- value`` for a data frame (recycling rule and error)."""
     if isinstance(value, (list, np.ndarray)) or isinstance(value, RFactor):
@@ -1023,7 +1030,7 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
                     _set_col(data, nm, val)
                     data.col_attrs.pop(nm, None)
             else:
-                data[nm] = vec     # R: cbind(), which keeps an escalc object
+                _cbind_col(data, nm, vec)
         return _finish(data)
     return RDataFrame({nm: vec for nm, vec in zip(var_names, (ai, bi, ci, di))})
 
@@ -1482,7 +1489,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     data.col_attrs.pop(nm, None)
                     data[nm] = vec
             else:
-                data[nm] = vec     # R: cbind(), which keeps an escalc object
+                _cbind_col(data, nm, vec)
     else:
         data = RDataFrame({var_names[0]: means, var_names[1]: sds})
 

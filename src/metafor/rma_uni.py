@@ -745,12 +745,12 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
     if isinstance(yi, str) and "~" in yi:
         formula_yi = yi
         lhs, rhs = [s.strip() for s in yi.split("~", 1)]
-        yv = np.asarray(_col(data, lhs), dtype=float)
+        yv = np.array(_col(data, lhs), dtype=float)
         return yv, vi, measure, formula_yi, ni_src
     if isinstance(yi, str):
         yi = _col(data, yi, 'yi')
     if hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):  # Escalc object
-        return np.asarray(yi.yi, dtype=float), np.asarray(yi.vi, dtype=float), measure, None, ni_src
+        return np.array(yi.yi, dtype=float), np.array(yi.vi, dtype=float), measure, None, ni_src
     if hasattr(yi, "columns") and hasattr(yi, "iloc"):   # R: a data frame passed to 'yi'
         if yi.shape[1] == 1:
             yi = yi.iloc[:, 0]
@@ -911,7 +911,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     if isinstance(yi, str):       # a formula 'yi ~ mods': model.response() keeps the attributes of the yi column
         yi_at = yi_attributes(yi.split("~", 1)[0].strip(), data)
     elif hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):
-        yi_at = {a: getattr(yi, a) for a in ("measure", "ni", "slab") if getattr(yi, a, None) is not None}
+        yi_at = yi_attributes(yi.yi)
     else:
         yi_at = yi_attributes(yi)
     slab_src = yi_at.get("slab")
@@ -1020,6 +1020,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             raise ValueError("Length of the 'slab' argument (%d) does not correspond to the size of the dataset (%d)." % (len(slab), k))
         slab_null = False
     elif slab_src is not None and len(slab_src) == k:   # R: a 'slab' attribute of another length is not trusted
+        if slab_has_na(slab_src):
+            raise ValueError("NAs in study labels.")
         slab = np.asarray(slab_src)
         slab_null = False
     else:

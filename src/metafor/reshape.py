@@ -494,8 +494,13 @@ class RFrame:
         names = _make_unique(source_names, ".")
         attrs = {name: copy.deepcopy(self.col_attrs[source])
                  for name, source in zip(names, source_names) if source in self.col_attrs}
-        return RFrame(names, [self._cols[i] for i in positions], self.row_names, col_attrs=attrs,
-                      attrs=copy.deepcopy(self.attrs) if "yi.names" in self.attrs else None)
+        keep = {}
+        if "yi.names" in self.attrs:                   # R: `[.escalc` keeps the roles of the columns that are left
+            for k, v in copy.deepcopy(self.attrs).items():
+                v = [n for n in v if n in names] if k.endswith(".names") else v
+                if k == "digits" or v:
+                    keep[k] = v
+        return RFrame(names, [self._cols[i] for i in positions], self.row_names, col_attrs=attrs, attrs=keep)
 
     def set_col(self, name, col):
         if name in self._names:
@@ -676,7 +681,9 @@ def _cbind_frames(a, b, check_names=False):
     cols = list(a._cols) + list(b._cols)
     if check_names:
         names = _make_names(names, unique=True)
-    return RFrame(names, cols, a.row_names, a.attrs, a.col_attrs)
+        return RFrame(names, cols, a.row_names, None, a.col_attrs)       # R: data.frame() keeps no class escalc
+    # R: cbind.escalc() keeps the roles of the columns, but not the digits
+    return RFrame(names, cols, a.row_names, {k: v for k, v in a.attrs.items() if k != "digits"}, a.col_attrs)
 
 
 # ---------------------------------------------------------------------------
@@ -1260,7 +1267,7 @@ def to_long(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None
             sub = data.take(idx).select(appendvars)
             dat = _cbind_frames(sub, dat, check_names=(mode == "frame"))
         dat.row_names = [str(i + 1) for i in range(dat.nrow)]
-        return _like_input(data_in if doappend else None, dat)
+        return _like_input(data_in if doappend and mode != "frame" else None, dat)
 
     if fam == "2x2":
         ai_, bi_, ci_, di_ = vs["ai"], vs["bi"], vs["ci"], vs["di"]
@@ -1792,7 +1799,16 @@ def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".
     dat = RFrame(names, cols + extra_cols)
     if "yi.names" in data.attrs:        # the rows of an escalc object keep its attributes (R: `[.escalc`)
         dat.attrs = copy.deepcopy(data.attrs)
-        dat.col_attrs = {names[varnames.index(nm)]: a for nm, a in data.take(rows_main).col_attrs.items()}
+        for nm, a in data.take(rows_main).col_attrs.items():
+            p = varnames.index(nm)
+            if any(len(g) == 1 for g in groups):     # R: rbind.escalc() keeps 'ni' and 'slab' only if all parts have them
+                a = {k: v for k, v in a.items() if k == "measure"}
+            elif "slab" in a:
+                a["slab"] = np.array(_make_unique_slab(a["slab"]), dtype=object)
+            dat.col_attrs[names[p]] = a
+            if p in gvpos:                           # R: rbind.data.frame() takes them from the first of the parts
+                g = next(g for g in groups if len(g) > 1)
+                dat.col_attrs[varnames[p] + postfix[1]] = data.take([g[-1]] * (len(g) - 1)).col_attrs[nm]
 
     grps = _shorten(_as_character(grp_col), minlen)
     comp, design = [], []

@@ -159,6 +159,7 @@ def contrmat(data=None, grp1=None, grp2=None, last=None, shorten=False, minlen=2
         for j, nm in enumerate(cn):  # cbind.data.frame: duplicated names are kept
             out._names.append(nm)
             out._cols.append(X[:, j].copy())
+        out.attrs.pop("digits", None)     # R: cbind.escalc() does not keep them
         return _like_input(data_in, out)
     return _wrap(X, [[str(i + 1) for i in range(n)], cn])
 
