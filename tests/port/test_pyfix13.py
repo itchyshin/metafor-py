@@ -168,7 +168,8 @@ NIFIT = {
 
 
 @pytest.mark.parametrize("key", [pytest.param(k, marks=pytest.mark.xfail(
-    strict=True, reason="known gap: pandas does not reliably copy DataFrame.attrs to a column taken with df['yi'], so "
+    int(pd.__version__.split(".")[0]) >= 3,
+    strict=True, reason="known gap: pandas 3 does not reliably copy DataFrame.attrs to a column taken with df['yi'], so "
                         "a bare column has no ni (R's dat$yi keeps it); use the column name with data=")) if k == "bd_rma_vec"
     else k for k in NIFIT])
 def test_fit_ni(key):
