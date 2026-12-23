@@ -22,6 +22,8 @@ __all__ = ["selmodel", "RmaUniSelmodel"]
 def selmodel(x, type=None, alternative="greater", prec=None, subset=None, delta=None, steps=None,
              decreasing=False, verbose=False, digits=None, control=None, ni=None, **ddd):
     """R: selmodel.rma.uni().  ``ni``: sample sizes of the studies in the model (R's ``x$ni``)."""
+    from ._rhelp import check_flag, IF_FLAG
+    check_flag(verbose, *IF_FLAG)
     if ni is not None:
         x = copy.copy(x)
         x.ni = np.asarray(ni, float)

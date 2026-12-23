@@ -111,6 +111,10 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
                         "selection-model or robust extensions.")
     if getattr(x, "yi", None) is None or getattr(x, "vi", None) is None:
         raise ValueError("Information needed to carry out permutation test is not available in the model object.")
+    from ._rhelp import check_flag, IF_FLAG, OR_FLAG
+    if not (isinstance(exact, str) and exact == "i"):      # exact="i": the number of iterations an exact test needs
+        check_flag(exact, *OR_FLAG)
+    check_flag(progbar, *IF_FLAG)
     bad = [a for a in ddd if a not in ("tol", "time", "seed", "verbose", "fixed", "code1", "code2")]
     if bad:      # R .chkdots() wording
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)), MetaforWarning)

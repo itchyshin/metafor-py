@@ -834,6 +834,10 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     drop studies with missing values (with a warning); "na.fail" stops.  residuals(), fitted(), blup(), hatvalues(),
     rstandard(), influence() and the other diagnostics read the option again at the time of their own call, as in R.
     """
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
+    check_flag(verbose, *IF_FLAG)
+    check_flag(intercept, *NOT_FLAG)
+    check_flag(weighted, *IF_FLAG)
     from .rma_util import na_action_arg
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):

@@ -570,6 +570,27 @@ def quantile7(x, probs, na_rm=False):
     return float(qs[0]) if scalar else qs
 
 
+def check_flag(v, str_msg, vec_msg="the condition has length > 1", str_if=False):
+    """What R does with a logical flag ``v`` at the place it uses it: a string is no logical (``str_msg``; with
+    ``str_if`` the strings "TRUE", "true", "T", "True" and their FALSE counterparts pass, as they do in ``if ()``) and
+    a vector of length two or more stops with ``vec_msg`` (``%d`` is the length).  Numbers and logicals pass."""
+    if isinstance(v, (list, tuple, np.ndarray)):
+        a = np.ravel(v)
+        if len(a) > 1:
+            raise ValueError(vec_msg % len(a) if "%d" in vec_msg else vec_msg)
+        if len(a) == 0:
+            return
+        v = a[0]
+    if isinstance(v, str) and not (str_if and v in ("TRUE", "true", "T", "True", "FALSE", "false", "F", "False")):
+        raise ValueError(str_msg)
+
+
+IF_FLAG = ("argument is not interpretable as logical", "the condition has length > 1", True)    # if (flag)
+NOT_FLAG = ("invalid argument type", "'length = %d' in coercion to 'logical(1)'", False)        # !flag
+AND_FLAG = ("invalid 'x' type in 'x && y'", "'length = %d' in coercion to 'logical(1)'", False)  # flag && ..
+OR_FLAG = ("invalid 'x' type in 'x || y'", "'length = %d' in coercion to 'logical(1)'", False)   # flag || ..
+
+
 def chkdots(extra_names, ok):
     """R: ``.chkdots()`` (warns about unused ``...`` arguments)."""
     bad = [n for n in extra_names if n not in ok]

@@ -189,6 +189,9 @@ def _guard(fn, rname, notav=(), nomethod=()):
 from ._print import r_formals as _r_formals
 
 
+from ._rhelp import check_flag as _check_flag, IF_FLAG as _IF_FLAG
+
+
 def _progpar(fn, mv=False, dots=True):
     """Give ``fn`` R's ``progbar``, ``parallel``, ``ncpus`` and ``cl`` arguments.
 
@@ -207,6 +210,7 @@ def _progpar(fn, mv=False, dots=True):
         if not given:
             return fn(x, *a, **kw)
         progbar = kw.pop("progbar", False)
+        _check_flag(progbar, *_IF_FLAG)
         par = {n: kw.pop(n) for n in ("parallel", "ncpus", "cl") if n in kw}
         if mv and isinstance(x, RmaMv):
             _chk_par_mv(par.get("parallel", "no"), par.get("ncpus", 1), par.get("cl"))
@@ -224,6 +228,16 @@ def _progpar(fn, mv=False, dots=True):
     pars += [_inspect.Parameter(n, _inspect.Parameter.KEYWORD_ONLY, default=d) for n, d in new if n not in sig.parameters]
     pars += [p for p in sig.parameters.values() if p.kind == p.VAR_KEYWORD]
     g.__signature__ = sig.replace(parameters=pars)
+    return g
+
+
+def _progflag(fn):
+    """R: ``if (progbar)`` of influence() stops for a string or a vector."""
+    @_functools.wraps(fn)
+    def g(x, *a, **kw):
+        if "progbar" in kw:
+            _check_flag(kw["progbar"], *_IF_FLAG)
+        return fn(x, *a, **kw)
     return g
 
 
@@ -283,7 +297,7 @@ hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm", "mh
 cooks_distance = _guard(_dots(_progpar(cooks_distance, mv=True), "cooks.distance"), "cooks.distance", notav=("sel", "ls"),
                         nomethod=("glmm", "mhpeto"))
 dfbetas = _guard(_dots(_progpar(dfbetas, mv=True), "dfbetas"), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))
-influence = _guard(influence, "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
+influence = _guard(_progflag(influence), "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
 leave1out = _guard(_r_formals("x cluster digits transf targs progbar")(_progpar(leave1out)), "leave1out",
                    notav=("robust", "sel"), nomethod=("glmm", "mv"))
 cumul = _guard(_r_formals("x order digits transf targs collapse progbar")(_progpar(cumul)), "cumul", nomethod=("mv",))   # glmm: refused inside cumul()

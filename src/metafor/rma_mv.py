@@ -612,6 +612,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
         raise ValueError("Unknown 'na.action' specified under options().")
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
+    check_flag(intercept, *NOT_FLAG)
+    check_flag(sparse, *IF_FLAG)
     if not (np.ndim(verbose) == 0 and (isinstance(verbose, (bool, np.bool_, int, float, np.integer, np.floating)))):
         raise ValueError("Argument 'verbose' must be a scalar (logical or numeric/integer).")
     # R: .chkdots(ddd, c(...)): unknown '...' arguments are disregarded with a warning

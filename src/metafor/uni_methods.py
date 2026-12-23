@@ -1066,6 +1066,9 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     model: "na.omit" gives one row per study of the fit, "na.exclude" one row per study of the data with NaN for
     the studies left out, "na.pass" one row per study of the data (a prediction wherever the moderators are
     known).  "na.fail" stops when the fit left out studies."""
+    from ._rhelp import check_flag, IF_FLAG
+    check_flag(addx, *IF_FLAG)
+    check_flag(vcov, *IF_FLAG)
     klass = _klass(x)
     if klass == "mv":   # R's predict.rma() also serves rma.mv fits (its rma.mv branch)
         return _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob, addx, level, adjust,
@@ -1681,6 +1684,10 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
                           verbose=verbose, **ddd)
     if parm is not None:
         warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
+    check_flag(fixed, *NOT_FLAG)
+    check_flag(random, *NOT_FLAG)
+    check_flag(verbose, *IF_FLAG)
     transf = transf if callable(transf) else None
     targs = _default_targs(x, transf, targs)
     return _confint_uni(x, level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs,

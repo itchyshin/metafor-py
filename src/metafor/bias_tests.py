@@ -459,6 +459,8 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
     regtest, ranktest, fsn, funnel
     
     """
+    from ._rhelp import check_flag, IF_FLAG
+    check_flag(verbose, *IF_FLAG)
     _nomethod(x, "trimfill")
     _chkclass(x, must="rma.uni", notav=("robust.rma", "rma.ls", "rma.gen", "rma.uni.selmodel"))
     if x.yi is None or x.vi is None:
@@ -2961,6 +2963,10 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
     _nomethod_vec(x, "vif")
     if not _is_rma(x):
         raise ValueError("Argument 'x' must be an object of class \"rma\".")
+    from ._rhelp import check_flag, AND_FLAG
+    check_flag(table, *AND_FLAG)
+    check_flag(reestimate, *AND_FLAG)
+    check_flag(progbar, "invalid argument type", "the condition has length > 1")
     is_ls = isinstance(x, RmaLs)
     vif_loc = not x.int_only
     vif_scale = bool(is_ls and not getattr(x, "Z_int_only", False))

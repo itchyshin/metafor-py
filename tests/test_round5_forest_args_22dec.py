@@ -182,3 +182,69 @@ def test_predict_numeric_prob_is_the_text_of_the_number():
     num = mf.predict(r, prob=0.1)
     txt = mf.predict(r, prob=">0.1")
     np.testing.assert_array_equal(np.asarray(num.prob), np.asarray(txt.prob))
+
+
+# ---- logical flags of the wrong type stop as in R (each pair of messages was read from R 5.3-4) --------------------
+
+IF_MSG = ("argument is not interpretable as logical", "the condition has length > 1")
+NOT_MSG = ("invalid argument type", "'length = 2' in coercion to 'logical(1)'")
+AND_MSG = ("invalid 'x' type in 'x && y'", "'length = 2' in coercion to 'logical(1)'")
+OR_MSG = ("invalid 'x' type in 'x || y'", "'length = 2' in coercion to 'logical(1)'")
+VIF_PROGBAR_MSG = ("invalid argument type", "the condition has length > 1")
+
+
+def _flag_cases():
+    ai, bi = np.array([5, 6, 7, 4, 8, 3, 6, 5.]), np.array([20, 22, 18, 25, 17, 30, 21, 19.])
+    ci, di = np.array([8, 9, 6, 7, 9, 5, 10, 6.]), np.array([18, 20, 22, 24, 16, 28, 19, 21.])
+    d = dict(yi=YI, vi=VI, ab=AB, id=np.arange(1, 14))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit, fitm = mf.rma(YI, VI), mf.rma(YI, VI, mods="~ab", data=d)
+    return [
+        (lambda v: mf.rma_uni(YI, VI, intercept=v), NOT_MSG), (lambda v: mf.rma_uni(YI, VI, weighted=v), IF_MSG),
+        (lambda v: mf.rma_uni(YI, VI, verbose=v), IF_MSG),
+        (lambda v: mf.rma_mv(YI, VI, random="~1|id", data=d, intercept=v), NOT_MSG),
+        (lambda v: mf.rma_mv(YI, VI, random="~1|id", data=d, sparse=v), IF_MSG),
+        (lambda v: mf.rma_mh(ai=ai, bi=bi, ci=ci, di=di, verbose=v), IF_MSG),
+        (lambda v: mf.rma_peto(ai=ai, bi=bi, ci=ci, di=di, verbose=v), IF_MSG),
+        (lambda v: mf.predict(fit, addx=v), IF_MSG), (lambda v: mf.predict(fit, vcov=v), IF_MSG),
+        (lambda v: mf.confint(fit, fixed=v), NOT_MSG), (lambda v: mf.confint(fit, random=v), NOT_MSG),
+        (lambda v: mf.confint(fit, verbose=v), IF_MSG),
+        (lambda v: mf.permutest(fit, iter=20, exact=v), OR_MSG), (lambda v: mf.permutest(fit, iter=20, progbar=v), IF_MSG),
+        (lambda v: mf.vif(fitm, table=v), AND_MSG), (lambda v: mf.vif(fitm, reestimate=v), AND_MSG),
+        (lambda v: mf.vif(fitm, progbar=v), VIF_PROGBAR_MSG),
+        (lambda v: mf.leave1out(fit, progbar=v), IF_MSG), (lambda v: mf.cumul(fit, progbar=v), IF_MSG),
+        (lambda v: mf.influence(fit, progbar=v), IF_MSG), (lambda v: mf.trimfill(fit, verbose=v), IF_MSG),
+        (lambda v: mf.selmodel(fit, type="beta", verbose=v), IF_MSG),
+    ]
+
+
+@pytest.mark.parametrize("i", range(21))
+def test_wrong_type_flags_stop_as_in_r(i):
+    f, (str_msg, vec_msg) = _flag_cases()[i]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        with pytest.raises(ValueError) as e1:
+            f("x")
+        assert str(e1.value) == str_msg
+        with pytest.raises(ValueError) as e2:
+            f([True, False])
+        assert str(e2.value) == vec_msg
+
+
+def test_proper_flags_still_pass():
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = mf.rma(YI, VI, intercept=1, weighted=True, verbose=False)
+        mf.predict(fit, addx=True, vcov=True)
+        mf.confint(fit, fixed=True, random=False)
+        mf.permutest(fit, iter=20, exact=False, progbar=False)
+        mf.leave1out(fit, progbar=False)
+
+
+def test_drop00_text_is_unknown_for_rma_mh_and_rma_peto():
+    ai, bi = np.array([5, 6, 7, 4, 8, 3, 6, 5.]), np.array([20, 22, 18, 25, 17, 30, 21, 19.])
+    ci, di = np.array([8, 9, 6, 7, 9, 5, 10, 6.]), np.array([18, 20, 22, 24, 16, 28, 19, 21.])
+    for f in (mf.rma_mh, mf.rma_peto):
+        with pytest.raises(ValueError, match="Unknown 'drop00' argument specified."):
+            f(ai=ai, bi=bi, ci=ci, di=di, drop00="x")
