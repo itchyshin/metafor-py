@@ -815,6 +815,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     yi = yi.astype(float).ravel()
     k = len(yi)
     k_all = k
+    if ddd.get("ni") is not None:     # R: warns that 'ni' is disregarded, but uses it (also in place of attr(yi, "ni"))
+        ni = _getdata(ddd["ni"], None) if isinstance(ddd["ni"], str) else ddd["ni"]   # R: a column name stops
     if ni is not None:
         ni = np.atleast_1d(np.asarray(ni, dtype=float))
         if len(ni) != k:
