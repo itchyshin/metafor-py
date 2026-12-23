@@ -1080,11 +1080,16 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
                               digits=digits, transf=transf, targs=targs, vcov=vcov, **ddd)
     _chk_rma(x)
     kind = _kind(x)
+    # R: what predict.rma() / predict.rma.ls() has no formal for falls into '...' and is disregarded with a warning
+    _extra = ([n for n, v in (("tau2.levels", tau2_levels), ("gamma2.levels", gamma2_levels), ("hetvar", hetvar))
+               if v is not None] if kind == "ls" else
+              [n for n, v in (("newscale", newscale), ("addz", addz)) if v is not None and v is not False])
+    if _extra:
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(_extra) > 1 else " ",
+                                                             ", ".join("'%s'" % n for n in _extra)), MetaforWarning)
     if kind == "ls":
         return _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust, digits, transf, targs,
                            vcov, ddd)
-    if newscale is not None or addz:
-        raise TypeError("predict() got an unexpected keyword argument 'newscale'/'addz' (only for rma.ls).")
     na = _na_of(x, ddd)
     int_spec = intercept is not None
     if intercept is None:
@@ -1339,6 +1344,8 @@ def _default_targs_for(x, transf, targs):
 
 def _prob_val(prob, pred, pi_se, pi_dist, pi_ddf):
     import re
+    if not isinstance(prob, str):      # R: gsub() turns a number into its text, so prob = 0.1 means ">0.1"
+        prob = "%.15g" % float(np.ravel(prob)[0])
     lower = "<" in prob
     txt = re.sub(r"[<=>]", "", prob)
     try:
@@ -1595,8 +1602,32 @@ def _scalar_crit(lvl, adjust, k_new, ddf, t_dist):
 # confint (dispatch; rma.uni code is _confint_uni above)
 # ---------------------------------------------------------------------------
 
+# the arguments of confint() that each R method has as formals; the others of this Python function end up in R's '...'
+_CONFINT_FORMALS = {
+    "uni": ("level", "fixed", "random", "type", "transf", "targs", "control", "parm", "digits", "verbose"),
+    "ls": ("level", "fixed", "alpha", "transf", "targs", "control", "parm", "digits", "verbose"),
+    "mh": ("level", "transf", "targs", "parm", "digits"),
+    "peto": ("level", "transf", "targs", "parm", "digits"),
+    "mv": ("level", "fixed", "transf", "targs", "control", "parm", "digits", "verbose"),
+    "sel": ("level", "fixed", "transf", "targs", "control", "parm", "digits", "verbose"),
+}
+
+
+def _note_given(f):
+    """Tell ``f`` (as ``_given``) which keyword arguments the caller wrote, in order: R's '...' holds the named
+    arguments that match no formal of the method, and a default value cannot say whether it was written."""
+    import functools
+
+    @functools.wraps(f)
+    def g(*args, **kw):
+        kw.setdefault("_given", tuple(kw))
+        return f(*args, **kw)
+    return g
+
+
+@_note_given
 def confint(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None, alpha=None,
-            parm=None, digits=None, verbose=False, **ddd):
+            parm=None, digits=None, verbose=False, _given=(), **ddd):
     """R: confint.rma.uni(), confint.rma.ls(), confint.rma.mh(), confint.rma.peto(), confint.rma.mv(),
     confint.rma.uni.selmodel() and confint.matreg(); confint.rma.glmm() refuses, as in R.
 
@@ -1608,6 +1639,21 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
         return confint_matreg(x, parm=parm, level=level, digits=digits)
     if klass == "glmm":
         _not_avail(x)
+    # R: what the caller wrote that is no formal of the method (random for rma.mv, fixed for rma.mh, alpha for
+    # rma.uni, ...) is part of '...' and is disregarded with a warning
+    try:
+        _kind_ = klass if klass in ("mv", "sel") else _kind(x)
+    except TypeError:
+        _kind_ = None
+    _formals = _CONFINT_FORMALS.get(_kind_)
+    if _formals is not None:
+        _vals = dict(level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs, control=control,
+                     alpha=alpha, parm=parm, digits=digits, verbose=verbose)
+        _extra = [k for k in _given if k in _vals and k not in _formals]
+        if _extra:
+            ddd = {k: (_vals[k] if k in _extra else ddd[k]) for k in _given if k in _extra or k in ddd}
+            if "alpha" in _extra:
+                alpha = None
     if klass == "mv":
         from .tr_confint_rma_mv import confint_rma_mv
         return confint_rma_mv(x, parm=parm, level=level, fixed=fixed, digits=digits, transf=transf, targs=targs,
@@ -1620,7 +1666,7 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
     kind = _kind(x)
     if digits is not None:
         res = confint(x, level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs,
-                      control=control, alpha=alpha, parm=parm, digits=None, verbose=verbose, **ddd)
+                      control=control, alpha=alpha, parm=parm, digits=None, verbose=verbose, _given=_given, **ddd)
         newd = _digits_of(x, digits)
         for r in (getattr(res, "parts", None) or [res]):
             r.digits = newd
@@ -1635,8 +1681,6 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
                           verbose=verbose, **ddd)
     if parm is not None:
         warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
-    if alpha is not None:
-        raise TypeError("confint() got an unexpected keyword argument 'alpha'.")
     transf = transf if callable(transf) else None
     targs = _default_targs(x, transf, targs)
     return _confint_uni(x, level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs,

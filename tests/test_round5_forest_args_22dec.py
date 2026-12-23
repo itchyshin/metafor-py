@@ -91,3 +91,94 @@ def test_predict_rma_mv_fe_has_no_prediction_interval_like_r(capsys):
         assert all(k in mf.predict(re).keys() for k in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"))
     out = capsys.readouterr().out
     assert "pi.lb" not in out and "ci.lb" in out
+
+
+# ---- "Extra argument(s) disregarded" and its neighbours (the same calls were run in R 5.3-4) -------------------------
+
+def _warns(f, *a, **kw):
+    with warnings.catch_warnings(record=True) as ws:
+        warnings.simplefilter("always")
+        res = f(*a, **kw)
+    return [str(w.message) for w in ws], res
+
+
+def _models():
+    d = dict(yi=YI, vi=VI, ab=AB, id=np.arange(1, 14))
+    ai, bi = np.array([10, 17, 3, 41, 30, 13, 9, 43.]), np.array([203, 347, 131, 322, 390, 260, 64, 335.])
+    ci, di = np.array([27, 26, 17, 70, 10, 44, 45, 36.]), np.array([183, 178, 381, 394, 134, 261, 65, 215.])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return dict(
+            uni=mf.rma(YI, VI, method="REML"), unim=mf.rma(YI, VI, mods="~ab", data=d, method="REML"),
+            ls=mf.rma(YI, VI, scale="~ab", mods="~ab", data=d, method="ML"),
+            mv=mf.rma_mv("yi", "vi", mods="~ab", random="~1|id", data=d, method="ML"),
+            mh=mf.rma_mh(ai=ai, bi=bi, ci=ci, di=di, measure="OR"))
+
+
+@pytest.mark.parametrize("model,kw,names", [
+    ("mv", dict(fixed=True, random=False), ["random"]),
+    ("ls", dict(type="PL"), ["type"]),
+    ("mh", dict(fixed=True), ["fixed"]),
+    ("mh", dict(type="PL", foo=2), ["type", "foo"]),
+    ("uni", dict(alpha=1), ["alpha"]),
+])
+def test_confint_arguments_that_are_not_formals_of_the_method_are_disregarded(model, kw, names):
+    ws, _ = _warns(mf.confint, _models()[model], **kw)
+    msg = "Extra argument%s(%s) disregarded." % ("s " if len(names) > 1 else " ", ", ".join("'%s'" % n for n in names))
+    assert msg in ws
+
+
+def test_confint_formal_arguments_do_not_warn():
+    m = _models()
+    assert [w for w in _warns(mf.confint, m["mv"], fixed=True)[0] if "Extra" in w] == []
+    assert [w for w in _warns(mf.confint, m["uni"], fixed=True, random=False)[0] if "Extra" in w] == []
+
+
+@pytest.mark.parametrize("fn,model,kw,names", [
+    (mf.rstudent, "uni", dict(cluster=np.arange(13) % 4), ["cluster"]),
+    (mf.rstudent, "mh", dict(reestimate=False), ["reestimate"]),
+    (mf.rstudent, "mv", dict(foo=1), ["foo"]),
+    (mf.rstudent, "mv", dict(btt=1), ["btt"]),
+    (mf.cooks_distance, "uni", dict(cluster=np.arange(13) % 4, foo=1), ["cluster", "foo"]),
+    (mf.dfbetas, "uni", dict(reestimate=False), ["reestimate"]),
+    (mf.dfbetas, "mv", dict(btt=1), ["btt"]),
+])
+def test_rstudent_family_extra_arguments_warn_like_r(fn, model, kw, names):
+    ws, _ = _warns(fn, _models()[model], **kw)
+    msg = "Extra argument%s(%s) disregarded." % ("s " if len(names) > 1 else " ", ", ".join("'%s'" % n for n in names))
+    assert msg in ws
+
+
+@pytest.mark.parametrize("fn,model,kw", [(mf.rstudent, "uni", dict(btt=1)), (mf.cooks_distance, "uni", dict(btt=1)),
+                                         (mf.cooks_distance, "mv", dict(btt=1)), (mf.dfbetas, "uni", dict(btt=1)),
+                                         (mf.rstudent, "mv", dict(LB=True)),
+                                         (mf.rstudent, "mv", dict(cluster=np.arange(13) % 4))])
+def test_rstudent_family_arguments_r_takes_do_not_warn(fn, model, kw):
+    assert [w for w in _warns(fn, _models()[model], **kw)[0] if "Extra" in w] == []
+
+
+def test_rstudent_time_prints_processing_time(capsys):
+    mf.rstudent(_models()["uni"], time=True)
+    assert "Processing time:" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("model,kw,names", [("ls", dict(hetvar=0.1), ["hetvar"]),
+                                            ("ls", dict(tau2_levels=1), ["tau2.levels"]),
+                                            ("uni", dict(newscale=1), ["newscale"])])
+def test_predict_arguments_without_formal_are_disregarded(model, kw, names):
+    ws, _ = _warns(mf.predict, _models()[model], **kw)
+    assert "Extra argument (%s) disregarded." % ", ".join("'%s'" % n for n in names) in ws
+
+
+@pytest.mark.parametrize("model", ["mv", "unim"])
+def test_predict_mv_tau2_levels_with_fitted_values_warns(model):
+    m = _models()[model]
+    ws, _ = _warns(mf.predict, m, tau2_levels=1)
+    assert ("Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values." in ws) == (model == "mv")
+
+
+def test_predict_numeric_prob_is_the_text_of_the_number():
+    r = _models()["uni"]
+    num = mf.predict(r, prob=0.1)
+    txt = mf.predict(r, prob=">0.1")
+    np.testing.assert_array_equal(np.asarray(num.prob), np.asarray(txt.prob))

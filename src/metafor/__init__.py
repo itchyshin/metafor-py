@@ -227,16 +227,62 @@ def _progpar(fn, mv=False, dots=True):
     return g
 
 
+def _dots(fn, rname):
+    """R's '...' of rstudent, cooks.distance and dfbetas.  The rma.uni and rma.mh / rma.peto methods hand '...' to
+    influence() or check it with .chkdots(), the rma.mv methods have cluster and reestimate as arguments and check
+    the rest: what no formal takes and the method does not use is disregarded with R's warning (an unknown name, but
+    also cluster for an rma.uni fit, or btt for rstudent of an rma.mv fit); ``time`` prints R's processing time;
+    ``code1``, ``code2`` and ``LB`` (R's undocumented hooks) are accepted and not used."""
+    own = set(_inspect.signature(fn).parameters)
+    ok = {  # (rma.uni, rma.mv, rma.mh / rma.peto): names R takes through '...' without a warning
+        "rstudent": ({"btt", "time", "code1", "code2"}, {"time", "LB", "code1", "code2"}, {"time", "code1", "code2"}),
+        "cooks.distance": ({"btt", "digits", "time", "code1", "code2"}, {"btt", "time", "LB", "code1", "code2"}, set()),
+        "dfbetas": ({"btt", "digits", "time", "code1", "code2"}, {"time", "LB", "code1", "code2"}, set()),
+    }[rname]
+    formals = {"rstudent": {"digits"}, "cooks.distance": set(), "dfbetas": set()}[rname]
+    mv_formals = {"cluster", "reestimate"}
+    always = {"progbar", "parallel", "ncpus", "cl", "na_action"}     # handled by _progpar and the function itself
+
+    @_functools.wraps(fn)
+    def g(x, *a, **kw):
+        c = 1 if isinstance(x, RmaMv) else (2 if isinstance(x, (RmaMh, RmaPeto)) else 0)
+        take = always | formals | (mv_formals if c == 1 else set())
+        keep, extra, timed = {}, [], False
+        for k, v in kw.items():
+            if k in take:
+                keep[k] = v
+            elif k in ok[c]:
+                if k == "time":
+                    timed = bool(v)
+                elif k in own:
+                    keep[k] = v
+            else:
+                extra.append(k)
+        if extra:
+            _warn_mod.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
+                                                                  ", ".join("'%s'" % n for n in extra)))
+        if not timed:
+            return fn(x, *a, **keep)
+        import time as _time
+        t0 = _time.perf_counter()
+        res = fn(x, *a, **keep)
+        from .influence_diagnostics import _print_time
+        _print_time(_time.perf_counter() - t0)
+        return res
+    g.__signature__ = _inspect.signature(fn)
+    return g
+
+
 # R refuses these for robust.rma and rma.uni.selmodel fits, and has no method for rma.glmm (influence and
 # leave1out have no method for rma.mv either).  hatvalues, cooks.distance, dfbetas and influence have no method
 # for rma.mh / rma.peto; rstudent, cooks.distance, dfbetas and influence are refused for rma.ls.
 # The class checks come first, as in R (R's dispatch fails, or the method stops, before any other argument is read).
 rstandard = _guard(_progpar(rstandard, dots=False), "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
-rstudent = _guard(_progpar(rstudent, mv=True), "rstudent", notav=("robust", "sel", "ls"), nomethod=("glmm",))
+rstudent = _guard(_dots(_progpar(rstudent, mv=True), "rstudent"), "rstudent", notav=("robust", "sel", "ls"), nomethod=("glmm",))
 hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm", "mhpeto"))
-cooks_distance = _guard(_progpar(cooks_distance, mv=True), "cooks.distance", notav=("sel", "ls"),
+cooks_distance = _guard(_dots(_progpar(cooks_distance, mv=True), "cooks.distance"), "cooks.distance", notav=("sel", "ls"),
                         nomethod=("glmm", "mhpeto"))
-dfbetas = _guard(_progpar(dfbetas, mv=True), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))
+dfbetas = _guard(_dots(_progpar(dfbetas, mv=True), "dfbetas"), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))
 influence = _guard(influence, "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
 leave1out = _guard(_r_formals("x cluster digits transf targs progbar")(_progpar(leave1out)), "leave1out",
                    notav=("robust", "sel"), nomethod=("glmm", "mv"))
