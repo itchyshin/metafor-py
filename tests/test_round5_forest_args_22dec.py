@@ -75,3 +75,19 @@ def test_addpred_fe_with_moderators_stops_like_r(kw):
     with pytest.raises(ValueError, match="'from' must be of length 1"):
         forest_rma(fit("FE", "~ ab"), draw=False, **kw)
     forest_rma(fit("FE", "~ ab"), draw=False)       # without addpred R draws
+
+
+def test_predict_rma_mv_fe_has_no_prediction_interval_like_r(capsys):
+    d = dict(yi=YI, vi=VI, ab=AB, id=np.arange(1, 14))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fe = mf.rma_mv("yi", "vi", data=d, method="FE")
+        fem = mf.rma_mv("yi", "vi", mods="~ab", data=d, method="FE")
+        re = mf.rma_mv("yi", "vi", random="~1|id", data=d, method="REML")
+        for f in (fe, fem):
+            p = mf.predict(f)
+            assert not any(k in p.keys() for k in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"))
+            print(p)
+        assert all(k in mf.predict(re).keys() for k in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"))
+    out = capsys.readouterr().out
+    assert "pi.lb" not in out and "ci.lb" in out

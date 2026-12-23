@@ -1946,6 +1946,9 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                 gamma2_levels = [1] * k_new
         else:
             k_new, X_new = x.k_f, x.X_f
+            if tau2_levels is not None or gamma2_levels is not None:
+                warnings.warn("Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+                              MetaforWarning)
             if x.withG:
                 tau2_levels = [x.g_levels_f[0][c] for c in np.asarray(x.mf_g_f["inner"])]
             if x.withH:
@@ -2085,7 +2088,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if k_new == 1 and rnames is None:
         slab = [""]
     out = PredMv(pred=pred, se=se, ci_lb=ci_lb, ci_ub=ci_ub, pi_lb=pi_lb, pi_ub=pi_ub, cr_lb=pi_lb, cr_ub=pi_ub)
-    if gen:
+    if gen or x.method in ("FE", "EE", "CE"):   # R: out$cr.lb, cr.ub, pi.lb and pi.ub <- NULL (GEN/GDIAG, and FE/EE/CE)
         for key_ in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"):
             del out[key_]
     if x.withG and x.tau2s > 1 and not gen:   # R: rep(NA, k.new) when the levels are not specified
