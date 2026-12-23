@@ -22,7 +22,7 @@ from ._warn import MetaforWarning
 import numpy as np
 
 from .escalc import _cmicalc
-from .reshape import (Factor, RFrame, _as_frame, _as_str, _charmatch, _ckey, _isna, _make_names, _shorten,
+from .reshape import (Factor, RFrame, _as_frame, _as_str, _charmatch, _ckey, _isna, _like_input, _make_names, _shorten,
                       _sort_unique, _wrap)
 from .rma_uni import _set_btt
 
@@ -105,7 +105,7 @@ def contrmat(data=None, grp1=None, grp2=None, last=None, shorten=False, minlen=2
     """
     if data is None:
         raise ValueError("Argument 'data' must be specified.")
-    data = _as_frame(data)
+    data_in, data = data, _as_frame(data)
     varnames = data.names
 
     p1 = _varpos(grp1, "grp1", varnames)
@@ -159,7 +159,7 @@ def contrmat(data=None, grp1=None, grp2=None, last=None, shorten=False, minlen=2
         for j, nm in enumerate(cn):  # cbind.data.frame: duplicated names are kept
             out._names.append(nm)
             out._cols.append(X[:, j].copy())
-        return out
+        return _like_input(data_in, out)
     return _wrap(X, [[str(i + 1) for i in range(n)], cn])
 
 

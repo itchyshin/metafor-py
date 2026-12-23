@@ -16,6 +16,7 @@ from scipy import stats
 
 from ._forest import _fname
 from .rma_uni import _level
+from ._rhelp import yi_attributes
 from .plot_common import (NotImplementedInPort, cls, digits_as_r, finish, na_action_in_force, not_na_yivi_of,
                           rstandard_uni, slab_of)
 from .qqnorm_plot import _rstandard_mhpeto
@@ -398,9 +399,14 @@ def funnel_default(x, vi=None, sei=None, ni=None, subset=None, yaxis="sei", xlim
     hlines = coladj(0.0) if hlines is None else hlines
     if refline is None:
         refline = np.nan
+    yi_at = yi_attributes(x)        # R: attr(yi, "ni"), attr(yi, "slab"), attr(yi, "measure")
     yi = np.asarray(x, float).copy()
     k = len(yi)
+    measure = yi_at.get("measure") if measure is None else measure
+    if slab is None and len(yi_at.get("slab", ())) == k:
+        slab = yi_at["slab"]
     if yaxis in ("ni", "ninv", "sqrtni", "sqrtninv", "lni"):
+        ni = yi_at.get("ni") if ni is None else ni
         if ni is not None and len(ni) != k:
             raise ValueError("Length of the 'ni' argument (%d) does not correspond to the number of outcomes (%d)."
                              % (len(ni), k))

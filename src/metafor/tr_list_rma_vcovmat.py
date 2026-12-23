@@ -16,7 +16,7 @@ print.list.confint.rma is already translated (``print_rma.render_confint``); it 
 import numpy as np
 
 from ._print import spaced as _spaced
-from .reshape import RFrame, RArray, _wrap
+from .reshape import RFrame, RArray, _make_names, _wrap
 from .uni_methods import ListRma, NamedVec, PredictRma, _CumulList
 
 __all__ = ["subset_list_rma", "set_list_rma", "head_list_rma", "tail_list_rma", "as_data_frame_list_rma",
@@ -165,7 +165,7 @@ def as_data_frame_list_rma(x):
     if _is_transf(d) and "se" in names:
         j = names.index("se")
         del names[j], cols[j]
-    return RFrame(names, cols, slab)
+    return RFrame(_make_names(names, unique=True), cols, slab)      # R: data.frame(), check.names = TRUE
 
 
 def as_matrix_list_rma(x):

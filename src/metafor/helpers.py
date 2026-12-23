@@ -8,11 +8,14 @@
 Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
+import copy
 import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
 
+from .escalc import Escalc
+from .escalc_methods import AttrArray, _table_cattrs
 from ._rhelp import (NamedVector, RDataFrame, RFactor, RMatrix, as_frame, expand1, formatC_f, getx, is_na_arr,
                      r_round)
 
@@ -170,6 +173,8 @@ def replmiss(x, y, data=None):
     if len(xa) != len(ya):
         raise ValueError("Length of 'x' and 'y' are not the same.")
     res = _fill(xa, ya)
+    if isinstance(x, AttrArray) and x.attrs:       # R: x[is.na(x)] <- y keeps the attributes of x (also of dat$yi)
+        res = AttrArray(res, copy.deepcopy(x.attrs), x.kind)
     return NamedVector(res, names) if names is not None else res
 
 
@@ -251,6 +256,7 @@ def dfround(x, digits=None, drop0=True):
         raise ValueError("Argument 'digits' must be a numeric vector.")
     if not all(isinstance(v, (bool, np.bool_)) or v is None for v in d0):
         raise ValueError("Argument 'drop0' must be a logical vector.")
+    col_attrs = copy.deepcopy(x.col_attrs)      # R: round() and formatC() keep the attributes of a column
     for i, name in enumerate(x.names):
         col = x[name]
         if isinstance(col, RFactor):
@@ -263,4 +269,6 @@ def dfround(x, digits=None, drop0=True):
                 a if dg[i] >= 0 else r_round(a.astype(float), dg[i]))
         else:
             x[name] = np.array(formatC_f(a.astype(float), digits=dg[i]), dtype=object)
+        if name in col_attrs:
+            x[name] = AttrArray(np.asarray(x[name]), _table_cattrs(col_attrs[name])) if isinstance(x, Escalc) else x[name]
     return x

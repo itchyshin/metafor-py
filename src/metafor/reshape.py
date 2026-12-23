@@ -479,8 +479,14 @@ class RFrame:
     def take(self, idx):
         idx = np.asarray(idx, dtype=int)
         # R: `[.data.frame` makes repeated row names unique (2, 2.1)
-        return RFrame(self._names, [_take(c, idx) for c in self._cols],
-                      _make_unique([self.row_names[i] for i in idx], "."))
+        out = RFrame(self._names, [_take(c, idx) for c in self._cols],
+                     _make_unique([self.row_names[i] for i in idx], "."))
+        for nm in self.attrs.get("yi.names", []):      # R: `[.escalc` takes the rows of 'ni' and 'slab' along
+            if nm in self.col_attrs:
+                out.col_attrs[nm] = {k: (np.asarray(v)[idx] if k in ("ni", "slab") else copy.deepcopy(v))
+                                     for k, v in self.col_attrs[nm].items() if k in ("ni", "slab", "measure")}
+        out.attrs = copy.deepcopy(self.attrs) if "yi.names" in self.attrs else {}
+        return out
 
     def select(self, positions):
         positions = list(positions)
@@ -488,7 +494,8 @@ class RFrame:
         names = _make_unique(source_names, ".")
         attrs = {name: copy.deepcopy(self.col_attrs[source])
                  for name, source in zip(names, source_names) if source in self.col_attrs}
-        return RFrame(names, [self._cols[i] for i in positions], self.row_names, col_attrs=attrs)
+        return RFrame(names, [self._cols[i] for i in positions], self.row_names, col_attrs=attrs,
+                      attrs=copy.deepcopy(self.attrs) if "yi.names" in self.attrs else None)
 
     def set_col(self, name, col):
         if name in self._names:
@@ -549,7 +556,14 @@ def _as_frame(data):
         names = cn if cn is not None else ["X%d" % (j + 1) for j in range(data.shape[1])]
         a = np.asarray(data)
         return RFrame(names, [_as_col(a[:, j]) for j in range(a.shape[1])])
-    if hasattr(data, "columns") and hasattr(data, "to_dict") and not isinstance(data, dict):
+    from .escalc import Escalc
+    if isinstance(data, Escalc):
+        from .escalc_methods import _public_cattrs, _table
+        t = _table(data)
+        cols = [_as_col(c) if lv is None else Factor(list(c), list(lv), type(lv).__name__ == "_OrderedLevels")
+                for c, lv in zip(t.cols, t.levels)]
+        return RFrame(t.names, cols, t.rn, copy.deepcopy(t.attrs), _public_cattrs(t))
+    if hasattr(data, "columns") and hasattr(data, "to_dict") and hasattr(data, "iloc"):
         data = {c: data[c].to_numpy() for c in data.columns}  # pandas DataFrame
     if hasattr(data, "to_dict") and hasattr(data, "keys") and not isinstance(data, dict):
         data = data.to_dict()
@@ -558,6 +572,29 @@ def _as_frame(data):
         cols = [_as_col(v) for v in data.values()]
         return RFrame(names, cols)
     raise ValueError("Cannot coerce 'data' to a data frame.")
+
+
+def _like_input(data, frame):
+    """R: rows and columns taken from an object of class escalc, and cbind() with one, give class escalc again.  ``data``
+    is the user's object; ``frame`` (an RFrame) is the result, with the attributes in ``attrs`` and ``col_attrs``."""
+    from .escalc import Escalc
+    if not isinstance(data, Escalc) or len(set(frame.names)) != len(frame.names):
+        return frame                    # (an Escalc cannot hold two columns of one name, which cbind() in R allows)
+    from .escalc_methods import Table, _infer_kind, _make_escalc, _norm, _table_cattrs
+    from .formula_utils import _OrderedLevels
+    cols, kinds, levels, seen = [], [], [], set()
+    cattrs = []
+    for nm, c in zip(frame.names, frame._cols):
+        fac = isinstance(c, Factor)
+        kind = "factor" if fac else _infer_kind(c)
+        cols.append(_norm(np.array(c.values, dtype=object) if fac else c, kind))
+        kinds.append(kind)
+        levels.append(None if not fac else (_OrderedLevels if c.ordered else list)(c.levels))
+        cattrs.append(None if nm in seen else _table_cattrs(frame.col_attrs.get(nm, {})))
+        seen.add(nm)
+    rn = [str(r) for r in frame.row_names]
+    auto = rn == [str(i + 1) for i in range(len(rn))]
+    return _make_escalc(Table(frame.names, cols, kinds, cattrs, levels, rn, all(r.isdigit() for r in rn), auto, frame.attrs))
 
 
 def _colnames_of(x):
@@ -639,7 +676,7 @@ def _cbind_frames(a, b, check_names=False):
     cols = list(a._cols) + list(b._cols)
     if check_names:
         names = _make_names(names, unique=True)
-    return RFrame(names, cols, a.row_names)
+    return RFrame(names, cols, a.row_names, a.attrs, a.col_attrs)
 
 
 # ---------------------------------------------------------------------------
@@ -1163,6 +1200,7 @@ def to_long(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None
     [10.0, 90.0, 20.0, 80.0, 12.0, 88.0, 25.0, 75.0]
     """
     na_act = _setup(measure, None, None, None, None, add, to, drop00, False)
+    data_in = data
     has_data = data is not None
     if has_data:
         data = _as_frame(data)
@@ -1222,7 +1260,7 @@ def to_long(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None
             sub = data.take(idx).select(appendvars)
             dat = _cbind_frames(sub, dat, check_names=(mode == "frame"))
         dat.row_names = [str(i + 1) for i in range(dat.nrow)]
-        return dat
+        return _like_input(data_in if doappend else None, dat)
 
     if fam == "2x2":
         ai_, bi_, ci_, di_ = vs["ai"], vs["bi"], vs["ci"], vs["di"]
@@ -1599,7 +1637,7 @@ def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".
     """
     if data is None:
         raise ValueError("Argument 'data' must be specified.")
-    data = _as_frame(data)
+    data_in, data = data, _as_frame(data)
     varnames = data.names
     nvars = len(varnames)
 
@@ -1752,6 +1790,9 @@ def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".
         names[p] = varnames[p] + postfix[0]
     names += [varnames[p] + postfix[1] for p in gvpos]
     dat = RFrame(names, cols + extra_cols)
+    if "yi.names" in data.attrs:        # the rows of an escalc object keep its attributes (R: `[.escalc`)
+        dat.attrs = copy.deepcopy(data.attrs)
+        dat.col_attrs = {names[varnames.index(nm)]: a for nm, a in data.take(rows_main).col_attrs.items()}
 
     grps = _shorten(_as_character(grp_col), minlen)
     comp, design = [], []
@@ -1770,7 +1811,7 @@ def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".
         dat.set_col(vn[1], np.array(comp, dtype=object))
     if adddesign:
         dat.set_col(vn[2], np.array(design, dtype=object))
-    return dat
+    return _like_input(data_in, dat)
 
 
 class RList(list):

@@ -29,7 +29,7 @@ from ._optim import zeroin2
 from .rma_uni import RmaLs, RmaUni, _level, _linpack_invcalc, _set_btt, rma_uni
 from .formula_utils import keep_factor as _keep_factor
 from ._warn import chkviarg as _chkviarg
-from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, pandas_ni
+from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, yi_attributes
 
 try:  # classes of the other fitted models (read only)
     from .rma_mh_peto import RmaMh, RmaPeto
@@ -736,8 +736,9 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
     dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("level", "method", "test"))
     vi_arg = vi
-    # R (default method): if (is.null(ni)) ni <- attr(yi, "ni"), here for a column of a bundled escalc data set
-    ni_attr = pandas_ni(data, x) if ni is None and isinstance(x, str) else None
+    # R (default method): if (is.null(ni)) ni <- attr(yi, "ni"); rma.uni() then also finds 'measure' and 'slab' on yi
+    yi_at = {} if _is_rma(x) else yi_attributes(x, data)
+    ni_attr = yi_at.get("ni") if ni is None else None
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, ni)
     ni = ni_d
     models = ["lm", "rma"]
@@ -785,6 +786,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         fit_ni = None if getattr(x, "ni", None) is None else np.array(x.ni, dtype=float)
         if fit_ni is not None and len(fit_ni) != k:
             fit_ni = None
+        yi_at = {"measure": x.measure}      # R: also on x$yi
     else:
         yi, vi_ = _raw_inputs(x, vi, sei)
         level = _level(ddd["level"]) if "level" in ddd else 0.05
@@ -806,7 +808,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         k_sub = len(yi)
         yi, vi_, ni_, _ = _na_omit(yi, vi_, ni_, suffix=" from the test.")
         if subset is not None or len(yi) != k_sub:
-            fit_ni = None
+            fit_ni, yi_at = None, {}
         vi, ni = vi_, ni_
         p = 1
         k = len(yi)
@@ -856,6 +858,10 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         fit_args = dict(weights=weights, mods=dict(zip(rnames, X.T)) if len(set(rnames)) == len(rnames) else X,
                         intercept=False, method=method, weighted=weighted, test=test, level=level, tau2=tau2,
                         control=control, **({} if fit_ni is None else {"ni": fit_ni}))
+        if yi_at.get("measure") is not None:
+            fit_args["measure"] = yi_at["measure"]
+        if yi_at.get("slab") is not None and len(yi_at["slab"]) == k:
+            fit_args["slab"] = yi_at["slab"]
         try:
             fit = _fit_loud(yi, vi, **fit_args)
         except ZeroDivisionError:     # pseudo R^2 with a zero total sum of squares (all yi equal): R gives NaN, not an error
@@ -1222,6 +1228,7 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
     dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("pool", "mumiss", "interval", "maxint", "tol", "maxiter", "tau2", "test", "weighted"))
     vi_arg = vi
+    yi_at = {} if _is_rma(x) else yi_attributes(x, data)
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, None)
     pool = ddd.get("pool", "stouffer")
     if "pool" in ddd:
@@ -1238,6 +1245,7 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
     ub_sign = ""
     tau2fix = None
     is_model = _is_rma(x)
+    yi_measure = (x.measure if is_model else yi_at.get("measure")) or "GEN"
     if is_model:
         _chkclass(x, must="rma", notav=("robust.rma", "rma.glmm", "rma.mv", "rma.ls", "rma.gen", "rma.uni.selmodel"))
         if not x.int_only:
@@ -1284,8 +1292,11 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
         if len(yi) != len(vi_):
             raise ValueError("Length of 'yi' and 'vi' (or 'sei') are not the same.")
         _chkviarg(vi_arg)   # R: .chkviarg(mf$vi) (only a column name can be checked)
+        k_all = len(yi)
         yi, vi_ = _apply_subset(_subset_arg(subset, data), len(yi), yi, vi_)
         yi, vi_, _, _ = _na_omit(yi, vi_, suffix=".")
+        if subset is not None or len(yi) != k_all:       # R: yi[...] drops the attributes
+            yi_measure = "GEN"
     if np.any(vi_ <= 0):
         raise ValueError("Cannot use function when there are non-positive sampling variances in the data.")
     vi = vi_
@@ -1374,7 +1385,8 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
         if ddd.get("weighted") is not None:
             weighted = bool(ddd["weighted"] is True)
         try:
-            tmp = _fit_loud(yi, vi, method=method, tau2=tau2fix, test=test, weighted=weighted)   # R: try(rma(...))
+            tmp = _fit_loud(yi, vi, method=method, tau2=tau2fix, test=test, weighted=weighted,   # R: try(rma(...))
+                            measure=yi_measure)
         except Exception:
             raise ValueError("Could not fit random-effects model (use verbose=TRUE for more info).")
         vt = 1 / float(np.mean(1 / vi))

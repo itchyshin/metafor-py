@@ -37,7 +37,7 @@ from ._optim import minimize_newton, nlminb, uniroot
 from ._control import match_control as _match_control
 from ._warn import chkviarg as _chkviarg, warn as _mfwarn
 from .rma_util import r_make_unique, slab_has_na
-from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from ._rhelp import chksubset as _chksubset, yi_attributes
 
 _EPS = np.finfo(float).eps
 
@@ -726,8 +726,14 @@ _TABLE_2X2 = ("RR", "OR", "PETO", "RD", "AS", "PHI", "ZPHI", "YUQ", "YUY", "RTET
               "OR2DL", "MPRD", "MPRR", "MPOR", "MPORC", "MPPETO", "MPORM")
 
 
-def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra=None):
-    """Return (yi, vi, measure, formula_string_or_None, ni) -- ni is R's attr(yi, "ni") when known."""
+def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra=None, at=None):
+    """Return (yi, vi, measure, formula_string_or_None, ni) -- ni is R's attr(yi, "ni") when known.
+
+    ``at`` holds the attributes of a given yi (``_rhelp.yi_attributes``): R takes 'measure' from them for "GEN"."""
+    at = at or {}
+    ni_src = at.get("ni")
+    if measure == "GEN":
+        measure = at.get("measure", measure)
     formula_yi = None
     if yi is None:
         if measure == "GEN":
@@ -740,39 +746,11 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
         formula_yi = yi
         lhs, rhs = [s.strip() for s in yi.split("~", 1)]
         yv = np.asarray(_col(data, lhs), dtype=float)
-        return yv, vi, measure, formula_yi, None
+        return yv, vi, measure, formula_yi, ni_src
     if isinstance(yi, str):
-        # R: the yi column of an escalc data frame carries the 'measure' attribute
-        if measure == "GEN" and hasattr(data, "yi_name") and yi == data.yi_name and getattr(data, "measure", None):
-            measure = data.measure
-        elif measure == "GEN" and hasattr(data, "yi_name") and yi != data.yi_name:
-            # R: every yi column of an escalc object has its own 'measure' (dat.ishak2007: y1i ... y4i)
-            _m = (getattr(data[yi], "attrs", None) or {}).get("measure") if yi in data.keys() else None
-            if _m:
-                measure = np.atleast_1d(_m)[0]
-        ni_src = data.ni if hasattr(data, "yi_name") and yi == data.yi_name else pandas_ni(data, yi)
-        if measure == "GEN" and not hasattr(data, "yi_name"):
-            measure = pandas_measure(data, yi) or measure
         yi = _col(data, yi, 'yi')
-    else:
-        # R: a vector taken from an escalc data frame (dat$yi) carries the 'measure' and 'ni' attributes
-        yattrs = getattr(yi, "attrs", None) if isinstance(yi, np.ndarray) else None
-        ni_src = yattrs.get("ni") if yattrs else None
-        if measure == "GEN" and yattrs and yattrs.get("measure"):
-            measure = np.atleast_1d(yattrs["measure"])[0]
-        if yattrs is None and hasattr(yi, "to_frame") and getattr(yi, "attrs", None):
-            # R: dat$yi of a bundled escalc data set (a pandas column from load_dataset()) carries 'measure' and 'ni'
-            _fr = yi.to_frame()
-            _fr.attrs = yi.attrs
-            if measure == "GEN":
-                measure = pandas_measure(_fr, yi.name) or measure
-            ni_src = pandas_ni(_fr, yi.name)
-        if yattrs is not None:
-            yi = np.asarray(yi)
     if hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):  # Escalc object
-        if measure == "GEN" and getattr(yi, "measure", None):
-            measure = yi.measure
-        return np.asarray(yi.yi, dtype=float), np.asarray(yi.vi, dtype=float), measure, None, yi.ni
+        return np.asarray(yi.yi, dtype=float), np.asarray(yi.vi, dtype=float), measure, None, ni_src
     if hasattr(yi, "columns") and hasattr(yi, "iloc"):   # R: a data frame passed to 'yi'
         if yi.shape[1] == 1:
             yi = yi.iloc[:, 0]
@@ -930,12 +908,15 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     esc_extra = {k_: ddd[k_] for k_ in ("vtype", "onlyo1", "addyi", "addvi", "correct", "cutoff") if k_ in ddd}
     yi_given = yi is not None
     # R: attr(yi, "slab"), the study labels given to escalc(); used below when 'slab' is not given
-    slab_src = None
-    if isinstance(yi, str) and hasattr(data, "yi_name") and yi == data.yi_name:
-        slab_src = getattr(data, "slab", None)
-    elif hasattr(yi, "yi") and hasattr(yi, "vi"):
-        slab_src = getattr(yi, "slab", None)
-    yi, vi_e, measure, formula_yi, ni_src = _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra)
+    if isinstance(yi, str):       # a formula 'yi ~ mods': model.response() keeps the attributes of the yi column
+        yi_at = yi_attributes(yi.split("~", 1)[0].strip(), data)
+    elif hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):
+        yi_at = {a: getattr(yi, a) for a in ("measure", "ni", "slab") if getattr(yi, a, None) is not None}
+    else:
+        yi_at = yi_attributes(yi)
+    slab_src = yi_at.get("slab")
+    yi, vi_e, measure, formula_yi, ni_src = _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra,
+                                                        yi_at)
     if vi is None:
         vi = vi_e
     if yi_given:   # R: .chkyisize(as.vector(yi), measure, cutoff); escalc() does this itself for computed yi

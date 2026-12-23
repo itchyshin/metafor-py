@@ -370,6 +370,34 @@ def pandas_measure(obj, name):
         return None
 
 
+def yi_attributes(yi, data=None):
+    """R: the attributes 'measure', 'ni' and 'slab' of the vector ``yi`` (a dict with those that are there).
+
+    ``yi`` is a vector, or the name of a column of ``data``.  escalc() puts the three on the yi column, and in R they
+    stay with the column through summary(), row subsetting, rbind(), a second escalc() call and the conv.*() functions,
+    also when the column is taken out (``dat$yi``); a column replaced by a plain vector has none."""
+    at = {}
+    if isinstance(yi, str):
+        if data is None:
+            return at
+        if isinstance(getattr(data, "col_attrs", None), dict):       # Escalc, RDataFrame, RFrame
+            at = data.col_attrs.get(yi, {})
+        elif isinstance(data, dict):
+            at = getattr(data[yi], "attrs", None) if isinstance(data.get(yi), np.ndarray) else None
+        else:
+            at = {"measure": pandas_measure(data, yi), "ni": pandas_ni(data, yi)}
+    elif isinstance(yi, np.ndarray):
+        at = getattr(yi, "attrs", None)
+    elif hasattr(yi, "to_frame") and getattr(yi, "attrs", None):     # a pandas column of a bundled escalc data set
+        fr = yi.to_frame()
+        fr.attrs = yi.attrs
+        at = {"measure": pandas_measure(fr, yi.name), "ni": pandas_ni(fr, yi.name)}
+    at = {k: v for k, v in (at or {}).items() if k in ("measure", "ni", "slab") and v is not None}
+    if "measure" in at:
+        at["measure"] = str(np.atleast_1d(at["measure"])[0])
+    return at
+
+
 def is_default_index(index):
     """True for pandas' default index (a RangeIndex 0, 1, ...), which stands for R's automatic row names 1..n.  Any
     other index holds the user's own row labels, which are kept as they are."""
@@ -468,10 +496,10 @@ def getx(name, val, data=None, checknumeric=False, default=None, checknull=True)
 
 
 def col_attrs_of(val, data):
-    """Attributes of the data-frame column named by ``val`` (R: attributes of the vector from .getx)."""
+    """Attributes of the vector ``val``, or of the data-frame column it names (R: attributes of the vector from .getx)."""
     if isinstance(val, str) and isinstance(data, RDataFrame) and val in data.col_attrs:
         return dict(data.col_attrs[val])
-    return {}
+    return yi_attributes(val) if not isinstance(val, str) else {}
 
 
 def expand1(x, k):

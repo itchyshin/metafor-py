@@ -49,6 +49,7 @@ from ._warn import MetaforWarning
 import numpy as np
 from scipy import linalg, stats
 
+from ._rhelp import NamedVector, RDataFrame, RFactor, yi_attributes
 from ._print import fmtp, fmtx, get_digits, rformat_num, table_text
 from .escalc import Escalc
 from .reshape import _sort_unique
@@ -429,23 +430,43 @@ def _sync_cols(x, t):
             x._cols[nm] = c
 
 
+def _public_cattrs(t):
+    """The column attributes of a Table as ``Escalc.col_attrs`` holds them ('measure' is a plain string there)."""
+    out = {}
+    for nm, a in zip(t.names, t.cattrs):
+        if a and nm not in out:
+            a = _copy.deepcopy(a)
+            m = a.get("measure")
+            if m is not None and not isinstance(m, str):
+                a["measure"] = m[0] if len(m) else None
+            if a.get("ni") is not None:
+                a["ni"] = np.asarray(a["ni"], dtype=float)
+            out[nm] = {k: v for k, v in a.items() if v is not None}
+    return out
+
+
+def _table_cattrs(a):
+    """One entry of ``col_attrs`` as a Table holds it (the inverse of ``_public_cattrs``)."""
+    a = {k: _copy.deepcopy(v) for k, v in a.items() if v is not None}
+    if a.get("ni") is not None:
+        a["ni"] = np.asarray(a["ni"], dtype=float)
+    if a.get("slab") is not None:
+        a["slab"] = np.asarray(a["slab"], dtype=object)
+    if isinstance(a.get("measure"), str):
+        a["measure"] = [a["measure"]]
+    return a or None
+
+
 def _make_escalc(t):
     """Build an Escalc instance around a Table."""
     first_yi = next((nm for nm in t.attrs.get("yi.names", []) if nm in t.names), None)
     first_vi = next((nm for nm in t.attrs.get("vi.names", []) if nm in t.names), None)
-    measure = ni = None
-    if first_yi is not None:
-        ca = t.cattrs[t.col(first_yi)] or {}
-        m = ca.get("measure")
-        measure = m[0] if m is not None and len(m) else None
-        ni = ca.get("ni")
     cols = {}
     for nm, c in zip(t.names, t.cols):
         cols.setdefault(nm, c)
     try:
-        x = Escalc(cols, measure=measure, ni=None if ni is None else np.asarray(ni, dtype=float),
-                   yi_name=first_yi or "yi", vi_name=first_vi or "vi",
-                   row_names=list(t.rn), attrs=_copy.deepcopy(t.attrs))
+        x = Escalc(cols, yi_name=first_yi or "yi", vi_name=first_vi or "vi",
+                   row_names=list(t.rn), attrs=_copy.deepcopy(t.attrs), col_attrs=_public_cattrs(t))
     except TypeError:  # constructor changed
         x = Escalc(cols)
     x._cols = cols
@@ -558,21 +579,16 @@ def _table(x):
     levels = [_copy.copy(flv[n]) if n in flv else None for n in names]
     yi_name = getattr(x, "yi_name", "yi")
     vi_name = getattr(x, "vi_name", "vi")
-    cattrs = [None] * len(names)
-    if yi_name in names:
-        a = {}
-        ni = getattr(x, "ni", None)
-        if ni is not None:
-            a["ni"] = np.asarray(ni, dtype=float)
-        slab = getattr(x, "slab", None)
-        if slab is not None:
-            a["slab"] = np.asarray(slab, dtype=object)
-        measure = getattr(x, "measure", None)
-        if measure is not None:
-            a["measure"] = [measure]
-        cattrs[names.index(yi_name)] = a or None
-    attrs = {"digits": getattr(x, "digits", None) if getattr(x, "digits", None) is not None else default_digits(),
-             "yi.names": [yi_name] if yi_name in names else [], "vi.names": [vi_name] if vi_name in names else []}
+    # every column keeps its own attributes, and every yi/vi/sei/... column its role (R: attributes(x), attributes(x$yi))
+    cattrs = [_table_cattrs(x.col_attrs.get(n, {})) for n in names]
+    dg = getattr(x, "digits", None)
+    attrs = {"digits": default_digits() if dg is None else _digits_dict(dg)}
+    for an in _VAR_ATTRS:
+        attrs[an] = [n for n in (x.attrs.get(an) or []) if n in names]
+    if not attrs["yi.names"] and yi_name in names:
+        attrs["yi.names"] = [yi_name]
+    if not attrs["vi.names"] and vi_name in names:
+        attrs["vi.names"] = [vi_name]
     attrs = {k: v for k, v in attrs.items() if v != []}
     n = len(cols[0]) if cols else 0
     auto_rn = [str(i + 1) for i in range(n)]
@@ -584,6 +600,44 @@ def _table(x):
     x._meta = t
     _sync_cols(x, t)
     return t
+
+
+def _digits_dict(dg):
+    """The digits as a Table holds them (the conv_*() functions store R's named vector)."""
+    return dict(zip(dg.names, np.asarray(dg.values).tolist())) if isinstance(dg, NamedVector) else dg
+
+
+def _to_rdataframe(x):
+    """An independent RDataFrame with everything an escalc object (or a bundled escalc data set) holds."""
+    t = _table(x).copy()
+    names = _make_unique(t.names)
+    fr = RDataFrame(dict(zip(names, t.cols)), row_names=None if t.auto else t.rn, attrs=t.attrs,
+                    col_attrs=_public_cattrs(t), cls=t.cls)
+    fr._src = {id(c): (c, k, l) for c, k, l in zip(t.cols, t.kinds, t.levels)}   # storage type and levels of a column
+    return fr
+
+
+def _from_rdataframe(fr):
+    """The Escalc object of an RDataFrame of class escalc (the inverse of ``_to_rdataframe``)."""
+    src = getattr(fr, "_src", {})
+    cols, kinds, levels = [], [], []
+    for nm in fr.names:
+        v = fr[nm]
+        if isinstance(v, RFactor):
+            k, l, v = "factor", list(v.levels), np.array(v.as_list(), dtype=object)
+        else:
+            _, k, l = src.get(id(v), (None, _infer_kind(v), None))
+        cols.append(_norm(v, k))
+        kinds.append(k)
+        levels.append(l)
+    rn = fr.rownames()
+    dg = fr.attrs.get("digits")
+    x = _make_escalc(Table(fr.names, cols, kinds, [_table_cattrs(fr.col_attrs.get(nm, {})) for nm in fr.names], levels,
+                              rn=rn, rn_int=all(re.fullmatch(r"[0-9]+", r) for r in rn), auto=fr.row_names is None,
+                              attrs=dict(fr.attrs, digits=_digits_dict(dg)) if dg is not None else fr.attrs))
+    if dg is not None:
+        x.attrs["digits"] = dg
+    return x
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1010,7 +1064,10 @@ def dollar_assign_escalc(x, name, value):
             break
     else:
         kind = _infer_kind(value)
-        attrs = _copy.deepcopy(getattr(value, "attrs", None)) or None
+        if hasattr(value, "to_frame"):      # a pandas column: only R's attributes of a bundled escalc data set count
+            attrs = _table_cattrs(yi_attributes(value))
+        else:
+            attrs = _copy.deepcopy(getattr(value, "attrs", None)) or None
         v = np.asarray(value)
         if v.ndim == 0:
             v = v.reshape(1)
@@ -1038,11 +1095,11 @@ def dollar_assign_escalc(x, name, value):
             else:
                 del t.attrs[an]
     _sync_cols(x, t)
-    first_yi = next((nm for nm in t.attrs.get("yi.names", []) if nm in t.names), None)
-    if first_yi is not None:
-        ca = t.cattrs[t.col(first_yi)] or {}
-        x.measure = ca["measure"][0] if ca.get("measure") else None
-        x.ni = ca.get("ni")
+    # the public fields follow: a column replaced by a plain vector has no 'measure', 'ni' and 'slab' any more
+    x.attrs = _copy.deepcopy(t.attrs)
+    x.col_attrs = _public_cattrs(t)
+    x.yi_name = next((nm for nm in t.attrs.get("yi.names", []) if nm in t.names), x.yi_name)
+    x.vi_name = next((nm for nm in t.attrs.get("vi.names", []) if nm in t.names), x.vi_name)
     return x
 
 

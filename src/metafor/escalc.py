@@ -162,6 +162,8 @@ class _Frame:
         cols = {n: np.asarray(v)[idx] for n, v in self.cols.items()}
         cattrs = {}
         for n, d in self.col_attrs.items():
+            if n not in (self.attrs.get("yi.names") or []):
+                continue                    # R: only `[.escalc` carries attributes along, for the yi variables
             cattrs[n] = {a: (np.asarray(x)[idx] if hasattr(x, "__len__") and not isinstance(x, str) and len(x) == k else x)
                          for a, x in d.items()}
         return _Frame(cols, [self.row_names[i] for i in idx], self.attrs, cattrs, self.levels)
@@ -223,13 +225,27 @@ def _make_frame(data):
         if meta is not None:
             lv.update({n: l for n, l in zip(meta.names, meta.levels) if l is not None})
         return _Frame({n: data[n] for n in data.keys()}, data.row_names, data.attrs, data.col_attrs, lv)
+    if isinstance(getattr(data, "attrs", None), dict) and hasattr(data, "iloc") and "metafor.escalc" in data.attrs \
+            and data.columns.is_unique:
+        # a bundled escalc data set from load_dataset(): the attributes of the object and of its yi columns
+        from .escalc_methods import _public_cattrs, _table_pandas
+        t = _table_pandas(data)
+        fr = _make_frame({n: data[n] for n in data.columns})
+        return _Frame(fr.cols, t.rn, t.attrs, _public_cattrs(t), fr.levels)
     if isinstance(data, np.ndarray) and data.ndim == 2:
         return _Frame({"X%d" % (j + 1): data[:, j] for j in range(data.shape[1])})
     if isinstance(data, dict) or hasattr(data, "columns") or hasattr(data, "keys"):
         names = list(data.columns) if hasattr(data, "columns") else list(data.keys())
-        cols, levels = {}, {}
-        for n in names:
-            v = data[n]
+        cols, levels, cattrs = {}, {}, {}
+        values = None
+        if len(set(names)) != len(names):      # R: data.frame(data) makes repeated names unique (study, study.1)
+            from .reshape import RFrame, _make_unique as _uniq
+            values = data._cols if isinstance(data, RFrame) else [data.iloc[:, j] for j in range(len(names))]
+            names = _uniq([str(n) for n in names], ".")
+        for j, n in enumerate(names):
+            v = data[n] if values is None else values[j]
+            if isinstance(v, np.ndarray) and getattr(v, "attrs", None):
+                cattrs[str(n)] = dict(v.attrs)
             lv = getattr(v, "levels", None)
             if lv is not None and hasattr(v, "codes"):   # the port's Factor / RFactor
                 from .formula_utils import _OrderedLevels
@@ -243,14 +259,17 @@ def _make_frame(data):
             if arr.dtype.kind in "fO" and arr.size and _only_none(v):
                 arr = np.full(arr.size, None, dtype=object)   # R: a column of NA only is logical, not numeric (class(c(NA, NA)))
             cols[str(n)] = arr
-        rn = None
+        rn, attrs = None, None
+        if isinstance(getattr(data, "col_attrs", None), dict):   # RDataFrame, RFrame
+            attrs, rn = data.attrs, data.row_names
+            cattrs.update(data.col_attrs)
         from ._rhelp import is_default_index, pandas_row_names
         if hasattr(data, "index") and not is_default_index(data.index):
             try:
                 rn = pandas_row_names(data)
             except TypeError:
                 rn = None
-        return _Frame(cols, rn, levels=levels)
+        return _Frame(cols, rn, attrs, cattrs, levels)
     raise ValueError("Cannot interpret the 'data' argument.")
 
 
@@ -571,6 +590,10 @@ class Escalc(RDataFrame):
             d.pop(key, None)
         else:
             d[key] = value
+        meta = self.__dict__.get("_meta")     # the table behind the object (escalc_methods) holds the same attributes
+        if meta is not None and self.yi_name in meta.names:
+            from .escalc_methods import _table_cattrs
+            meta.cattrs[meta.col(self.yi_name)] = _table_cattrs(d)
 
     measure = property(lambda s: s._yattr("measure"), lambda s, v: s._set_yattr("measure", v))
     ni = property(lambda s: s._yattr("ni"), lambda s, v: s._set_yattr("ni", v))
@@ -603,6 +626,11 @@ class Escalc(RDataFrame):
 
     def keys(self):
         return list(self._cols)
+
+    def copy(self):
+        """An independent copy with all attributes (R: ``y <- x``), again an escalc object."""
+        from .escalc_methods import copy_escalc
+        return copy_escalc(self)
 
     def head(self, n=6):
         """First ``n`` rows. R has no ``head.escalc``: ``head()`` comes from ``data.frame``, so this method

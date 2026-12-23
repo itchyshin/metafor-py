@@ -64,9 +64,27 @@ def _na_input(a):
 def _prep_data(data):
     """R: ``has.data`` and the data-frame coercion."""
     has_data = data is not None
-    if has_data and not isinstance(data, RDataFrame):
-        data = as_frame(data)
+    if has_data:           # always a copy (R has value semantics), with the attributes of the object and its columns
+        from .escalc import Escalc
+        from .escalc_methods import PANDAS_ESCALC_KEY, _to_rdataframe
+        from .reshape import Factor, RFrame
+        if isinstance(data, Escalc) or (hasattr(data, "iloc") and PANDAS_ESCALC_KEY in getattr(data, "attrs", {})):
+            data = _to_rdataframe(data)
+        elif isinstance(data, RFrame):
+            cols = {n: RFactor(list(v.values), list(v.levels)) if isinstance(v, Factor) else np.array(v)
+                    for n, v in data.to_dict().items()}
+            data = RDataFrame(cols, data.row_names, data.attrs, data.col_attrs)
+        else:
+            data = as_frame(data)
     return has_data, data
+
+
+def _finish(x):
+    """R: class(x) decides the methods, so a result of class escalc is an ``Escalc`` object."""
+    if "escalc" not in x.cls:
+        return x
+    from .escalc_methods import _from_rdataframe
+    return _from_rdataframe(x)
 
 
 def _set_col(fr, name, value):
@@ -126,8 +144,10 @@ def _yivi_names(x, var_names, mstop=True):
     return yi_name, vi_name
 
 
-def _apply_replace(x, name, new, replace):
-    """The ifna / all / complete update of column ``name`` of frame ``x`` (conv.delta / conv.wald)."""
+def _apply_replace(x, name, new, replace, attrs=None):
+    """The ifna / all / complete update of column ``name`` of frame ``x`` (conv.delta / conv.wald).
+
+    ``attrs``: the attributes of ``new``, which the column takes over with "complete" (R: ``x[[nm]] <- new``)."""
     old = x[name] if name in x else None
     if old is not None and np.asarray(old).dtype.kind == "f":
         old = _na_input(old)     # a NaN already in the data is a missing value (R: NA)
@@ -141,6 +161,8 @@ def _apply_replace(x, name, new, replace):
             _set_col(x, name, res) if old is None else _inplace(x, name, res)
     else:
         _set_col(x, name, np.array(new, dtype=float)) if old is None else _inplace(x, name, np.array(new, float), drop=True)
+        if attrs:
+            x.col_attrs[name] = dict(attrs)
 
 
 def _inplace(x, name, value, drop=False):
@@ -361,7 +383,7 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
     vi_ = getx("vi", vi, x if has_data else None, checknumeric=True)
     ni_ = getx("ni", ni, x if has_data else None, checknumeric=True)
     inc = getx("include", include, x if has_data else None)
-    yi_attr_ni = col_attrs_of(yi_arg, x).get("ni") if has_data else None
+    yi_attr_ni = col_attrs_of(yi_arg, x).get("ni")
 
     if len(yi_) != len(vi_):
         raise ValueError("Length of 'yi' and 'vi' are not the same.")
@@ -437,7 +459,7 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
     x = _gen_finalize(x, yi_name, vi_name, "GEN")
     if not append:
         x = _keep_two(x, yi_name, vi_name)
-    return x
+    return _finish(x)
 
 
 # ---------------------------------------------------------------------------
@@ -578,6 +600,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     yi_name, vi_name = _yivi_names(x if has_data else RDataFrame(), var_names)
     d = x if has_data else None
     out_ = getx("out", out, d, checknumeric=True)
+    out_attrs = {} if callable(transf) else col_attrs_of(out, x)     # R: sapply(out, transf) drops the attributes
     lb = getx("ci.lb", ci_lb, d, checknumeric=True)
     ub = getx("ci.ub", ci_ub, d, checknumeric=True)
     zv = getx("zval", zval, d, checknumeric=True)
@@ -621,7 +644,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     if not has_data:
         x = RDataFrame({yi_name: _na_vec(k), vi_name: _na_vec(k)})
 
-    _apply_replace(x, yi_name, out_, replace)
+    _apply_replace(x, yi_name, out_, replace, out_attrs)
 
     ni_old = _col_ni(x, yi_name)
     if ni_old is not None:
@@ -663,7 +686,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     x = _gen_finalize(x, yi_name, vi_name, measure)
     if not append:
         x = _keep_two(x, yi_name, vi_name)
-    return x
+    return _finish(x)
 
 
 # ---------------------------------------------------------------------------
@@ -951,27 +974,28 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
         else:
             if isna(n1i[i]) or isna(n2i[i]):
                 continue
-            if not isna(ori[i]):
-                if ori[i] == 1:
-                    p11i[i] = n1i[i] * n2i[i] / ni[i] ** 2
-                else:
-                    p1_, p2_ = p1i[i], 1 - p1i[i]
-                    p_1, p_2 = p2i[i], 1 - p2i[i]
-                    xx = ori[i] * (p1_ + p_1) + p2_ - p_1
-                    yy = math.sqrt(xx ** 2 - 4 * p1_ * p_1 * ori[i] * (ori[i] - 1)) if xx ** 2 - 4 * p1_ * p_1 * ori[i] * (ori[i] - 1) >= 0 else float("nan")
-                    p11i[i] = (xx - yy) / (2 * (ori[i] - 1))
-            if isna(ri[i]) and not isna(x2i[i]):
-                sg = float(np.sign(x2i[i]))
-                if corr[i]:
-                    ri[i] = sg * (math.sqrt(abs(x2i[i]) / ni[i]) + ni[i] / (2 * math.sqrt(n1i[i] * (ni[i] - n1i[i]) * n2i[i] * (ni[i] - n2i[i]))))
-                else:
-                    ri[i] = sg * math.sqrt(abs(x2i[i]) / ni[i])
-            if isna(p11i[i]) and not isna(ri[i]):
-                p11i[i] = p1i[i] * p2i[i] + ri[i] * math.sqrt(p1i[i] * (1 - p1i[i]) * p2i[i] * (1 - p2i[i]))
-            ai[i] = r_round(ni[i] * p11i[i], 0)
-            bi[i] = n1i[i] - ai[i]
-            ci[i] = n2i[i] - ai[i]
-            di[i] = ni[i] - ai[i] - bi[i] - ci[i]
+            with np.errstate(all="ignore"):     # R's arithmetic on NA is silent
+                if not isna(ori[i]):
+                    if ori[i] == 1:
+                        p11i[i] = n1i[i] * n2i[i] / ni[i] ** 2
+                    else:
+                        p1_, p2_ = p1i[i], 1 - p1i[i]
+                        p_1, p_2 = p2i[i], 1 - p2i[i]
+                        xx = ori[i] * (p1_ + p_1) + p2_ - p_1
+                        yy = math.sqrt(xx ** 2 - 4 * p1_ * p_1 * ori[i] * (ori[i] - 1)) if xx ** 2 - 4 * p1_ * p_1 * ori[i] * (ori[i] - 1) >= 0 else float("nan")
+                        p11i[i] = (xx - yy) / (2 * (ori[i] - 1))
+                if isna(ri[i]) and not isna(x2i[i]):
+                    sg = float(np.sign(x2i[i]))
+                    if corr[i]:
+                        ri[i] = sg * (math.sqrt(abs(x2i[i]) / ni[i]) + ni[i] / (2 * math.sqrt(n1i[i] * (ni[i] - n1i[i]) * n2i[i] * (ni[i] - n2i[i]))))
+                    else:
+                        ri[i] = sg * math.sqrt(abs(x2i[i]) / ni[i])
+                if isna(p11i[i]) and not isna(ri[i]):
+                    p11i[i] = p1i[i] * p2i[i] + ri[i] * math.sqrt(p1i[i] * (1 - p1i[i]) * p2i[i] * (1 - p2i[i]))
+                ai[i] = r_round(ni[i] * p11i[i], 0)
+                bi[i] = n1i[i] - ai[i]
+                ci[i] = n2i[i] - ai[i]
+                di[i] = ni[i] - ai[i] - bi[i] - ci[i]
 
     with np.errstate(invalid="ignore"):
         hasneg = (ai < 0) | (bi < 0) | (ci < 0) | (di < 0)
@@ -984,7 +1008,6 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
             a[hasneg] = R_NA
 
     if has_data and append:
-        data = data.copy()
         for nm, vec in zip(var_names, (ai, bi, ci, di)):
             if nm in data.names:
                 old = np.asarray(data[nm], dtype=float)
@@ -1000,10 +1023,8 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
                     _set_col(data, nm, val)
                     data.col_attrs.pop(nm, None)
             else:
-                data[nm] = vec
-                data.attrs = {}
-                data.cls = ["data.frame"]
-        return data
+                data[nm] = vec     # R: cbind(), which keeps an escalc object
+        return _finish(data)
     return RDataFrame({nm: vec for nm, vec in zip(var_names, (ai, bi, ci, di))})
 
 
@@ -1444,7 +1465,6 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     means[i], sds[i] = btmean, btsd
 
     if has_data and append:
-        data = data.copy()
         for nm, vec in zip(var_names, (means, sds)):
             if nm in data.names:
                 old = np.asarray(data[nm], dtype=float)
@@ -1462,9 +1482,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     data.col_attrs.pop(nm, None)
                     data[nm] = vec
             else:
-                data[nm] = vec
-                data.attrs = {}
-                data.cls = ["data.frame"]
+                data[nm] = vec     # R: cbind(), which keeps an escalc object
     else:
         data = RDataFrame({var_names[0]: means, var_names[1]: sds})
 
@@ -1473,7 +1491,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
     ca["crit"] = crit
     ca["sig"] = sig
     ca["dist"] = [d.replace("log-normal", "lnorm") if d is not None else None for d in dists]
-    return data
+    return _finish(data)
 
 
 def _fivenum_pkg(pkg, scen, mn, a1, md, a3, mx, ns, verbose):

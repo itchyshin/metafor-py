@@ -16,6 +16,7 @@ from scipy import stats
 from ._forest import (_applyolim, _expand, _fname, _psort, draw_pred_distribution, parse_predtail, preddist_cdf_bounds,
                       process_fonts, process_preddist, strheight_em)
 from .rma_uni import _level
+from ._rhelp import yi_attributes
 from . import uni_methods
 from .plot_common import (lty_ok, lty_pad, DEFAULT_DIGITS, digits_as_r, finish, ids_of, item as _item, na_action_in_force, place_k_f,
                           predict_any, weights_any)
@@ -934,7 +935,11 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
                           ("an" if _a[0] in "aeiou" else "a", _a), MetaforWarning, stacklevel=2)
     if ddd:
         _warn_graphics_args(ddd)
+    yi_at = yi_attributes(x)        # R: attr(yi, "slab"), attr(yi, "measure")
     yi = np.asarray(x, float).copy()
+    measure = yi_at.get("measure") if measure is None else measure
+    if slab is None and len(yi_at.get("slab", ())) == len(yi):
+        slab = yi_at["slab"]
     lvl = _level(level)
     digits = digits_as_r(digits)
     if np.ndim(digits) == 0:
