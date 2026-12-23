@@ -113,7 +113,7 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
     tr = Trace()
     tr.groups = []
 
-    def panel(zi, name, ylim_f, hlines, log=False):
+    def panel(zi, name, ylim_f, hlines, log=False, need_finite=False):
         not_na = ~np.isnan(zi)
         zi = zi[not_na]
         len_ids = len(ids_all) - int(np.sum(~not_na))
@@ -134,6 +134,9 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
             sel = idx[ids_infl]
             tr.points(x=None if len(sel) == 0 else sel, y=None if len(sel) == 0 else zi[ids_infl], bg=bg_infl,
                       pch=pch)
+        elif need_finite:
+            # R: the dfbs panels have no all-NA branch (as with k = p), so plot.window() gets c(Inf, -Inf)
+            raise ValueError("need finite 'ylim' values")
         else:
             tr.plot(np.nan, np.nan, xlim=[0, 1], ylim=[0, 1], xaxt="n", yaxt="n", main=name, xlab="", ylab="")
 
@@ -173,5 +176,5 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
         for w in which_dfbs:
             zi = np.asarray(x["dfbs"][names[w - 1]], float)
             panel(zi, "dfbs:  " + names[w - 1], lambda z: (z.min() * 1.05, z.max() * 1.05),
-                  [(0, "dashed"), (1, "dotted"), (-1, "dotted")])
+                  [(0, "dashed"), (1, "dotted"), (-1, "dotted")], need_finite=True)
     return finish(tr, {}, draw, ax)

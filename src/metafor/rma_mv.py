@@ -765,6 +765,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if len(_hp) != 1:
         raise ValueError("'arg' should be one of “numDeriv”, “pracma”, “calculus”")
     con["hesspack"] = _hp[0]
+    # R: isTRUE(cvvc) || cvvc %in% c(...) stops on a vector (any method), after match.arg() of 'hesspack'
+    if isinstance(cvvc, (list, tuple, np.ndarray)) and np.size(cvvc) > 1:
+        raise ValueError("'length = %d' in coercion to 'logical(1)'" % np.size(cvvc))
     # R: ncpus > 1 switches to optimParallel(); a given cluster must be a SOCKcluster (there is none in this port)
     if con["optimizer"] == "optimParallel" or (isinstance(con["ncpus"], (int, float)) and con["ncpus"] > 1):
         if con["cl"] is None:

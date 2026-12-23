@@ -252,7 +252,10 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
             if isinstance(permci, bool):
                 coefs = list(range(p))
             else:
-                coefs = sorted(set(int(round(v)) for v in np.atleast_1d(permci)))
+                _pc = np.atleast_1d(np.asarray(permci, float))
+                if np.any(np.isnan(_pc)):     # R: if (any(coefs > x$p) || ...) on NA
+                    raise ValueError("missing value where TRUE/FALSE needed")
+                coefs = sorted(set(int(round(v)) for v in _pc))
                 if any(c > p or c < 1 for c in coefs):
                     raise ValueError("Non-existent coefficients specified via 'permci'.")
                 coefs = [c - 1 for c in coefs]

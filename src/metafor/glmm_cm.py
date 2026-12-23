@@ -322,9 +322,12 @@ def fit_cm_el(c, base):
                 return np.linalg.inv(H)
             except np.linalg.LinAlgError:
                 if not np.any(H):
-                    # R's Hessian is numeric: a likelihood that is flat at the estimate (no information, as with a
-                    # table where every study is determined by its margins) gives noise there, not an exact zero
-                    # matrix.  qr.solve() then inverts it and the standard errors come out NA instead of an error.
+                    # A table where every study is determined by its margins (b = c = 0 in all studies) has no
+                    # information: the likelihood is flat and the estimate runs off to infinity.  R's result there is
+                    # only where nlminb happened to stop (ai = c(5,6,7,8), di = ai, FE: beta 25.74, se 117972.2, no
+                    # warning), with noise in the Hessian that qr.solve() inverts; this port stops elsewhere (beta
+                    # 27.74) with an exactly flat Hessian, so it returns NA standard errors with the warnings above.
+                    # Not reproducible, left as it is (COMPATIBILITY.md).
                     return np.full(np.shape(H), np.nan)
                 raise ValueError("Cannot invert the Hessian for the %s model." % what)
 

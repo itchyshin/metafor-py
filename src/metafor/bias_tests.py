@@ -2863,7 +2863,7 @@ def _vif_coef_table(x, sfx, names):
 
 def _vif_sim_is_logical(sim):
     a = np.asarray(sim) if isinstance(sim, (list, tuple, np.ndarray)) else sim
-    return isinstance(a, (bool, np.bool_)) or (isinstance(a, np.ndarray) and a.dtype.kind == "b" and a.size > 0)
+    return isinstance(a, (bool, np.bool_)) or (isinstance(a, np.ndarray) and a.dtype.kind == "b")
 
 
 def _vif_sim_n(sim):

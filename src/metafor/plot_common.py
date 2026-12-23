@@ -284,13 +284,23 @@ def hat_matrix_uni(x):
 
 
 def rstandard_uni(x):
-    """R: rstandard.rma.uni(x) (marginal residuals, na.omit): dict with resid, se, z, slab.  Taken from the
-    exported rstandard() so that the hat matrix is rounded as in R (a fit with k = 1 has se = 2e-17, z = 0 in R,
-    not 0/0)."""
-    from .uni_methods import rstandard
-    r = rstandard(x)
-    return dict(resid=np.asarray(r["resid"], float), se=np.asarray(r["se"], float), z=np.asarray(r["z"], float),
-                slab=np.asarray(r["slab"]))
+    """R: rstandard.rma.uni(x) (marginal residuals, na.omit): dict with resid, se, z, slab."""
+    k = int(x.k)
+    if k == 1:
+        # a one-study fit has se = 2e-17, z = 0 in R (its solve() leaves a rounding residue in the hat matrix), not 0/0;
+        # the exported rstandard() reproduces that
+        from .uni_methods import rstandard
+        r = rstandard(x)
+        return dict(resid=np.asarray(r["resid"], float), se=np.asarray(r["se"], float),
+                    z=np.asarray(r["z"], float), slab=np.asarray(r["slab"]))
+    X = np.asarray(x.X, float)
+    H = hat_matrix_uni(x)
+    ImH = np.eye(k) - H
+    ei = np.asarray(x.yi, float) - X @ np.asarray(x.beta, float).reshape(-1)
+    ei = np.where(np.abs(ei) < 100 * np.finfo(float).eps, 0.0, ei)
+    ve = ImH @ np.asarray(x.M, float) @ ImH.T
+    sei = np.sqrt(np.diag(ve))
+    return dict(resid=ei, se=sei, z=ei / sei, slab=np.asarray(x.slab)[np.asarray(x.not_na, bool)])
 
 
 def rstudent_uni(x):
