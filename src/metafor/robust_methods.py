@@ -261,11 +261,11 @@ class _CS:
         elif type_ == "CR0":
             self.adjustments = None
         elif type_ == "CR1":
-            self.adjustments = math.sqrt(J / (J - 1))
+            self.adjustments = _rsqrt_ratio(J, J - 1)
         elif type_ == "CR1p":
-            self.adjustments = math.sqrt(J / (J - p))
+            self.adjustments = _rsqrt_ratio(J, J - p)
         elif type_ == "CR1S":
-            self.adjustments = math.sqrt(J * (k - 1) / ((J - 1) * (k - p)))
+            self.adjustments = _rsqrt_ratio(J * (k - 1), (J - 1) * (k - p))
         self.E_list = self._adjust(self.XW_list)
         ei = np.asarray(F["yi"], dtype=float) - X @ np.asarray(F["beta"], dtype=float)
         self.res_list = [ei[s] for s in idx]
@@ -554,11 +554,11 @@ class _CSR(_CS):
         elif type_ == "CR0":
             self.adjustments = None
         elif type_ == "CR1":
-            self.adjustments = math.sqrt(J / (J - 1))
+            self.adjustments = _rsqrt_ratio(J, J - 1)
         elif type_ == "CR1p":
-            self.adjustments = math.sqrt(J / (J - p))
+            self.adjustments = _rsqrt_ratio(J, J - p)
         elif type_ == "CR1S":
-            self.adjustments = math.sqrt(J * (k - 1) / ((J - 1) * (k - p)))
+            self.adjustments = _rsqrt_ratio(J * (k - 1), (J - 1) * (k - p))
         self.E_list = self._adjust(self.XW_list)
         ei = np.asarray(F["yi"], dtype=float) - _mm(X, np.asarray(F["beta"], dtype=float).reshape(-1, 1))[:, 0]
         ei[np.abs(ei) < 100 * _EPS] = 0.0   # residuals.rma
@@ -768,6 +768,16 @@ def _saddlepoint_pval(t, Q, eps=1e-10):
     return s, float(pv)
 
 
+def _rsqrt_ratio(a, b):
+    """R: sqrt(a / b) for doubles: a / 0 is Inf or NaN, and the root of a negative number is NaN with the warning
+    'NaNs produced'."""
+    r = _fdiv(a, b)
+    if r < 0:
+        warnings.warn("NaNs produced", MetaforWarning)
+        return float("nan")
+    return math.sqrt(r)
+
+
 def _fdiv(a, b):
     """R's a / b for doubles: x / 0 is Inf or NaN, not an error."""
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -829,10 +839,11 @@ def _wald_testing(C, beta, cs, test):
         Q = float(Cb @ inv_v @ Cb)
     if test == "chi-sq":
         return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": np.inf, "p_val": float(stats.chi2.sf(Q, q))}
-    if test == "Naive-F":
-        return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": J - 1, "p_val": _pf_upper(Q / q, q, J - 1)}
-    if test == "Naive-Fp":
-        return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": J - p, "p_val": _pf_upper(Q / q, q, J - p)}
+    if test in ("Naive-F", "Naive-Fp"):
+        ddf = J - 1 if test == "Naive-F" else J - p
+        if ddf <= 0 and not np.isnan(Q):
+            warnings.warn("NaNs produced", MetaforWarning)   # R: pf() with df2 <= 0 gives NaN with this warning
+        return {"Fstat": Q / q, "delta": 1.0, "df_num": q, "df_denom": ddf, "p_val": _pf_upper(Q / q, q, ddf)}
     # B_jk[s, t, j, k] = (Om P[,,j,k] Om)[s, t]
     if ro:
         B = np.empty(P.shape)
@@ -969,7 +980,8 @@ def linear_contrast(cs, beta, C, test, level=0.95, p_values=False):
         SE = np.sqrt(d)
     J = cs.J
     if test == "Satterthwaite":
-        df = _sattdf(cs, _contrast_P(cs, C))
+        with np.errstate(divide="ignore", invalid="ignore"):   # R: 0/0 is NaN, without a warning
+            df = _sattdf(cs, _contrast_P(cs, C))
     else:
         df = np.full(q, {"z": np.inf, "naive-t": J - 1.0, "naive-tp": float(J - p)}[test])
     if np.any((df <= 0) & ~np.isnan(df)):
@@ -1046,6 +1058,15 @@ _OKDOTS = ("vcov", "coef_test", "conf_test", "wald_test", "verbose")
 
 
 def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **ddd):
+    """robust_fit_() with R's arithmetic for the clubSandwich branch: 0/0 and x/0 give NaN and Inf without NumPy's own
+    warnings (R's 'NaNs produced' warnings are issued explicitly)."""
+    if clubSandwich:
+        with np.errstate(all="ignore"):
+            return _robust_fit(F, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **ddd)
+    return _robust_fit(F, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **ddd)
+
+
+def _robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **ddd):
     """robust.rma.uni / robust.rma.mv on a dict F of R-named model quantities.
 
     F keys: class ('rma.uni' or 'rma.mv'), X, yi, beta, vb, k, k.all, p, m, btt (1-based), int.only,
@@ -1122,6 +1143,8 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
         vb = cs.vcov
         J = cs.J
         try:
+            if np.any(np.diag(vb) < 0):
+                warnings.warn("NaNs produced", MetaforWarning)   # R: sqrt() of a negative variance
             SE = np.sqrt(np.diag(vb))
             tstat = beta / SE
             P = None
@@ -1144,6 +1167,10 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
                 sp = [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in range(p)]
                 coef["saddlepoint"] = np.array([s for s, _ in sp])
                 coef["p_saddle"] = np.array([pv for _, pv in sp])
+            if ct != "z" and ct != "saddlepoint":
+                dfv = np.asarray(coef.get("df_t", coef.get("df_tp", coef.get("df_Satt"))), dtype=float)
+                if np.any((dfv <= 0) & ~np.isnan(dfv) & ~np.isnan(tstat)):
+                    warnings.warn("NaNs produced", MetaforWarning)   # R: pt() with a non-positive df
         except (np.linalg.LinAlgError, ValueError):
             raise RobustError("Could not obtain the cluster-robust tests (use verbose=TRUE for more details).")
         try:
@@ -1153,6 +1180,8 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
                 dfc = _sattdf(cs, P2)
             else:
                 dfc = np.full(p, {"z": np.inf, "naive-t": J - 1.0, "naive-tp": J - float(p)}[cft])
+            if np.any((dfc <= 0) & ~np.isnan(dfc)):
+                warnings.warn("NaNs produced", MetaforWarning)   # R: qt() with a non-positive df
             crit = _qt(1 - (1 - clevel) / 2, dfc)
             conf = {"beta": beta.copy(), "SE": SE, "df": dfc, "CI_L": beta - SE * crit, "CI_U": beta + SE * crit}
         except (np.linalg.LinAlgError, ValueError):
