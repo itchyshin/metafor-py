@@ -940,6 +940,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             raise ValueError("The object/variable specified for the 'sei' argument is not numeric.")
         vi = _sei.astype(float) ** 2
     _chkviarg(vi_name)
+    from ._rhelp import dense
+    vi = dense(vi)     # R: a square sparse Matrix V as 'vi' gives its diagonal, as a dense one does
     if hasattr(vi, "columns") and hasattr(vi, "iloc"):   # R: a data frame has the length of its number of columns
         if vi.shape[1] > 1:
             raise ValueError("Length of 'yi' and 'vi' (or 'sei') are not the same.")

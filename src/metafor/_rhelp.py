@@ -291,7 +291,7 @@ def pandas_ni(obj, name):
     as ``{column: {"labels": tuple, "ni": tuple, "names": tuple, "rows": tuple}}`` (plain tuples, so that pandas can
     compare ``attrs`` with ``==`` in concat / merge; ``rows`` holds a fingerprint of every row over the columns
     ``names``); pandas copies ``attrs`` to subsets, reordered frames and copies (not reliably to a column taken with
-    ``df["yi"]``, so a bare column has no ``ni``, unlike R's ``dat$yi``).  R moves the attribute with the rows
+    ``df["yi"]``; ``yi_attributes`` says what a bare column has).  R moves the attribute with the rows
     (``[.escalc``); here the rows are matched by their labels, and the attribute is used only when (1) the labels are
     unique and known, (2) every row still holds, in every stored column that the frame still has, the values stored for
     its label, and (3) no row could be confused with another stored row of a different sample size (two stored rows
@@ -378,7 +378,8 @@ def _parent_frame(col):
     try:
         name, ref = col._cacher
         frame = ref()
-        if frame is not None and frame[name] is col:
+        # (col.pop() and del col[i] shorten the cached column and leave the frame as it was)
+        if frame is not None and frame[name] is col and len(col) == len(frame):
             return frame, name
     except (AttributeError, KeyError, TypeError, ValueError):
         pass
