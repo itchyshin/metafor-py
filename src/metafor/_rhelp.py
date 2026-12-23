@@ -427,6 +427,11 @@ def as_frame(data):
         if ca:
             fr.col_attrs[data.yi_name] = ca
         return fr
+    if hasattr(data, "get_col"):      # an RFrame: the result of to_long(), to_wide(), contrmat(), ...
+        cols = {n: RFactor(c.values, c.levels) if hasattr(c, "levels") else np.array(c, copy=True)
+                for n, c in data.to_dict().items()}
+        auto = data.row_names == [str(i + 1) for i in range(data.nrow)]
+        return RDataFrame(cols, row_names=None if auto else data.row_names, attrs=data.attrs, col_attrs=data.col_attrs)
     if isinstance(data, RMatrix):
         nc = data.values.shape[1]
         names = data.colnames if data.colnames is not None else ["X%d" % (j + 1) for j in range(nc)]
@@ -436,10 +441,10 @@ def as_frame(data):
     if hasattr(data, "columns") and hasattr(data, "to_dict") and hasattr(data, "index"):  # pandas
         cols = {str(c): np.asarray(data[c]) for c in data.columns}
         fr = RDataFrame(cols, row_names=None if is_default_index(data.index) else pandas_row_names(data))
-        for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni")
-            ni = pandas_ni(data, c)
-            if ni is not None:
-                fr.col_attrs.setdefault(c, {})["ni"] = ni
+        for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni") and attr(yi, "measure")
+            a = yi_attributes(c, data)
+            if a:
+                fr.col_attrs[c] = a
         return fr
     if isinstance(data, dict):
         cols = {}
@@ -563,6 +568,18 @@ def chksubset(x, k, argname="include", stoponk0=False):
     return out
 
 
+def r_logical_index(v, mask):
+    """R: ``v[mask]`` with a logical ``mask`` of another length: the shorter mask is recycled, and a TRUE beyond the end
+    of ``v`` gives NA (``None`` in the resulting object array)."""
+    v, mask = np.asarray(v), np.asarray(mask, dtype=bool)
+    if len(v) == len(mask):
+        return v[mask]
+    pos = np.flatnonzero(np.resize(mask, max(len(v), len(mask))))
+    if len(pos) == 0 or pos[-1] < len(v):
+        return v[pos]
+    return np.array([v[i] if i < len(v) else None for i in pos], dtype=object)
+
+
 def quantile7(x, probs, na_rm=False):
     """R: ``quantile(x, probs, type = 7, names = FALSE)``, transcribed from R 4.6.0 ``stats::quantile.default``.
 
@@ -682,11 +699,11 @@ def make_unique(names, sep="."):
 
 
 def make_names(names, unique=True):
-    """R: ``make.names(x, unique=)`` (ASCII locale rules)."""
+    """R: ``make.names(x, unique=)`` (UTF-8 locale: the letters of every alphabet are kept)."""
     out = []
     for n in names:
-        s = re.sub(r"[^A-Za-z0-9._]", ".", str(n))
-        if s == "" or not re.match(r"^([A-Za-z]|\.(?![0-9]))", s):
+        s = re.sub(r"[^\w.]", ".", str(n))
+        if s == "" or not re.match(r"^([^\W\d_]|\.(?![0-9]))", s):
             s = "X" + s
         if s in _RESERVED:
             s += "."

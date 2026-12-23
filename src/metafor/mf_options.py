@@ -904,10 +904,10 @@ class EmmGrid:
                 w = w.ravel(order="F")
         else:
             w = np.atleast_1d(np.asarray(weights, dtype=float))
-            if w.ndim != 1:
-                raise NotImplementedError("A matrix of weights is not implemented.")
-            if len(w) != int(np.prod(dims)):
+            if w.ndim > 2 or w.shape[-1] != int(np.prod(dims)):
                 raise ValueError("Nonconforming number of weights -- need %d" % int(np.prod(dims)))
+            if w.ndim == 2:                   # a matrix: one row for each marginal mean, used in turn
+                return w[:, cell]
         if w.sum() <= 1e-08:                  # R: the sum becomes NA
             w = np.full(len(w), np.nan)
         return w[cell]
@@ -928,8 +928,9 @@ class EmmGrid:
             if w is None:
                 L.append(rg["linfct"][m].mean(axis=0))
             else:
-                with np.errstate(invalid="ignore"):      # a mean over empty cells only is NaN, as in R
-                    L.append((w[m][:, None] * rg["linfct"][m]).sum(axis=0) / w[m].sum())
+                wm = (w[len(L) % len(w)] if w.ndim == 2 else w)[m]
+                with np.errstate(divide="ignore", invalid="ignore"):   # a mean over empty cells only is NaN, as in R
+                    L.append((wm[:, None] * rg["linfct"][m]).sum(axis=0) / wm.sum())
             keys.append(tuple(rg["levels"][v][j] for v, j in zip(vars_, combo)))
         return vars_, keys, np.array(L), by_
 
@@ -985,7 +986,8 @@ class EmmGrid:
             Weights for averaging over the other variables of the grid, as in R: equal weights (the default); weights
             proportional to the frequencies of the averaged factor combinations in the data, or to the products of
             their one-way frequencies ("outer"); the frequencies of the cells themselves; equal weights for the cells
-            that are not empty ("flat"); or one number per combination (first variable varying fastest).
+            that are not empty ("flat"); or one number per combination (first variable varying fastest), or a matrix
+            of such numbers with one row for each marginal mean.
 
         Returns
         -------

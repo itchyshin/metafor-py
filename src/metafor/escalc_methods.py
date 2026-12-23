@@ -49,8 +49,8 @@ from ._warn import MetaforWarning
 import numpy as np
 from scipy import linalg, stats
 
-from ._rhelp import NamedVector, RDataFrame, RFactor, yi_attributes
-from ._print import fmtp, fmtx, get_digits, rformat_num, table_text
+from ._rhelp import RDataFrame, RFactor, yi_attributes
+from ._print import _digits_dict, fmtp, fmtx, get_digits, rformat_num, table_text
 from .escalc import Escalc
 from .reshape import _sort_unique
 
@@ -601,11 +601,6 @@ def _table(x):
     x._meta = t
     _sync_cols(x, t)
     return t
-
-
-def _digits_dict(dg):
-    """The digits as a Table holds them (the conv_*() functions store R's named vector)."""
-    return dict(zip(dg.names, np.asarray(dg.values).tolist())) if isinstance(dg, NamedVector) else dg
 
 
 def _to_rdataframe(x):
@@ -2082,8 +2077,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
                 cs = np.where(na_o[:, None] | na_o[None, :], np.nan, np.where(eq, 1.0, rho[i]))   # R: ifelse(NA, 1, rho) is NA
                 R[blk] = cs * phi[i] ** np.abs(tm[ix][:, None] - tm[ix][None, :])
         np.fill_diagonal(R, 1.0)
-        with np.errstate(invalid="ignore"):      # a missing vi
-            S = np.sqrt(vi)
+        S = np.sqrt(np.where(np.isnan(vi), np.nan, vi))      # R's NA (from conv_delta()) as an ordinary NaN: no numpy warning
         Vm = S[:, None] * R * S[None, :]
         if np.isnan(R).any():
             # R: S %*% R %*% S with the dense diagonal matrix S, where 0 * NA is NA, so an NA anywhere in R gives NA

@@ -9,6 +9,7 @@ vectors (funnel.default)."""
 import warnings
 from ._print import r_formals as _r_formals
 from .addpoly_plot import _R_GRAPHICAL_PARS
+from ._rhelp import r_logical_index, yi_attributes
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -16,7 +17,6 @@ from scipy import stats
 
 from ._forest import _fname
 from .rma_uni import _level
-from ._rhelp import yi_attributes
 from .plot_common import (NotImplementedInPort, cls, digits_as_r, finish, na_action_in_force, not_na_yivi_of,
                           rstandard_uni, slab_of)
 from .qqnorm_plot import _rstandard_mhpeto
@@ -249,9 +249,11 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
                offset=0.4, legend=False, trace=None, draw=True, ax=None, **ddd):
     """R: funnel.rma().  Records into ``trace`` (a new Trace unless given) and returns the R return value (x, y,
     slab, and ``fill`` for a trimfill() result) plus ``trace``.  Models with moderators: rma.uni only."""
-    if cls(x) not in _FUNNEL_CLASSES:
+    robust = cls(x).startswith("Robust")     # R: class c("robust.rma", <class of the fit>)
+    kind = cls(x)[len("Robust"):] if robust else cls(x)
+    if kind not in _FUNNEL_CLASSES:
         raise ValueError("Argument 'x' must be an object of class \"rma\".")
-    is_tf = cls(x) == "RmaUniTrimfill"
+    is_tf = kind == "RmaUniTrimfill"
     if yaxis not in _YLAB:
         raise ValueError("'arg' should be one of " + _YAXES)
     if type not in ("rstandard", "rstudent"):
@@ -312,10 +314,10 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
     if bool(x.int_only):
         if refline is None:
             refline = float(np.ravel(x.beta)[0])
-        if cls(x) == "RmaMv" and addtau2:
+        if kind == "RmaMv" and addtau2:
             warnings.warn("Argument 'addtau2' ignored for 'rma.mv' models.", MetaforWarning, stacklevel=3)
             addtau2 = False
-        if cls(x) == "RmaMv":      # R: x$yi / x$vi / x$ni are already subsetted and without NAs
+        if kind == "RmaMv":      # R: x$yi / x$vi / x$ni are already subsetted and without NAs
             keep = np.asarray(x.not_na, bool)
             yi, vi = np.asarray(x.yi, float), np.asarray(x.vi, float)
             ni = None if getattr(x, "ni", None) is None else np.asarray(x.ni, float)
@@ -326,11 +328,15 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
             ni = None if getattr(x, "ni_f", None) is None else np.asarray(x.ni_f, float)[keep]
         sei = np.sqrt(vi)
         slab_ = slab_[keep] if len(slab_) == len(keep) else slab_
-        pch_ = pch_[keep]
         if is_tf:
-            fill = np.asarray(x.fill, bool)[keep]
+            # R: fill, slab and pch are indexed by x$not.na also when their lengths differ from it (no study filled in
+            # and a missing yi; a fit with 'subset'): NA beyond the end of 'fill', the first values of 'pch' are used
+            fill = r_logical_index(np.asarray(x.fill, bool), keep)
+            pch_ = r_logical_index(pch_, keep)[:len(yi)]
+            if len(slab_) != len(yi):
+                raise ValueError("arguments imply differing number of rows: %d, %d" % (len(yi), len(slab_)))
         else:
-            col_, bg_ = col_[keep], bg_[keep]
+            pch_, col_, bg_ = pch_[keep], col_[keep], bg_[keep]
         if xlab is None:
             xlab = setlab(x.measure, "FALSE", atransf_char, 1)
     else:
@@ -339,14 +345,16 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         if addtau2:
             warnings.warn("Argument 'addtau2' ignored for models that contain moderators.", MetaforWarning, stacklevel=3)
             addtau2 = False
-        if cls(x) == "RmaMv":      # R: rstandard() / rstudent() of an rma.mv model, na.pass
+        if robust:      # R: rstandard() / rstudent() refuse the model
+            raise ValueError("Method not available for objects of class \"robust.rma\".")
+        if kind == "RmaMv":      # R: rstandard() / rstudent() of an rma.mv model, na.pass
             from . import influence_diagnostics as _idg
             res = _idg.rstandard(x, na_action="na.pass") if type == "rstandard" else \
                 _idg.rstudent(x, na_action="na.pass")
             res = dict(resid=np.asarray(res["resid"], float), se=np.asarray(res["se"], float))
-        elif cls(x) == "RmaGlmm":      # R: rstandard() / rstudent() has no method for rma.glmm (UseMethod fails)
+        elif kind == "RmaGlmm":      # R: rstandard() / rstudent() has no method for rma.glmm (UseMethod fails)
             raise TypeError("no applicable method for '%s' applied to an object of class \"c('rma.glmm', 'rma')\"" % type)
-        elif cls(x) not in ("RmaUni", "RmaLs"):
+        elif kind not in ("RmaUni", "RmaLs"):
             raise NotImplementedInPort("funnel() with moderators is available for rma.uni, rma.ls and rma.mv models only.")
         else:
             res = rstandard_uni(x) if type == "rstandard" else None
@@ -359,12 +367,12 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         ni = None
         vi = sei ** 2
         mask = np.asarray(x.not_na, bool) if len(slab_) == len(x.not_na) else None
-        if mask is not None:
+        if mask is not None and len(not_na) != len(slab_):     # residuals of the rows without missing values only
             slab_, pch_, col_, bg_ = slab_[mask], pch_[mask], col_[mask], bg_[mask]
         slab_, pch_, col_, bg_ = (a[not_na] for a in (slab_, pch_, col_, bg_))
         if xlab is None:
             xlab = "Residual Value"
-    if cls(x) == "RmaLs" and addtau2:
+    if kind == "RmaLs" and addtau2:
         warnings.warn("Argument 'addtau2' ignored for 'rma.ls' models.", MetaforWarning, stacklevel=3)
         addtau2 = False
     tau2 = float(np.ravel(x.tau2)[0]) if addtau2 and getattr(x, "tau2", None) is not None else 0.0
@@ -402,7 +410,8 @@ def funnel_default(x, vi=None, sei=None, ni=None, subset=None, yaxis="sei", xlim
     yi_at = yi_attributes(x)        # R: attr(yi, "ni"), attr(yi, "slab"), attr(yi, "measure")
     yi = np.asarray(x, float).copy()
     k = len(yi)
-    measure = yi_at.get("measure") if measure is None else measure
+    measure_attr = measure is None and "measure" in yi_at
+    measure = yi_at["measure"] if measure_attr else measure
     if slab is None and len(yi_at.get("slab", ())) == k:
         slab = yi_at["slab"]
     if yaxis in ("ni", "ninv", "sqrtni", "sqrtninv", "lni"):
@@ -454,6 +463,7 @@ def funnel_default(x, vi=None, sei=None, ni=None, subset=None, yaxis="sei", xlim
         has_na = has_na | np.isnan(ni_)
     if has_na.any():
         nn = ~has_na
+        measure = None if measure_attr else measure      # R: yi[not.na] drops the attributes
         yi, slab_, pch_, col_, bg_ = (a[nn] for a in (yi, slab_, pch_, col_, bg_))
         vi = None if vi is None else vi[nn]
         sei = None if sei is None else sei[nn]
@@ -515,6 +525,10 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     levels = None
 
     if ylim is None:
+        if len(yi) == 0:      # e.g. rstudent() of an rma_mv model gives only missing values
+            if yaxis in ("sei", "vi"):
+                warnings.warn("no non-missing arguments to max; returning -Inf", MetaforWarning, stacklevel=3)
+            raise ValueError("Setting 'ylim' automatically not possible (must set y-axis limits manually).")
         with np.errstate(divide="ignore"):
             ylim = {"sei": lambda: [sei.max(), 0.0], "vi": lambda: [vi.max(), 0.0],
                     "seinv": lambda: [(1 / sei).min(), (1 / sei).max()],
@@ -611,8 +625,10 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     if fill is None:
         tr.points(x=xvals, y=yvals, pch=pch_, col=col_, bg=bg_, **cexkw)
     else:       # R: observed studies, then the imputed ones (pch.fill)
-        tr.points(x=xvals[~fill], y=yvals[~fill], pch=pch_, col=col_[0], bg=bg_[0], **cexkw)
-        tr.points(x=xvals[fill], y=yvals[fill], pch=pch_fill, col=col_[1], bg=bg_[1], **cexkw)
+        is_filled = np.array([bool(f) for f in fill])
+        observed = np.array([f is not None and not f for f in fill])      # an NA in 'fill' (None) draws no point
+        tr.points(x=xvals[observed], y=yvals[observed], pch=pch_, col=col_[0], bg=bg_[0], **cexkw)
+        tr.points(x=xvals[is_filled], y=yvals[is_filled], pch=pch_fill, col=col_[1], bg=bg_[1], **cexkw)
     if at is None:
         at = ax_ticks(usr[0], usr[1])
     else:

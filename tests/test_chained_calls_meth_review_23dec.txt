@@ -1,0 +1,32 @@
+c22.class	escalc	data.frame
+c22.yi.attrs	measure	ni	slab
+c22.ni	262	609	451	26465	10877	2992	3174	176782	14776	3381	77972	4839	34767
+c5.class	escalc	data.frame
+c5.yi.attrs	measure	ni	slab
+c5.ni	262	609	451	26465	10877	2992	3174	176782	14776	3381	77972	4839	34767
+c5.class.df	data.frame
+cd.ni	262	609	451	26465	10877	2992	3174	176782	14776	3381	77972	4839	34767
+gen.ni	416	258	144	33	33	477	746	125	149	64	44	81	48	51	159	144	320	457	132
+gen.regtest	-1.2936648072516
+gen2.ni	416	258	144
+gen2.measure	SMD
+l1o.na.omit	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+l1o.slab.na.omit	-Aronson	-Rosenthal et al.1	-Frimodt-Moller et al	-Stein & Aronson	-Vandiviere et al	-TPT Madras	-Coetzee & Berjak	-Rosenthal et al.2	-Comstock et al.1	-Comstock & Webster	-Comstock et al.2	-Filled 1
+l1o.warn.na.omit	0
+l1o.na.exclude	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+l1o.slab.na.exclude	-Aronson	-Rosenthal et al.1	-Frimodt-Moller et al	-Stein & Aronson	-Vandiviere et al	-TPT Madras	-Coetzee & Berjak	-Rosenthal et al.2	-Comstock et al.1	-Comstock & Webster	-Comstock et al.2	-Filled 1
+l1o.warn.na.exclude	11	number of items to replace is not a multiple of replacement length
+l1o.na.pass	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+l1o.slab.na.pass	-Aronson	-Rosenthal et al.1	-Frimodt-Moller et al	-Stein & Aronson	-Vandiviere et al	-TPT Madras	-Coetzee & Berjak	-Rosenthal et al.2	-Comstock et al.1	-Comstock & Webster	-Comstock et al.2	-Filled 1
+l1o.warn.na.pass	11	number of items to replace is not a multiple of replacement length
+funnel.rstudent	Setting 'ylim' automatically not possible (must set y-axis limits manually).
+cr1p.QM.chi-sq	NA
+cr1p.warn.chi-sq	Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details).
+cr1p.anova.chi-sq	Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details).
+cr1p.QM.Naive-Fp	NA
+cr1p.warn.Naive-Fp	Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details).
+cr1p.anova.Naive-Fp	Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details).
+cr1p.QM.HTZ	NA
+cr1p.warn.HTZ	Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details).
+cr1p.anova.HTZ	Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details).
+cr1p.X.warn	NaNs produced

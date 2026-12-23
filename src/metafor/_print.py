@@ -25,10 +25,18 @@ _LEGEND = "0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1"
 # digits (R: .get.digits; metafor stores the full named vector in x$digits, default all 4)
 # ---------------------------------------------------------------------------
 
+def _digits_dict(d):
+    """The 'digits' attribute of a conv_*() result is a named vector; as a dict (others are returned as they are)."""
+    if hasattr(d, "names") and hasattr(d, "values") and not isinstance(d, dict):
+        return {n: int(v) for n, v in zip(d.names, d.values)}
+    return d
+
+
 def get_digits(xdigits=None, digits=None):
     res = {n: 4 for n in _DIGIT_NAMES}
 
     def _apply(d):
+        d = _digits_dict(d)
         if isinstance(d, dict):
             for key, val in d.items():
                 hit = [n for n in _DIGIT_NAMES if n.startswith(key)]

@@ -1026,6 +1026,8 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
         vi = np.asarray(vi, float).copy()
         if len(yi) != len(vi):
             raise ValueError("Length of 'vi' (or 'sei') does not match the length of 'yi'.")
+        for a in (yi, vi):
+            a[np.isnan(a)] = np.nan      # R's NA (from conv_delta() or conv_wald()) as an ordinary NaN: no numpy warning
         ci_lb = yi - crit * np.sqrt(vi)
         ci_ub = yi + crit * np.sqrt(vi)
     k = len(yi)

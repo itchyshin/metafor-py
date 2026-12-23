@@ -764,7 +764,9 @@ def rstandard(x, type="marginal"):
         pred = li * x.yi + (1 - li) * (x.X @ x.beta)
         ei = x.yi - pred
         sei = np.sqrt(x.vi ** 2 * 1 / (x.vi + x.tau2) * (1 - np.diag(H)))
-    return ListRma(resid=ei, se=sei, z=ei / sei, slab=np.asarray(x.slab)[x.not_na])
+    with np.errstate(divide="ignore", invalid="ignore"):      # R: 0/0 is NaN without a warning (k = 1)
+        z = ei / sei
+    return ListRma(resid=ei, se=sei, z=z, slab=np.asarray(x.slab)[x.not_na])
 
 
 
@@ -2701,13 +2703,16 @@ def _rstandard_uni(x, type, digits):
         pred = li * x.yi + (1 - li) * (x.X @ x.beta)
         ei = x.yi - pred
         sei = np.sqrt(x.vi ** 2 * 1 / (x.vi + tau2) * (1 - np.diag(H)))
-    return ListRma(resid=ei, se=sei, z=ei / sei, slab=_slab(x)[_nn(x)], digits=_digits_of(x, digits))
+    with np.errstate(divide="ignore", invalid="ignore"):      # R: 0/0 is NaN without a warning (k = 1)
+        z = ei / sei
+    return ListRma(resid=ei, se=sei, z=z, slab=_slab(x)[_nn(x)], digits=_digits_of(x, digits))
 
 
 def _rstandard_mh(x, digits):
     resid = _clean0(x.yi_f - x.beta[0])
     se = np.sqrt(x.vi_f)
-    z = resid / se
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = resid / se
     ok = np.asarray(x.not_na_yivi, dtype=bool)
     ok = ok if len(ok) == len(resid) else np.ones(len(resid), dtype=bool)
     return ListRma(resid=resid[ok], se=se[ok], z=z[ok], slab=_slab(x)[ok], digits=_digits_of(x, digits))
@@ -2770,7 +2775,8 @@ def _bool_any_na(M):
 def influence(x, digits=None, progbar=False, **ddd):
     """R: influence.rma.uni()."""
     if not isinstance(x, RmaUni) or isinstance(x, RmaLs):
-        raise ValueError("Method not available for objects of this class.")
+        from .plot_common import rclass
+        raise ValueError("Method not available for objects of class \"%s\"." % rclass(x)[0])
     if x.k == 1:
         raise ValueError("Stopped because k = 1.")
     bad = [k_ for k_ in ddd if k_ not in ("btt", "measure", "time", "code1", "code2")]

@@ -10,6 +10,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._nmath_gamma import qgamma
 from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
@@ -51,10 +52,8 @@ def _refit(x, args):
         rk = _mv_refit_kwargs(x)
         kw.update(R=rk["R"], Rscale=rk["Rscale"])
     kw.update(args)
-    from ._mv_optim import refit_guard   # R: a refit that nlminb does not bring to convergence is an error
-    with warnings.catch_warnings(), refit_guard(x):
-        warnings.simplefilter("ignore")
-        return rma_mv(**kw)
+    from ._mv_optim import strict_refit   # R: a refit that nlminb does not bring to convergence is an error
+    return strict_refit(x, lambda: rma_mv(**kw))
 
 
 def _profile_mv(val, x, comp, pos, objective, verbose=False):
@@ -237,62 +236,72 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
             raise ConfintMvError("Lower bound of interval to be searched must be <= estimated value of component.")
         if con["vc.max"] < vc:
             raise ConfintMvError("Upper bound of interval to be searched must be >= estimated value of component.")
-        objective = stats.chi2.ppf(1 - level, df=1)
         spat_comp = (comp == "rho" and struct[0] in _SPAT_PHY) or (comp == "phi" and struct[1] in _SPAT_PHY)
 
-        def f(v):
-            return _profile_mv(v, x, comp, pos, objective, verbose)
+        # A bound that is not found is searched again with R's own qchisq() (a gamma quantile): scipy's differs in the 15th
+        # digit, which moves the points uniroot() visits and, where the likelihood is flat, decides whether nlminb() converges
+        vc_lim = con["vc.min"], con["vc.max"]
+        for objective in (stats.chi2.ppf(1 - level, df=1), qgamma(1 - level, 0.5, 2.0)):
+            con["vc.min"], con["vc.max"] = vc_lim
+            vc_lb = vc_ub = np.nan
+            lb_conv = ub_conv = False
+            lb_sign = ub_sign = ""
 
-        epdiff = abs(con["vc.min"] - vc) / con["eptries"]
-        for _ in range(int(con["eptries"])):
-            try:
-                r = f(con["vc.min"])
-            except Exception:  # noqa: BLE001  (R: try(..., silent=TRUE))
-                r = np.nan
-            if not np.isnan(r):
-                if not extint and r < 0:
-                    vc_lb, lb_conv = con["vc.min"], True
-                    if comp in ("sigma2", "tau2", "gamma2") and con["vc.min"] > 0:
-                        lb_sign = "<"
-                    if comp in ("rho", "phi") and con["vc.min"] > -1:
-                        lb_sign = "<"
-                    if spat_comp and con["vc.min"] > 0:
-                        lb_sign = "<"
-                else:
-                    try:
-                        vc_lb = _uniroot_r(f, con["vc.min"], vc, con["tol"], con["maxiter"],
-                                           "downX" if extint else None)
-                        lb_conv = True
-                    except Exception:  # noqa: BLE001
-                        pass
+            def f(v):
+                return _profile_mv(v, x, comp, pos, objective, verbose)
+
+            epdiff = abs(con["vc.min"] - vc) / con["eptries"]
+            for _ in range(int(con["eptries"])):
+                try:
+                    r = f(con["vc.min"])
+                except Exception:  # noqa: BLE001  (R: try(..., silent=TRUE))
+                    r = np.nan
+                if not np.isnan(r):
+                    if not extint and r < 0:
+                        vc_lb, lb_conv = con["vc.min"], True
+                        if comp in ("sigma2", "tau2", "gamma2") and con["vc.min"] > 0:
+                            lb_sign = "<"
+                        if comp in ("rho", "phi") and con["vc.min"] > -1:
+                            lb_sign = "<"
+                        if spat_comp and con["vc.min"] > 0:
+                            lb_sign = "<"
+                    else:
+                        try:
+                            vc_lb = _uniroot_r(f, con["vc.min"], vc, con["tol"], con["maxiter"],
+                                               "downX" if extint else None)
+                            lb_conv = True
+                        except Exception:  # noqa: BLE001
+                            pass
+                    break
+                con["vc.min"] = con["vc.min"] + epdiff
+            if verbose:
+                print()
+            epdiff = abs(con["vc.max"] - vc) / con["eptries"]
+            for _ in range(int(con["eptries"])):
+                try:
+                    r = f(con["vc.max"])
+                except Exception:  # noqa: BLE001
+                    r = np.nan
+                if not np.isnan(r):
+                    if not extint and r < 0:
+                        vc_ub, ub_conv = con["vc.max"], True
+                        if comp in ("sigma2", "tau2", "gamma2"):
+                            ub_sign = ">"
+                        if comp in ("rho", "phi") and con["vc.max"] < 1:
+                            ub_sign = ">"
+                        if spat_comp:
+                            ub_sign = ">"
+                    else:
+                        try:
+                            vc_ub = _uniroot_r(f, vc, con["vc.max"], con["tol"], con["maxiter"],
+                                               "upX" if extint else None)
+                            ub_conv = True
+                        except Exception:  # noqa: BLE001
+                            pass
+                    break
+                con["vc.max"] = con["vc.max"] - epdiff
+            if lb_conv and ub_conv:
                 break
-            con["vc.min"] = con["vc.min"] + epdiff
-        if verbose:
-            print()
-        epdiff = abs(con["vc.max"] - vc) / con["eptries"]
-        for _ in range(int(con["eptries"])):
-            try:
-                r = f(con["vc.max"])
-            except Exception:  # noqa: BLE001
-                r = np.nan
-            if not np.isnan(r):
-                if not extint and r < 0:
-                    vc_ub, ub_conv = con["vc.max"], True
-                    if comp in ("sigma2", "tau2", "gamma2"):
-                        ub_sign = ">"
-                    if comp in ("rho", "phi") and con["vc.max"] < 1:
-                        ub_sign = ">"
-                    if spat_comp:
-                        ub_sign = ">"
-                else:
-                    try:
-                        vc_ub = _uniroot_r(f, vc, con["vc.max"], con["tol"], con["maxiter"],
-                                           "upX" if extint else None)
-                        ub_conv = True
-                    except Exception:  # noqa: BLE001
-                        pass
-                break
-            con["vc.max"] = con["vc.max"] - epdiff
         if not lb_conv:
             warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         if not ub_conv:

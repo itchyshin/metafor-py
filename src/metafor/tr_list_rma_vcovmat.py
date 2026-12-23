@@ -154,7 +154,8 @@ def as_data_frame_list_rma(x):
         if v.ndim == 2:   # data.frame() splits a matrix into columns <name>.<colname> (<name>.<j> without colnames)
             cn = _matrix_colnames(d, k, d[k]) or [str(j + 1) for j in range(v.shape[1])]
             for j in range(v.shape[1]):
-                names.append(_rname(k) + "." + cn[j])
+                # a matrix with one column gives a column with the name of that column (<name> without colnames)
+                names.append(_rname(k) + "." + cn[j] if v.shape[1] > 1 else cn[j] if _matrix_colnames(d, k, d[k]) else _rname(k))
                 cols.append(v[:, j])
         else:
             names.append(_rname(k))

@@ -31,7 +31,7 @@ from scipy import stats
 from .rma_uni import RmaLs, RmaUni, _invcalc, _r_linalg_scope, _set_btt, rma_uni
 from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
 from ._print import _DIGIT_NAMES, get_digits as _get_digits
-from ._rhelp import r_round as _r_round
+from ._rhelp import r_logical_index, r_round as _r_round
 from .rma_mv import RmaMv, rma_mv
 from ._mv_optim import _SP as _SPATIAL
 from .uni_methods import ListRma, NamedVec, _CumulList, _named, _with_dimnames
@@ -176,7 +176,10 @@ def _subset_vec(v, subset):
 def _expandna(out, not_na, keys):
     for kk in keys:
         full = np.full(len(not_na), np.nan)
-        full[not_na] = out[kk]
+        n = int(np.sum(not_na))
+        if len(out[kk]) and n % len(out[kk]):      # a trimfill() result of a fit with 'subset': R's x[i] <- value
+            warnings.warn("number of items to replace is not a multiple of replacement length", MetaforWarning, stacklevel=4)
+        full[not_na] = np.resize(out[kk], n)
         out[kk] = full
     return out
 
@@ -325,7 +328,7 @@ def _cluster_arg(x, cluster):
     if not misscluster and any(_is_missing(z) for z in _subset_vec(raw, sub)):
         raise ValueError("No missing values allowed in 'cluster' variable.")
     cl_f = _subset_vec(cl, sub)
-    cl_nn = cl_f[np.asarray(x.not_na)]
+    cl_nn = r_logical_index(cl_f, x.not_na)     # another length: a trimfill() result of a fit with 'subset' (see there)
     return misscluster, cl_f, cl_nn
 
 
@@ -640,6 +643,8 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
     sub = getattr(x, "subset_stored", getattr(x, "subset", None))   # rma_mh() / rma_peto() keep the mask in 'subset'
     orvar = _subset_vec(orvar, sub)
     o = _r_order(orvar, decreasing)
+    if len(orvar) > len(not_na_f):     # R: a trimfill() result of a fit with 'subset'; if (!not.na[i]) with NA
+        raise ValueError("missing value where TRUE/FALSE needed")
     not_na = not_na_f[o]
     slab = np.asarray(x.slab)[o]   # R: the study labels as stored (integers 1..k when no slab was given)
     ids = np.asarray(x.ids)[o]
@@ -1004,7 +1009,8 @@ def rstandard(x, type="marginal", cluster=None, digits=None, na_action=None):
         sei = np.sqrt(x.vi ** 2 * 1 / (x.vi + x.tau2) * (1 - np.diag(H)))
     nn = np.asarray(x.not_na)
     full = [np.full(x.k_f, np.nan) for _ in range(3)]
-    full[0][nn], full[1][nn], full[2][nn] = ei, sei, ei / sei
+    with np.errstate(divide="ignore", invalid="ignore"):      # k = 1: 0/0 is NaN without a warning in R
+        full[0][nn], full[1][nn], full[2][nn] = ei, sei, ei / sei
     out = _out3(full[0], full[1], full[2], x, na)
     out["digits"] = dig
     return ListRma(**out)

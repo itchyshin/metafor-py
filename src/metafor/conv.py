@@ -75,7 +75,7 @@ def _prep_data(data):
                     for n, v in data.to_dict().items()}
             data = RDataFrame(cols, data.row_names, data.attrs, data.col_attrs)
         else:
-            data = as_frame(data)
+            data = as_frame(data).copy()      # as_frame() can return views of the caller's columns
     return has_data, data
 
 
