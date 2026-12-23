@@ -2861,6 +2861,34 @@ def _vif_coef_table(x, sfx, names):
     return out
 
 
+def _vif_sim_is_logical(sim):
+    a = np.asarray(sim) if isinstance(sim, (list, tuple, np.ndarray)) else sim
+    return isinstance(a, (bool, np.bool_)) or (isinstance(a, np.ndarray) and a.dtype.kind == "b" and a.size > 0)
+
+
+def _vif_sim_n(sim):
+    """R: if (is.logical(sim)) sim <- ifelse(isTRUE(sim), 1000, 0) else { sim <- round(sim); if (sim <= 1) stop(...) }.
+    A logical vector (or NA) is not isTRUE, so it means 'no simulation'; a string or NULL stops in round()."""
+    if _vif_sim_is_logical(sim):
+        a = np.ravel(np.asarray(sim))
+        return 1000 if (a.size == 1 and bool(a[0])) else 0
+    a = np.ravel(np.asarray(sim)) if isinstance(sim, (list, tuple, np.ndarray)) else None
+    if a is not None and a.dtype.kind not in "iuf" or sim is None or isinstance(sim, str):
+        raise ValueError("non-numeric argument to mathematical function")
+    if a is None:
+        a = np.asarray([sim], float)
+    a = np.where(np.isnan(a.astype(float)), np.nan, np.round(a.astype(float)))
+    if a.size == 0:
+        raise ValueError("argument is of length zero")
+    if a.size > 1:
+        raise ValueError("the condition has length > 1")
+    if np.isnan(a[0]):
+        raise ValueError("missing value where TRUE/FALSE needed")
+    if a[0] <= 1:
+        raise ValueError("Argument 'sim' must be >= 2.")
+    return int(a[0])
+
+
 def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar=True, seed=None, parallel="no",
         ncpus=1, cl=None, digits=None, **ddd):
     """Variance inflation factors for meta-regression models.
@@ -2984,16 +3012,11 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         parallel = "snow"
     if parallel == "snow" and ncpus < 2:
         parallel = "no"
-    if not isinstance(sim, bool) and sim <= 1:
+    sim_n = _vif_sim_n(sim)
+    if not _vif_sim_is_logical(sim) and sim_n <= 1:
         parallel = "no"
     if parallel != "no" and int(ncpus) < 1:
         raise ValueError("Argument 'ncpus' must be >= 1.")
-    if isinstance(sim, bool):
-        sim_n = 1000 if sim else 0
-    else:
-        sim_n = int(round(sim))
-        if sim_n <= 1:
-            raise ValueError("Argument 'sim' must be >= 2.")
     if sim_n >= 2:
         cls_ = _uni_klass(x)
         if cls_ == "glmm":

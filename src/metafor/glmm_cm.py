@@ -321,6 +321,11 @@ def fit_cm_el(c, base):
             try:
                 return np.linalg.inv(H)
             except np.linalg.LinAlgError:
+                if not np.any(H):
+                    # R's Hessian is numeric: a likelihood that is flat at the estimate (no information, as with a
+                    # table where every study is determined by its margins) gives noise there, not an exact zero
+                    # matrix.  qr.solve() then inverts it and the standard errors come out NA instead of an error.
+                    return np.full(np.shape(H), np.nan)
                 raise ValueError("Cannot invert the Hessian for the %s model." % what)
 
     method_eff = method

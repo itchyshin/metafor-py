@@ -71,7 +71,12 @@ def weights(x, *a, **kw):
     use_uni_methods = isinstance(x, (RmaMh, RmaPeto)) or _uni_methods_mod._klass(x) in ("mv", "glmm", "sel")
     if kw.get("na_action") is None and len(a) < 2:   # R reads options(na.action) when weights() is called
         kw["na_action"] = get_na_action()
-    return (_uni_methods_mod.weights if use_uni_methods else _influence_weights)(x, *a, **kw)
+    target = _uni_methods_mod.weights if use_uni_methods else _influence_weights
+    import inspect as _insp
+    params = _insp.signature(target).parameters
+    if not any(p.kind is p.VAR_KEYWORD for p in params.values()):
+        kw = {k: v for k, v in kw.items() if k in params}      # R: '...' of weights() is ignored silently
+    return target(x, *a, **kw)
 weights.__doc__ = _influence_weights.__doc__
 from .formula_utils import model_matrix_rhs
 from .rma_util import get_na_action, set_na_action
@@ -166,6 +171,20 @@ from .uni_methods import sigma
 
 
 from .bias_tests import _nomethod_vec
+
+
+def _ignore_dots(fn):
+    """R's '...' of rstandard(), hatvalues() and weights(): a name no formal takes is ignored without a warning."""
+    sig = _inspect.signature(fn)
+    if any(p.kind is p.VAR_KEYWORD for p in sig.parameters.values()):
+        return fn
+    names = {n for n, p in sig.parameters.items() if p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)}
+
+    @_functools.wraps(fn)
+    def g(x, *a, **kw):
+        return fn(x, *a, **{k: v for k, v in kw.items() if k in names})
+    g.__signature__ = sig
+    return g
 
 
 def _guard(fn, rname, notav=(), nomethod=()):
@@ -291,9 +310,9 @@ def _dots(fn, rname):
 # leave1out have no method for rma.mv either).  hatvalues, cooks.distance, dfbetas and influence have no method
 # for rma.mh / rma.peto; rstudent, cooks.distance, dfbetas and influence are refused for rma.ls.
 # The class checks come first, as in R (R's dispatch fails, or the method stops, before any other argument is read).
-rstandard = _guard(_progpar(rstandard, dots=False), "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
+rstandard = _guard(_ignore_dots(_progpar(rstandard, dots=False)), "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
 rstudent = _guard(_dots(_progpar(rstudent, mv=True), "rstudent"), "rstudent", notav=("robust", "sel", "ls"), nomethod=("glmm",))
-hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm", "mhpeto"))
+hatvalues = _guard(_ignore_dots(hatvalues), "hatvalues", notav=("sel",), nomethod=("glmm", "mhpeto"))
 cooks_distance = _guard(_dots(_progpar(cooks_distance, mv=True), "cooks.distance"), "cooks.distance", notav=("sel", "ls"),
                         nomethod=("glmm", "mhpeto"))
 dfbetas = _guard(_dots(_progpar(dfbetas, mv=True), "dfbetas"), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))

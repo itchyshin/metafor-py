@@ -696,6 +696,13 @@ def ranef(x, level=None, digits=None, transf=None, targs=None, **ddd):
     klass = _klass(x)
     if klass == "mv":
         from .tr_other_rma_mv_extractor_diagnostic_methods import ranef_mv
+        # R: .chkdots(ddd, c("expand", "vcov")) -- anything else is disregarded with a warning
+        extra = [n for n in ddd if n not in ("expand", "vcov", "verbose", "na_action")]
+        if extra:
+            warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
+                                                                 ", ".join("'%s'" % n for n in extra)),
+                          MetaforWarning, stacklevel=2)
+            ddd = {n: v for n, v in ddd.items() if n not in extra}
         return ranef_mv(x, level=level, digits=digits, transf=transf, targs=targs, **ddd)
     if klass == "glmm" or isinstance(x, (RmaMh, RmaPeto)):   # R: no ranef() method for these classes
         _no_method("ranef", x)

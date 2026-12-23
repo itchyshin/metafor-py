@@ -48,7 +48,7 @@ def _std_resid_plot(x, tr, z, bg, col_na, na_act):
         zs = z
     k = len(z)
     idx = np.arange(1, k + 1)
-    tr.plot(np.nan, np.nan, xlim=[1, k], ylim=[min(zs.min(), -2), max(zs.max(), 2)], xaxt="n", xlab="Study",
+    tr.plot(np.nan, np.nan, xlim=[1, k], ylim=[min(-2.0, *zs), max(2.0, *zs)], xaxt="n", xlab="Study",
             ylab="", bty="l")
     tr.lines(idx[not_na], zs, col=col_na)
     tr.lines(idx, z)
@@ -91,7 +91,7 @@ def plot_rma(x, qqplot=False, draw=True, ax=None, **kw):
             # R: xlim = range(pred) with fitted() under na.pass: a missing moderator gives NA limits
             raise ValueError("need finite 'xlim' values")
         tr.plot(np.nan, np.nan, xlim=[float(np.nanmin(pred)), float(np.nanmax(pred))],
-                ylim=[min(np.nanmin(zz), -2), max(np.nanmax(zz), 2)], bty="l", xlab="Fitted Value",
+                ylim=[min(-2.0, *zz[~np.isnan(zz)]), max(2.0, *zz[~np.isnan(zz)])], bty="l", xlab="Fitted Value",
                 ylab="Standardized Residual")
         tr.abline(h=0, lty="dashed")
         tr.abline(h=[stats.norm.ppf(0.025), stats.norm.ppf(0.975)], lty="dotted")

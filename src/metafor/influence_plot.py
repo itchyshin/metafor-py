@@ -138,7 +138,7 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
             tr.plot(np.nan, np.nan, xlim=[0, 1], ylim=[0, 1], xaxt="n", yaxt="n", main=name, xlab="", ylab="")
 
     q025, q975 = stats.norm.ppf(0.025), stats.norm.ppf(0.975)
-    dthr = 3 * math.sqrt(p / (k - p))
+    dthr = 3 * math.sqrt(p / (k - p)) if k > p else math.inf    # R: 3*sqrt(p/0) = Inf
     cfg = {
         1: (lambda z: (min(min(z.min(), -2), q025) * 1.05, max(max(z.max(), 2), q975) * 1.05),
             [(0, "dashed"), ([q025, q975], "dotted")]),

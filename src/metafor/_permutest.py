@@ -235,8 +235,14 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     ci_lb = np.array(np.ravel(x.ci_lb), float)
     ci_ub = np.array(np.ravel(x.ci_ub), float)
     alt_out = con["alternative"]
-    if permci is True or (not isinstance(permci, bool) and np.ndim(permci) > 0) or \
-            (not isinstance(permci, bool) and isinstance(permci, (int, float)) and permci):
+    # R: isTRUE(permci) || is.numeric(permci); a logical vector such as c(TRUE, FALSE) is neither, so no
+    # permutation-based CI is computed and the vector is returned as given
+    if isinstance(permci, np.bool_):
+        permci = bool(permci)
+    _arr = np.asarray(permci) if isinstance(permci, (list, tuple, np.ndarray)) else None
+    _is_num = (_arr is not None and _arr.dtype.kind in "iuf") or \
+        (_arr is None and not isinstance(permci, (bool, np.bool_)) and isinstance(permci, (int, float, np.integer, np.floating)))
+    if permci is True or _is_num:
         level = _level(x.level)
         if 1 / X_iter > level / (1 if con["cialt"] == "one.sided" else 2):
             permci = False
