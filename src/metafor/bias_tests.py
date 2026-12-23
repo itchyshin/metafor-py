@@ -459,8 +459,7 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
     regtest, ranktest, fsn, funnel
     
     """
-    from ._rhelp import check_flag, IF_FLAG
-    check_flag(verbose, *IF_FLAG)
+    from ._rhelp import check_flag, IF_FLAG, IF_K
     _nomethod(x, "trimfill")
     _chkclass(x, must="rma.uni", notav=("robust.rma", "rma.ls", "rma.gen", "rma.uni.selmodel"))
     if x.yi is None or x.vi is None:
@@ -513,6 +512,7 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
     se_k0 = 0.0
     beta = 0.0
     yi_c = None
+    check_flag(verbose, *IF_FLAG, **IF_K)           # R: if (verbose) cat("\n") before the loop
     while abs(k0 - k0_sav) > 0:
         k0_sav = k0
         it += 1
@@ -2991,10 +2991,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
     _nomethod_vec(x, "vif")
     if not _is_rma(x):
         raise ValueError("Argument 'x' must be an object of class \"rma\".")
-    from ._rhelp import check_flag, AND_FLAG
-    check_flag(table, *AND_FLAG)
-    check_flag(reestimate, *AND_FLAG)
-    check_flag(progbar, "invalid argument type", "the condition has length > 1")
+    from ._rhelp import check_flag, AND_FLAG, AND_K, LEN0
     is_ls = isinstance(x, RmaLs)
     vif_loc = not x.int_only
     vif_scale = bool(is_ls and not getattr(x, "Z_int_only", False))
@@ -3017,6 +3014,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         parallel = "no"
     if parallel != "no" and int(ncpus) < 1:
         raise ValueError("Argument 'ncpus' must be >= 1.")
+    check_flag(progbar, "invalid argument type", "the condition has length > 1", empty=LEN0)   # R: if (!progbar)
     if sim_n >= 2:
         cls_ = _uni_klass(x)
         if cls_ == "glmm":
@@ -3025,6 +3023,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
             raise ValueError("Cannot use 'sim' with models of class 'robust.rma'.")
         if cls_ == "sel":
             raise ValueError("Cannot use 'sim' with models of class 'rma.uni.selmodel'.")
+    check_flag(reestimate, *AND_FLAG, empty=LEN0, empty_chr=AND_K["empty_chr"])      # R: reestimate && inherits(x, ...)
     if _rclass(x) == "rma.mv" and getattr(x, "withR", False) and (reestimate or sim_n >= 2):
         _mv_refit_kwargs(x)   # resolve the known correlation matrices once; fails here if they cannot be identified
     bttmiss = btt is None
@@ -3076,6 +3075,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         res_loc = BiasResult("vif.rma", vif=items, vifs=np.array([i["vif"] for i in items]),
                            names=[i["coefname"] for i in items] if bttmiss else [i["coefs"] for i in items],
                            bttspec=not bttmiss, digits=dstore)
+        check_flag(table, *AND_FLAG, **AND_K)             # R: table && bttmiss
         if table and bttmiss:
             res_loc.table = _vif_coef_table(x, "", names)
             res_loc.test = x.test
@@ -3097,6 +3097,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         res_s = BiasResult("vif.rma", vif=items, vifs=np.array([i["vif"] for i in items]),
                          names=[i["coefname"] for i in items] if attmiss else [i["coefs"] for i in items],
                          attspec=not attmiss, digits=dstore)
+        check_flag(table, *AND_FLAG, **AND_K)             # R: table && attmiss
         if table and attmiss:
             res_s.table = _vif_coef_table(x, "_alpha", names)
             res_s.test = x.test

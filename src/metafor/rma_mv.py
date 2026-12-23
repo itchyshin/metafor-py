@@ -612,11 +612,10 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
         raise ValueError("Unknown 'na.action' specified under options().")
-    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
-    check_flag(intercept, *NOT_FLAG)
-    check_flag(sparse, *IF_FLAG)
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG, AND_FLAG, NOT_NA, IF_AND_K, AND_K, IF_K
     if not (np.ndim(verbose) == 0 and (isinstance(verbose, (bool, np.bool_, int, float, np.integer, np.floating)))):
         raise ValueError("Argument 'verbose' must be a scalar (logical or numeric/integer).")
+    check_flag(verbose, *IF_FLAG, **IF_K)                # R: if (verbose); NA stops
     # R: .chkdots(ddd, c(...)): unknown '...' arguments are disregarded with a warning
     _bad = [n for n in ddd if n not in ("cutoff", "tdist", "outlist", "time", "dist", "abbrev", "restart",
                                         "optbeta", "beta", "vccon", "retopt", "lambda1", "lambda2")]
@@ -840,12 +839,14 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if isinstance(V, (list, tuple)) and len(V) and all(isinstance(m, np.ndarray) and m.ndim == 2 for m in V):
         if any(m.shape[0] != m.shape[1] for m in V):
             raise ValueError("All list elements in 'V' must be square matrices.")
+        check_flag(sparse, *IF_FLAG, **IF_AND_K)         # R: if (sparse) of the list branch
         V = _bldiag(V)
     if np.asarray(V).dtype.kind in "OUS":
         raise ValueError("The object/variable specified for the 'V' argument is not numeric.")
     V = np.asarray(V, dtype=float)
     V0 = bool(V.ndim <= 1 and np.all(V == 0))
     if V.ndim == 0 or V.ndim == 1 or V.shape[0] == 1 or V.shape[1] == 1:
+        check_flag(sparse, *IF_FLAG, **IF_AND_K)         # R: if (sparse) of the vector branch
         vv = V.ravel()
         if len(vv) != k and len(vv) > 0:
             vv = np.resize(vv, k)   # R: diag(as.vector(V), nrow = k, ncol = k) recycles (or truncates) the vector
@@ -857,6 +858,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         raise ValueError("'V' must be a symmetric matrix.")
     if V.shape[0] != k:
         raise ValueError("Length of 'yi' (%d) and the length/dimensions of 'V' (%d) are not the same." % (k, V.shape[0]))
+    check_flag(sparse, *AND_FLAG, **AND_K)               # R: sparse && inherits(V, "matrix")
     A = None
     if W is not None:
         if isinstance(W, str):
@@ -1116,6 +1118,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         warnings.warn("Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.", MetaforWarning)
 
     # ---- X --------------------------------------------------------------
+    check_flag(intercept, *NOT_FLAG, **NOT_NA)           # R: is.null(mods) && !intercept
     if X0 is None and not intercept:
         warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.", MetaforWarning)
         intercept = True

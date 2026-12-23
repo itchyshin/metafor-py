@@ -116,18 +116,20 @@ def _two(v, d0, name, fn):
     return v
 
 
-from ._rhelp import check_flag, IF_FLAG  # noqa: E402
+from ._rhelp import check_flag, IF_FLAG, IF_OR_K  # noqa: E402
 
 
 def _args(add, to, drop00, fn):
-    if isinstance(drop00, str) or (isinstance(drop00, (list, tuple)) and any(isinstance(d, str) for d in drop00)):
-        raise ValueError("Unknown 'drop00' argument specified.")
     add = _two(add, 0, "add", fn)
     to = _two(to, "none", "to", fn)
+    if drop00 is None:      # R: NULL has length 0
+        raise ValueError("Argument 'drop00' should specify one or two values (see 'help(%s)')." % fn)
     drop00 = _two(drop00, False, "drop00", fn)
     for t in to:
         if t not in ("all", "only0", "if0all", "none"):
             raise ValueError("Unknown 'to' argument specified.")
+    if not isinstance(drop00[0], (bool, np.bool_)):      # R: escalc() takes drop00[1] only as a logical
+        raise ValueError("Unknown 'drop00' argument specified.")
     return [float(a) for a in add], to, [bool(d) for d in drop00]
 
 
@@ -384,7 +386,6 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
     diagnostics read the option again at the time of their own call, as in R."""
     if measure not in ("OR", "RR", "RD", "IRR", "IRD"):
         raise ValueError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.")
-    check_flag(verbose, *IF_FLAG)
     add, to, drop00 = _args(add, to, drop00, "rma.mh")
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
@@ -393,6 +394,7 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
     if unused:
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)), MetaforWarning)
     extra = {k_: ddd[k_] for k_ in ("onlyo1", "addyi", "addvi") if k_ in ddd}
+    check_flag(verbose, *IF_FLAG, **IF_OR_K)      # R: if (verbose > 2) / if (verbose)
     if verbose:
         sys.stdout.write("\n")
     _vm(verbose, "Extracting the data and computing yi/vi values ...")
@@ -517,7 +519,6 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
     ``options(na.action)`` is :func:`set_na_action`, as in :func:`rma_mh` (an ``na_action`` argument is disregarded with a
     warning, as in R); the value in force is kept and is the
     default ``na_action`` of the diagnostics."""
-    check_flag(verbose, *IF_FLAG)
     add, to, drop00 = _args(add, to, drop00, "rma.peto")
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
@@ -525,6 +526,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
     unused = [k_ for k_ in ddd if k_ not in ("outlist", "time")]
     if unused:
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)), MetaforWarning)
+    check_flag(verbose, *IF_FLAG, **IF_OR_K)      # R: if (verbose > 2) / if (verbose)
     if verbose:
         sys.stdout.write("\n")
     _vm(verbose, "Extracting the data and computing yi/vi values ...")

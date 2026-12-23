@@ -111,10 +111,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
                         "selection-model or robust extensions.")
     if getattr(x, "yi", None) is None or getattr(x, "vi", None) is None:
         raise ValueError("Information needed to carry out permutation test is not available in the model object.")
-    from ._rhelp import check_flag, IF_FLAG, OR_FLAG
-    if not (isinstance(exact, str) and exact == "i"):      # exact="i": the number of iterations an exact test needs
-        check_flag(exact, *OR_FLAG)
-    check_flag(progbar, *IF_FLAG)
+    from ._rhelp import check_flag, IF_FLAG, OR_FLAG, IF_K, OR_K
     bad = [a for a in ddd if a not in ("tol", "time", "seed", "verbose", "fixed", "code1", "code2")]
     if bad:      # R .chkdots() wording
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)), MetaforWarning)
@@ -131,6 +128,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     X_exact_iter = _exact_iter(x)
     if isinstance(exact, str) and exact == "i":
         return X_exact_iter
+    check_flag(exact, *OR_FLAG, **OR_K)                     # R: X.exact || (X.exact.iter <= X.iter)
     X_exact, X_iter = bool(exact), iter
     if X_exact or X_exact_iter <= X_iter:
         X_exact, X_iter = True, X_exact_iter
@@ -160,6 +158,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
             seed0 = r_rng.seed_draw()
             r_rng.set_seed(ddd["seed"] if ddd.get("seed") is not None else seed0)
 
+    check_flag(progbar, *IF_FLAG, **IF_K)                   # R: if (progbar)
     yi = np.asarray(x.yi, float)
     k, p = x.k, x.p
     Xm = np.asarray(x.X, float)

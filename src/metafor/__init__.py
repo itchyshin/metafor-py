@@ -208,7 +208,7 @@ def _guard(fn, rname, notav=(), nomethod=()):
 from ._print import r_formals as _r_formals
 
 
-from ._rhelp import check_flag as _check_flag, IF_FLAG as _IF_FLAG
+from ._rhelp import check_flag as _check_flag, IF_FLAG as _IF_FLAG, IF_K as _IF_K
 
 
 def _progpar(fn, mv=False, dots=True):
@@ -229,7 +229,14 @@ def _progpar(fn, mv=False, dots=True):
         if not given:
             return fn(x, *a, **kw)
         progbar = kw.pop("progbar", False)
-        _check_flag(progbar, *_IF_FLAG)
+        bad = None
+        try:
+            if mv and isinstance(x, RmaMv):    # R: !progbar
+                _check_flag(progbar, "invalid argument type", _IF_FLAG[1], **_IF_K)
+            else:
+                _check_flag(progbar, *_IF_FLAG, **_IF_K)
+        except ValueError as e:
+            bad = e
         par = {n: kw.pop(n) for n in ("parallel", "ncpus", "cl") if n in kw}
         if mv and isinstance(x, RmaMv):
             _chk_par_mv(par.get("parallel", "no"), par.get("ncpus", 1), par.get("cl"))
@@ -237,6 +244,9 @@ def _progpar(fn, mv=False, dots=True):
             extra = [n for n in given if n != "progbar"]       # in the order of the call, as R lists them
             _warn_mod.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
                                                                   ", ".join("'%s'" % n for n in extra)))
+        if bad is not None:
+            fn(x, *a, **kw)    # R reads progbar only after the other arguments: an error of theirs comes first
+            raise bad
         if takes_progbar and "progbar" in given:
             kw["progbar"] = progbar
         return fn(x, *a, **kw)
@@ -255,7 +265,12 @@ def _progflag(fn):
     @_functools.wraps(fn)
     def g(x, *a, **kw):
         if "progbar" in kw:
-            _check_flag(kw["progbar"], *_IF_FLAG)
+            try:
+                _check_flag(kw["progbar"], *_IF_FLAG, **_IF_K)
+            except ValueError as e:
+                kw.pop("progbar")
+                fn(x, *a, **kw)    # R reads progbar only after the other arguments: an error of theirs comes first
+                raise e
         return fn(x, *a, **kw)
     return g
 

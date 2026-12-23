@@ -834,10 +834,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     drop studies with missing values (with a warning); "na.fail" stops.  residuals(), fitted(), blup(), hatvalues(),
     rstandard(), influence() and the other diagnostics read the option again at the time of their own call, as in R.
     """
-    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG
-    check_flag(verbose, *IF_FLAG)
-    check_flag(intercept, *NOT_FLAG)
-    check_flag(weighted, *IF_FLAG)
+    from ._rhelp import check_flag, IF_FLAG, NOT_FLAG, NOT_NA, IF_K, IF_AND_K
     from .rma_util import na_action_arg
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
@@ -912,6 +909,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         optbeta = False
     if optbeta and not weighted:
         raise ValueError("Must use 'weighted=TRUE' when 'optbeta=TRUE'.")
+    check_flag(verbose, *IF_FLAG, **IF_AND_K)      # R: if (verbose > 2) / if (verbose)
     randhet = ddd.get("randhet") is True  # R: isTRUE(ddd$randhet)
     if randhet:
         if model == "rma.ls":
@@ -1118,6 +1116,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         warnings.warn('Setting argument test="z" since k=1.', MetaforWarning)
         test = "z"
 
+    check_flag(intercept, *NOT_FLAG, **NOT_NA)      # R: is.null(mods) && !intercept
     if modsM is None and not intercept:
         warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.", MetaforWarning)
         intercept = True
@@ -1321,6 +1320,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     M = np.diag((vi + tau2_v) * np.ones(k))
     Y = yi
     RSS_knha = None
+    check_flag(weighted, *IF_FLAG, **IF_K)          # R: if (weighted)
     if weighted:
         if weights is None or test in ("knha", "adhoc"):
             if np.any(np.isinf(wi)):

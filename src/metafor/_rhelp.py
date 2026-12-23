@@ -570,18 +570,38 @@ def quantile7(x, probs, na_rm=False):
     return float(qs[0]) if scalar else qs
 
 
-def check_flag(v, str_msg, vec_msg="the condition has length > 1", str_if=False):
+NA_FLAG = "missing value where TRUE/FALSE needed"
+LEN0 = "argument is of length zero"
+
+
+def check_flag(v, str_msg, vec_msg, str_if=False, empty=None, empty_chr=None, strT=None):
     """What R does with a logical flag ``v`` at the place it uses it: a string is no logical (``str_msg``; with
-    ``str_if`` the strings "TRUE", "true", "T", "True" and their FALSE counterparts pass, as they do in ``if ()``) and
-    a vector of length two or more stops with ``vec_msg`` (``%d`` is the length).  Numbers and logicals pass."""
+    ``str_if`` the strings "TRUE", "true", "T", "True" and their FALSE counterparts pass, as they do in ``if ()``,
+    unless ``strT`` gives the message of a later use of the flag that refuses them) and a vector of length two or
+    more stops with ``vec_msg`` (``%d`` is the length).  NaN is R's NA (``NA_FLAG``); an empty list or array is
+    ``logical(0)`` (``empty``; an empty array of strings is ``character(0)``, ``empty_chr``, which is ``empty`` if not
+    given); with no message for it the empty vector passes.  ``None`` is R's NULL (a flag has no default of its own that
+    is None).  Numbers and logicals pass."""
+    if v is None:
+        raise ValueError(LEN0 if str_if else str_msg)
     if isinstance(v, (list, tuple, np.ndarray)):
         a = np.ravel(v)
         if len(a) > 1:
             raise ValueError(vec_msg % len(a) if "%d" in vec_msg else vec_msg)
         if len(a) == 0:
+            chr_ = isinstance(v, np.ndarray) and v.dtype.kind in "US"
+            msg = (empty_chr if empty_chr is not None else empty) if chr_ else empty
+            if msg is not None:
+                raise ValueError(msg)
             return
         v = a[0]
-    if isinstance(v, str) and not (str_if and v in ("TRUE", "true", "T", "True", "FALSE", "false", "F", "False")):
+    if isinstance(v, (float, np.floating)) and v != v:
+        raise ValueError(NA_FLAG)
+    if isinstance(v, (str, np.str_)):
+        if str_if and v in ("TRUE", "true", "T", "True", "FALSE", "false", "F", "False"):
+            if strT is not None:
+                raise ValueError(strT)
+            return
         raise ValueError(str_msg)
 
 
@@ -589,6 +609,15 @@ IF_FLAG = ("argument is not interpretable as logical", "the condition has length
 NOT_FLAG = ("invalid argument type", "'length = %d' in coercion to 'logical(1)'", False)        # !flag
 AND_FLAG = ("invalid 'x' type in 'x && y'", "'length = %d' in coercion to 'logical(1)'", False)  # flag && ..
 OR_FLAG = ("invalid 'x' type in 'x || y'", "'length = %d' in coercion to 'logical(1)'", False)   # flag || ..
+# the same flags with what R says for logical(0) and character(0) where the flag is used, and for "T" where a later
+# use of the flag (&&, ||, arithmetic) refuses a string that if () took
+IF_K = dict(empty=LEN0)
+NOT_NA = dict(empty=NA_FLAG)
+NOT_K = dict(empty=LEN0)
+IF_AND_K = dict(empty=LEN0, strT="invalid 'x' type in 'x && y'")
+IF_OR_K = dict(empty=LEN0, strT="invalid 'x' type in 'x || y'")
+AND_K = dict(empty=NA_FLAG, empty_chr="invalid 'x' type in 'x && y'")
+OR_K = dict(empty=NA_FLAG)
 
 
 def chkdots(extra_names, ok):
