@@ -239,6 +239,8 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     # permutation-based CI is computed and the vector is returned as given
     if isinstance(permci, np.bool_):
         permci = bool(permci)
+    elif isinstance(permci, (list, tuple, np.ndarray)) and np.shape(permci) == (1,) and np.asarray(permci).dtype == bool:
+        permci = bool(np.asarray(permci)[0])          # a logical of length 1 is TRUE or FALSE in R
     _arr = np.asarray(permci) if isinstance(permci, (list, tuple, np.ndarray)) else None
     _is_num = (_arr is not None and _arr.dtype.kind in "iuf") or \
         (_arr is None and not isinstance(permci, (bool, np.bool_)) and isinstance(permci, (int, float, np.integer, np.floating)))

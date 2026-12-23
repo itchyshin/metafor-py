@@ -88,3 +88,15 @@ def test_glmm_cmel_fe_no_information_gives_na_se():
     ai = [5, 6, 7, 8]
     fit = quiet(mf.rma_glmm, ai=ai, bi=[0] * 4, ci=[0] * 4, di=ai, measure="OR", model="CM.EL", method="FE")
     assert np.all(np.isnan(np.ravel(fit.se)))
+
+
+def test_permci_logical_of_length_one_is_true_or_false():
+    # R has no scalars: permci = c(TRUE) is TRUE and gives the permutation-based interval
+    import numpy as np
+    import metafor as mf
+    fit = mf.rma([0.1, 0.5, -0.2, 0.4, 0.3], [0.04, 0.05, 0.06, 0.03, 0.05])
+    want = mf.permutest(fit, exact=True, permci=True)
+    for v in ([True], np.array([True])):
+        got = mf.permutest(fit, exact=True, permci=v)
+        assert np.array_equal(got.ci_lb, want.ci_lb, equal_nan=True) and np.array_equal(got.ci_ub, want.ci_ub, equal_nan=True)
+    assert np.array_equal(mf.permutest(fit, exact=True, permci=[False]).ci_lb, mf.permutest(fit, exact=True).ci_lb, equal_nan=True)
