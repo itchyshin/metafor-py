@@ -12,9 +12,6 @@ import numcommon as N  # noqa: E402
 
 CASES, ENV, CODE = N.load("prof")
 KNOWN = {      # case name -> reason (the port differs from R; reported, not fixed)
-    "cl.alpha.none": "confint(<model without scale part>, alpha = 1): R warns that 'alpha' is disregarded and returns the usual CI, the port raises TypeError",
-    "cl.fixed": "confint(<ls model>, fixed = TRUE, random = FALSE): R warns \"Extra argument ('random') disregarded\", the port is silent",
-    "cm.fixed": "confint(<rma.mv>, fixed = TRUE, random = FALSE): R warns \"Extra argument ('random') disregarded\", the port is silent",
     "pf.mv.gamma2": "profile(<rma.mv>, gamma2 = 1, steps = 4): R's refit fails at the last grid point (NA), the port returns a value there",
 }
 # both raise, only the wording differs

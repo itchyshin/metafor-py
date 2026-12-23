@@ -14,7 +14,6 @@ CASES, ENV, CODE = N.load("mv")
 for _k in ("mv.cooks", "mv.cooks.cluster"):
     CODE[_k] = CODE[_k].replace(".values, float)", ".to_numpy(), float)")
 KNOWN = {      # case name -> reason (the port differs from R; reported, not fixed)
-    "pm.D.gamma.err": "predict(<model without gamma2>, gamma2.levels = 1): R warns that 'tau2.levels' and 'gamma2.levels' are ignored, the port stays silent",
 }
 # both raise, only the wording differs: R names tau^2 where the port writes 'tau2.levels'; R's hetvar message prints a wrong length (1)
 MSG_OK = {"pm.D.levels.bad", "pm.hetvar.len"}
