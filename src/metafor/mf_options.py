@@ -1927,9 +1927,10 @@ def _rmd_check(x, dir, filename, forest, funnel, format):
     from .rma_uni import RmaUni
     if not isinstance(x, RmaUni):
         raise TypeError("no applicable method for 'reporter' applied to an object of class \"%s\"" % type(x).__name__)
-    if type(x).__name__ in ("RmaLs", "RmaGen", "RmaSelmodel", "RobustRma"):
+    if type(x).__name__ in ("RmaLs", "RmaGen", "RmaSelmodel", "RobustRmaUni"):
         raise ValueError("Method not available for objects of class \"%s\"." % {
-            "RmaLs": "rma.ls", "RmaGen": "rma.gen", "RmaSelmodel": "rma.uni.selmodel", "RobustRma": "robust.rma"}[type(x).__name__])
+            "RmaLs": "rma.ls", "RmaGen": "rma.gen", "RmaSelmodel": "rma.uni.selmodel",
+            "RobustRmaUni": "robust.rma"}[type(x).__name__])
     if x.test not in ("z", "knha"):
         raise ValueError("Cannot only use reporter function when test='z' or test='knha'.")
     if not x.weighted:

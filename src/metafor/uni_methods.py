@@ -654,6 +654,11 @@ def _blup_common(x, kind, level=None, digits=None, transf=None, targs=None, na_a
     pred = np.full(x.k_f, np.nan)
     vpred = np.full(x.k_f, np.nan)
     li = _lis(x)
+    # robust(clubSandwich=True) fits have one df (so one critical value) per coefficient; R recycles these over the
+    # studies, in 'pred - crit * se' and again in 'pred + crit * se', and warns if the lengths do not divide
+    recycle_warn = np.ndim(crit) > 0 and x.k_f % np.size(crit) != 0
+    if np.ndim(crit) > 0:
+        crit = np.resize(crit, x.k_f)
     for i in np.where(x.not_na)[0]:
         Xi = x.X_f[i]
         xb = float(Xi @ x.beta)
@@ -669,6 +674,9 @@ def _blup_common(x, kind, level=None, digits=None, transf=None, targs=None, na_a
                 vpred[i] = li[i] * x.vi_f[i] + li[i] ** 2 * xvx
     se = np.sqrt(vpred)
     pi_lb, pi_ub = pred - crit * se, pred + crit * se
+    if recycle_warn:
+        for _ in range(2):
+            warnings.warn("longer object length is not a multiple of shorter object length", MetaforWarning)
     if callable(transf):
         pred, pi_lb, pi_ub = _apply_transf(transf, targs, pred, pi_lb, pi_ub)
         se = np.full(x.k_f, np.nan)

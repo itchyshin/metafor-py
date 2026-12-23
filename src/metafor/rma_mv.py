@@ -1994,6 +1994,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                     if any(v < 1 or v > nlev_f for v in levels):
                         raise ValueError("Non-existing %s values specified via '%s' argument."
                                          % ("tau^2" if name == "tau2.levels" else "gamma^2", name))
+                    levels = [levs_f[v - 1] for v in levels]   # R: the result gives the level names
                 else:
                     if any(v not in levs_f for v in levels):
                         raise ValueError("Non-existing levels specified via '%s' argument." % name)
@@ -2044,7 +2045,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     # prediction intervals
     if predtype == "simple":
         crit = np.full(k_new, stats.norm.isf(lvl / div))
-        vpred = np.zeros(k_new)
+        vpred = 0.0   # R: vpred <- 0 (a scalar, so pi.se has length 1 unless newvi, hetvar or the levels are vectors)
         pi_dist = "norm"
     pi_ddf = ddf
     if predtype in ("riley", "t", "tdf"):
@@ -2057,16 +2058,14 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
         pi_ddf = np.where(pi_ddf < 1, 1.0, pi_ddf)
         crit = np.array([_qt_exact(lvl / div, pi_ddf[j], lower_tail=False) if pi_ddf[j] > 0 else np.nan for j in range(k_new)])
         pi_dist = "t"
-    newvi_ = np.zeros(k_new) if newvi is None else _expand1(newvi, k_new)
-    if len(newvi_) != k_new:
+    newvi_ = 0.0 if newvi is None else _expand1(newvi, k_new)
+    if newvi is not None and len(newvi_) != k_new:
         raise ValueError("Length of the 'newvi' argument (%d) does not match the number of predicted values (%d)." % (len(newvi_), k_new))
 
     def _pick(vec, levels, levs_f):
         out = np.empty(k_new)
         for j in range(k_new):
-            lv = levels[j]
-            idx = lv - 1 if isinstance(lv, (int, np.integer)) else levs_f.index(lv)
-            out[j] = vec[idx]
+            out[j] = vec[levs_f.index(levels[j])]
         return out
 
     pi_se = None
@@ -2095,6 +2094,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                 t_ = x.tau2[0] if x.tau2s == 1 else _pick(x.tau2, tau2_levels, x.g_levels_f[0])
                 g_ = x.gamma2[0] if x.gamma2s == 1 else _pick(x.gamma2, gamma2_levels, x.h_levels_f[0])
                 pi_se = np.sqrt(vpred + s2 + t_ + g_ + newvi_)
+    if pi_se is not None:
+        pi_se = np.atleast_1d(pi_se)
     if pi_se is None:
         pi_lb = pi_ub = np.full(k_new, np.nan)
     else:
