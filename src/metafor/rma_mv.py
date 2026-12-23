@@ -739,15 +739,15 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     con["optimizer"] = _o[0]
     if con["optmethod"] is None:
         con["optmethod"] = "Nelder-Mead"  # R: match.arg(NULL, c("Nelder-Mead", "BFGS", ...)) is the first choice
-    _r_optim = (con["optimizer"] in ("Nelder-Mead", "BFGS")
-                or (con["optimizer"] == "optim" and any(x.startswith(str(con["optmethod"])) for x in ("Nelder-Mead", "BFGS"))))
+    _r_optim = (con["optimizer"] in ("Nelder-Mead", "BFGS", "L-BFGS-B")
+                or (con["optimizer"] == "optim" and any(x.startswith(str(con["optmethod"])) for x in ("Nelder-Mead", "BFGS", "L-BFGS-B"))))
     if optcontrol and con["optimizer"] not in ("nlminb", "ucminf", "nlm", "nloptr", "hjk", "nmk", "mads") and not _r_optim:
         # R hands these to the optimizer.  nlminb(), ucminf(), nlm(), nloptr() (NLOPT_LN_BOBYQA), hjk(), nmk(), mads() and
-        # optim() with method "BFGS" or "Nelder-Mead" honour them here as in R (rel.tol, iter.max, eval.max, x.tol; grtol,
+        # optim() with method "BFGS", "Nelder-Mead" or "L-BFGS-B" honour them here as in R (rel.tol, iter.max, eval.max, x.tol; grtol,
         # xtol, stepmax, maxeval, grad, gradstep, invhessian.lt; typsize, fscale, ndigit, gradtol, steptol, iterlim,
         # hessian; xtol_rel, ftol_rel, ftol_abs, xtol_abs, maxeval, stopval, algorithm; tol, maxfeval, maximize, target,
         # info (hjk), tol, maxfeval, regsimp, restarts.max, trace (nmk), pollStyle, deltaInit, expand, lineSearch, seed
-        # (mads); maxit, reltol, abstol, ndeps);
+        # (mads); maxit, reltol, abstol, ndeps, and factr, pgtol, lmm for "L-BFGS-B");
         # the other optimizers are stand-ins
         # for R's, so they cannot be honoured
         _mfwarn("Control argument%s (%s) not used: the optimizer here is a stand-in for R's '%s', so %s ignored." % (
