@@ -15,7 +15,7 @@ from scipy import stats
 from ._forest import (_applyolim, _psort, draw_pred_distribution, parse_predtail, preddist_cdf_bounds,
                       process_fonts, process_preddist)
 from .rma_uni import _level
-from .plot_common import finish, na_action_in_force, predict_any
+from .plot_common import finish, lty_ok, lty_pad, na_action_in_force, predict_any
 from .forest_plot import (_MLAB, POLYLEN, apply_f, arrow_poly, current_plot, diamond, expand1, getfromenv, rpad,
                         pct_label)
 from .plot_trace import NA, Trace, _norm_key, coladj, fmtx, rseq
@@ -198,9 +198,7 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
             border = "black"
     if lty is None:
         lty = "dotted"
-    lty = [lty] if isinstance(lty, str) else list(lty)
-    if len(lty) == 1:
-        lty = [lty[0], "solid"]
+    lty = lty_pad(lty, ["solid"])
 
     if mlab is None:
         if predstyle == "line":
@@ -371,18 +369,18 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
 
     for i in range(k):
         if predstyle in ("line", "line2"):
-            tr.segments(_rmax(pi_lb[i], alim[0]), rows_[i], _rmin(pi_ub[i], alim[1]), rows_[i], lty=lty[0],
+            tr.segments(_rmax(pi_lb[i], alim[0]), rows_[i], _rmin(pi_ub[i], alim[1]), rows_[i], lty=lty_ok(lty[0]),
                         col=lcol_[i])
             if not np.isnan(pi_lb[i]):
                 if pi_lb[i] >= alim[0]:
-                    tr.segments(pi_lb[i], rows_[i] - ciendheight, pi_lb[i], rows_[i] + ciendheight, lty=lty[1],
+                    tr.segments(pi_lb[i], rows_[i] - ciendheight, pi_lb[i], rows_[i] + ciendheight, lty=lty_ok(lty[1]),
                                 col=lcol_[i])
                 else:
                     px, py = arrow_poly("l", alim, arrowwidth, rows_[i], arrowheight)
                     tr.polygon(x=px, y=py, col=lcol_[i], border=lcol_[i])
             if not np.isnan(pi_ub[i]):
                 if pi_ub[i] <= alim[1]:
-                    tr.segments(pi_ub[i], rows_[i] - ciendheight, pi_ub[i], rows_[i] + ciendheight, lty=lty[1],
+                    tr.segments(pi_ub[i], rows_[i] - ciendheight, pi_ub[i], rows_[i] + ciendheight, lty=lty_ok(lty[1]),
                                 col=lcol_[i])
                 else:
                     px, py = arrow_poly("r", alim, arrowwidth, rows_[i], arrowheight)

@@ -37,6 +37,44 @@ def digits_as_r(digits):
     return one(digits)
 
 
+_LTY_NAMES = ("blank", "solid", "dashed", "dotted", "dotdash", "longdash", "twodash")
+
+
+def lty_pad(lty, defaults):
+    """R: ``if (length(lty) == 1L) lty <- c(lty, <strings>)`` (and the same for length 2).  ``defaults`` are the strings
+    that complete ``lty`` to its full length.  A numeric ``lty`` that gets completed with strings becomes a character
+    vector (``c(2, "solid")`` is ``c("2", "solid")``), and R refuses "2" as a line type; one that is already long
+    enough stays numeric."""
+    v = [lty] if isinstance(lty, str) or np.ndim(lty) == 0 else list(lty)
+    n = len(defaults) + 1
+    if len(v) >= n:
+        return v
+    v = v + list(defaults[len(v) - 1:])
+    out = []
+    for e in v:
+        if isinstance(e, str) or e is None:
+            out.append(e)
+        else:
+            f = float(e)
+            out.append("%d" % f if f == int(f) else "%.15g" % f)
+    return out
+
+
+def lty_ok(v):
+    """R's check of a character line type when a graphics call draws with it: a name, or a string of 2, 4, 6 or 8
+    hexadecimal digits (no zeros).  Numbers pass."""
+    if not isinstance(v, str) or v in _LTY_NAMES:
+        return v
+    if len(v) == 0 or len(v) > 8 or len(v) % 2:
+        raise ValueError("invalid line type: must be length 2, 4, 6 or 8")
+    for ch in v:
+        if ch.lower() not in "0123456789abcdef":
+            raise ValueError("invalid hex digit in 'color' or 'lty'")
+        if ch == "0":
+            raise ValueError("invalid line type: zeroes are not allowed")
+    return v
+
+
 def r_condition(v):
     """R's ``if (v)``: TRUE/FALSE, a number (nonzero is TRUE), or one of the strings "TRUE", "true", "T", "True",
     "FALSE", "false", "F", "False"; anything else stops with R's message."""

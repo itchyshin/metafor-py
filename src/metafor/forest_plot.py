@@ -17,7 +17,7 @@ from ._forest import (_applyolim, _expand, _fname, _psort, draw_pred_distributio
                       process_fonts, process_preddist, strheight_em)
 from .rma_uni import _level
 from . import uni_methods
-from .plot_common import (DEFAULT_DIGITS, digits_as_r, finish, ids_of, item as _item, na_action_in_force, place_k_f,
+from .plot_common import (lty_ok, lty_pad, DEFAULT_DIGITS, digits_as_r, finish, ids_of, item as _item, na_action_in_force, place_k_f,
                           predict_any, weights_any)
 from .plot_trace import NA, Trace, coladj, fmtx, ppoints, rng, rseq, setlab  # noqa: F401
 from .plot_trace import r_pretty_ge  # noqa: F401
@@ -128,7 +128,7 @@ def _isna(c):
 
 
 @_r_formals("x annotate addfit addpred predstyle preddist showweights header xlim alim olim ylim predlim at steps level refline digits width xlab slab mlab ilab ilab_lab ilab_xpos ilab_pos order transf atransf targs rows efac pch psize plim colout colci col border shade colshade lty fonts cex cex_lab cex_axis")
-def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", showweights=False, header=True,
+def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle=None, showweights=False, header=True,
                xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=DEFAULT_DIGITS,
                width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None,
                ilab_pos=None, order=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15,
@@ -162,10 +162,13 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     if callable(transf) and callable(atransf):
         raise ValueError("Use either 'transf' or 'atransf' to specify a transformation (not both).")
     transf_char, atransf_char = _fname(transf), _fname(atransf)
+    # R: if (is.logical(addpred) && isFALSE(addpred) && !missing(predstyle)) addpred <- TRUE
+    if isinstance(addpred, (bool, np.bool_)) and not addpred and predstyle is not None:
+        addpred = True
+    if predstyle is None:
+        predstyle = "line"
     if predstyle not in ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"):
         raise ValueError("'arg' should be one of “line”, “line2”, “polygon”, “diamond”, “bar”, “shade”, “dist”")
-    if predstyle != "line" and addpred is False:
-        addpred = True
     ddd = dict(ddd)
     envelope_ignored = ddd.pop("envelope", None)  # noqa: F841  (plot.rma.uni passes it through the dots)
     textpos_arg = ddd.pop("textpos", None)
@@ -265,11 +268,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     if lty is None:
         lty = ["solid", "dotted", "solid"]
     else:
-        lty = [lty] if isinstance(lty, str) or np.ndim(lty) == 0 else list(lty)
-        if len(lty) == 1:
-            lty = [lty[0], "dotted", "solid"]
-        if len(lty) == 2:
-            lty = lty + ["solid"]
+        lty = lty_pad(lty, ["dotted", "solid"])
 
     efac = expand1(efac, 4)
     efac = list(efac)
@@ -392,6 +391,10 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     else:
         pr = predict_any(x, lvl, predtype, na_action="na.pass")     # R: options(na.action="na.pass") around predict()
         pred = place_k_f(pr["pred"], not_na0)
+        if addpred is True and any(_item(pr, k) is None for k in ("pi_lb", "pi_ub")):
+            # R: predict() has no pi.lb/pi.ub for a FE/EE/CE model with moderators, so pred.ci.lb is NULL and
+            # the first seq(from = <NULL>, ...) that needs it stops
+            raise ValueError("'from' must be of length 1")
         lb, ub = (pr["pi_lb"], pr["pi_ub"]) if addpred is True else (pr["ci_lb"], pr["ci_ub"])
         pred_ci_lb = place_k_f(lb, not_na0)
         pred_ci_ub = place_k_f(ub, not_na0)
@@ -606,7 +609,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
         for r in shade:
             tr.rect(xlim[0], r - 0.5, xlim[1], r + 0.5, border=colshade, col=colshade)
 
-    tr.abline(h=ylim[1] - (top - 1), lty=lty[2])
+    tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[2]))
     usr = tr.usr
     if refline is not None and np.ndim(refline) == 0 and not isinstance(refline, str) \
             and not (isinstance(refline, float) and np.isnan(refline)):
@@ -686,7 +689,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
                                                                     beta_pi_ub))
         if meth not in ("FE", "EE", "CE") and addpred:
             if predstyle in ("line", "line2"):
-                tr.segments(max(beta_pi_lb, alim[0]), -1, min(beta_pi_ub, alim[1]), -1, lty=lty[1], col=col[1])
+                tr.segments(max(beta_pi_lb, alim[0]), -1, min(beta_pi_ub, alim[1]), -1, lty=lty_ok(lty[1]), col=col[1])
                 if beta_pi_lb >= alim[0]:
                     tr.segments(beta_pi_lb, -1 - ciendheight, beta_pi_lb, -1 + ciendheight, col=col[1])
                 else:
@@ -770,7 +773,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
             px, py = arrow_poly("l", alim, arrowwidth, rows_[i], arrowheight)
             tr.polygon(x=px, y=py, col=c, border=c)
             continue
-        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty[0], col=c)
+        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty_ok(lty[0]), col=c)
         if ci_lb[i] >= alim[0]:
             tr.segments(ci_lb[i], rows_[i] - ciendheight, ci_lb[i], rows_[i] + ciendheight, col=c)
         else:
@@ -877,7 +880,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
             tr.points(x=yi[i], y=rows_[i], pch=pch_[i], col=colout_[i], cex=cex * psize_[i])
 
     if int_only and addfit:
-        tr.abline(h=0, lty=lty[2])
+        tr.abline(h=0, lty=lty_ok(lty[2]))
     tr.text(textpos[0], ylim[1] - (top - 1) + 1 + rowadj[0], header_left, pos=4, font=2, cex=cex)
     tr.text(textpos[1], ylim[1] - (top - 1) + 1 + rowadj[1], header_right, pos=2, font=2, cex=cex)
 
@@ -942,9 +945,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     if lty is None:
         lty = ["solid", "solid"]
     else:
-        lty = [lty] if isinstance(lty, str) or np.ndim(lty) == 0 else list(lty)
-        if len(lty) == 1:
-            lty = [lty[0], "solid"]
+        lty = lty_pad(lty, ["solid"])
     efac = list(expand1(efac, 4))
     if len(efac) == 2:
         efac = [efac[0], efac[1], 1, 1]
@@ -1267,7 +1268,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     elif shade_type == "numeric":
         for r in shade:
             tr.rect(xlim[0], r - 0.5, xlim[1], r + 0.5, border=colshade, col=colshade)
-    tr.abline(h=ylim[1] - (top - 1), lty=lty[1])
+    tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[1]))
     usr = tr.usr
     if refline is not None and np.ndim(refline) == 0 and not isinstance(refline, str) \
             and not (isinstance(refline, float) and np.isnan(refline)):
@@ -1319,7 +1320,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
             px, py = arrow_poly("l", alim, arrowwidth, rows_[i], arrowheight)
             tr.polygon(x=px, y=py, col=c, border=c)
             continue
-        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty[0], col=c)
+        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty_ok(lty[0]), col=c)
         if ci_lb[i] >= alim[0]:
             tr.segments(ci_lb[i], rows_[i] - ciendheight, ci_lb[i], rows_[i] + ciendheight, col=c)
         else:
@@ -1451,9 +1452,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
     if lty is None:
         lty = ["solid", "solid"]
     else:
-        lty = [lty] if isinstance(lty, str) or np.ndim(lty) == 0 else list(lty)
-        if len(lty) == 1:
-            lty = [lty[0], "solid"]
+        lty = lty_pad(lty, ["solid"])
     efac = list(expand1(efac, 4))
     if len(efac) == 2:
         efac = efac + [1, 1]
@@ -1655,7 +1654,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
     elif shade_type == "numeric":
         for r in shade:
             tr.rect(xlim[0], r - 0.5, xlim[1], r + 0.5, border=colshade, col=colshade)
-    tr.abline(h=ylim[1] - (top - 1), lty=lty[1])
+    tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[1]))
     usr = tr.usr
     if refline is not None and np.ndim(refline) == 0 and not (isinstance(refline, float) and np.isnan(refline)):
         tr.segments(refline, usr[2], refline, ylim[1] - (top - 1), lty="dotted")
@@ -1708,7 +1707,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
             px, py = arrow_poly("l", alim, arrowwidth, rows_[i], arrowheight)
             tr.polygon(x=px, y=py, col=c, border=c)
             continue
-        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty[0], col=c)
+        tr.segments(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], lty=lty_ok(lty[0]), col=c)
         if ci_lb[i] >= alim[0]:
             tr.segments(ci_lb[i], rows_[i] - ciendheight, ci_lb[i], rows_[i] + ciendheight, col=c)
         else:
