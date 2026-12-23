@@ -83,6 +83,26 @@ def _unique_perm_labels(labels):
     yield from rec()
 
 
+def _r_double(num):
+    """An integer as R's double: exact up to 2^53, rounded above, Inf when it is too large for a double."""
+    if num <= 2 ** 53:
+        return int(num)
+    try:
+        return float(num)
+    except OverflowError:
+        return math.inf
+
+
+def _check_iter(n, what=""):
+    """R stops before it starts when the matrix of the permutation results cannot have `n` rows (its limit is the
+    largest integer); `what` is "", " of the location model" or " of the scale model"."""
+    if n == math.inf:
+        raise ValueError("Too many iterations required for an exact permutation test%s." % what)
+    if n > 2147483647:
+        raise ValueError("Number of iterations requested too large.")
+    return n
+
+
 def _exact_iter(x):
     k = x.k
     if x.int_only:
@@ -93,7 +113,7 @@ def _exact_iter(x):
     num = math.factorial(k)
     for c in counts:
         num //= math.factorial(int(c))
-    return int(num) if num <= 2 ** 53 else float(num)   # R: a double (prod() / prod() is rounded to 53 bits)
+    return _r_double(num)                               # R: a double (prod() / prod() is rounded to 53 bits)
 
 
 def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, digits=None, control=None,
@@ -132,6 +152,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     X_exact, X_iter = bool(exact), iter
     if X_exact or X_exact_iter <= X_iter:
         X_exact, X_iter = True, X_exact_iter
+    _check_iter(X_iter)
 
     con = dict(comptol=np.finfo(float).eps ** 0.5, tol=np.finfo(float).eps ** 0.25, maxiter=100,
                alternative="two.sided", p2defn="abs", stat="test", cialt="one.sided", distfac=1, extendInt="no")

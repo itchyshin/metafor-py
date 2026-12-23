@@ -17,7 +17,7 @@ from ._warn import MetaforWarning
 import numpy as np
 
 from . import r_rng
-from ._permutest import _exact_iter, _mean_narm, _pvals, _unique_perm_labels
+from ._permutest import _check_iter, _exact_iter, _r_double, _mean_narm, _pvals, _unique_perm_labels
 from ._selmodel import _match_arg
 from .rma_uni import RmaLs, _cols_dict, _set_btt, rma_uni
 
@@ -48,7 +48,7 @@ def _exact_iter_mat(M):
     num = math.factorial(M.shape[0])
     for c in counts:
         num //= math.factorial(int(c))
-    return int(num) if num <= 2 ** 53 else float(num)   # R: a double
+    return _r_double(num)
 
 
 def _refit(x, yi, X, Z, intercept, btt=None, att=None, skiphes=False):
@@ -145,6 +145,7 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
         X_exact, X_iter = bool(exact), iter
         if X_exact or X_exact_iter <= X_iter:
             X_exact, X_iter = True, X_exact_iter
+        _check_iter(X_iter, " of the location model")
         if not X_exact:
             _seed()
         ncol = 1 if x.int_only else p
@@ -213,6 +214,7 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
         Z_exact, Z_iter = bool(exact), iter
         if Z_exact or Z_exact_iter <= Z_iter:
             Z_exact, Z_iter = True, Z_exact_iter
+        _check_iter(Z_iter, " of the scale model")
         if not Z_exact:
             _seed()
         zval_alpha_perm = np.full((Z_iter, q), np.nan)
