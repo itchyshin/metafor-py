@@ -2010,25 +2010,36 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
         gamma2_levels = _fix_levels(gamma2_levels, x.gamma2s, x.h_levels_f[0], x.h_nlevels_f[0], "gamma2.levels")
 
     # confidence intervals
-    ddf_x = np.atleast_1d(x.ddf)
-    if len(ddf_x) == 1:
-        ddf = np.repeat(ddf_x, k_new)
-    else:
-        # R: min(x$ddf[bn0]); the minimum over no coefficients is Inf (with a warning), not an error
-        ddf = np.array([np.min(ddf_x[X_new[j] != 0]) if np.any(X_new[j] != 0) else np.inf for j in range(k_new)], dtype=float)
-    ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
-    pred = X_new @ x.beta
-    vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
+    from .robust_methods import is_clubsandwich
     div = 2 * k_new if adjust else 2
-    if x.test in ("knha", "adhoc", "t"):
+    test_x = x.test
+    if is_clubsandwich(x):   # R: clubSandwich::linear_contrast() of the rows of X.new, with the test chosen in robust()
+        from .robust_methods import cs_predict_ci
+        pred, se, vpred, ddf, test_x = cs_predict_ci(x, X_new, lvl)
+        if np.any(np.isnan(ddf)):
+            raise ValueError("missing value where TRUE/FALSE needed")   # R: if (ddf[j] > 0)
         crit = np.array([_qt_exact(lvl / div, ddf[j], lower_tail=False) if ddf[j] > 0 else np.nan for j in range(k_new)])
         pi_dist = "t"
+        ci_lb, ci_ub = pred - crit * se, pred + crit * se
     else:
-        crit = np.full(k_new, stats.norm.isf(lvl / div))
-        pi_dist = "norm"
-    vpred = np.where(vpred < 0, np.nan, vpred)
-    se = np.sqrt(vpred)
-    ci_lb, ci_ub = pred - crit * se, pred + crit * se
+        ddf_x = np.atleast_1d(x.ddf)
+        if len(ddf_x) == 1:
+            ddf = np.repeat(ddf_x, k_new)
+        else:
+            # R: min(x$ddf[bn0]); the minimum over no coefficients is Inf (with a warning), not an error
+            ddf = np.array([np.min(ddf_x[X_new[j] != 0]) if np.any(X_new[j] != 0) else np.inf for j in range(k_new)], dtype=float)
+        ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
+        pred = X_new @ x.beta
+        vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
+        if x.test in ("knha", "adhoc", "t"):
+            crit = np.array([_qt_exact(lvl / div, ddf[j], lower_tail=False) if ddf[j] > 0 else np.nan for j in range(k_new)])
+            pi_dist = "t"
+        else:
+            crit = np.full(k_new, stats.norm.isf(lvl / div))
+            pi_dist = "norm"
+        vpred = np.where(vpred < 0, np.nan, vpred)
+        se = np.sqrt(vpred)
+        ci_lb, ci_ub = pred - crit * se, pred + crit * se
 
     # prediction intervals
     if predtype == "simple":
@@ -2109,7 +2120,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     out["slab"] = slab
     out["method"] = x.method
     out["pred_type"] = "location"
-    if x.test != "z":
+    if test_x != "z":
         out["ddf"] = ddf
     out["pi_dist"] = pi_dist
     if pi_dist == "t":

@@ -158,6 +158,8 @@ def rnum(v):
     if _isna(v):
         return "NA"
     v = float(v)
+    if np.isinf(v):
+        return "Inf" if v > 0 else "-Inf"
     if v == int(v) and abs(v) < 1e15:
         return str(int(v))
     return "%.15g" % v

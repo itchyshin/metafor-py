@@ -768,6 +768,12 @@ def _saddlepoint_pval(t, Q, eps=1e-10):
     return s, float(pv)
 
 
+def _fdiv(a, b):
+    """R's a / b for doubles: x / 0 is Inf or NaN, not an error."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return float(np.float64(a) / np.float64(b))
+
+
 def _hotelling(Q, q, nu):
     delta = max((nu - q + 1) / nu, 0) if not np.isnan(nu) else np.nan
     df = nu - q + 1
@@ -850,7 +856,7 @@ def _wald_testing(C, beta, cs, test):
                             Cov[a, b, c, d] = temp
         Var = np.array([[Cov[s, t, s, t] for t in range(q)] for s in range(q)])
         if test == "HTA":
-            nu = 2 * _S(Var) / _S(Cov * Cov if ro else Cov ** 2)
+            nu = _fdiv(2 * _S(Var), _S(Cov * Cov if ro else Cov ** 2))
         else:
             lower_arr = np.zeros((q, q, q, q), dtype=bool)
             for s in range(q):
@@ -860,7 +866,7 @@ def _wald_testing(C, beta, cs, test):
                         for v in range(vmax + 1):
                             lower_arr[s, t, u, v] = True
             low = np.tril(np.ones((q, q), dtype=bool))
-            nu = 2 * _S(Var.T[low.T] if ro else Var[low]) / _S(_colmajor(Cov, lower_arr) ** 2 if ro else Cov[lower_arr] ** 2)
+            nu = _fdiv(2 * _S(Var.T[low.T] if ro else Var[low]), _S(_colmajor(Cov, lower_arr) ** 2 if ro else Cov[lower_arr] ** 2))
         return _hotelling(Q, q, nu)
     if test == "HTZ":
         Var = np.empty((q, q))
@@ -868,7 +874,7 @@ def _wald_testing(C, beta, cs, test):
             for t in range(s + 1):
                 temp = _S(B[s, t] * B[t, s]) + _S(B[s, s] * B[t, t])
                 Var[s, t] = Var[t, s] = temp
-        nu = q * (q + 1) / _S(Var)
+        nu = _fdiv(q * (q + 1), _S(Var))
         return _hotelling(Q, q, nu)
     # EDF / EDT
     A = Om @ C @ vcov @ C.T @ Om.T
@@ -903,6 +909,124 @@ def _wald_testing(C, beta, cs, test):
         (10 * b_j ** 2 + 8 * b_j * c_j ** 4 + 1000 * b_j)
     Fstat = float(np.mean(z_j ** 2))
     return {"Fstat": Fstat, "delta": 1.0, "df_num": q, "df_denom": np.inf, "p_val": float(stats.chi2.sf(Fstat * q, q))}
+
+
+# ---------------------------------------------------------------- anova() and predict() on clubSandwich fits
+
+_CS_FAIL = (RobustError, np.linalg.LinAlgError, ValueError, ZeroDivisionError, FloatingPointError)
+
+
+def is_clubsandwich(x):
+    """R: inherits(x, "robust.rma") && x$robumethod == "clubSandwich"."""
+    return type(x).__name__.startswith("Robust") and getattr(x, "robumethod", None) == "clubSandwich" \
+        and getattr(getattr(x, "robust_result", None), "cs", None) is not None
+
+
+def _cs_of(x):
+    return x.robust_result.cs
+
+
+def _contrast_P(cs, C):
+    """clubSandwich::linear_contrast(): the P array of the contrasts C (q x p), as get_GH() followed by the
+    transformations of G and H and get_P_array().  For a model with weights (H is a 4-d array) the transformation of H is
+    array_multiply() applied to the wrong dimension: it stops, except for a single coefficient, where it recycles."""
+    ro = isinstance(cs, _CSR)
+    mm = _mm if ro else (lambda a, b: a @ b)
+    q = C.shape[0]
+    G_list, H = cs.GH()
+    G_list = [mm(C, g) for g in G_list]
+    if H.ndim == 3:
+        H = np.stack([mm(C, H[:, :, j]) for j in range(H.shape[2])], axis=2)
+    else:
+        if H.shape[1] != 1:
+            raise RobustError("non-conformable arguments")
+        Hn = np.empty((3, q, 1, H.shape[3]))
+        for i in range(3):
+            Hn[i, :, 0, :] = (C[:, 0] * H[i, 0, 0, 0])[:, None]
+        H = Hn
+    return (_rP_array if ro else _P_array)(G_list, H)
+
+
+def linear_contrast(cs, beta, C, test, level=0.95, p_values=False):
+    """clubSandwich::linear_contrast() for the vcovCR state ``cs`` of a fit with coefficients ``beta``: a dict with Est,
+    SE, df, CI_L, CI_U (and p_val).  Warnings are issued as R's are."""
+    if level <= 0 or level >= 1:
+        raise RobustError("Confidence level must be between 0 and 1.")
+    C = np.atleast_2d(np.asarray(C, dtype=float))
+    beta = np.asarray(beta, dtype=float).ravel()
+    p = len(beta)
+    if test == "saddlepoint":
+        raise RobustError("test = 'saddlepoint' is not currently supported  because saddlepoint confidence intervals "
+                          "do not have a closed-form solution.")
+    ro = isinstance(cs, _CSR)
+    q = C.shape[0]
+    est = _mm(C, beta.reshape(-1, 1))[:, 0] if ro else C @ beta
+    vcc = _mm(C, cs.vcov, _t(C)) if ro else C @ cs.vcov @ C.T
+    d = np.diag(vcc)
+    if np.any(d < 0):
+        warnings.warn("NaNs produced", MetaforWarning)
+    with np.errstate(invalid="ignore"):
+        SE = np.sqrt(d)
+    J = cs.J
+    if test == "Satterthwaite":
+        df = _sattdf(cs, _contrast_P(cs, C))
+    else:
+        df = np.full(q, {"z": np.inf, "naive-t": J - 1.0, "naive-tp": float(J - p)}[test])
+    if np.any((df <= 0) & ~np.isnan(df)):
+        warnings.warn("NaNs produced", MetaforWarning)   # R: qt() of a non-positive df
+    crit = _qt(1 - (1 - level) / 2, df)
+    out = {"Est": est, "SE": SE, "df": df, "CI_L": est - SE * crit, "CI_U": est + SE * crit}
+    if p_values:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t = est / SE
+        if np.any((df <= 0) & ~np.isnan(df)):
+            warnings.warn("NaNs produced", MetaforWarning)   # R: pt() of a non-positive df
+        out["p_val"] = _pt2(t, np.where(df <= 0, np.nan, df))
+    return out
+
+
+def cs_wald_test(x, C, beta, msg):
+    """clubSandwich::Wald_test(x, vcov = x$vb, test = x$wald_test, constraints = C) as anova.rma() calls it: (QM, QMdf,
+    QMp) with QM = max(0, Fstat); a failure stops with ``msg``."""
+    try:
+        w = _wald_testing(np.asarray(C, dtype=float), np.asarray(beta, dtype=float).ravel(), _cs_of(x), x.wald_test)
+    except _CS_FAIL:
+        raise RobustError(msg)
+    return _rmax0(w["Fstat"]), (w["df_num"], w["df_denom"]), w["p_val"]
+
+
+def cs_anova_X(x, X, rhs_given):
+    """The 'X' branch of anova.rma() for a clubSandwich fit: a dict with Xb, se, zval, pval, ddf, QM, QMdf, QMp."""
+    m = X.shape[0]
+    beta = np.asarray(x.beta, dtype=float).ravel()
+    try:
+        lc = linear_contrast(_cs_of(x), beta, X, x.coef_test, p_values=True)
+    except _CS_FAIL:
+        raise RobustError("Could not obtain the cluster-robust test(s) (use verbose=TRUE for more details).")
+    if rhs_given:
+        warnings.warn("Cannot use 'rhs' argument for 'robust.rma' objects based on 'clubSandwich'.", MetaforWarning)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        zval = lc["Est"] / lc["SE"]
+    QM = QMp = np.nan
+    QMdf = np.nan
+    if np.linalg.matrix_rank(X) == m:
+        QM, QMdf, QMp = cs_wald_test(x, X, beta, "Could not obtain the cluster-robust omnibus Wald test "
+                                                  "(use verbose=TRUE for more details).")
+    return {"Xb": lc["Est"], "se": lc["SE"], "zval": zval, "pval": lc["p_val"], "ddf": lc["df"],
+            "QM": QM, "QMdf": QMdf, "QMp": QMp}
+
+
+def cs_predict_ci(x, X_new, lvl):
+    """The confidence interval block of predict.rma() for a clubSandwich fit: (pred, se, vpred, ddf, test) with the
+    degrees of freedom of the linear contrasts and x$test as R sets it."""
+    if x.coef_test == "saddlepoint":
+        raise RobustError("Cannot use method when saddlepoint correction was used.")
+    try:
+        lc = linear_contrast(_cs_of(x), np.asarray(x.beta, dtype=float).ravel(), X_new, x.coef_test, level=1 - lvl)
+    except _CS_FAIL:
+        raise RobustError("Could not obtain the linear contrast(s) (use verbose=TRUE for more details).")
+    test = {"z": "z", "naive-t": "t", "naive-tp": "t", "Satterthwaite": "t"}[x.coef_test]
+    return lc["Est"], lc["SE"], lc["SE"] ** 2, lc["df"], test
 
 
 def _nested_ok(cluster, facs):
@@ -1061,6 +1185,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
             QM = _rmax0(wald["Fstat"])
             QMdf = [float(wald["df_num"]), _rmax0(wald["df_denom"])]
             QMp = wald.get("p_val")
+        res.cs = cs   # kept for anova() and predict(), which recompute their tests from it as R does
         res["sandwiches"] = {"coef_test": coef, "conf_int": conf, "Wald_test": wald}
         res["coef_test"], res["conf_test"], res["wald_test"] = ct, cft, wt
         vbest = vt

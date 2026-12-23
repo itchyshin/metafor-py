@@ -412,14 +412,20 @@ def _anova_btt_mv(x, btt, rhs, adjust, digits, fixed):
     beta = _beta(x).copy()
     idx = [b - 1 for b in btt_]
     beta[idx] = beta[idx] - rhs_
-    QM = _chol_quad(np.asarray(x.vb)[np.ix_(idx, idx)], beta[idx])
-    if x.test in _T_TESTS:
-        QM = QM / m
-        QMdf = (m, x.QMdf[1])
-        QMp = float(stats.f.sf(QM, QMdf[0], QMdf[1]))
+    from .robust_methods import is_clubsandwich
+    if is_clubsandwich(x):   # R: clubSandwich::Wald_test() at every call, with the test chosen in robust()
+        from .robust_methods import cs_wald_test
+        QM, QMdf, QMp = cs_wald_test(x, np.eye(x.p)[idx, :], beta, "Could not obtain the cluster-robust Wald test "
+                                                                   "(use verbose=TRUE for more details).")
     else:
-        QMdf = (m, np.nan)
-        QMp = float(stats.chi2.sf(QM, QMdf[0]))
+        QM = _chol_quad(np.asarray(x.vb)[np.ix_(idx, idx)], beta[idx])
+        if x.test in _T_TESTS:
+            QM = QM / m
+            QMdf = (m, x.QMdf[1])
+            QMp = float(stats.f.sf(QM, QMdf[0], QMdf[1]))
+        else:
+            QMdf = (m, np.nan)
+            QMp = float(stats.chi2.sf(QM, QMdf[0]))
     if adjust is not None:
         QMp = float(p_adjust([QMp], adjust)[0])
     return ListRma(QM=QM, QMdf=QMdf, QMp=QMp, btt=btt_, k=x.k, p=x.p, m=m, test=x.test, digits=digits,
@@ -439,6 +445,19 @@ def _anova_X_mv(x, X, rhs, adjust, dg, digits, abbrev):
         raise ValueError("Length or number of columns of 'X' (%d) does not match the number of model coefficients "
                          "(%d)." % (X.shape[1], x.p))
     m = X.shape[0]
+    from .robust_methods import is_clubsandwich
+    if is_clubsandwich(x):   # R: linear_contrast() and Wald_test() of clubSandwich at every call
+        from .robust_methods import cs_anova_X
+        cs = cs_anova_X(x, X, rhs is not None)
+        pval = cs["pval"]
+        if adjust is not None:
+            pval = np.asarray(p_adjust(pval, adjust), dtype=float)
+        hyp = _hyp_strings(X, x.xnames, np.zeros(m), dg["est"])
+        if abbrev:
+            hyp = [h.replace("factor(", "").replace(")", "") for h in hyp]
+        return ListRma(QM=cs["QM"], QMdf=cs["QMdf"], QMp=cs["QMp"], hyp=_hyp_frame(hyp), Xb=cs["Xb"].reshape(-1, 1),
+                       se=cs["se"], zval=cs["zval"], pval=pval, k=x.k, p=x.p, m=m, test=x.test, ddf=cs["ddf"],
+                       digits=digits, type="Wald.Xb")
     t_test = x.test in _T_TESTS
     xddf = np.atleast_1d(np.asarray(x.ddf, dtype=float))
     if t_test:

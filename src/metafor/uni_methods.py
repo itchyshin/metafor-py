@@ -1131,21 +1131,34 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
         X_new = _add_intercept(X_new, singlemod, x.p, x.int_incl, intercept, int_spec, "newmods")
         if X_new.shape[1] != x.p:
             raise ValueError("Dimensions of 'newmods' (%d) do not the match dimensions of the model (%d)." % (X_new.shape[1], x.p))
-    ddf_ = np.atleast_1d(np.asarray(x.ddf, dtype=float))
-    if len(ddf_) == 1:
-        ddf = np.repeat(ddf_, k_new)
+    from .robust_methods import is_clubsandwich
+    cs_fit = is_clubsandwich(x)
+    test_x = x.test
+    if cs_fit:   # R: clubSandwich::linear_contrast() of the rows of X.new, with the test chosen in robust()
+        from .robust_methods import cs_predict_ci
+        pred, se, vpred, ddf, test_x = cs_predict_ci(x, X_new, lvl)
+        if np.any(np.isnan(ddf)):
+            raise ValueError("missing value where TRUE/FALSE needed")   # R: if (ddf[j] > 0)
+        crit = _ci_crit(lvl, adjust, k_new, ddf, True)
+        pi_dist = "t"
+        ci_lb = pred - crit * se
+        ci_ub = pred + crit * se
     else:
-        ddf = np.array([np.min(ddf_[X_new[j] != 0]) for j in range(k_new)])
-    ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
-    pred = X_new @ x.beta
-    vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
-    t_dist = _t_test(x)
-    crit = _ci_crit(lvl, adjust, k_new, ddf, t_dist)
-    pi_dist = "t" if t_dist else "norm"
-    vpred = np.where(vpred < 0, np.nan, vpred)
-    se = np.sqrt(vpred)
-    ci_lb = pred - crit * se
-    ci_ub = pred + crit * se
+        ddf_ = np.atleast_1d(np.asarray(x.ddf, dtype=float))
+        if len(ddf_) == 1:
+            ddf = np.repeat(ddf_, k_new)
+        else:
+            ddf = np.array([np.min(ddf_[X_new[j] != 0]) for j in range(k_new)])
+        ddf = np.where(np.isnan(ddf), x.k - x.p, ddf)
+        pred = X_new @ x.beta
+        vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
+        t_dist = _t_test(x)
+        crit = _ci_crit(lvl, adjust, k_new, ddf, t_dist)
+        pi_dist = "t" if t_dist else "norm"
+        vpred = np.where(vpred < 0, np.nan, vpred)
+        se = np.sqrt(vpred)
+        ci_lb = pred - crit * se
+        ci_ub = pred + crit * se
     check_flag(vcov, *IF_FLAG, **IF_K)                  # R: if (vcov)
     vcovpred = _sym(X_new @ x.vb @ X_new.T) if vcov else None
     vpred_pi = vpred
@@ -1229,7 +1242,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     out.transf = do_transf
     out.pred_type = "location"
     out.attr_level = lvl
-    if x.test != "z":
+    if test_x != "z":
         out.ddf = ddf
     out.pi_dist = pi_dist
     if pi_dist == "t":
@@ -1333,7 +1346,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     out.transf = do_transf
     out.pred_type = "location"
     out.attr_level = _level(x.level if level is None else level)
-    if x.test != "z":
+    if "ddf" in r:   # R: if (x$test != "z"), x$test as predict.rma() sets it for a clubSandwich fit
         out.ddf = r["ddf"]
     out.pi_dist = r["pi_dist"]
     if out.pi_dist == "t":
@@ -2004,14 +2017,20 @@ def _anova_btt(x, btt, rhs, adjust, dg, fixed, digits):
     beta = x.beta.copy()
     idx = [b - 1 for b in btt_]
     beta[idx] = beta[idx] - rhs_
-    QM = _chol_quad(x.vb[np.ix_(idx, idx)], beta[idx])
-    if _t_test(x):
-        QM = QM / m
-        QMdf = (m, x.QMdf[1])
-        QMp = stats.f.sf(QM, QMdf[0], QMdf[1])
+    from .robust_methods import is_clubsandwich
+    if is_clubsandwich(x):   # R: clubSandwich::Wald_test() at every call, with the test chosen in robust()
+        from .robust_methods import cs_wald_test
+        QM, QMdf, QMp = cs_wald_test(x, np.eye(x.p)[idx, :], beta, "Could not obtain the cluster-robust Wald test "
+                                                                   "(use verbose=TRUE for more details).")
     else:
-        QMdf = (m, np.nan)
-        QMp = stats.chi2.sf(QM, QMdf[0])
+        QM = _chol_quad(x.vb[np.ix_(idx, idx)], beta[idx])
+        if _t_test(x):
+            QM = QM / m
+            QMdf = (m, x.QMdf[1])
+            QMp = stats.f.sf(QM, QMdf[0], QMdf[1])
+        else:
+            QMdf = (m, np.nan)
+            QMp = stats.chi2.sf(QM, QMdf[0])
     if adjust is not None:
         QMp = float(p_adjust([QMp], adjust)[0])
     return ListRma(QM=QM, QMdf=QMdf, QMp=QMp, btt=btt_, k=x.k, p=x.p, m=m, test=x.test, digits=_digits_of(x, digits),
@@ -2085,6 +2104,20 @@ def _anova_lincomb(x, M, rhs, adjust, dg, ddd, scale, digits=None):
         raise ValueError("Length or number of columns of '%s' (%d) does not match the number of %s (%d)."
                          % (label, M.shape[1], what, npar))
     m = M.shape[0]
+    from .robust_methods import is_clubsandwich
+    if not scale and is_clubsandwich(x):   # R: linear_contrast() and Wald_test() of clubSandwich at every call
+        from .robust_methods import cs_anova_X
+        cs = cs_anova_X(x, M, rhs is not None)
+        rhs_ = np.zeros(m)
+        pval = cs["pval"]
+        if adjust is not None:
+            pval = p_adjust(pval, adjust)
+        hyp = _hyp_strings(M, names, rhs_, dg["est"])
+        if ddd.get("abbrev") is True:
+            hyp = [h.replace("factor(", "").replace(")", "") for h in hyp]
+        return ListRma(QM=cs["QM"], QMdf=cs["QMdf"], QMp=cs["QMp"], hyp=_hyp_frame(hyp), Xb=cs["Xb"].reshape(-1, 1),
+                       se=cs["se"], zval=cs["zval"], pval=pval, k=x.k, p=x.p, m=m, test=x.test, ddf=cs["ddf"],
+                       digits=_digits_of(x, digits), type="Wald.Xb")
     rhs_ = _expand_rhs(rhs, m, "linear combinations")
     ddf_a = np.atleast_1d(np.asarray(ddf0, dtype=float))
     t_test = _t_test(x)
