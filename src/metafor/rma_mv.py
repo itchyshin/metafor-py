@@ -825,6 +825,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         raise ValueError("Must specify the 'V' argument.")
     if isinstance(V, str):
         V = _getdata(V, data, "V")
+    from ._rhelp import dense       # R: V may be a sparse Matrix, or a list that holds some (as.matrix)
+    V = [dense(m) for m in V] if isinstance(V, (list, tuple)) else dense(V)
     if isinstance(V, (list, tuple)) and len(V) and all(isinstance(m, np.ndarray) and m.ndim == 2 for m in V):
         if any(m.shape[0] != m.shape[1] for m in V):
             raise ValueError("All list elements in 'V' must be square matrices.")
@@ -852,6 +854,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if W is not None:
         if isinstance(W, str):
             W = _getdata(W, data, "W")
+        W = dense(W)
         if np.asarray(W).dtype.kind in "OUS":
             raise ValueError("The object/variable specified for the 'W' argument is not numeric.")
         W = np.asarray(W, dtype=float)

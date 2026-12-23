@@ -1490,7 +1490,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     res.betaspec = betaspec
     res.tau2 = res.tau2_f = tau2
     res.se_tau2, res.ci_lb_tau2, res.ci_ub_tau2 = se_tau2, ci_lb_tau2, ci_ub_tau2
-    res.dfs = res.ddf = None
+    res.dfs = res.ddf = np.nan     # R: NA
     res.test = "z"
     res.s2w = 1
     res.QE = res.QEp = res.I2 = res.H2 = res.vt = np.nan

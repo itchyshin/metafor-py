@@ -634,12 +634,6 @@ class Escalc(RDataFrame):
         from .escalc_methods import copy_escalc
         return copy_escalc(self)
 
-    def head(self, n=6):
-        """First ``n`` rows. R has no ``head.escalc``: ``head()`` comes from ``data.frame``, so this method
-        belongs to the class and is not one of those that ``register_escalc_methods`` adds."""
-        from .escalc_methods import head_escalc
-        return head_escalc(self, n)
-
     @property
     def columns(self):
         return self.keys()

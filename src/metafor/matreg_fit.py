@@ -175,7 +175,8 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
     iu = np.triu_indices(p, 1)
     R[iu] = R.T[iu]
     if V is not None:
-        V = np.array(V, dtype=float)
+        from ._rhelp import dense
+        V = np.array(dense(V), dtype=float)     # R: as.matrix(V), also of a sparse Matrix
         if V.ndim != 2 or V.shape[0] != V.shape[1]:
             raise ValueError("Argument 'V' must be a square matrix.")
         V[np.triu_indices(V.shape[0], 1)] = V.T[np.triu_indices(V.shape[0], 1)]

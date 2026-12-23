@@ -370,6 +370,21 @@ def pandas_measure(obj, name):
         return None
 
 
+def _parent_frame(col):
+    """``(frame, name)`` when the pandas Series ``col`` is still the column ``name`` of a DataFrame (the very object that
+    ``frame[name]`` returns), so that its rows are those of the frame and the other columns identify them as for
+    ``data=``; else ``(None, None)``.  A copy, a subset, a reordering or the result of arithmetic is a new object and has
+    no such frame, as has every column with pandas 3 or copy-on-write (pandas' private ``_cacher``)."""
+    try:
+        name, ref = col._cacher
+        frame = ref()
+        if frame is not None and frame[name] is col:
+            return frame, name
+    except (AttributeError, KeyError, TypeError, ValueError):
+        pass
+    return None, None
+
+
 def yi_attributes(yi, data=None):
     """R: the attributes 'measure', 'ni' and 'slab' of the vector ``yi`` (a dict with those that are there).
 
@@ -389,9 +404,11 @@ def yi_attributes(yi, data=None):
     elif isinstance(yi, np.ndarray):
         at = getattr(yi, "attrs", None)
     elif hasattr(yi, "to_frame") and getattr(yi, "attrs", None):     # a pandas column of a bundled escalc data set
-        fr = yi.to_frame()
-        fr.attrs = yi.attrs
-        at = {"measure": pandas_measure(fr, yi.name), "ni": pandas_ni(fr, yi.name)}
+        fr, name = _parent_frame(yi)
+        if fr is None:      # on its own: a sample size only if the values themselves settle it (see pandas_ni)
+            fr, name = yi.to_frame(), yi.name
+            fr.attrs = yi.attrs
+        at = {"measure": pandas_measure(fr, name), "ni": pandas_ni(fr, name)}
     at = {k: v for k, v in (at or {}).items() if k in ("measure", "ni", "slab") and v is not None}
     for k in at:                                    # copies: R has value semantics
         at[k] = str(np.atleast_1d(at[k])[0]) if k == "measure" else np.array(at[k])
@@ -461,6 +478,11 @@ def as_frame(data):
 # ---------------------------------------------------------------------------
 # argument helpers (R: .getx, .expand1, .chksubset, .equal.length, ...)
 # ---------------------------------------------------------------------------
+
+def dense(x):
+    """R: ``as.matrix()`` of a sparse matrix (scipy, or the ``RSparse`` of rcalc()); anything else is returned as is."""
+    return np.asarray(x.toarray()) if hasattr(x, "toarray") else x
+
 
 def is_numeric_vec(a):
     """R: ``.is.numeric(x)``: TRUE for all-NA vectors, else ``is.numeric`` (logical is not numeric)."""

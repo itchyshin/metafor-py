@@ -17,6 +17,7 @@ from ._warn import MetaforWarning
 import numbers
 import re
 import shutil
+import warnings
 
 import numpy as np
 from ._rhelp import qt_exact as _qt_exact
@@ -887,7 +888,7 @@ class EmmGrid:
             if len(hit) != 1 or hit[0] == "invalid":
                 raise ValueError("Invalid 'weights' option: '%s'" % weights)
             if hit[0] == "show.levels":
-                raise NotImplementedError("weights='show.levels' is not implemented (it prints the averaged levels only).")
+                raise NotImplementedError("weights='show.levels' is only for emmeans(), which lists the averaged levels.")
             if hit[0] == "equal":
                 return None
             wgt = self._wgt()
@@ -904,10 +905,10 @@ class EmmGrid:
                 w = w.ravel(order="F")
         else:
             w = np.atleast_1d(np.asarray(weights, dtype=float))
+            if w.ndim == 2:                   # a matrix: one row for each marginal mean, used in turn (see _emm())
+                return w
             if w.ndim > 2 or w.shape[-1] != int(np.prod(dims)):
                 raise ValueError("Nonconforming number of weights -- need %d" % int(np.prod(dims)))
-            if w.ndim == 2:                   # a matrix: one row for each marginal mean, used in turn
-                return w[:, cell]
         if w.sum() <= 1e-08:                  # R: the sum becomes NA
             w = np.full(len(w), np.nan)
         return w[cell]
@@ -918,6 +919,10 @@ class EmmGrid:
         rg = self._refgrid()
         vars_, by_ = self._spec(spec, by)
         w = self._avg_weights(vars_, weights)
+        order = None
+        if w is not None and w.ndim == 2:     # the averaged combination of every grid row, first variable fastest
+            avgd = EmmGrid._avgd(self, vars_)
+            order = np.ravel_multi_index([rg["idx"][v] for v in avgd], [len(rg["levels"][v]) for v in avgd], order="F")
         sizes = [len(rg["levels"][v]) for v in vars_]
         keys, L = [], []
         for combo in itertools.product(*[range(z) for z in reversed(sizes)]):
@@ -927,8 +932,21 @@ class EmmGrid:
                 m &= rg["idx"][v] == j
             if w is None:
                 L.append(rg["linfct"][m].mean(axis=0))
+            elif order is not None:          # R: sweep(linfct, 1, weights[i, ] / sum(weights[i, ]), "*")
+                rows = np.flatnonzero(m)
+                X = rg["linfct"][rows[np.argsort(order[rows], kind="stable")]]
+                wi = w[len(L) % len(w)]
+                n = len(rows)
+                if len(wi) > n:
+                    warnings.warn("STATS is longer than the extent of 'dim(x)[MARGIN]'", MetaforWarning)
+                elif n % len(wi):
+                    warnings.warn("STATS does not recycle exactly across MARGIN", MetaforWarning)
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    # R fills the whole (rows x coefficients) array with the recycled weights, column after column
+                    W = np.resize(wi / wi.sum(), X.size).reshape(X.shape, order="F")
+                    L.append((W * X).sum(axis=0))
             else:
-                wm = (w[len(L) % len(w)] if w.ndim == 2 else w)[m]
+                wm = w[m]
                 with np.errstate(divide="ignore", invalid="ignore"):   # a mean over empty cells only is NaN, as in R
                     L.append((wm[:, None] * rg["linfct"][m]).sum(axis=0) / wm.sum())
             keys.append(tuple(rg["levels"][v][j] for v, j in zip(vars_, combo)))
@@ -982,12 +1000,13 @@ class EmmGrid:
         at : optional
             Accepted and ignored, as in R: ``emmeans()`` of an existing reference grid does not use ``at`` (set it in
             ``emmprep(..., at = )`` instead).
-        weights : {"equal", "proportional", "outer", "cells", "flat"} or array_like, optional
+        weights : {"equal", "proportional", "outer", "cells", "flat", "show.levels"} or array_like, optional
             Weights for averaging over the other variables of the grid, as in R: equal weights (the default); weights
             proportional to the frequencies of the averaged factor combinations in the data, or to the products of
             their one-way frequencies ("outer"); the frequencies of the cells themselves; equal weights for the cells
             that are not empty ("flat"); or one number per combination (first variable varying fastest), or a matrix
-            of such numbers with one row for each marginal mean.
+            of such numbers with one row for each marginal mean (a matrix of another width is recycled with a
+            warning, as R's sweep() does). "show.levels" returns the averaged factor combinations instead.
 
         Returns
         -------
@@ -995,6 +1014,14 @@ class EmmGrid:
             Column name to values: the grouping variable(s), ``emmean`` (or ``response``), ``SE``, ``df`` and the
             confidence limits (``lower.CL``/``upper.CL``, or ``asymp.LCL``/``asymp.UCL`` for z-tests).
         """
+        if isinstance(weights, str) and weights and "show.levels".startswith(weights):
+            rg = self._refgrid()
+            avgd = EmmGrid._avgd(self, self._spec(spec, by)[0])
+            if avgd:                          # R: prints a line and returns expand.grid() of the averaged levels
+                import itertools
+                print("emmeans are obtained by averaging over these factor combinations")
+                combos = [c[::-1] for c in itertools.product(*[rg["levels"][v] for v in reversed(avgd)])]
+                return {v: [c[i] for c in combos] for i, v in enumerate(avgd)}
         vars_, keys, L, by_ = self._emm(spec, by, weights)
         type = _emm_type(type)
         b = self._bvec()

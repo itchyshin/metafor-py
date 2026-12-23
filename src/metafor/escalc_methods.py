@@ -1972,7 +1972,8 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
     na_rm = [na_rm, na_rm] if np.ndim(na_rm) == 0 or len(na_rm) == 1 else list(na_rm)
     na_rm = [bool(np.ravel(na_rm)[0]), bool(na_rm[1])] if len(na_rm) == 2 else [bool(na_rm[0])] * 2
     k = t.n
-    Vg = _getx(V, t, "V")
+    from ._rhelp import dense
+    Vg = dense(_getx(V, t, "V"))     # R: as.matrix(V), also of a sparse Matrix
     cl = _getx(cluster, t, "cluster")
     tm = _getx(time, t, "time")
     ob = _getx(obs, t, "obs")
