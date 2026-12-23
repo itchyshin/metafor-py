@@ -227,6 +227,9 @@ def _make_frame(data):
         return _Frame({"X%d" % (j + 1): data[:, j] for j in range(data.shape[1])})
     if isinstance(data, dict) or hasattr(data, "columns") or hasattr(data, "keys"):
         names = list(data.columns) if hasattr(data, "columns") else list(data.keys())
+        if len(set(names)) != len(names) and hasattr(data, "get_col"):   # a to_long() / to_wide() result with a repeated name
+            data = data.to_dict()                                        # R: data.frame(data) makes the names unique
+            names = list(data)
         cols, levels = {}, {}
         for n in names:
             v = data[n]

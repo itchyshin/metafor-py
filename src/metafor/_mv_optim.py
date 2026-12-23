@@ -233,6 +233,21 @@ def refit_guard(x):
     return strict_nlminb(True)
 
 
+def strict_refit(x, refit):
+    """``refit()``, a refit that profile() or confint() makes of the rma_mv fit ``x``, without warnings and under the rule
+    of :func:`refit_guard`.  Where R's call order is not the default (see _R_LINALG), a refit that nlminb does not bring
+    to convergence is done once more with it: on a flat likelihood the last bits decide between nlminb's codes 0 and 1."""
+    with warnings.catch_warnings(), refit_guard(x):
+        warnings.simplefilter("ignore")
+        try:
+            return refit()
+        except ValueError as e:
+            if _R_LINALG or not str(e).startswith("Optimizer (nlminb) did not achieve convergence"):
+                raise
+            with r_order_linalg(True):
+                return refit()
+
+
 # Internal switch (B2, 15 Dec 2026): compute the objective of rma.mv (.ll.rma.mv) and the starting values ('total')
 # with R's own call sequence: chol()/chol2inv()/solve()/determinant() through the reference LAPACK routines R 4.6.0
 # runs (translated in _mvlinalg) and every matrix product through the BLAS R uses (Accelerate on macOS), plus libm's

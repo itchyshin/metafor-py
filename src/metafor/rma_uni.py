@@ -37,7 +37,7 @@ from ._optim import minimize_newton, nlminb, uniroot
 from ._control import match_control as _match_control
 from ._warn import chkviarg as _chkviarg, warn as _mfwarn
 from .rma_util import r_make_unique, slab_has_na
-from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from ._rhelp import chksubset as _chksubset, yi_attributes
 
 _EPS = np.finfo(float).eps
 
@@ -740,34 +740,22 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
         formula_yi = yi
         lhs, rhs = [s.strip() for s in yi.split("~", 1)]
         yv = np.asarray(_col(data, lhs), dtype=float)
-        return yv, vi, measure, formula_yi, None
+        a = yi_attributes(data, lhs)
+        return yv, vi, a.get("measure", measure) if measure == "GEN" else measure, formula_yi, a.get("ni")
     if isinstance(yi, str):
-        # R: the yi column of an escalc data frame carries the 'measure' attribute
-        if measure == "GEN" and hasattr(data, "yi_name") and yi == data.yi_name and getattr(data, "measure", None):
-            measure = data.measure
-        elif measure == "GEN" and hasattr(data, "yi_name") and yi != data.yi_name:
-            # R: every yi column of an escalc object has its own 'measure' (dat.ishak2007: y1i ... y4i)
-            _m = (getattr(data[yi], "attrs", None) or {}).get("measure") if yi in data.keys() else None
-            if _m:
-                measure = np.atleast_1d(_m)[0]
-        ni_src = data.ni if hasattr(data, "yi_name") and yi == data.yi_name else pandas_ni(data, yi)
-        if measure == "GEN" and not hasattr(data, "yi_name"):
-            measure = pandas_measure(data, yi) or measure
+        # R: every yi column of an escalc data frame has its own 'measure' and 'ni' (dat.ishak2007: y1i ... y4i)
+        a = yi_attributes(data, yi)
+        ni_src = a.get("ni")
+        if measure == "GEN":
+            measure = a.get("measure", measure)
         yi = _col(data, yi, 'yi')
     else:
         # R: a vector taken from an escalc data frame (dat$yi) carries the 'measure' and 'ni' attributes
-        yattrs = getattr(yi, "attrs", None) if isinstance(yi, np.ndarray) else None
-        ni_src = yattrs.get("ni") if yattrs else None
-        if measure == "GEN" and yattrs and yattrs.get("measure"):
-            measure = np.atleast_1d(yattrs["measure"])[0]
-        if yattrs is None and hasattr(yi, "to_frame") and getattr(yi, "attrs", None):
-            # R: dat$yi of a bundled escalc data set (a pandas column from load_dataset()) carries 'measure' and 'ni'
-            _fr = yi.to_frame()
-            _fr.attrs = yi.attrs
-            if measure == "GEN":
-                measure = pandas_measure(_fr, yi.name) or measure
-            ni_src = pandas_ni(_fr, yi.name)
-        if yattrs is not None:
+        a = yi_attributes(yi)
+        ni_src = a.get("ni")
+        if measure == "GEN":
+            measure = a.get("measure", measure)
+        if isinstance(yi, np.ndarray):
             yi = np.asarray(yi)
     if hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):  # Escalc object
         if measure == "GEN" and getattr(yi, "measure", None):
@@ -930,11 +918,12 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     esc_extra = {k_: ddd[k_] for k_ in ("vtype", "onlyo1", "addyi", "addvi", "correct", "cutoff") if k_ in ddd}
     yi_given = yi is not None
     # R: attr(yi, "slab"), the study labels given to escalc(); used below when 'slab' is not given
-    slab_src = None
-    if isinstance(yi, str) and hasattr(data, "yi_name") and yi == data.yi_name:
-        slab_src = getattr(data, "slab", None)
+    if isinstance(yi, str):
+        slab_src = yi_attributes(data, yi.split("~", 1)[0].strip()).get("slab")
     elif hasattr(yi, "yi") and hasattr(yi, "vi"):
         slab_src = getattr(yi, "slab", None)
+    else:
+        slab_src = yi_attributes(yi).get("slab")
     yi, vi_e, measure, formula_yi, ni_src = _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra)
     if vi is None:
         vi = vi_e

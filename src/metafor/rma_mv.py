@@ -49,7 +49,7 @@ from . import _numderiv
 from ._warn import warn as _mfwarn
 from ._print import get_digits as _get_digits
 from ._print import set_digits as _set_digits
-from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from ._rhelp import chksubset as _chksubset, yi_attributes
 from .rma_util import r_make_unique
 from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level, _chk_test_type, _chk_digits,
                       _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
@@ -781,11 +781,10 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     measure = "GEN"
     ni = None
     slab_src = None   # R: attr(yi, "slab"), the study labels given to escalc()
-    if isinstance(yi, str) and "~" not in yi and hasattr(data, "yi_name") and yi == data.yi_name:
-        # R: the yi column of an escalc data frame carries the 'measure' and 'ni' attributes
-        measure = data.measure or "GEN"
-        ni = data.ni
-        slab_src = getattr(data, "slab", None)
+    if not (hasattr(yi, "yi") and not isinstance(yi, np.ndarray)):
+        # R: the yi column of an escalc data frame, also when given as a vector (dat$yi), carries these attributes
+        _a = yi_attributes(data, yi.split("~", 1)[0].strip()) if isinstance(yi, str) else yi_attributes(yi)
+        measure, ni, slab_src = _a.get("measure", "GEN"), _a.get("ni"), _a.get("slab")
     if isinstance(yi, str) and "~" in yi:
         formula_yi = yi
         lhs, rhs = yi.split("~", 1)
@@ -793,18 +792,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         mods = "~" + rhs
         intercept = False
     elif isinstance(yi, str):
-        if ni is None:      # R: attr(yi, "ni") of a column of a bundled escalc data set (pandas)
-            ni = pandas_ni(data, yi)
-        if not hasattr(data, "yi_name"):
-            measure = pandas_measure(data, yi) or measure
         yi = _getdata(yi, data, "yi")
-    if hasattr(yi, "to_frame") and getattr(yi, "attrs", None):
-        # R: dat$yi of a bundled escalc data set (a pandas column from load_dataset()) carries 'measure' and 'ni'
-        _fr = yi.to_frame()
-        _fr.attrs = yi.attrs
-        measure = pandas_measure(_fr, yi.name) or measure
-        if ni is None:
-            ni = pandas_ni(_fr, yi.name)
     if hasattr(yi, "yi") and not isinstance(yi, np.ndarray) and not hasattr(yi, "iloc"):  # Escalc-like
         measure = getattr(yi, "measure", None) or "GEN"
         ni = getattr(yi, "ni", None)

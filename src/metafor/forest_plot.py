@@ -8,6 +8,7 @@
 import math
 import warnings
 from ._print import r_formals as _r_formals, warn_graphics_args as _warn_graphics_args
+from ._rhelp import yi_attributes
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -935,6 +936,10 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     if ddd:
         _warn_graphics_args(ddd)
     yi = np.asarray(x, float).copy()
+    atts = yi_attributes(x)      # R: attr(yi, "measure"), attr(yi, "slab")
+    measure = atts.get("measure") if measure is None else measure
+    if slab is None and len(atts.get("slab", ())) == len(yi):
+        slab = atts["slab"]
     lvl = _level(level)
     digits = digits_as_r(digits)
     if np.ndim(digits) == 0:

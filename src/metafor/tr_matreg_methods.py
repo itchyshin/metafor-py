@@ -21,6 +21,7 @@ from scipy import stats
 
 from ._print import _LEGEND, df_lines, fmtp, fmtp1, fmtt, fmtx, fmtx1, get_digits, rformat_num, rnum, symnum, table_text
 from .matreg_fit import Matreg
+from ._rhelp import make_names
 from .uni_methods import ListRma
 
 
@@ -384,7 +385,7 @@ def format_predict_matreg(x, digits=None):
     n_before_slab = 4
     if "X" in x:
         Xm = np.asarray(x["X"], dtype=float)
-        names += ["X." + c for c in x["X_colnames"]]
+        names += make_names([("X." if Xm.shape[1] > 1 else "") + c for c in x["X_colnames"]])
         cols += [Xm[:, j] for j in range(Xm.shape[1])]
         n_before_slab = 5
     if len(x["slab"]) == 0:

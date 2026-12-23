@@ -17,6 +17,7 @@ import numpy as np
 
 from ._print import spaced as _spaced
 from .reshape import RFrame, RArray, _wrap
+from ._rhelp import make_names
 from .uni_methods import ListRma, NamedVec, PredictRma, _CumulList
 
 __all__ = ["subset_list_rma", "set_list_rma", "head_list_rma", "tail_list_rma", "as_data_frame_list_rma",
@@ -154,11 +155,13 @@ def as_data_frame_list_rma(x):
         if v.ndim == 2:   # data.frame() splits a matrix into columns <name>.<colname> (<name>.<j> without colnames)
             cn = _matrix_colnames(d, k, d[k]) or [str(j + 1) for j in range(v.shape[1])]
             for j in range(v.shape[1]):
-                names.append(_rname(k) + "." + cn[j])
+                # a matrix with one column gives a column with the name of that column (<name> without colnames)
+                names.append(_rname(k) + "." + cn[j] if v.shape[1] > 1 else cn[j] if _matrix_colnames(d, k, d[k]) else _rname(k))
                 cols.append(v[:, j])
         else:
             names.append(_rname(k))
             cols.append(v.ravel())
+    names = make_names(names)      # R: data.frame(check.names = TRUE)
     slab = [str(s) for s in np.atleast_1d(d["slab"])]
     if not cols or len(cols[0]) == 0:
         return RFrame([], [], [])

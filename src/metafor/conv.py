@@ -20,6 +20,8 @@ from ._warn import MetaforWarning
 import numpy as np
 
 from ._warn import chkviarg as _chkviarg
+from .escalc import Escalc
+from .escalc_methods import Table, _infer_kind, _make_escalc, _norm, _public_attrs, _table
 from ._rhelp import (NamedVector, NotImplementedInPort, R_NA, RDataFrame, RFactor, as_frame, check_var_names,
                      chkdots, chksubset, col_attrs_of, dnorm, equal_length, expand1, getx, is_na_arr,
                      is_r_na, match_arg, match_arg_replace, maxlength, optim_bfgs_blas, pnorm, qnorm, r_integrate,
@@ -62,11 +64,43 @@ def _na_input(a):
 
 
 def _prep_data(data):
-    """R: ``has.data`` and the data-frame coercion."""
+    """R: ``has.data`` and the data-frame coercion.  The result is always a copy: R never changes the caller's data."""
     has_data = data is not None
-    if has_data and not isinstance(data, RDataFrame):
+    if has_data and isinstance(data, Escalc):
+        t = _table(data)
+        data = RDataFrame({n: c.copy() for n, c in zip(t.names, t.cols)}, None if t.isseq() else t.rn, t.attrs,
+                          _public_attrs(t), t.cls)
+        data._src = {n: (data[n], k, lv) for n, k, lv in zip(t.names, t.kinds, t.levels)}
+    elif has_data:
         data = as_frame(data)
     return has_data, data
+
+
+def _finish(x, src=None):
+    """A result of R's class ``c("escalc", "data.frame")`` as an ``Escalc`` object, so that its methods (summary(),
+    rows, rbind(), print()) apply; a plain data frame is returned as it is.  ``src`` has the type and the factor levels
+    of the columns taken over unchanged from an escalc object."""
+    if "escalc" not in x.cls:
+        return x
+    kinds, cols, levels, cattrs = [], [], [], []
+    for n in x.names:
+        v, lv = x[n], None
+        if src is not None and n in src and src[n][0] is v:
+            _, kind, lv = src[n]
+        elif isinstance(v, RFactor):
+            v, kind, lv = v.as_list(), "factor", list(v.levels)
+        else:
+            kind = _infer_kind(v)
+        kinds.append(kind)
+        cols.append(_norm(v, kind))
+        levels.append(lv)
+        a = dict(x.col_attrs.get(n) or {})
+        if isinstance(a.get("measure"), str):
+            a["measure"] = [a["measure"]]
+        cattrs.append(a or None)
+    rn = x.rownames()
+    return _make_escalc(Table(x.names, cols, kinds, cattrs, levels, rn, all(re.fullmatch(r"[0-9]+", r) for r in rn),
+                              x.row_names is None, x.attrs, x.cls))
 
 
 def _set_col(fr, name, value):
@@ -434,10 +468,11 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
 
     _apply_replace(x, vi_name, vi_t, replace)
 
+    src = getattr(x, "_src", None)
     x = _gen_finalize(x, yi_name, vi_name, "GEN")
     if not append:
         x = _keep_two(x, yi_name, vi_name)
-    return x
+    return _finish(x, src)
 
 
 # ---------------------------------------------------------------------------
@@ -660,10 +695,11 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     measure = x.col_attrs.get(yi_name, {}).get("measure")
     if measure is None:
         measure = "GEN"
+    src = getattr(x, "_src", None)
     x = _gen_finalize(x, yi_name, vi_name, measure)
     if not append:
         x = _keep_two(x, yi_name, vi_name)
-    return x
+    return _finish(x, src)
 
 
 # ---------------------------------------------------------------------------
@@ -984,7 +1020,7 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
             a[hasneg] = R_NA
 
     if has_data and append:
-        data = data.copy()
+        src = getattr(data, "_src", None)
         for nm, vec in zip(var_names, (ai, bi, ci, di)):
             if nm in data.names:
                 old = np.asarray(data[nm], dtype=float)
@@ -1003,7 +1039,7 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
                 data[nm] = vec
                 data.attrs = {}
                 data.cls = ["data.frame"]
-        return data
+        return _finish(data, src)
     return RDataFrame({nm: vec for nm, vec in zip(var_names, (ai, bi, ci, di))})
 
 
@@ -1444,7 +1480,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     means[i], sds[i] = btmean, btsd
 
     if has_data and append:
-        data = data.copy()
+        src = getattr(data, "_src", None)
         for nm, vec in zip(var_names, (means, sds)):
             if nm in data.names:
                 old = np.asarray(data[nm], dtype=float)
@@ -1466,6 +1502,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 data.attrs = {}
                 data.cls = ["data.frame"]
     else:
+        src = None
         data = RDataFrame({var_names[0]: means, var_names[1]: sds})
 
     ca = data.col_attrs.setdefault(var_names[0], {})
@@ -1473,7 +1510,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
     ca["crit"] = crit
     ca["sig"] = sig
     ca["dist"] = [d.replace("log-normal", "lnorm") if d is not None else None for d in dists]
-    return data
+    return _finish(data, src)
 
 
 def _fivenum_pkg(pkg, scen, mn, a1, md, a3, mx, ns, verbose):

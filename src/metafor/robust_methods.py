@@ -53,6 +53,8 @@ def _chol2inv_chol(A):
 def _matrix_power(x, p, tol=-12):
     """clubSandwich:::matrix_power (eigen(symmetric=TRUE); eigenvalues <= 1e-12 set to 0)."""
     x = np.asarray(x, dtype=float)
+    if not np.all(np.isfinite(x)):   # R's eigen(); eigh() stops here only with some LAPACK builds
+        raise RobustError("infinite or missing values in 'x'")
     S = np.tril(x) + np.tril(x, -1).T  # LAPACK dsyevr in R reads the lower triangle
     val, vec = np.linalg.eigh(S)
     keep = val > 10.0 ** tol
@@ -309,6 +311,8 @@ class _CS:
             else:
                 XWX = X.T @ X
             return _chol2inv_chol(XWX) * k
+        if F.get("robust"):
+            return _chol2inv_chol(sum(x.T @ w @ x for x, w in _own_blocks(F, X, _chol2inv_chol))) * k
         if F.get("W") is None:
             s2w = F.get("s2w")
             s2w = 1.0 if s2w is None else float(s2w)
@@ -611,6 +615,8 @@ class _CSR(_CS):
             else:
                 XWX = _ml.crossprod(X)
             return _rchol2inv_chol(XWX) * k
+        if F.get("robust"):
+            return _rchol2inv_chol(_radd([_mm(_t(x), w, x) for x, w in _own_blocks(F, X, _rchol2inv_chol)])) * k
         if F.get("W") is None:
             s2w = F.get("s2w")
             s2w = 1.0 if s2w is None else float(s2w)
@@ -1041,6 +1047,24 @@ def cs_predict_ci(x, X_new, lvl):
     return lc["Est"], lc["SE"], lc["SE"] ** 2, lc["df"], test
 
 
+def _own_blocks(F, X, chol2inv):
+    """clubSandwich:::findCluster.rma.mv() and weightMatrix.rma.mv(): the rows of X and the weight matrix of each level of
+    the random effect with the fewest levels."""
+    facs = F.get("nest_factors") or []
+    if not facs:
+        raise RobustError("No clustering variable specified.")
+    own = min(facs, key=lambda f: len(set(f)))
+    if not _nested_ok(own, facs):
+        raise RobustError("Random effects are not nested within clustering")
+    out = []
+    for lv in _factor_levels(own):
+        s = np.array([c == lv for c in own])
+        w = (chol2inv(np.asarray(F["M"], dtype=float)[np.ix_(s, s)]) if F.get("W") is None
+             else np.asarray(F["W"], dtype=float)[np.ix_(s, s)])
+        out.append((X[s, :], w))
+    return out
+
+
 def _nested_ok(cluster, facs):
     """clubSandwich:::test_nested: every level of each random-effects factor sits in one cluster."""
     for fac in facs:
@@ -1100,6 +1124,8 @@ def _robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, *
         else:
             cluster = [cluster[int(i) - 1] for i in sub]
     nn = np.asarray(F["not.na"]).astype(bool)
+    if len(cluster) != len(nn):     # R: a trimfill() result of a fit with 'subset', whose k.all counts the excluded studies
+        raise RobustError("subscript out of bounds")
     cluster = [c for c, s in zip(cluster, nn) if s]
     if any(_isna(c) for c in cluster):
         raise RobustError("No missing values allowed in 'cluster' variable.")
@@ -1311,6 +1337,9 @@ def fit_from_rma(x):
          "not.na": g("not_na"), "subset": g("subset"), "digits": g("digits"), "s2w": g("s2w")}
     if isinstance(x, RmaMv):
         F["class"] = "rma.mv"
+        # clubSandwich: bread() of a robust.rma object is not its vcov(), which is the robust one, but the inverse of the
+        # sum of t(X) W X over the clusters of the model (its outermost random effect)
+        F["robust"] = type(x).__name__.startswith("Robust")
         F["M"], F["W"], F["withR"] = g("M"), g("W"), g("withR", False)
         facs = []
         if g("withG") and g("mf_g") is not None:

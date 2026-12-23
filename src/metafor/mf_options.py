@@ -663,10 +663,9 @@ class EmmGrid:
     standard deviation ``sigma``, the link transformation, the model formula and the data. The reference grid
     itself (all combinations of the factor levels, covariates at their means or at the values in ``at``) is
     available as :attr:`levels` and :attr:`linfct`. The method :meth:`emmeans` computes estimated marginal means
-    (equal weights over the levels of the other factors); :meth:`pairs`, :meth:`contrast`, :meth:`test`,
+    (by default with equal weights over the levels of the other factors, see ``weights``); :meth:`pairs`, :meth:`contrast`, :meth:`test`,
     :meth:`joint_tests` and :meth:`regrid` work on them as in the emmeans package, also within by variables
-    (a ``|`` in the specification). Weights other than equal weights, bias adjustment and trend estimation are
-    not available.
+    (a ``|`` in the specification). Bias adjustment and trend estimation are not available.
 
     Attributes
     ----------
@@ -770,6 +769,13 @@ class EmmGrid:
         X, _ = model_matrix(rhs, frame, n)
         lev = dict(levels) if names else {"1": [1]}
         self._rg = {"levels": lev, "idx": idx, "linfct": np.asarray(X, dtype=float), "n": n, "vars": names, "kind": kind}
+        # R: .wgt., the number of rows of the data in each cell of the factors (covariates do not count)
+        fv = [v for v in names if kind[v] != "num"]
+        cnt = {}
+        for key in zip(*[np.asarray(data[v].values if hasattr(data[v], "values") else data[v], dtype=object).tolist() for v in fv]):
+            cnt[key] = cnt.get(key, 0) + 1
+        self._rg["wgt"] = np.array([float(cnt.get(tuple(levels[v][idx[v][r]] for v in fv), 0)) if fv else 1.0
+                                    for r in range(n)])
         return self._rg
 
     @property
@@ -858,19 +864,63 @@ class EmmGrid:
             vars_ = list(dict.fromkeys(vars_ + by_))
         return vars_, by_ if add else fby
 
-    def _emm(self, spec, by=None):
+    def _emm_rowweights(self, vars_, weights):
+        """R: the ``weights`` argument of emmeans(): one weight for each row of the grid (used within each marginal mean),
+        a numeric vector or matrix as it is, or None when no factor is averaged over (then R does not use it)."""
+        rg = self._refgrid()
+        avg = [v for v, lv in rg["levels"].items() if len(lv) > 1 and v not in vars_ and v != "1"]
+        if weights is None or not avg:
+            return None
+        if not isinstance(weights, str):
+            return np.asarray(weights, dtype=float)
+        opts = ("equal", "proportional", "outer", "cells", "flat", "show.levels")
+        k = _adj_pmatch(weights, opts)
+        if k is None:
+            raise ValueError("Invalid 'weights' option: '%s'" % weights)
+        if k == "show.levels":
+            raise NotImplementedError("weights = 'show.levels' is not implemented.")
+        wgt = rg["wgt"]
+        if np.all(wgt == 0):
+            wgt = wgt + 1
+        if k == "cells":
+            return wgt
+        if k == "flat":
+            return (wgt > 0).astype(float)
+        if k == "equal":
+            return np.ones(rg["n"])
+        if k == "proportional":
+            cell = np.array([rg["idx"][v] for v in avg]).T
+            return np.array([wgt[np.all(cell == c, axis=1)].sum() for c in cell])
+        N = wgt.sum()
+        w = np.full(rg["n"], N)
+        for v in avg:
+            w = w * (np.bincount(rg["idx"][v], weights=wgt)[rg["idx"][v]] / N)
+        return w
+
+    def _emm(self, spec, by=None, weights=None):
         """-> (variable names, [level tuple per row], L matrix, by variables) for the marginal means over ``spec``."""
         import itertools
         rg = self._refgrid()
         vars_, by_ = self._spec(spec, by)
         sizes = [len(rg["levels"][v]) for v in vars_]
         keys, L = [], []
+        w = self._emm_rowweights(vars_, weights)
         for combo in itertools.product(*[range(z) for z in reversed(sizes)]):
             combo = combo[::-1]
             m = np.ones(rg["n"], dtype=bool)
             for v, j in zip(vars_, combo):
                 m &= rg["idx"][v] == j
-            L.append(rg["linfct"][m].mean(axis=0))
+            if w is None:
+                L.append(rg["linfct"][m].mean(axis=0))
+            else:
+                if isinstance(weights, str):
+                    wm = w[m]
+                else:      # a vector (or a matrix with one row for each mean, used in turn) for the cells averaged over
+                    wm = w[len(L) % len(w)] if w.ndim == 2 else w
+                    if len(wm) != m.sum():
+                        raise ValueError("Nonconforming number of weights -- need %d" % m.sum())
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    L.append((rg["linfct"][m] * wm[:, None]).sum(axis=0) / (wm.sum() if w.ndim == 2 or wm.sum() > 1e-8 else np.nan))
             keys.append(tuple(rg["levels"][v][j] for v, j in zip(vars_, combo)))
         return vars_, keys, np.array(L), by_
 
@@ -905,7 +955,7 @@ class EmmGrid:
             return (lambda z: np.maximum(z, 0) ** 2), (lambda z: 2 * np.maximum(z, 0))
         return None
 
-    def emmeans(self, spec="1", type="link", level=0.95, by=None, at=None):
+    def emmeans(self, spec="1", type="link", level=0.95, by=None, at=None, weights=None):
         """Estimated marginal means from the reference grid.
 
         Parameters
@@ -922,6 +972,12 @@ class EmmGrid:
         at : optional
             Accepted and ignored, as in R: ``emmeans()`` of an existing reference grid does not use ``at`` (set it in
             ``emmprep(..., at = )`` instead).
+        weights : str or array_like, optional
+            How the levels of the other factors are averaged (R: ``weights``): "equal" (the default), "proportional"
+            (to the number of rows of the data in each combination of the factors averaged over), "outer" (the product of
+            the one-factor proportions), "cells" (the numbers of rows in the cells being averaged), "flat" (equal weights
+            for the cells that have data), or a numeric vector with one weight for each combination. :meth:`test`,
+            :meth:`pairs`, :meth:`contrast` and :meth:`regrid` have the same argument.
 
         Returns
         -------
@@ -929,7 +985,7 @@ class EmmGrid:
             Column name to values: the grouping variable(s), ``emmean`` (or ``response``), ``SE``, ``df`` and the
             confidence limits (``lower.CL``/``upper.CL``, or ``asymp.LCL``/``asymp.UCL`` for z-tests).
         """
-        vars_, keys, L, by_ = self._emm(spec, by)
+        vars_, keys, L, by_ = self._emm(spec, by, weights)
         type = _emm_type(type)
         b = self._bvec()
         est = L @ b
@@ -969,7 +1025,8 @@ class EmmGrid:
             return 2 * stats.t.sf(stat, self.df)
         return 2 * stats.norm.sf(stat)
 
-    def test(self, spec="1", null=0, joint=False, pairs=False, by=None, adjust=None, type="link"):
+    def test(self, spec="1", null=0, joint=False, pairs=False, by=None, adjust=None, type="link",
+             weights=None):
         """Tests of the marginal means against ``null`` (R: ``test(emmeans(grid, spec), null, adjust, type)``).
 
         ``null`` is on the model (link) scale; with ``type="response"`` the means are back-transformed (the column
@@ -978,7 +1035,7 @@ class EmmGrid:
         With ``joint=True`` one joint F (or chi-square) test that all the means are equal to ``null`` (0), or, with
         ``pairs=True``, that all pairwise differences are 0 (R: ``test(pairs(emm), joint = TRUE)``).
         """
-        vars_, keys, L, by_ = self._emm(spec, by)
+        vars_, keys, L, by_ = self._emm(spec, by, weights)
         if joint:
             return self._joint_by(vars_, keys, L, by_, pairs)
         type = _emm_type(type)
@@ -1048,14 +1105,14 @@ class EmmGrid:
             out["note"] = notes
         return EmmTable(out, "F.ratio", _joint_mesg(notes))
 
-    def regrid(self, spec="1", by=None):
+    def regrid(self, spec="1", by=None, weights=None):
         """Marginal means back-transformed to the response scale, as a new grid (R: ``regrid(emmeans(grid, spec))``).
 
         The result is a grid on the response scale (no transformation left) whose cells are the marginal means of
         ``spec`` (by variables included). It prints, and works as a dict, like ``summary()`` of it in R (``emmean``,
         ``SE``, ``df``, limits est +- crit * SE), and it supports :meth:`pairs`, :meth:`contrast`, :meth:`test`,
         :meth:`emmeans` and :meth:`regrid` as any grid does; their default ``spec`` is the spec of the regrid."""
-        return _RegridGrid(self, spec, by)
+        return _RegridGrid(self, spec, by, weights)
 
     # ---- contrasts -----------------------------------------------------------------------------------------------
     def _ci_crit(self, adjust, n, rank, level):
@@ -1236,7 +1293,8 @@ class EmmGrid:
             raise ValueError("'by' variables are not all in the grid")
         return by_
 
-    def pairs(self, spec="1", adjust="tukey", reverse=False, type="link", level=0.95, infer=(False, True), by=_SPEC):
+    def pairs(self, spec="1", adjust="tukey", reverse=False, type="link", level=0.95, infer=(False, True), by=_SPEC,
+              weights=None):
         """Pairwise differences of the marginal means (R: ``pairs(emmeans(grid, spec))``).
 
         ``reverse=True`` gives "b - a", "c - a", "c - b", ... ``infer=(True, True)`` adds confidence limits
@@ -1244,7 +1302,7 @@ class EmmGrid:
         a single "(nothing)" row (estimate NA, printed as nonEst). ``by`` (R: ``pairs(..., by = )``) compares within
         the groups of the by variables; the default is the ``|`` part of ``spec`` and ``None`` removes it."""
         vars_, fby = self._spec(spec, None, add=False)
-        vars_, keys, L, _ = self._emm(spec)
+        vars_, keys, L, _ = self._emm(spec, None, weights)
         by_ = self._by_arg(vars_, fby, by)
 
         def make(labs):
@@ -1261,7 +1319,7 @@ class EmmGrid:
         return self._contrast(vars_, keys, L, by_, make, adjust, type, level, infer)
 
     def contrast(self, spec="1", method="pairwise", adjust=None, type="link", level=0.95, infer=(False, True),
-                 by=_SPEC):
+                 by=_SPEC, weights=None):
         """Contrasts of the marginal means (R: ``contrast(emmeans(grid, spec), method)``).
 
         ``method`` is one of "pairwise", "revpairwise", "tukey", "eff", "del.eff", "consec", "mean_chg", "helmert",
@@ -1270,11 +1328,11 @@ class EmmGrid:
         "none" for a dict). The methods "consec" and "mean_chg" default to "mvt", which is not implemented (random
         in R): give ``adjust``. ``by`` as in :meth:`pairs`."""
         vars_, fby = self._spec(spec, None, add=False)
-        vars_, keys, L, _ = self._emm(spec)
+        vars_, keys, L, _ = self._emm(spec, None, weights)
         by_ = self._by_arg(vars_, fby, by)
         if isinstance(method, str) and method in ("pairwise", "revpairwise", "tukey"):
             return self.pairs(spec, adjust="tukey" if adjust is None else adjust, reverse=method == "revpairwise",
-                              type=type, level=level, infer=infer, by=by)
+                              type=type, level=level, infer=infer, by=by, weights=weights)
         if isinstance(method, str) and method not in _EMMC:
             raise ValueError("Contrast function '%s.emmc' not found" % method)
         if not isinstance(method, dict) and method not in _EMMC_DONE:
@@ -1446,8 +1504,8 @@ class _RegridGrid(EmmGrid, EmmTable):
     """Result of :meth:`EmmGrid.regrid`: a reference grid whose cells are the (response scale) marginal means of
     the spec, with their delta-method covariance. As a dict it is the summary table R prints for it."""
 
-    def __init__(self, parent, spec, by):
-        vars_, keys, L, by_ = parent._emm(spec, by)
+    def __init__(self, parent, spec, by, weights=None):
+        vars_, keys, L, by_ = parent._emm(spec, by, weights)
         est = L @ parent._bvec()
         V = L @ parent.V @ L.T
         lk = parent._link()
@@ -1469,6 +1527,8 @@ class _RegridGrid(EmmGrid, EmmTable):
         self._rg = {"levels": {v: list(prg["levels"][v]) for v in vars_} if vars_ else {"1": [1]}, "idx": idx,
                     "linfct": np.eye(n), "n": n, "vars": list(vars_),
                     "kind": {v: prg["kind"].get(v, "factor") for v in vars_}}
+        self._rg["wgt"] = np.array([sum(w for r, w in enumerate(prg["wgt"]) if all(prg["idx"][v][r] == idx[v][i] for v in vars_))
+                                    for i in range(n)])
         pri = [v for v in vars_ if v not in by_]
         self._own_spec = (" + ".join(pri) if pri else "1") + (" | " + " + ".join(by_) if by_ else "")
         tab = self.emmeans(self._own_spec)
@@ -1485,8 +1545,8 @@ class _RegridGrid(EmmGrid, EmmTable):
         """The table of the cells (R: ``summary(grid)``), with confidence limits at ``level``."""
         return self.emmeans(self._own_spec, level=level)
 
-    def emmeans(self, spec=None, type="link", level=0.95, by=None, at=None):
-        return EmmGrid.emmeans(self, self._s(spec), type, level, by, at)
+    def emmeans(self, spec=None, type="link", level=0.95, by=None, at=None, weights=None):
+        return EmmGrid.emmeans(self, self._s(spec), type, level, by, at, weights)
 
     def test(self, spec=None, *args, **kw):
         return EmmGrid.test(self, self._s(spec), *args, **kw)
@@ -1497,8 +1557,8 @@ class _RegridGrid(EmmGrid, EmmTable):
     def contrast(self, spec=None, *args, **kw):
         return EmmGrid.contrast(self, self._s(spec), *args, **kw)
 
-    def regrid(self, spec=None, by=None):
-        return _RegridGrid(self, self._s(spec), by)
+    def regrid(self, spec=None, by=None, weights=None):
+        return _RegridGrid(self, self._s(spec), by, weights)
 
     def joint_tests(self, by=None):
         try:

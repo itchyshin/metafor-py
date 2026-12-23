@@ -550,7 +550,7 @@ def _as_frame(data):
         a = np.asarray(data)
         return RFrame(names, [_as_col(a[:, j]) for j in range(a.shape[1])])
     if hasattr(data, "columns") and hasattr(data, "to_dict") and not isinstance(data, dict):
-        data = {c: data[c].to_numpy() for c in data.columns}  # pandas DataFrame
+        data = {c: data[c].to_numpy() if hasattr(data[c], "to_numpy") else data[c] for c in data.columns}  # pandas; Escalc
     if hasattr(data, "to_dict") and hasattr(data, "keys") and not isinstance(data, dict):
         data = data.to_dict()
     if isinstance(data, dict):

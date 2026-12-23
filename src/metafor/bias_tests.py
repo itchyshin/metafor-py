@@ -29,7 +29,7 @@ from ._optim import zeroin2
 from .rma_uni import RmaLs, RmaUni, _level, _linpack_invcalc, _set_btt, rma_uni
 from .formula_utils import keep_factor as _keep_factor
 from ._warn import chkviarg as _chkviarg
-from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, pandas_ni
+from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, yi_attributes
 
 try:  # classes of the other fitted models (read only)
     from .rma_mh_peto import RmaMh, RmaPeto
@@ -114,7 +114,8 @@ def _nomethod(x, fn):
     """R: UseMethod() failure for the rma classes that have no method."""
     cls = _rclass(x)
     if cls in ("rma.mh", "rma.peto", "rma.mv", "rma.glmm"):
-        raise ValueError("no applicable method for '%s' applied to an object of class \"c('%s', 'rma')\"" % (fn, cls))
+        k = "'robust.rma', 'rma', 'rma.mv'" if type(x).__name__ == "RobustRmaMv" else "'%s', 'rma'" % cls
+        raise ValueError("no applicable method for '%s' applied to an object of class \"c(%s)\"" % (fn, k))
     _nomethod_vec(x, fn)
 
 
@@ -567,10 +568,16 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
         wi_fill = None
         if wi is not None:
             wi_fill = np.concatenate([np.asarray(x.weights_f, dtype=float), wi[k - k0:k]])
-        kw = dict(weights=wi_fill, method=x.method, weighted=x.weighted, digits=x.digits)
+        ni_f = getattr(x, "ni_f", None)
+        ni_fill = None if ni is None or ni_f is None else np.concatenate([np.asarray(ni_f, dtype=float), ni[k - k0:k]])
+        kw = dict(weights=wi_fill, ni=ni_fill, method=x.method, weighted=x.weighted, digits=x.digits)
         kw.update(ddd)
         with _linpack_invcalc():
             res = _fit(yi_fill, vi_fill, measure=x.measure, **kw)
+        # R: res$call is the call of this refit, so update() refits the model to the filled-in data
+        # (kept apart from _rcall: the public ``call`` of these results stays None)
+        from .tr_rma_model_object_utilities import RmaCall
+        res._refit_call = RmaCall(rma_uni, dict(yi=yi_fill, vi=vi_fill, measure=x.measure, **kw))
         res.fill = np.array([False] * x.k_f + [True] * k0)
         ids = list(np.asarray(x.ids).ravel())
         mx = max(ids)
@@ -736,8 +743,9 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
     dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("level", "method", "test"))
     vi_arg = vi
-    # R (default method): if (is.null(ni)) ni <- attr(yi, "ni"), here for a column of a bundled escalc data set
-    ni_attr = pandas_ni(data, x) if ni is None and isinstance(x, str) else None
+    # R (default method): if (is.null(ni)) ni <- attr(yi, "ni"), for a column of the data or a vector
+    ni_attr = None if ni is not None else (yi_attributes(data, x) if isinstance(x, str) and data is not None
+                                           else yi_attributes(x)).get("ni")
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, ni)
     ni = ni_d
     models = ["lm", "rma"]

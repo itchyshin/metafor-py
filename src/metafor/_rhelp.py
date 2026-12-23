@@ -370,6 +370,29 @@ def pandas_measure(obj, name):
         return None
 
 
+def yi_attributes(obj, name=None):
+    """R: the attributes "measure", "ni" and "slab" of a yi vector ``obj`` or of the column ``name`` of the data frame
+    ``obj`` (an escalc object, an ``RDataFrame`` or a pandas DataFrame); only those that are there."""
+    if name is not None:
+        if isinstance(obj, RDataFrame):
+            a = obj.col_attrs.get(name, {}) if name in obj.names else {}
+        else:
+            a = {"ni": pandas_ni(obj, name), "measure": pandas_measure(obj, name)}
+    elif isinstance(obj, np.ndarray):
+        a = getattr(obj, "attrs", None) or {}
+    elif hasattr(obj, "to_frame") and getattr(obj, "attrs", None):   # a pandas column of a bundled escalc data set
+        fr = obj.to_frame()
+        fr.attrs = obj.attrs
+        a = {"ni": pandas_ni(fr, obj.name), "measure": pandas_measure(fr, obj.name)}
+    else:
+        a = {}
+    out = {k: a[k] for k in ("ni", "slab") if a.get(k) is not None}
+    m = a.get("measure")
+    if m is not None and np.size(m):
+        out["measure"] = str(np.atleast_1d(m)[0])
+    return out
+
+
 def is_default_index(index):
     """True for pandas' default index (a RangeIndex 0, 1, ...), which stands for R's automatic row names 1..n.  Any
     other index holds the user's own row labels, which are kept as they are."""
@@ -399,6 +422,11 @@ def as_frame(data):
         if ca:
             fr.col_attrs[data.yi_name] = ca
         return fr
+    if hasattr(data, "get_col"):      # an RFrame: the result of to_long(), to_wide(), contrmat(), ...
+        cols = {n: RFactor(c.values, c.levels) if hasattr(c, "levels") else np.array(c, copy=True)
+                for n, c in data.to_dict().items()}
+        auto = data.row_names == [str(i + 1) for i in range(data.nrow)]
+        return RDataFrame(cols, row_names=None if auto else data.row_names, attrs=data.attrs, col_attrs=data.col_attrs)
     if isinstance(data, RMatrix):
         nc = data.values.shape[1]
         names = data.colnames if data.colnames is not None else ["X%d" % (j + 1) for j in range(nc)]
@@ -535,6 +563,18 @@ def chksubset(x, k, argname="include", stoponk0=False):
     return out
 
 
+def r_logical_index(v, mask):
+    """R: ``v[mask]`` with a logical ``mask`` of another length: the shorter mask is recycled, and a TRUE beyond the end
+    of ``v`` gives NA (``None`` in the resulting object array)."""
+    v, mask = np.asarray(v), np.asarray(mask, dtype=bool)
+    if len(v) == len(mask):
+        return v[mask]
+    pos = np.flatnonzero(np.resize(mask, max(len(v), len(mask))))
+    if len(pos) == 0 or pos[-1] < len(v):
+        return v[pos]
+    return np.array([v[i] if i < len(v) else None for i in pos], dtype=object)
+
+
 def quantile7(x, probs, na_rm=False):
     """R: ``quantile(x, probs, type = 7, names = FALSE)``, transcribed from R 4.6.0 ``stats::quantile.default``.
 
@@ -654,11 +694,11 @@ def make_unique(names, sep="."):
 
 
 def make_names(names, unique=True):
-    """R: ``make.names(x, unique=)`` (ASCII locale rules)."""
+    """R: ``make.names(x, unique=)`` (UTF-8 locale: the letters of every alphabet are kept)."""
     out = []
     for n in names:
-        s = re.sub(r"[^A-Za-z0-9._]", ".", str(n))
-        if s == "" or not re.match(r"^([A-Za-z]|\.(?![0-9]))", s):
+        s = re.sub(r"[^\w.]", ".", str(n))
+        if s == "" or not re.match(r"^([^\W\d_]|\.(?![0-9]))", s):
             s = "X" + s
         if s in _RESERVED:
             s += "."

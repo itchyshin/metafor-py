@@ -18,7 +18,7 @@ from ._warn import MetaforWarning
 
 import numpy as np
 
-from ._mv_optim import refit_guard
+from ._mv_optim import strict_refit
 from ._fma import rfma as _rfma
 from ._rtet_pnorm import qnorm as _r_qnorm_lower
 
@@ -375,9 +375,7 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
             args[nm] = a
         try:
             # R: a refit that nlminb does not bring to convergence stops, and the grid point is NA
-            with warnings.catch_warnings(), refit_guard(x):
-                warnings.simplefilter("ignore")
-                r = refit(**args)
+            r = strict_refit(x, lambda: refit(**args))
             res.append({"ll": float(r.logLik()), "beta": r.beta, "ci.lb": r.ci_lb, "ci.ub": r.ci_ub})
         except Exception:
             res.append({"ll": np.nan, "beta": np.full(p, np.nan), "ci.lb": np.full(p, np.nan), "ci.ub": np.full(p, np.nan)})

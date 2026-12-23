@@ -930,7 +930,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
 
     meth = x.method
     if meth not in ("FE", "EE", "CE", "ML"):
-        # R refits with yi=x$yi, which carries the 'slab' attribute, so the refit keeps the study labels.  The
+        # R refits with yi=x$yi, which carries the 'slab' attribute, so the refit keeps the study labels, unless studies
+        # were dropped for missing values (yi[not.na] has no attributes): then the labels are 1, 2, ..., k.  The
         # refit also keeps slab.null of the input model here; R sets it to FALSE even when the input model had no
         # labels (POSSIBLE-R-ISSUES.md, PYD-1), which changes forest() labels from "Study 1" to "1".
         slab0 = getattr(x, "slab", None)
@@ -938,8 +939,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         if slab0 is not None:
             slab0 = np.asarray(slab0)
             nn0 = getattr(x, "not_na", None)
-            if len(slab0) != len(np.ravel(x.yi)) and nn0 is not None and len(slab0) == len(np.asarray(nn0)):
-                slab0 = slab0[np.asarray(nn0, dtype=bool)]
+            if nn0 is not None and not np.all(nn0):
+                slab0 = None
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
@@ -1482,6 +1483,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     # R: res$call is the selmodel call and res$time its own time, not those of the fit in 'x'.  The public
     # metafor.selmodel() records both; a direct call of this function has neither.
     res.__dict__.pop("_rcall", None)
+    res.__dict__.pop("_refit_call", None)
     res.__dict__.pop("time", None)
     res.beta = res.b = beta
     res.se, res.zval, res.pval, res.ci_lb, res.ci_ub, res.vb = se, zval, pval_b, ci_lb, ci_ub, vb

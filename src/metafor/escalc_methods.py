@@ -49,7 +49,7 @@ from ._warn import MetaforWarning
 import numpy as np
 from scipy import linalg, stats
 
-from ._print import fmtp, fmtx, get_digits, rformat_num, table_text
+from ._print import _digits_dict, fmtp, fmtx, get_digits, rformat_num, table_text
 from .escalc import Escalc
 from .reshape import _sort_unique
 
@@ -258,6 +258,7 @@ def default_digits(v=4):
 
 def _get_digits(xdigits, digits=_MISSING):
     """R: .get.digits(digits, xdigits, dmiss) -- returns the (named) digits object."""
+    xdigits = _digits_dict(xdigits)
     if xdigits is None:
         res = None
     elif isinstance(xdigits, dict):
@@ -422,6 +423,16 @@ class Table:
         return self.rn_int and self.rn == [str(i + 1) for i in range(self.n)]
 
 
+def _public_attrs(t):
+    """The column attributes of a Table in the form of ``Escalc.col_attrs`` ('measure' is a string there)."""
+    out = {}
+    for nm, a in zip(t.names, t.cattrs):
+        if a and nm not in out:
+            out[nm] = {k: (v[0] if k == "measure" and isinstance(v, (list, tuple, np.ndarray)) and len(v) else v)
+                       for k, v in a.items()}
+    return out
+
+
 def _sync_cols(x, t):
     x._cols = {}
     for nm, c in zip(t.names, t.cols):
@@ -449,6 +460,7 @@ def _make_escalc(t):
     except TypeError:  # constructor changed
         x = Escalc(cols)
     x._cols = cols
+    x.col_attrs = _public_attrs(t)
     x._meta = t
     return x
 
@@ -559,20 +571,22 @@ def _table(x):
     yi_name = getattr(x, "yi_name", "yi")
     vi_name = getattr(x, "vi_name", "vi")
     cattrs = [None] * len(names)
-    if yi_name in names:
+    col_attrs = getattr(x, "col_attrs", {})
+    for j, nm in enumerate(names):        # R: every column keeps its attributes, e.g. two yi columns with own labels
         a = {}
-        ni = getattr(x, "ni", None)
-        if ni is not None:
-            a["ni"] = np.asarray(ni, dtype=float)
-        slab = getattr(x, "slab", None)
-        if slab is not None:
-            a["slab"] = np.asarray(slab, dtype=object)
-        measure = getattr(x, "measure", None)
-        if measure is not None:
-            a["measure"] = [measure]
-        cattrs[names.index(yi_name)] = a or None
+        for key, v in col_attrs.get(nm, {}).items():
+            if v is None:
+                continue
+            a[key] = np.asarray(v, dtype=float) if key == "ni" else np.asarray(v, dtype=object) if key == "slab" \
+                else [v] if key == "measure" and isinstance(v, str) else v
+        cattrs[j] = a or None
+    x_attrs = getattr(x, "attrs", None) or {}
     attrs = {"digits": getattr(x, "digits", None) if getattr(x, "digits", None) is not None else default_digits(),
              "yi.names": [yi_name] if yi_name in names else [], "vi.names": [vi_name] if vi_name in names else []}
+    for key in _VAR_ATTRS:                # R: the attributes 'yi.names', ..., 'ci.ub.names' of the object
+        kept = [v for v in x_attrs.get(key) or [] if v in names]
+        if kept and not (key in ("yi.names", "vi.names") and kept[0] != (attrs[key] or [None])[0]):
+            attrs[key] = kept
     attrs = {k: v for k, v in attrs.items() if v != []}
     n = len(cols[0]) if cols else 0
     auto_rn = [str(i + 1) for i in range(n)]
@@ -1043,6 +1057,7 @@ def dollar_assign_escalc(x, name, value):
         ca = t.cattrs[t.col(first_yi)] or {}
         x.measure = ca["measure"][0] if ca.get("measure") else None
         x.ni = ca.get("ni")
+    x.col_attrs = _public_attrs(t)
     return x
 
 

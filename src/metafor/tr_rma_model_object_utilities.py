@@ -639,6 +639,9 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
     cls = _rclass(x)
     _chkclass(cls, "object", must="rma", notav=("robust.rma",))
     call = _getcall(x)
+    if call is None and getattr(x, "_refit_call", None) is not None:      # trimfill() results
+        c = x._refit_call
+        call = RmaCall(c.fn, c.args, c.symbols)
     if call is None:
         raise ValueError("Need an object with call component.")
     call.args = _call_order(call.fn, call.args)                   # R: the stored call is in match.call() order
