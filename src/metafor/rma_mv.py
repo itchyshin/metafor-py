@@ -1986,6 +1986,12 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
             raise ValueError("Dimensions of 'newmods' (%d) do not the match dimensions of the model (%d)." % (X_new.shape[1], x.p))
 
     # tau2 / gamma2 levels (R: only needed when there are multiple tau^2 / gamma^2 values)
+    def _pmatch_level(v, levs_f):   # R: pmatch(levels, levs.f, duplicates.ok=TRUE): exact, else unique partial match
+        if v in levs_f:
+            return v
+        part = [lv for lv in levs_f if v and str(lv).startswith(str(v))]
+        return part[0] if len(part) == 1 else None
+
     def _fix_levels(levels, ns, levs_f, nlev_f, name):
         if ns > 1:
             if levels is not None:
@@ -1996,7 +2002,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
                                          % ("tau^2" if name == "tau2.levels" else "gamma^2", name))
                     levels = [levs_f[v - 1] for v in levels]   # R: the result gives the level names
                 else:
-                    if any(v not in levs_f for v in levels):
+                    levels = [_pmatch_level(v, levs_f) for v in levels]
+                    if None in levels:
                         raise ValueError("Non-existing levels specified via '%s' argument." % name)
                 if len(levels) == 1:
                     levels = levels * k_new
@@ -2112,10 +2119,14 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if gen or x.method in ("FE", "EE", "CE"):   # R: out$cr.lb, cr.ub, pi.lb and pi.ub <- NULL (GEN/GDIAG, and FE/EE/CE)
         for key_ in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"):
             del out[key_]
-    if x.withG and x.tau2s > 1 and not gen:   # R: rep(NA, k.new) when the levels are not specified
-        out["tau2_level"] = [np.nan] * k_new if tau2_levels is None else tau2_levels
-    if x.withH and x.gamma2s > 1 and not gen:
-        out["gamma2_level"] = [np.nan] * k_new if gamma2_levels is None else gamma2_levels
+    if x.withG and not gen and (tau2_levels is None or (x.withH and gamma2_levels is None)):
+        # R: the levels are not (both) specified: rep(NA, k.new) for both, but left as they are (NULL) with 'hetvar'
+        if hetvar is None:
+            tau2_levels = gamma2_levels = [np.nan] * k_new
+    if x.withG and x.tau2s > 1 and not gen and tau2_levels is not None:
+        out["tau2_level"] = tau2_levels
+    if x.withH and x.gamma2s > 1 and not gen and gamma2_levels is not None:
+        out["gamma2_level"] = gamma2_levels
     if addx:
         out["X"] = X_new
     out["slab"] = slab

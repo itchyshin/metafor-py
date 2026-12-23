@@ -1306,8 +1306,9 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     if prob is not None:
         if adjust:
             raise ValueError("Cannot use 'prob' argument when adjust=TRUE.")
-        if pi_se is not None:
-            probval = _prob_val(prob, pred, np.asarray(pi_se, dtype=float), r["pi_dist"], r.get("pi_ddf"))
+        # R: without pi.se (levels not specified, or struct "GEN" / "GDIAG") the probabilities are NA
+        probval = _prob_val(prob, pred, np.asarray(np.nan if pi_se is None else pi_se, dtype=float), r["pi_dist"],
+                            r.get("pi_ddf"))
         if probval is None:
             prob = None
     check_flag(vcov, *IF_FLAG, **IF_K)                  # R: if (vcov)
@@ -1399,10 +1400,10 @@ def _prob_val(prob, pred, pi_se, pi_dist, pi_ddf):
         val = float(eval(txt, {"__builtins__": {}}, {}))
     except Exception:  # noqa
         return None
-    if pi_dist == "norm":
+    with np.errstate(divide="ignore", invalid="ignore"):   # R: no warning when pi.se is 0
         z = (val - pred) / pi_se
+    if pi_dist == "norm":
         return stats.norm.cdf(z) if lower else stats.norm.sf(z)
-    z = (val - pred) / pi_se
     return stats.t.cdf(z, pi_ddf) if lower else stats.t.sf(z, pi_ddf)
 
 

@@ -903,7 +903,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     if not isinstance(x, RmaUni):    # R: UseMethod() finds no selmodel method for the class
         from .uni_methods import _no_method
         _no_method("selmodel", x)
-    if getattr(x, "model", "") in ("rma.ls",) or x.__class__.__name__ in ("RmaLs", "RobustRma"):
+    if getattr(x, "model", "") in ("rma.ls",) or x.__class__.__name__ in ("RmaLs", "RobustRmaUni"):
         from .uni_methods import _not_avail
         _not_avail(x)   # R: .chkclass(class(x), must = "rma.uni", notav = c("rma.ls", "rma.gen", "robust.rma"))
     if x.yi is None:
