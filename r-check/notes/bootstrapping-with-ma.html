@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,8 +116,9 @@
 <h1>Numbers checked against R: Bootstrapping with meta-analytic models<a class="headerlink" href="#numbers-checked-against-r-bootstrapping-with-meta-analytic-models" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Bootstrapping with meta-analytic models</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/bootstrapping-with-ma.html"><span class="std std-doc">Bootstrapping with meta-analytic models</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../notes/bootstrapping-with-ma.html"><span class="std std-doc">Back to the lesson: Bootstrapping with meta-analytic models</span></a></p>
-<p class="count-line" data-n="17" data-big="2.7e-15" data-bad="0"><strong>Values listed on this page: 17</strong> (Python beside R, in the tables below). Largest difference 2.7e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="18" data-big="2.7e-15" data-bad="0"><strong>Values listed on this page: 18</strong> (Python beside R, in the tables below). Largest difference 2.7e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<p>Download <a class="reference download internal" download="" href="../../_downloads/4b3d8566b995aa2829d5083353c90be5/boot_idx.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">boot_idx.csv</span></code></span></a> and <a class="reference download internal" download="" href="../../_downloads/94b339171798815318c3bd0e1ca82029/boot_z.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">boot_z.csv</span></code></span></a> and save them in the folder you run the code from.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Bootstrapping a random-effects model: case resampling of studies and a parametric bootstrap</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
 <span class="n">B</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">500</span><span class="w">   </span><span class="c1"># number of bootstrap replicates; the resamples come from files so that all languages use the same ones</span>
@@ -167,7 +168,7 @@
 <tr class="row-even"><td><p>Overall mean</p></td>
 <td><p>0.22193</p></td>
 <td><p>0.22193</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
@@ -185,13 +186,13 @@
 <tr class="row-odd"><td><p>CI lower (Wald)</p></td>
 <td><p>0.131704</p></td>
 <td><p>0.131704</p></td>
-<td><p>1.4e-16</p></td>
+<td><p>1.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>CI upper (Wald)</p></td>
 <td><p>0.312156</p></td>
 <td><p>0.312156</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, Q-profile CI lower</p></td>
@@ -242,13 +243,13 @@
 <tr class="row-odd"><td><p>Percentile limit, 2.5%, overall mean</p></td>
 <td><p>0.11959</p></td>
 <td><p>0.11959</p></td>
-<td><p>≤ 6.9e-17</p></td>
+<td><p>≤ 8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Percentile limit, 97.5%, overall mean</p></td>
 <td><p>0.331921</p></td>
 <td><p>0.331921</p></td>
-<td><p>≤ 1.7e-16</p></td>
+<td><p>≤ 1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Bootstrap mean of tau2</p></td>
@@ -266,13 +267,13 @@
 <tr class="row-odd"><td><p>Percentile limit, 2.5%, tau2</p></td>
 <td><p>0.00675404</p></td>
 <td><p>0.00675404</p></td>
-<td><p>≤ 1.6e-17</p></td>
+<td><p>≤ 3.5e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Percentile limit, 97.5%, tau2</p></td>
 <td><p>0.108157</p></td>
 <td><p>0.108157</p></td>
-<td><p>≤ 2.1e-16</p></td>
+<td><p>≤ 2.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -293,25 +294,25 @@
 <tr class="row-even"><td><p>Overall mean</p></td>
 <td><p>-0.518103</p></td>
 <td><p>-0.518103</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
 <td><p>0.223636</p></td>
 <td><p>0.223636</p></td>
-<td><p>8.3e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2</p></td>
 <td><p>0.300796</p></td>
 <td><p>0.300796</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>CI lower (Wald)</p></td>
 <td><p>-0.956422</p></td>
 <td><p>-0.956422</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>6.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>CI upper (Wald)</p></td>
@@ -368,7 +369,7 @@
 <tr class="row-odd"><td><p>Percentile limit, 2.5%, overall mean</p></td>
 <td><p>-0.923889</p></td>
 <td><p>-0.923889</p></td>
-<td><p>≤ 4.4e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Percentile limit, 97.5%, overall mean</p></td>
@@ -380,25 +381,25 @@
 <tr class="row-odd"><td><p>Bootstrap mean of tau2</p></td>
 <td><p>0.284548</p></td>
 <td><p>0.284548</p></td>
-<td><p>≤ 1.1e-16</p></td>
+<td><p>≤ 5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Bootstrap SD of tau2</p></td>
 <td><p>0.207838</p></td>
 <td><p>0.207838</p></td>
-<td><p>≤ 1.1e-16</p></td>
+<td><p>≤ 5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Percentile limit, 2.5%, tau2</p></td>
 <td><p>6.97491e-07</p></td>
 <td><p>6.97491e-07</p></td>
-<td><p>≤ 5.1e-17</p></td>
+<td><p>≤ 4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Percentile limit, 97.5%, tau2</p></td>
 <td><p>0.774596</p></td>
 <td><p>0.774596</p></td>
-<td><p>≤ 6.7e-16</p></td>
+<td><p>≤ 3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -415,11 +416,11 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Overall mean in each replicate</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2 in each replicate</p></td>
-<td><p>4.0e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -436,11 +437,11 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Overall mean in each replicate</p></td>
-<td><p>4.7e-15</p></td>
+<td><p>4.9e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2 in each replicate</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>3.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -454,10 +455,8 @@
 </section>
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
-<p><em>About the counts.</em> The tables on this page list 17 values. The text below may count saved quantities that are not all listed in a table (it names 40), so its numbers can differ from the 17 listed here.</p>
-<p>The tables above set the R 5.3-4 value beside the Python value for 40 quantities. The largest absolute difference from R in any of them is at most 4.7e-15; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6.
-Because R and Python read the same resamples, the individual replicates agree as well, not only the summaries; the same replicate failed to converge in both languages in the parametric part. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.
-The percentile limits use linear interpolation between order statistics, which is the default of <code class="docutils literal notranslate"><span class="pre">quantile</span></code> in R and of <code class="docutils literal notranslate"><span class="pre">numpy.percentile</span></code>; other definitions would shift them slightly.</p>
+<p><em>About the counts.</em> The tables on this page list 18 values. The text below may count saved quantities that are not all listed in a table (it names 40), so its numbers can differ from the 18 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 40 quantities. The largest absolute difference from R in any of them is 4.9e-15; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Because R and Python read the same resamples, the individual replicates agree as well, not only the summaries; the same replicate failed to converge in both languages in the parametric part. Every value was produced by running the R and Python code. The percentile limits use linear interpolation between order statistics, which is the default of <code class="docutils literal notranslate"><span class="pre">quantile</span></code> in R and of <code class="docutils literal notranslate"><span class="pre">numpy.percentile</span></code>; other definitions would shift them slightly.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -495,7 +494,7 @@ The percentile limits use linear interpolation between order statistics, which i
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

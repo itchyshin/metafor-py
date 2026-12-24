@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -179,8 +179,7 @@ sapply(fit_lmer, fixef); sapply(fit_lmer, function(f) as.numeric(VarCorr(f)$stud
 # With a moderator (mean age of the sample)
 res_age &lt;- rma(yi, vi, mods = ~ meanage, data = dat, method = &quot;REML&quot;)
 lm_age  &lt;- lm(yi ~ meanage, weights = 1/(vi + res_age$tau2), data = dat)
-coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started) (nlme and lme4 for the R mixed-model fits, <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> for the Python regression). The scripts that produced the saved results
-(<code class="docutils literal notranslate"><span class="pre">tips-rma-vs-lm-lme-lmer.R</span></code>, <code class="docutils literal notranslate"><span class="pre">tips-rma-vs-lm-lme-lmer.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
+coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started) (nlme and lme4 for the R mixed-model fits, <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> for the Python regression).</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
@@ -206,7 +205,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 <tr class="row-odd"><td><p>Mean (Fisher z), REML</p></td>
 <td><p>0.149918</p></td>
 <td><p>0.149918</p></td>
-<td><p>4.2e-16</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Standard error of the mean, REML</p></td>
@@ -218,25 +217,25 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 <tr class="row-odd"><td><p>Log-likelihood, REML</p></td>
 <td><p>8.60956</p></td>
 <td><p>8.60956</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>5.3e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>τ², ML</p></td>
 <td><p>0.00692678</p></td>
 <td><p>0.00692678</p></td>
-<td><p>6.1e-18</p></td>
+<td><p>3.5e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean (Fisher z), ML</p></td>
 <td><p>0.148742</p></td>
 <td><p>0.148742</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Standard error of the mean, ML</p></td>
 <td><p>0.0301674</p></td>
 <td><p>0.0301674</p></td>
-<td><p>1.7e-17</p></td>
+<td><p>3.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Log-likelihood, ML</p></td>
@@ -263,19 +262,19 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 <tr class="row-even"><td><p>Variance of the random intercept</p></td>
 <td><p>0.00810957</p></td>
 <td><p>0.00810957</p></td>
-<td><p>8.4e-12</p></td>
+<td><p>1.7e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean (Fisher z)</p></td>
 <td><p>0.149917</p></td>
 <td><p>0.149917</p></td>
-<td><p>7.4e-12</p></td>
+<td><p>3.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Standard error of the mean</p></td>
 <td><p>0.03156</p></td>
 <td><p>0.03156</p></td>
-<td><p>9.5e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -321,7 +320,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 <tr class="row-even"><td><p>Standard error from rma() with test = knha</p></td>
 <td><p>0.03277</p></td>
 <td><p>0.03277</p></td>
-<td><p>4.2e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -350,7 +349,7 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 <tr class="row-odd"><td><p>Coefficient, intercept: rma()</p></td>
 <td><p>0.274074</p></td>
 <td><p>0.274074</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Coefficient, intercept: weighted regression</p></td>
@@ -362,7 +361,7 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 <tr class="row-odd"><td><p>Coefficient, slope for mean age: rma()</p></td>
 <td><p>-0.00240273</p></td>
 <td><p>-0.00240273</p></td>
-<td><p>8.2e-18</p></td>
+<td><p>4.3e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Coefficient, slope for mean age: weighted regression</p></td>
@@ -466,11 +465,11 @@ For a random-effects meta-analysis <code class="docutils literal notranslate"><s
 </section>
 <section id="run-to-run-stability">
 <h3>Run-to-run stability<a class="headerlink" href="#run-to-run-stability" title="Link to this heading">¶</a></h3>
-<p>The R script was run twice in a row from scratch, and the Python script was run again and compared with its earlier saved file. The results files came out byte for byte identical every time, so none of the numbers above, including the <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> ones, varies from run to run.</p>
+<p>The R code was run twice in a row from scratch, and the Python code was run again and compared with its earlier saved results. The results came out byte for byte identical every time, so none of the numbers above, including the <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> ones, varies from run to run.</p>
 </section>
 <section id="agreement-across-languages">
 <h3>Agreement across languages<a class="headerlink" href="#agreement-across-languages" title="Link to this heading">¶</a></h3>
-<p>The tables above set the R 5.3-4 value beside the Python value for 21 quantities. The largest absolute difference from R in any of them is at most 9.9e-12; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> results are from R only and are not part of this count.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 21 quantities. The largest absolute difference from R in any of them is at most 7.1e-15; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Python code. The <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> results are from R only and are not part of this count.</p>
 </section>
 </section>
 <section id="notes">
@@ -521,7 +520,7 @@ For a random-effects meta-analysis <code class="docutils literal notranslate"><s
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

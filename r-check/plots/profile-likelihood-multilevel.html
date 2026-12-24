@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -115,7 +115,7 @@
   <section id="figures-checked-against-r-profile-likelihood-plots-for-multilevel-models">
 <h1>Figures checked against R: Profile likelihood plots for multilevel models<a class="headerlink" href="#figures-checked-against-r-profile-likelihood-plots-for-multilevel-models" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Profile likelihood plots for multilevel models</p><p><a class="reference internal" href="../../plots/profile-likelihood-multilevel.html"><span class="std std-doc">Back to the lesson: Profile likelihood plots for multilevel models</span></a></p>
-<p class="count-line" data-n="99" data-big="3.1e-08" data-bad="0"><strong>Values listed on this page: 99</strong> (Python beside R, in the tables below). Largest difference 3.1e-08; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
+<p class="count-line" data-n="100" data-big="3.7e-13" data-bad="0"><strong>Values listed on this page: 100</strong> (Python beside R, in the tables below). Largest difference 3.7e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>A profile likelihood plot shows how the log-likelihood of a model changes as one variance component is moved away from its estimate while everything else is re-estimated. The curve says how well
 the data pin down that component: a sharp peak means the component is well determined, a flat or one-sided curve means it is not. The points where the curve falls below the maximum by half the
@@ -257,9 +257,7 @@ tidy &lt;- function(sav, labels, file, width) {
   dev.off()
 }
 tidy(sav, c(&quot;district variance&quot;, &quot;school variance&quot;), &quot;profile_three_level_tidy_R.png&quot;, 9)
-tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.py</span></code>) run these snippets and
-additionally write the numbers to a results file. In Python the plot function is <code class="docutils literal notranslate"><span class="pre">mf.plot_profile(profile_object)</span></code> (R calls <code class="docutils literal notranslate"><span class="pre">plot</span></code> on the profile object); it
-returns the recorded drawing, and the figure is a matplotlib figure.</p>
+tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). In Python the plot function is <code class="docutils literal notranslate"><span class="pre">mf.plot_profile(profile_object)</span></code> (R calls <code class="docutils literal notranslate"><span class="pre">plot</span></code> on the profile object); it returns the recorded drawing, and the figure is a matplotlib figure.</p>
 </section>
 <section id="figures">
 <h2>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h2>
@@ -304,31 +302,31 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-odd"><td><p>Overall mean</p></td>
 <td><p>0.184713</p></td>
 <td><p>0.184713</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Standard error</p></td>
 <td><p>0.0845559</p></td>
 <td><p>0.0845559</p></td>
-<td><p>1.6e-11</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District variance (sigma2, first)</p></td>
 <td><p>0.0650619</p></td>
 <td><p>0.0650619</p></td>
-<td><p>3.1e-11</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School variance (sigma2, second)</p></td>
 <td><p>0.0327365</p></td>
 <td><p>0.0327365</p></td>
-<td><p>9.8e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Log-likelihood</p></td>
 <td><p>-7.95872</p></td>
 <td><p>-7.95872</p></td>
-<td><p>5.3e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -355,37 +353,37 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-odd"><td><p>Mean, AL outcome</p></td>
 <td><p>-0.337938</p></td>
 <td><p>-0.337938</p></td>
-<td><p>3.1e-12</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Mean, PD outcome</p></td>
 <td><p>0.344839</p></td>
 <td><p>0.344839</p></td>
-<td><p>7.7e-13</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Variance tau2, AL</p></td>
 <td><p>0.0261445</p></td>
 <td><p>0.0261445</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>3.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Variance tau2, PD</p></td>
 <td><p>0.007002</p></td>
 <td><p>0.007002</p></td>
-<td><p>7.4e-13</p></td>
+<td><p>8.7e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Correlation rho</p></td>
 <td><p>0.69923</p></td>
 <td><p>0.69923</p></td>
-<td><p>4.1e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Log-likelihood</p></td>
 <td><p>5.84066</p></td>
 <td><p>5.84066</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -408,61 +406,61 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>District variance, estimate</p></td>
 <td><p>0.0650619</p></td>
 <td><p>0.0650619</p></td>
-<td><p>3.1e-11</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District variance, lower limit</p></td>
 <td><p>0.0222328</p></td>
 <td><p>0.0222328</p></td>
-<td><p>1.2e-13</p></td>
+<td><p>3.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District variance, upper limit</p></td>
 <td><p>0.207242</p></td>
 <td><p>0.207242</p></td>
-<td><p>3.0e-15</p></td>
+<td><p>3.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School variance, estimate</p></td>
 <td><p>0.0327365</p></td>
 <td><p>0.0327365</p></td>
-<td><p>9.8e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School variance, lower limit</p></td>
 <td><p>0.0162735</p></td>
 <td><p>0.0162735</p></td>
-<td><p>8.4e-14</p></td>
+<td><p>1.0e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School variance, upper limit</p></td>
 <td><p>0.0628255</p></td>
 <td><p>0.0628255</p></td>
-<td><p>1.3e-14</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2, AL, estimate</p></td>
 <td><p>0.0261445</p></td>
 <td><p>0.0261445</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>3.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, AL, lower limit</p></td>
 <td><p>0.0082854</p></td>
 <td><p>0.0082854</p></td>
-<td><p>4.3e-15</p></td>
+<td><p>1.9e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2, AL, upper limit</p></td>
 <td><p>0.132306</p></td>
 <td><p>0.132306</p></td>
-<td><p>1.5e-15</p></td>
+<td><p>1.5e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, PD, estimate</p></td>
 <td><p>0.007002</p></td>
 <td><p>0.007002</p></td>
-<td><p>7.4e-13</p></td>
+<td><p>8.7e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2, PD, lower limit</p></td>
@@ -474,13 +472,13 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-odd"><td><p>tau2, PD, upper limit</p></td>
 <td><p>0.0635525</p></td>
 <td><p>0.0635525</p></td>
-<td><p>2.4e-16</p></td>
+<td><p>1.5e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rho, estimate</p></td>
 <td><p>0.69923</p></td>
 <td><p>0.69923</p></td>
-<td><p>4.1e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rho, lower limit</p></td>
@@ -510,37 +508,37 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>District variance, lower crossing</p></td>
 <td><p>0.0236494</p></td>
 <td><p>0.0236494</p></td>
-<td><p>1.4e-12</p></td>
+<td><p>3.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District variance, upper crossing</p></td>
 <td><p>0.20726</p></td>
 <td><p>0.20726</p></td>
-<td><p>9.6e-13</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School variance, lower crossing</p></td>
 <td><p>0.0168017</p></td>
 <td><p>0.0168017</p></td>
-<td><p>6.0e-13</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School variance, upper crossing</p></td>
 <td><p>0.0627849</p></td>
 <td><p>0.0627849</p></td>
-<td><p>7.0e-14</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2, AL, lower crossing</p></td>
 <td><p>0.00912277</p></td>
 <td><p>0.00912277</p></td>
-<td><p>1.2e-14</p></td>
+<td><p>1.7e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, PD, upper crossing</p></td>
 <td><p>0.0635585</p></td>
 <td><p>0.0635585</p></td>
-<td><p>1.4e-15</p></td>
+<td><p>6.9e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -575,55 +573,55 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>First value of the grid</p></td>
 <td><p>0.0162655</p></td>
 <td><p>0.0162655</p></td>
-<td><p>7.8e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Last value of the grid</p></td>
 <td><p>0.260248</p></td>
 <td><p>0.260248</p></td>
-<td><p>1.2e-10</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.0650619</p></td>
 <td><p>0.0650619</p></td>
-<td><p>3.1e-11</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>-7.95872</p></td>
 <td><p>-7.95872</p></td>
-<td><p>5.3e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>-10.9799</p></td>
 <td><p>-10.9799</p></td>
-<td><p>1.7e-09</p></td>
+<td><p>1.2e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>-7.96123</p></td>
 <td><p>-7.96123</p></td>
-<td><p>6.2e-11</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>-10.9799</p></td>
 <td><p>-10.9799</p></td>
-<td><p>1.7e-09</p></td>
+<td><p>1.2e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>-10.6046</p></td>
 <td><p>-10.6046</p></td>
-<td><p>1.6e-09</p></td>
+<td><p>3.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
 <td><p>-184.017</p></td>
 <td><p>-184.017</p></td>
-<td><p>1.3e-08</p></td>
+<td><p>3.7e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -656,55 +654,55 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>First value of the grid</p></td>
 <td><p>0.00818413</p></td>
 <td><p>0.00818413</p></td>
-<td><p>2.5e-12</p></td>
+<td><p>1.7e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Last value of the grid</p></td>
 <td><p>0.130946</p></td>
 <td><p>0.130946</p></td>
-<td><p>3.9e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.0327365</p></td>
 <td><p>0.0327365</p></td>
-<td><p>9.8e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>-7.95872</p></td>
 <td><p>-7.95872</p></td>
-<td><p>5.3e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>-16.5278</p></td>
 <td><p>-16.5278</p></td>
-<td><p>3.6e-09</p></td>
+<td><p>5.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>-7.96528</p></td>
 <td><p>-7.96528</p></td>
-<td><p>1.0e-10</p></td>
+<td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>-14.3356</p></td>
 <td><p>-14.3356</p></td>
-<td><p>2.2e-09</p></td>
+<td><p>2.5e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>-16.5278</p></td>
 <td><p>-16.5278</p></td>
-<td><p>3.6e-09</p></td>
+<td><p>5.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
 <td><p>-232.448</p></td>
 <td><p>-232.448</p></td>
-<td><p>3.1e-08</p></td>
+<td><p>2.6e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -737,55 +735,55 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>First value of the grid</p></td>
 <td><p>0.00653613</p></td>
 <td><p>0.00653613</p></td>
-<td><p>7.6e-13</p></td>
+<td><p>4.3e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Last value of the grid</p></td>
 <td><p>0.104578</p></td>
 <td><p>0.104578</p></td>
-<td><p>1.2e-11</p></td>
+<td><p>3.5e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.0261445</p></td>
 <td><p>0.0261445</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>3.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>5.84066</p></td>
 <td><p>5.84066</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>2.86078</p></td>
 <td><p>2.86078</p></td>
-<td><p>5.8e-10</p></td>
+<td><p>1.3e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>5.83905</p></td>
 <td><p>5.83905</p></td>
-<td><p>9.6e-12</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>2.86078</p></td>
 <td><p>2.86078</p></td>
-<td><p>5.8e-10</p></td>
+<td><p>1.3e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>4.35947</p></td>
 <td><p>4.35947</p></td>
-<td><p>2.1e-10</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
 <td><p>101.088</p></td>
 <td><p>101.088</p></td>
-<td><p>1.3e-09</p></td>
+<td><p>1.4e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -818,7 +816,7 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>First value of the grid</p></td>
 <td><p>0.0017505</p></td>
 <td><p>0.0017505</p></td>
-<td><p>1.9e-13</p></td>
+<td><p>2.6e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Last value of the grid</p></td>
@@ -830,43 +828,43 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.007002</p></td>
 <td><p>0.007002</p></td>
-<td><p>7.4e-13</p></td>
+<td><p>8.7e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>5.84066</p></td>
 <td><p>5.84066</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>3.07711</p></td>
 <td><p>3.07711</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>5.84062</p></td>
 <td><p>5.84062</p></td>
-<td><p>1.7e-13</p></td>
+<td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>5.48354</p></td>
 <td><p>5.48354</p></td>
-<td><p>3.9e-11</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>3.07711</p></td>
 <td><p>3.07711</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
 <td><p>87.6935</p></td>
 <td><p>87.6935</p></td>
-<td><p>1.1e-11</p></td>
+<td><p>2.8e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -899,7 +897,7 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>First value of the grid</p></td>
 <td><p>0.19923</p></td>
 <td><p>0.19923</p></td>
-<td><p>4.1e-11</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Last value of the grid</p></td>
@@ -911,43 +909,43 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.69923</p></td>
 <td><p>0.69923</p></td>
-<td><p>4.1e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>5.84066</p></td>
 <td><p>5.84066</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>5.45933</p></td>
 <td><p>5.45933</p></td>
-<td><p>5.3e-11</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>5.84057</p></td>
 <td><p>5.84057</p></td>
-<td><p>4.4e-13</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>5.45933</p></td>
 <td><p>5.45933</p></td>
-<td><p>5.3e-11</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>5.56281</p></td>
 <td><p>5.56281</p></td>
-<td><p>2.0e-12</p></td>
+<td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
 <td><p>114.134</p></td>
 <td><p>114.134</p></td>
-<td><p>2.8e-10</p></td>
+<td><p>2.4e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -992,37 +990,43 @@ object with that language’s own plotting code (base graphics, matplotlib), one
 <tr class="row-even"><td><p>Estimate (vertical line)</p></td>
 <td><p>0.69923</p></td>
 <td><p>0.69923</p></td>
-<td><p>4.1e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
 <td><p>5.84066</p></td>
 <td><p>5.84066</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
 <td><p>3.94604</p></td>
 <td><p>3.94604</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
 <td><p>5.83869</p></td>
 <td><p>5.83869</p></td>
-<td><p>1.8e-15</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
 <td><p>3.94604</p></td>
 <td><p>3.94604</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
 <td><p>5.57807</p></td>
 <td><p>5.57807</p></td>
-<td><p>0</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>74.6409</p></td>
+<td><p>74.6409</p></td>
+<td><p>4.3e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -1035,10 +1039,7 @@ and -1 to 1 for the correlation.</p>
 </section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<p>The tables compare 99 quantities. The largest absolute difference from R in any of them is 3.1e-08; none differs by more than 1e-6. The tolerance for the check column is 1e-6.
-One grid point of the correlation profile over the chosen range (15 steps from -0.5 to 0.99) needs a note: at a correlation of -0.39357 the model fit
-did not give a value in R or in Python (the grid point is <code class="docutils literal notranslate"><span class="pre">NA</span></code>). All other grid points, including the other 14 of this grid, agree. The row for the sum of the log-likelihoods is left out of that table for this reason. Every value was produced by the scripts in this folder and written to
-<code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>The tables compare 100 quantities. The largest absolute difference from R in any of them is 3.7e-13; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. One grid point of the correlation profile over the chosen range needs a note: at a correlation of -0.39357 the model fit does not give a value in R or in Python (the grid point is <code class="docutils literal notranslate"><span class="pre">NA</span></code>), so the sums of the log-likelihoods are taken over the other 14 points. Every value was produced by running the R and Python code.</p>
 </section>
 <section id="what-each-language-provides">
 <h2>What each language provides<a class="headerlink" href="#what-each-language-provides" title="Link to this heading">¶</a></h2>
@@ -1109,7 +1110,7 @@ Five trials cannot tell how strongly the two random effects are correlated; the 
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

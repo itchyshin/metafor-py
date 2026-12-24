@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -122,12 +122,12 @@
 <p>Leave-one-out analysis refits the random-effects model 13 times, each time dropping one BCG vaccine trial, and reports the pooled log risk ratio, its confidence interval, Q, tau2, I2 and H2 for every refit. It shows whether any single trial drives the result; here dropping trial 4 gives the smallest tau2 (0.2628), dropping trial 8 gives the smallest I2 (87.03%), H2 (7.71) and Q (67.99), and the pooled estimate stays between -0.63 and -0.79. The same call can back-transform to risk ratios or drop whole groups (here the three allocation methods) at a time.</p>
 <p><strong>R function call:</strong> <code>leave1out(res); leave1out(res, transf=exp); leave1out(res, cluster=alloc)</code></p>
 <h2>Data access</h2>
-<p>The data are dat.bcg from the R package metadat; the example page ships no dataset rows. In R, load them with data(dat.bcg, package = &quot;metadat&quot;) (or library(metadat)). In Python, first write your own metadat copy to a CSV file once in R, write.csv(metadat::dat.bcg, &quot;metadat-csv/dat.bcg.csv&quot;, row.names = FALSE), then read it with load_metadat as shown. Effect sizes come from escalc(RR), followed by rma (REML, default control settings).</p>
+<p>The data are the BCG vaccine trials. The data set dat.bcg ships with the Python package, so nothing has to be exported from R: load_dataset(&quot;dat.bcg&quot;) reads it by name. load_dataset needs pandas, which a bare installation of the package does not bring with it; the install steps on Getting started include it. In R, the same data set comes with the package metadat. No data rows are printed on this page.</p>
 <h2>Code</h2>
 <div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-ex-leave1out-bcg" id="tabs-ex-leave1out-bcg-py" checked><label for="tabs-ex-leave1out-bcg-py">Python</label><input type="radio" class="t-r" name="tabs-ex-leave1out-bcg" id="tabs-ex-leave1out-bcg-r"><label for="tabs-ex-leave1out-bcg-r">R</label><div class="tabpanel p-py"><pre><code>import numpy as np
-from metafor import escalc, rma, leave1out, load_metadat
+from metafor import escalc, rma, leave1out, load_dataset
 
-bcg = load_metadat(&quot;dat.bcg&quot;, dir=&quot;metadat-csv&quot;)       # CSV written in R: write.csv(metadat::dat.bcg, &quot;metadat-csv/dat.bcg.csv&quot;, row.names = FALSE)
+bcg = load_dataset(&quot;dat.bcg&quot;)
 dat = escalc(&quot;RR&quot;, ai=bcg[&quot;tpos&quot;], bi=bcg[&quot;tneg&quot;], ci=bcg[&quot;cpos&quot;], di=bcg[&quot;cneg&quot;], data=bcg)
 res = rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;])                        # random-effects model, REML
 l1o = leave1out(res)                                   # also res.leave1out()
@@ -144,8 +144,7 @@ leave1out(res)
 leave1out(res, transf = exp)        # back-transform to risk ratios
 leave1out(res, cluster = dat$alloc) # leave out whole allocation groups</code></pre></div></div>
 <h2>Output: Python</h2>
-<pre class="out">
-    estimate     se    zval   pval   ci.lb   ci.ub        Q     Qp   tau2 
+<pre class="out">    estimate     se    zval   pval   ci.lb   ci.ub        Q     Qp   tau2 
 -1   -0.7071 0.1900 -3.7223 0.0002 -1.0794 -0.3348 151.5826 0.0000 0.3362 
 -2   -0.6540 0.1807 -3.6195 0.0003 -1.0082 -0.2999 145.3176 0.0000 0.2926 
 -3   -0.6856 0.1857 -3.6916 0.0002 -1.0495 -0.3216 150.1970 0.0000 0.3207 
@@ -276,7 +275,7 @@ leave1out(res, cluster = dat$alloc) # leave out whole allocation groups</code></
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

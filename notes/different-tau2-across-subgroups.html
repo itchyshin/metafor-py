@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -147,7 +147,7 @@
   <section id="letting-tau-2-differ-across-subgroups">
 <h1>Letting τ² differ across subgroups<a class="headerlink" href="#letting-tau-2-differ-across-subgroups" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Letting τ² differ across subgroups</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:different_tau2_across_subgroups">the <code>metafor</code> project tip</a>.</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 70 values, 4 of them above the tolerance of the check (largest difference 5.0e-03). The recorded reason is on the <a class="reference internal" href="../r-check/notes/different-tau2-across-subgroups.html"><span class="std std-doc">details page</span></a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 70 values, largest difference 3.4e-13. <a class="reference internal" href="../r-check/notes/different-tau2-across-subgroups.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>A random-effects meta-regression with a categorical moderator assumes that the between-study variance (τ²) is the same in every subgroup. When that is doubtful, the model can give each subgroup its own τ². This page does that for the grade level in the <code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> data (48 studies of writing-to-learn interventions in four school levels) in four equivalent ways: separate random-effects models per grade, one <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> model with a diagonal random-effects structure (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;DIAG&quot;</span></code>), a location-scale model that puts the grade on the log of τ², and its permutation test. It then tests whether the heterogeneity differs across grades with a likelihood ratio test and a permutation test, which are better behaved than a Wald test on variance estimates (variance components have skewed sampling distributions).</p>
@@ -231,10 +231,10 @@ factor(grade)4   -0.0155  0.1160  -0.1338  0.8935  -0.2429   0.2118
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-grade 1 k = 11 tau2 = 0.04117509064845165
+grade 1 k = 11 tau2 = 0.04117509064845163
 grade 2 k = 6 tau2 = 0.04208495924289779
-grade 3 k = 10 tau2 = 0.11501147203964793
-grade 4 k = 21 tau2 = 0.043375074505311674
+grade 3 k = 10 tau2 = 0.1150114720396479
+grade 4 k = 21 tau2 = 0.043375074505311695
 
 Multivariate Meta-Analysis Model (k = 48; method: REML)
 
@@ -266,14 +266,46 @@ factor(grade)4    0.2409  0.0694   3.4741  0.0005   0.1050  0.3769  ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-&lt;ListRma pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, tau2_level, slab, digits, method, transf, pred_type, pi_dist, pi_se&gt;
+
+     pred     se   ci.lb  ci.ub pi.lb pi.ub tau2.level 
+1  0.2571 0.0823  0.0958 0.4184    NA    NA         NA 
+2 -0.0998 0.1367 -0.3678 0.1682    NA    NA         NA 
+3  0.3111 0.1300  0.0563 0.5660    NA    NA         NA 
+4  0.2409 0.0694  0.1050 0.3769    NA    NA         NA 
+
 
         df     AIC     BIC    AICc   logLik    LRT   pval       QE 
 Full     8 47.0912 61.3647 51.2055 -15.5456               102.0036 
 Reduced  5 42.2069 51.1278 43.7858 -16.1034 1.1157 0.7733 102.0036 
 
 tau2 by grade (location-scale model): [0.04117552 0.04208403 0.11501077 0.04337434]
-&lt;permutest.rma.ls pval=[0.22  0.085 0.725 0.94 ] pval_alpha=[0.015 0.81  0.185 0.905]&gt;
+
+Test of Location Coefficients (coefficients 2:4):¹
+QM(df = 3) = 6.2496, p-val = 0.2700
+
+Model Results (Location):
+
+                estimate      se     zval    pval¹    ci.lb    ci.ub    
+intrcpt           0.2571  0.0823   3.1245  0.2150    0.0958   0.4184    
+factor(grade)2   -0.3569  0.1596  -2.2366  0.0850   -0.6697  -0.0441  . 
+factor(grade)3    0.0541  0.1539   0.3514  0.7200   -0.2475   0.3556    
+factor(grade)4   -0.0161  0.1076  -0.1500  0.9400   -0.2271   0.1948    
+
+Test of Scale Coefficients (coefficients 2:4):¹
+QS(df = 3) = 1.2195, p-val = 0.5800
+
+Model Results (Scale):
+
+                estimate      se     zval    pval¹    ci.lb    ci.ub    
+intrcpt          -3.1899  0.7395  -4.3139  0.0150   -4.6392  -1.7406  * 
+factor(grade)2    0.0218  1.7065   0.0128  0.8050   -3.3228   3.3664    
+factor(grade)3    1.0272  1.0573   0.9715  0.1850   -1.0450   3.0994    
+factor(grade)4    0.0520  1.0703   0.0486  0.9000   -2.0458   2.1499    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-values based on permutation testing
 </pre></div>
 </div>
 </section>
@@ -289,76 +321,29 @@ precision of the optimiser. The figure draws the four means with their intervals
 </section>
 <section id="location-scale-model-log-link">
 <h3>Location-scale model (log link)<a class="headerlink" href="#location-scale-model-log-link" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Location-scale model (log link)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>alpha (log τ²), grade 1</p></td>
-<td><p>-3.18991</p></td>
-</tr>
-<tr class="row-odd"><td><p>alpha (log τ²), grade 2</p></td>
-<td><p>-3.16809</p></td>
-</tr>
-<tr class="row-even"><td><p>alpha (log τ²), grade 3</p></td>
-<td><p>-2.16273</p></td>
-</tr>
-<tr class="row-odd"><td><p>alpha (log τ²), grade 4</p></td>
-<td><p>-3.13789</p></td>
-</tr>
-<tr class="row-even"><td><p>τ² = exp(alpha), grade 1</p></td>
-<td><p>0.0411755</p></td>
-</tr>
-<tr class="row-odd"><td><p>τ² = exp(alpha), grade 2</p></td>
-<td><p>0.042084</p></td>
-</tr>
-<tr class="row-even"><td><p>τ² = exp(alpha), grade 3</p></td>
-<td><p>0.115011</p></td>
-</tr>
-<tr class="row-odd"><td><p>τ² = exp(alpha), grade 4</p></td>
-<td><p>0.0433743</p></td>
-</tr>
-<tr class="row-even"><td><p>Log-likelihood</p></td>
-<td><p>-15.5456</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scale coefficient 2 (log ratio of τ² to grade 1): estimate</p></td>
-<td><p>0.0218325</p></td>
-</tr>
-<tr class="row-even"><td><p>Scale coefficient 3 (log ratio of τ² to grade 1): estimate</p></td>
-<td><p>1.02718</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scale coefficient 4 (log ratio of τ² to grade 1): estimate</p></td>
-<td><p>0.0520254</p></td>
-</tr>
-<tr class="row-even"><td><p>Scale coefficient 2: standard error</p></td>
-<td><p>1.70653</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scale coefficient 3: standard error</p></td>
-<td><p>1.05727</p></td>
-</tr>
-<tr class="row-even"><td><p>Scale coefficient 4: standard error</p></td>
-<td><p>1.07033</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scale coefficient 2: Wald p value</p></td>
-<td><p>0.989793</p></td>
-</tr>
-<tr class="row-even"><td><p>Scale coefficient 3: Wald p value</p></td>
-<td><p>0.331278</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scale coefficient 4: Wald p value</p></td>
-<td><p>0.961233</p></td>
-</tr>
-<tr class="row-even"><td><p>Wald test of all scale differences, QS (3 df)</p></td>
-<td><p>1.21946</p></td>
-</tr>
-<tr class="row-odd"><td><p>p value of QS</p></td>
-<td><p>0.748341</p></td>
-</tr>
-</tbody>
-</table>
 <p>With the intercept coding, the scale coefficients are log ratios of each grade’s τ² to the τ² of grade 1, so the Wald p values test “same τ² as grade 1”. The first scale coefficient (the intercept) is not a comparison and is not tabulated.</p>
+</section>
+<section id="permutation-test-of-the-scale-coefficients-200-permutations-seed-1">
+<h3>Permutation test of the scale coefficients (200 permutations, seed 1)<a class="headerlink" href="#permutation-test-of-the-scale-coefficients-200-permutations-seed-1" title="Link to this heading">¶</a></h3>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+</section>
+<section id="python-figure-script">
+<h3>Python figure script<a class="headerlink" href="#python-figure-script" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span><span class="o">,</span><span class="w"> </span><span class="nn">metadat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bangertdrowns2004"</span><span class="p">))</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ 0 + factor(grade)"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ grade | id"</span><span class="p">,</span> <span class="n">struct</span><span class="o">=</span><span class="s2">"DIAG"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">d</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">sei</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">se</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">slab</span><span class="o">=</span><span class="p">[</span><span class="s2">"Grade 1"</span><span class="p">,</span> <span class="s2">"Grade 2"</span><span class="p">,</span> <span class="s2">"Grade 3"</span><span class="p">,</span> <span class="s2">"Grade 4"</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+              <span class="n">xlab</span><span class="o">=</span><span class="s2">"Subgroup mean effect (95% CI)"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s2">"Grade level"</span><span class="p">,</span> <span class="n">psize</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig-forest-Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="how-to-read-this">
@@ -397,6 +382,8 @@ precision of the optimiser. The figure draws the four means with their intervals
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#one-model-with-a-diagonal-structure-rma-mv-struct-diag">One model with a diagonal structure (rma.mv, struct DIAG)</a></li>
 <li><a class="reference internal" href="#location-scale-model-log-link">Location-scale model (log link)</a></li>
+<li><a class="reference internal" href="#permutation-test-of-the-scale-coefficients-200-permutations-seed-1">Permutation test of the scale coefficients (200 permutations, seed 1)</a></li>
+<li><a class="reference internal" href="#python-figure-script">Python figure script</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
@@ -413,7 +400,7 @@ precision of the optimiser. The figure draws the four means with their intervals
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

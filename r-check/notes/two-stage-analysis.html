@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -118,6 +118,7 @@
 <p><a class="reference internal" href="../../notes/two-stage-analysis.html"><span class="std std-doc">Back to the lesson: Two-stage analysis versus linear mixed-effects models</span></a></p>
 <p class="count-line" data-n="25" data-big="2.0e-05" data-bad="5"><strong>Values listed on this page: 25</strong> (Python beside R, in the tables below). Largest difference 2.0e-05; 5 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<p>Download <a class="reference download internal" download="" href="../../_downloads/7aaf5cdf1e9637ad2f0e250d8470df79/growth.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">growth.csv</span></code></span></a> and save it in the folder you run the code from.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Two-stage analysis versus a linear mixed-effects model for longitudinal data (simulated growth data)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">nlme</span><span class="p">)</span>
@@ -304,49 +305,49 @@
 <tr class="row-odd"><td><p>Average intercept</p></td>
 <td><p>22.0487</p></td>
 <td><p>22.0487</p></td>
-<td><p>7.7e-12</p></td>
+<td><p>2.8e-11</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Average slope</p></td>
 <td><p>0.566273</p></td>
 <td><p>0.566273</p></td>
-<td><p>9.6e-13</p></td>
+<td><p>5.5e-12</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>SE of the intercept</p></td>
 <td><p>0.420979</p></td>
 <td><p>0.420979</p></td>
-<td><p>4.0e-11</p></td>
+<td><p>1.3e-11</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>SE of the slope</p></td>
 <td><p>0.100018</p></td>
 <td><p>0.100018</p></td>
-<td><p>1.9e-11</p></td>
+<td><p>5.3e-11</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>SD of the true intercepts</p></td>
 <td><p>1.7978</p></td>
 <td><p>1.7978</p></td>
-<td><p>2.1e-10</p></td>
+<td><p>5.5e-11</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>SD of the true slopes</p></td>
 <td><p>0.410931</p></td>
 <td><p>0.410931</p></td>
-<td><p>1.1e-10</p></td>
+<td><p>2.9e-10</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Correlation of true intercepts and slopes</p></td>
 <td><p>-0.0956294</p></td>
 <td><p>-0.0956294</p></td>
-<td><p>9.8e-11</p></td>
+<td><p>6.8e-11</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Log-likelihood</p></td>
 <td><p>-64.5046</p></td>
 <td><p>-64.5046</p></td>
-<td><p>2.8e-14</p></td>
+<td><p>5.7e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -415,10 +416,10 @@
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
 <p>The tables set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 2.0e-05; 5 of them differ by more than the tolerance of 1e-6.
-The differences are not spread evenly. Everything computed in closed form (stage 1 regressions, V, the coefficients) and the stage 2 fits by <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> agree to 2.1e-10 or better. The
+The differences are not spread evenly. Everything computed in closed form (stage 1 regressions, V, the coefficients) and the stage 2 fits by <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> agree to 2.9e-10 or better. The
 mixed-effects block carries all the larger differences, up to 2.0e-05: the variance components of a mixed model are found by a numerical optimiser, and nlme and statsmodels stop at slightly different
 points, so SDs, the correlation and the standard errors agree to within about four or five decimal places, not to six. The average intercept and slope agree to rounding error because the design is balanced (the same four time points for every subject), in which case the fixed effects do not depend on the variance components.
-The tolerance in the check column is 1e-6 for every row. All values were produced by the scripts in this folder.</p>
+The tolerance in the check column is 1e-6 for every row. All values come from running the code of this page.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -454,7 +455,7 @@ The tolerance in the check column is 1e-6 for every row. All values were produce
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

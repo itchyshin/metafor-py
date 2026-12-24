@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -146,13 +146,13 @@
   <section id="forest-plot-in-the-style-of-a-journal-figure">
 <h1>Forest plot in the style of a journal figure<a class="headerlink" href="#forest-plot-in-the-style-of-a-journal-figure" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../plots.html">Plots</a> / Forest plot in the style of a journal figure</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:forest_plot_bmj">the <code>metafor</code> project page</a>.</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 29 values, largest difference 4.6e-14. <a class="reference internal" href="../r-check/plots/forest-plot-bmj.html"><span class="std std-doc">Details</span></a></p>
+<p>Checked against R <code>metafor</code> 5.3-4: 29 values, largest difference 5.0e-14. <a class="reference internal" href="../r-check/plots/forest-plot-bmj.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Journals ask for different things in a forest plot: counts of events for each arm, the effect size with its confidence interval, the weight of each trial, a label for each side
 of the no-effect line, and a line with heterogeneity statistics under the pooled estimate. <code class="docutils literal notranslate"><span class="pre">forest()</span></code> draws the basic layout, and the rest can be added with <code class="docutils literal notranslate"><span class="pre">text()</span></code>
 and the other low-level drawing calls. This page builds such a figure step by step on a small set of invented data, so that the layout can be reused for real data.</p>
-<p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference (events per person in the treatment arm minus events per person in the control arm), pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The data are typed into each script, so nothing needs to be downloaded.</p>
+<p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference (events per person in the treatment arm minus events per person in the control arm), pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The data are typed into the code, so nothing needs to be downloaded.</p>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
@@ -171,7 +171,6 @@ and the other low-level drawing calls. This page builds such a figure step by st
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">textstyle</span><span class="w"> </span><span class="kn">import</span> <span class="n">restyle</span>   <span class="c1"># small helper: bold headers and tick-label size, which the renderer leaves out</span>
 
 <span class="c1"># Invented data: eight small trials of a made-up treatment (events and group sizes in each arm)</span>
 <span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
@@ -203,7 +202,6 @@ and the other low-level drawing calls. This page builds such a figure step by st
 <span class="n">tr</span><span class="o">.</span><span class="n">text</span><span class="p">([</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.4</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.9</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.5</span><span class="p">],</span> <span class="n">stat_lines</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">)</span>
-<span class="n">restyle</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">tr</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"forest_bmj_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </pre></div>
@@ -219,7 +217,6 @@ and the other low-level drawing calls. This page builds such a figure step by st
                <span class="n">xlab</span><span class="o">=</span><span class="s2">"Risk difference"</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">r2</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">)</span>
-<span class="n">restyle</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">r2</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"forest_bmj_dist_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 <span class="n">pr</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
@@ -232,7 +229,7 @@ and the other low-level drawing calls. This page builds such a figure step by st
 <span class="nb">print</span><span class="p">(</span><span class="s2">"fonts:"</span><span class="p">,</span> <span class="n">fonts_status</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them. In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself.</p>
+<p>The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them.</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
@@ -359,7 +356,7 @@ and the other low-level drawing calls. This page builds such a figure step by st
 <section id="not-yet-available">
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Fonts.</strong> What we measured: in R, <code class="docutils literal notranslate"><span class="pre">forest(res,</span> <span class="pre">fonts</span> <span class="pre">=</span> <span class="pre">c(&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;))</span></code> is accepted. In Python, <code class="docutils literal notranslate"><span class="pre">forest(...,</span> <span class="pre">fonts=&quot;serif&quot;)</span></code> is accepted, drawing unchanged (no error, but the argument has no effect). So only R can set fonts for parts of the plot. The Python figure above uses a small helper for bold headers.</p></li>
+<li><p><strong>Fonts (available since this page was first made).</strong> In R, <code class="docutils literal notranslate"><span class="pre">fonts</span> <span class="pre">=</span> <span class="pre">c(&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;)</span></code> sets the font of the study labels and of the annotations separately. Python takes <code class="docutils literal notranslate"><span class="pre">fonts=&quot;serif&quot;</span></code> or a list such as <code class="docutils literal notranslate"><span class="pre">fonts=[&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;]</span></code>, with the same meaning. Bold headers are drawn in the Python figure too.</p></li>
 </ul>
 </section>
 <section id="credit">
@@ -402,7 +399,7 @@ The code, text, data and figures on this page were written for this project.</p>
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -115,14 +115,13 @@
   <section id="figures-checked-against-r-forest-plot-in-the-style-of-a-journal-figure">
 <h1>Figures checked against R: Forest plot in the style of a journal figure<a class="headerlink" href="#figures-checked-against-r-forest-plot-in-the-style-of-a-journal-figure" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Forest plot in the style of a journal figure</p><p><a class="reference internal" href="../../plots/forest-plot-bmj.html"><span class="std std-doc">Back to the lesson: Forest plot in the style of a journal figure</span></a></p>
-<p class="count-line" data-n="29" data-big="4.6e-14" data-bad="0"><strong>Values listed on this page: 29</strong> (Python beside R, in the tables below). Largest difference 4.6e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:forest_plot_bmj">the <code>metafor</code> project page</a>.</p>
+<p class="count-line" data-n="29" data-big="5.0e-14" data-bad="0"><strong>Values listed on this page: 29</strong> (Python beside R, in the tables below). Largest difference 5.0e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:forest_plot_bmj">the <code>metafor</code> project page</a>.</p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Journals ask for different things in a forest plot: counts of events for each arm, the effect size with its confidence interval, the weight of each trial, a label for each side
 of the no-effect line, and a line with heterogeneity statistics under the pooled estimate. <code class="docutils literal notranslate"><span class="pre">forest()</span></code> draws the basic layout, and the rest can be added with <code class="docutils literal notranslate"><span class="pre">text()</span></code>
 and the other low-level drawing calls. This page builds such a figure step by step on a small set of invented data, so that the layout can be reused for real data.</p>
-<p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference (events per person in the treatment
-arm minus events per person in the control arm), pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The page runs in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The data are typed into each script, so nothing needs to be downloaded.</p>
+<p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference (events per person in the treatment arm minus events per person in the control arm), pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The page runs in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The data are typed into the code, so nothing needs to be downloaded.</p>
 <p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
 </section>
 <section id="steps">
@@ -143,7 +142,6 @@ matplotlib.use(&quot;Agg&quot;)
 import matplotlib.pyplot as plt
 import metafor as mf
 from metafor.plot_render import render
-from textstyle import restyle   # small helper: bold headers and tick-label size, which the renderer leaves out
 
 # Invented data: eight small trials of a made-up treatment (events and group sizes in each arm)
 dat = pd.DataFrame({
@@ -175,7 +173,6 @@ stat_lines = [
 tr.text([-1.4, -1.4], [-1.9, -2.5], stat_lines, pos=4, cex=0.8)
 fig, ax = render(tr, figsize=(9, 5.5))
 fig.set_size_inches(9, 5.5)
-restyle(ax, tr, cex=0.85)
 fig.savefig(&quot;forest_bmj_Python.png&quot;, dpi=150)
 plt.close(fig)</code></pre></div><div class="tabpanel p-r"><pre><code># Forest plot laid out like a journal figure: count columns, risk difference with 95% CI, weights, direction hints, statistics lines
 library(metafor)
@@ -218,7 +215,6 @@ r2 = mf.forest(res, addpred=True, predstyle=&quot;dist&quot;, preddist=draws, pr
                xlab=&quot;Risk difference&quot;, cex=0.85, digits=2, draw=False)
 fig, ax = render(r2[&quot;trace&quot;], figsize=(9, 5.5))
 fig.set_size_inches(9, 5.5)
-restyle(ax, r2[&quot;trace&quot;], cex=0.85)
 fig.savefig(&quot;forest_bmj_dist_Python.png&quot;, dpi=150)
 plt.close(fig)
 pr = mf.predict(res)
@@ -243,8 +239,7 @@ pr &lt;- predict(res)
 pdf(NULL)   # draw on a throwaway device
 fonts_status &lt;- tryCatch({ forest(res, fonts = c(&quot;serif&quot;, &quot;sans&quot;)); &quot;accepted&quot; }, error = function(e) paste(&quot;error:&quot;, conditionMessage(e)))
 invisible(dev.off())
-cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div><p>The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them. In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
-not do that by itself. The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">bmj.R</span></code>, <code class="docutils literal notranslate"><span class="pre">bmj.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
+cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div><p>The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them.</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
@@ -329,37 +324,37 @@ not do that by itself. The scripts that produced the saved results (<code class=
 <tr class="row-even"><td><p>Pooled risk difference</p></td>
 <td><p>-0.0400059</p></td>
 <td><p>-0.0400059</p></td>
-<td><p>1.4e-17</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
 <td><p>0.0201836</p></td>
 <td><p>0.0201836</p></td>
-<td><p>5.2e-17</p></td>
+<td><p>4.9e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>z value</p></td>
 <td><p>-1.9821</p></td>
 <td><p>-1.9821</p></td>
-<td><p>4.7e-15</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>p value</p></td>
 <td><p>0.0474676</p></td>
 <td><p>0.0474676</p></td>
-<td><p>1.6e-16</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>CI lower</p></td>
 <td><p>-0.079565</p></td>
 <td><p>-0.079565</p></td>
-<td><p>8.3e-17</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>CI upper</p></td>
 <td><p>-0.000446861</p></td>
 <td><p>-0.000446861</p></td>
-<td><p>7.4e-18</p></td>
+<td><p>1.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>τ²</p></td>
@@ -371,7 +366,7 @@ not do that by itself. The scripts that produced the saved results (<code class=
 <tr class="row-odd"><td><p>I² (percent)</p></td>
 <td><p>53.4941</p></td>
 <td><p>53.4941</p></td>
-<td><p>1.4e-14</p></td>
+<td><p>2.1e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>H²</p></td>
@@ -395,31 +390,31 @@ not do that by itself. The scripts that produced the saved results (<code class=
 <tr class="row-odd"><td><p>Weight of Trial A (percent)</p></td>
 <td><p>11.4658</p></td>
 <td><p>11.4658</p></td>
-<td><p>4.1e-14</p></td>
+<td><p>4.4e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Weight of Trial B (percent)</p></td>
 <td><p>6.97202</p></td>
 <td><p>6.97202</p></td>
-<td><p>1.8e-15</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Weight of Trial C (percent)</p></td>
 <td><p>18.2955</p></td>
 <td><p>18.2955</p></td>
-<td><p>3.2e-14</p></td>
+<td><p>2.8e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Weight of Trial D (percent)</p></td>
 <td><p>5.82213</p></td>
 <td><p>5.82213</p></td>
-<td><p>2.7e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Weight of Trial E (percent)</p></td>
 <td><p>12.409</p></td>
 <td><p>12.409</p></td>
-<td><p>3.0e-14</p></td>
+<td><p>3.2e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Weight of Trial F (percent)</p></td>
@@ -431,13 +426,13 @@ not do that by itself. The scripts that produced the saved results (<code class=
 <tr class="row-odd"><td><p>Weight of Trial G (percent)</p></td>
 <td><p>8.31249</p></td>
 <td><p>8.31249</p></td>
-<td><p>1.8e-15</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Weight of Trial H (percent)</p></td>
 <td><p>18.1676</p></td>
 <td><p>18.1676</p></td>
-<td><p>4.6e-14</p></td>
+<td><p>5.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Sum of the weights</p></td>
@@ -449,13 +444,13 @@ not do that by itself. The scripts that produced the saved results (<code class=
 <tr class="row-even"><td><p>Prediction interval lower limit</p></td>
 <td><p>-0.127011</p></td>
 <td><p>-0.127011</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Prediction interval upper limit</p></td>
 <td><p>0.046999</p></td>
 <td><p>0.046999</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -465,10 +460,7 @@ not do that by itself. The scripts that produced the saved results (<code class=
 </section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<p>The tables above set the R 5.3-4 value beside the Python value for 29 quantities. Nothing on this page is random (the data are typed in and the custom predictive distribution is a fixed set of quantiles), so a re-run gives the same numbers; we re-ran R and Python from scratch to confirm that. The largest absolute difference from R in any of them is 4.6e-14;
-no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder
-and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The two figures were compared by eye: the layout, the numbers in the columns and the text lines are the same;
-fonts, line weights and the spacing around the axis differ a little. In the second figure the shaded density and the interval printed beside it agree in both; only the header text of the right-hand column differs (R prints “Risk Difference [95% CI]”, Python prints “Estimate [95% CI]”).</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 29 quantities. Nothing on this page is random (the data are typed in and the custom predictive distribution is a fixed set of quantiles), so a re-run gives the same numbers; we re-ran R and Python from scratch to confirm that. The largest absolute difference from R in any of them is 5.0e-14; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Python code. The two figures were compared by eye: the layout, the numbers in the columns and the text lines are the same; fonts, line weights and the spacing around the axis differ a little. In the second figure the shaded density and the interval printed beside it agree in both; The header of the right-hand column reads “Risk Difference [95% CI]” in both.</p>
 </section>
 <section id="how-to-read-it">
 <h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
@@ -486,7 +478,7 @@ When the outcome is a ratio, plot on the log scale and use <code class="docutils
 <section id="not-yet-available">
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Fonts.</strong> What we measured: in R, <code class="docutils literal notranslate"><span class="pre">forest(res,</span> <span class="pre">fonts</span> <span class="pre">=</span> <span class="pre">c(&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;))</span></code> is accepted. In Python, <code class="docutils literal notranslate"><span class="pre">forest(...,</span> <span class="pre">fonts=&quot;serif&quot;)</span></code> is accepted, drawing unchanged (no error, but the argument has no effect). So only R can set fonts for parts of the plot. The Python figure above uses a small helper for bold headers.</p></li>
+<li><p><strong>Fonts (available since this page was first made).</strong> In R, <code class="docutils literal notranslate"><span class="pre">fonts</span> <span class="pre">=</span> <span class="pre">c(&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;)</span></code> sets the font of the study labels and of the annotations separately. Python takes <code class="docutils literal notranslate"><span class="pre">fonts=&quot;serif&quot;</span></code> or a list such as <code class="docutils literal notranslate"><span class="pre">fonts=[&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;]</span></code>, with the same meaning. Bold headers are drawn in the Python figure too.</p></li>
 <li><p><strong>Prediction-interval display.</strong> <code class="docutils literal notranslate"><span class="pre">predstyle</span> <span class="pre">=</span> <span class="pre">&quot;dist&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">predlim</span></code> and <code class="docutils literal notranslate"><span class="pre">preddist</span></code> all ran in Python (second figure above) and give the same interval as R (-0.1270 to 0.0470). We did not test <code class="docutils literal notranslate"><span class="pre">predlim</span></code> together with a transformation of the axis (<code class="docutils literal notranslate"><span class="pre">transf</span></code>), because risk differences are not transformed; check that combination on your own data before relying on it outside R.</p></li>
 <li><p><strong>Typography.</strong> The shape of arrow heads, the fonts and the exact spacing differ between the R and Python figures, because the Python figure is drawn by replaying R’s drawing instructions with matplotlib.</p></li>
 </ul>
@@ -532,7 +524,7 @@ The code, text, data and figures on this page were written for this project.</p>
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

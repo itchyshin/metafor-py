@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -147,11 +147,11 @@
   <section id="convergence-problems-with-rma-mv">
 <h1>Convergence problems with rma.mv()<a class="headerlink" href="#convergence-problems-with-rma-mv" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Convergence problems with rma.mv()</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:convergence_problems_rma_mv">the <code>metafor</code> project tip</a>.</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 43 values, 11 of them above the tolerance of the check (largest difference 4.3e-03). The recorded reason is on the <a class="reference internal" href="../r-check/notes/convergence-problems-rma-mv.html"><span class="std std-doc">details page</span></a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 46 values, largest difference 1.9e-10. <a class="reference internal" href="../r-check/notes/convergence-problems-rma-mv.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> estimates variance components and correlations by maximising a (restricted) likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges, and the optimiser may stop without having converged, stop at a worse point than another optimiser, or fail at the starting values. This page shows how such a problem looks and four things to try: another optimiser, more iterations, different starting values and a simpler covariance structure.</p>
-<p>The data are constructed here (46 effect sizes, 12 studies nested in 5 clusters, up to 4 outcomes per study, seed 20261130; the generating script is <code class="docutils literal notranslate"><span class="pre">make_data.R</span></code> and the file is <code class="docutils literal notranslate"><span class="pre">sim-convergence.csv</span></code>). No real data are used. Two models are fitted. The first has three nested random effects (cluster, study within cluster, effect size within study) and converges easily. The second is an unstructured covariance matrix (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code>) for the 4 outcomes within studies, that is 4 variances and 6 correlations estimated from 12 studies; this is the kind of model that gives convergence trouble.</p>
+<p>The data are constructed here (46 effect sizes, 12 studies nested in 5 clusters, up to 4 outcomes per study, seed 20261130; the true means of the four outcomes are 0.20, 0.30, 0.40 and 0.35, with variance 0.01 between clusters, 0.04 between studies and 0.02 between effect sizes, and the file is <code class="docutils literal notranslate"><span class="pre">sim-convergence.csv</span></code>). No real data are used. Two models are fitted. The first has three nested random effects (cluster, study within cluster, effect size within study) and converges easily. The second is an unstructured covariance matrix (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code>) for the 4 outcomes within studies, that is 4 variances and 6 correlations estimated from 12 studies; this is the kind of model that gives convergence trouble.</p>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
@@ -161,6 +161,7 @@
 <li><p>Refit it with other optimisers, with more iterations for Nelder-Mead, and with good and impossible starting values; record whether each fit succeeded and what it gives.</p></li>
 <li><p>Compare the unstructured model with two simpler structures (<code class="docutils literal notranslate"><span class="pre">HCS</span></code>, <code class="docutils literal notranslate"><span class="pre">CS</span></code>) by AIC and BIC.</p></li>
 </ol>
+<p>Download <a class="reference download internal" download="" href="../_downloads/539f73a7e66066d50734c7fbbf5e56e2/sim-convergence.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sim-convergence.csv</span></code></span></a> and save it in the folder you run the code from.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convergence problems in rma_mv(): compare optimizers and starting values (46 constructed effect sizes)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -239,9 +240,9 @@
 <section id="output">
 <h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
 <p>What the code above prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.01791005 0.04121567 0.02589354] -10.478788678493267
-{'nlminb': -10.478788678493267, 'NelderMead': -10.478788730274378, 'BFGS': -10.478788678506234, 'LBFGSB': -10.478788678493258, 'nlm': -10.478788678493254}
-[0.11699038 0.038396   0.09669719 0.11231064] [0.66192179 0.35676871 0.95775849 0.93639856 0.84951871 0.61034758] -7.222957272294771
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.01791005 0.04121567 0.02589354] -10.478788678493265
+{'nlminb': -10.478788678493265, 'NelderMead': -10.47878873027437, 'BFGS': -10.478788678506245, 'LBFGSB': -10.478788678493498, 'nlm': -10.478788678498688}
+[0.11699007 0.03839567 0.09669687 0.11231039] [0.66192539 0.35677163 0.9577581  0.93639797 0.84952197 0.61035114] -7.2229572725716835
       setting  ...                                            message
 0      nlminb  ...                                                   
 1  NelderMead  ...  Optimizer (optim) did not achieve convergence ...
@@ -288,7 +289,7 @@ AICc     44.445915  34.21982  27.97427
 <td><p>-10.47878868</p></td>
 </tr>
 <tr class="row-odd"><td><p>optim, Nelder-Mead</p></td>
-<td><p>-10.47878868</p></td>
+<td><p>-10.47878873</p></td>
 </tr>
 <tr class="row-even"><td><p>optim, BFGS</p></td>
 <td><p>-10.47878868</p></td>
@@ -316,37 +317,37 @@ AICc     44.445915  34.21982  27.97427
 <td><p>0.11699</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, outcome o2</p></td>
-<td><p>0.038396</p></td>
+<td><p>0.0383957</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2, outcome o3</p></td>
-<td><p>0.0966972</p></td>
+<td><p>0.0966969</p></td>
 </tr>
 <tr class="row-odd"><td><p>tau2, outcome o4</p></td>
-<td><p>0.112311</p></td>
+<td><p>0.11231</p></td>
 </tr>
 <tr class="row-even"><td><p>correlation o1-o2</p></td>
-<td><p>0.661922</p></td>
+<td><p>0.661925</p></td>
 </tr>
 <tr class="row-odd"><td><p>correlation o1-o3</p></td>
-<td><p>0.356769</p></td>
+<td><p>0.356772</p></td>
 </tr>
 <tr class="row-even"><td><p>correlation o1-o4</p></td>
 <td><p>0.957758</p></td>
 </tr>
 <tr class="row-odd"><td><p>correlation o2-o3</p></td>
-<td><p>0.936399</p></td>
+<td><p>0.936398</p></td>
 </tr>
 <tr class="row-even"><td><p>correlation o2-o4</p></td>
-<td><p>0.849519</p></td>
+<td><p>0.849522</p></td>
 </tr>
 <tr class="row-odd"><td><p>correlation o3-o4</p></td>
-<td><p>0.610348</p></td>
+<td><p>0.610351</p></td>
 </tr>
 <tr class="row-even"><td><p>overall mean</p></td>
 <td><p>0.22322</p></td>
 </tr>
 <tr class="row-odd"><td><p>SE of the overall mean</p></td>
-<td><p>0.0753182</p></td>
+<td><p>0.075318</p></td>
 </tr>
 <tr class="row-even"><td><p>REML log-likelihood</p></td>
 <td><p>-7.22296</p></td>
@@ -368,7 +369,7 @@ AICc     44.445915  34.21982  27.97427
 <td><p>fitted, log-likelihood -7.222957, tau2 for o1 0.11699</p></td>
 </tr>
 <tr class="row-odd"><td><p>optim, Nelder-Mead</p></td>
-<td><p>fitted, log-likelihood -7.222957, tau2 for o1 0.11699</p></td>
+<td><p>failed: Optimizer (optim) did not achieve convergence (convergence = 1).</p></td>
 </tr>
 <tr class="row-even"><td><p>optim, BFGS</p></td>
 <td><p>fitted, log-likelihood -7.222957, tau2 for o1 0.11699</p></td>
@@ -380,7 +381,7 @@ AICc     44.445915  34.21982  27.97427
 <td><p>fitted, log-likelihood -7.222957, tau2 for o1 0.11699</p></td>
 </tr>
 <tr class="row-odd"><td><p>Nelder-Mead, maxit = 10000</p></td>
-<td><p>fitted, log-likelihood -7.222957, tau2 for o1 0.11699</p></td>
+<td><p>fitted, log-likelihood -7.223432, tau2 for o1 0.11869</p></td>
 </tr>
 <tr class="row-even"><td><p>nlminb, starting values tau2 = 0.5, rho = -0.5</p></td>
 <td><p>failed: Cannot take Choleski decomposition of initial ‘G’ matrix.</p></td>
@@ -391,10 +392,11 @@ AICc     44.445915  34.21982  27.97427
 </tbody>
 </table>
 <p>Nelder-Mead fails with the message that <code class="docutils literal notranslate"><span class="pre">optim</span></code> did not converge; giving it more iterations (<code class="docutils literal notranslate"><span class="pre">maxit</span> <span class="pre">=</span> <span class="pre">10000</span></code>) makes it converge, but to a log-likelihood that is 0.000474 lower than the maximum found by the other optimisers, so the Nelder-Mead result is slightly short of the optimum. The impossible starting correlations (all equal to -0.5, which no 4 x 4 correlation matrix can have) stop the fit before the optimisation starts. Sensible starting values give the same result as the default.</p>
-<p>Python failed in 1 of the 8 settings (impossible starting values).</p>
+<p>Python failed in 2 of the 8 settings (Nelder-Mead; impossible starting values).</p>
 <section id="which-optimiser-is-r-s-own-routine">
 <h4>Which optimiser is R’s own routine?<a class="headerlink" href="#which-optimiser-is-r-s-own-routine" title="Link to this heading">¶</a></h4>
 <p>The table shows how the iteration limit changes the result (a fit that reaches the limit is reported as failed).</p>
+<p>BFGS fails at 20 iterations and converges from 30 on, to -7.222957. Nelder-Mead fails at 2000 iterations and converges at 10000, to -7.223432, slightly short of the maximum -7.222957.</p>
 </section>
 </section>
 <section id="a-simpler-covariance-structure">
@@ -451,7 +453,7 @@ The text, code and the constructed data on this page were written for this proje
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

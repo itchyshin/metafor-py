@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -149,7 +149,7 @@
 <p>Checked against R <code>metafor</code> 5.3-4: 35 values, largest difference 4.3e-14. <a class="reference internal" href="../r-check/plots/forest-plot-revman.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>Systematic reviews written with the Cochrane software RevMan usually show each trial on one row: the number of events and participants in each arm, a square sized by the trial’s weight, the odds ratio with its confidence interval, and a diamond for the pooled result. The data are invented for this page, describe no real trial, and are stored in <code class="docutils literal notranslate"><span class="pre">trials.csv</span></code> (written by <code class="docutils literal notranslate"><span class="pre">make_data.R</span></code>). Trial E has no events in either arm; such a trial carries no information about an odds ratio, so <code class="docutils literal notranslate"><span class="pre">escalc(...,</span> <span class="pre">drop00</span> <span class="pre">=</span> <span class="pre">TRUE)</span></code> sets its effect size to missing and the model is fitted to the other seven.</p>
+<p>Systematic reviews written with the Cochrane software RevMan usually show each trial on one row: the number of events and participants in each arm, a square sized by the trial’s weight, the odds ratio with its confidence interval, and a diamond for the pooled result. The data are invented for this page, describe no real trial, and are stored in <code class="docutils literal notranslate"><span class="pre">trials.csv</span></code>. Trial E has no events in either arm; such a trial carries no information about an odds ratio, so <code class="docutils literal notranslate"><span class="pre">escalc(...,</span> <span class="pre">drop00</span> <span class="pre">=</span> <span class="pre">TRUE)</span></code> sets its effect size to missing and the model is fitted to the other seven.</p>
 <p>The pooled result is a random-effects model with the DerSimonian-Laird estimator of the between-trial variance, as in many RevMan reviews.
 The layout uses only options of <code class="docutils literal notranslate"><span class="pre">forest</span></code>: count columns through <code class="docutils literal notranslate"><span class="pre">ilab</span></code>, weights through <code class="docutils literal notranslate"><span class="pre">showweights</span></code>, a log-scaled axis labelled in odds ratios through <code class="docutils literal notranslate"><span class="pre">atransf</span></code> and <code class="docutils literal notranslate"><span class="pre">at</span></code>,
 and column headings through <code class="docutils literal notranslate"><span class="pre">header</span></code>.</p>
@@ -162,6 +162,7 @@ and column headings through <code class="docutils literal notranslate"><span cla
 <li><p>Fit the random-effects model with the DerSimonian-Laird estimator.</p></li>
 <li><p>Draw the forest plot with count columns (<code class="docutils literal notranslate"><span class="pre">ilab</span></code>), weights, odds-ratio axis labels and a summary diamond.</p></li>
 </ol>
+<p>Download <a class="reference download internal" download="" href="../_downloads/4458355fffbce90b8d4b00b8c72a9f16/trials.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">trials.csv</span></code></span></a> and save it in the folder you run the code from.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Forest plot in a RevMan-like layout: counts, weights and odds ratios beside the squares</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -197,10 +198,7 @@ and column headings through <code class="docutils literal notranslate"><span cla
 <span class="n">tr</span><span class="o">.</span><span class="n">text</span><span class="p">([</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="o">-</span><span class="mf">3.7</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Favours treatment"</span><span class="p">,</span> <span class="s2">"Favours control"</span><span class="p">],</span> <span class="n">pos</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">tr</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">het</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">));</span> <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="c1"># The renderer draws every label in regular weight and small tick labels; set the headings bold and the ticks to the size used by R</span>
-<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">texts</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">get_text</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Trial"</span><span class="p">,</span> <span class="s2">"Treatment"</span><span class="p">,</span> <span class="s2">"Control"</span><span class="p">,</span> <span class="s2">"Odds ratio [95% CI]"</span><span class="p">):</span>
-        <span class="n">t</span><span class="o">.</span><span class="n">set_fontweight</span><span class="p">(</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="c1"># The tick labels come out small; set them to the size used by R</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"forest_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </pre></div>
@@ -352,9 +350,7 @@ and column headings through <code class="docutils literal notranslate"><span cla
 <section id="not-yet-available">
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
 <p>The extra items on this page (direction labels, a heterogeneity line) are drawn in both languages. In R they are <code class="docutils literal notranslate"><span class="pre">text</span></code> calls after <code class="docutils literal notranslate"><span class="pre">forest</span></code>; in Python they are calls of the <code class="docutils literal notranslate"><span class="pre">text</span></code> method of the trace that <code class="docutils literal notranslate"><span class="pre">forest(...,</span> <span class="pre">draw=False)</span></code> returns,
-before it is rendered. What the two do not share is the full set of R’s graphics options: the Python renderer ignores the italic font setting (<code class="docutils literal notranslate"><span class="pre">font</span> <span class="pre">=</span> <span class="pre">3</span></code>),
-so the favours labels are regular there, and it ignores the bold setting for the column headings (set by hand in the snippet). Subtotals by group and the RevMan risk-of-bias columns are not reproduced.
-Options of <code class="docutils literal notranslate"><span class="pre">forest</span></code> that are not yet complete in the Python package (for example <code class="docutils literal notranslate"><span class="pre">preddist</span></code> and <code class="docutils literal notranslate"><span class="pre">predlim</span></code> for a drawn prediction distribution) are not used here.</p>
+before it is rendered. Subtotals by group and the RevMan risk-of-bias columns are not reproduced.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -390,7 +386,7 @@ Options of <code class="docutils literal notranslate"><span class="pre">forest</
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -84,7 +84,26 @@
   <section id="news">
 <h1>News<a class="headerlink" href="#news" title="Link to this heading">¶</a></h1>
 <p>The change history of the Python version is on the <a class="reference internal" href="updates.html"><span class="std std-doc">Updates</span></a> page. The news of the R package itself is on its own site: <a class="reference external" href="https://wviechtb.github.io/metafor/news/index.html">R <code>metafor</code> news</a>.</p>
-</section>
+<h2 id="errors-20-december">Errors in the version of 20 December 2026</h2>
+<p>The Python version that was public from 20 December 2026 gave some results that differ from R. They are listed here so that you can check results you obtained with it. The code now on the branch <code>parity/metafor-5.3-4</code> (<a href="https://github.com/itchyshin/metafor-py/pull/2">draft pull request 2</a>) has contained all these corrections since 24 December 2026. If your copy is older than that date, get a new one with <code>git clone -b parity/metafor-5.3-4 https://github.com/itchyshin/metafor-py</code> and follow <a href="getting-started.html">Getting started</a>.</p>
+<p>“R” means R with <code>metafor</code> 5.3-4 on macOS arm64. Each item was run in R, in the earlier version and in the corrected code, except where the text says otherwise. The counts come from the tables that were tested, not from all possible inputs. Not every function was checked, and nothing on this list was checked on Linux or Windows.</p>
+<h3 id="results-that-were-wrong-or-differed-from-r">Results that were wrong or differed from R</h3>
+<ol type="1">
+<li><strong><code>rma_glmm</code>, <code>model="UM.RS"</code>: the Wald test for heterogeneity (<code>QE_Wld</code> and its p-value).</strong> It differed from R in 16 of 95 tables with empty cells, mostly by 0.2% to 2%. In one table R gives 345,170 and the earlier version gave 19.13. There R’s own value falls to about 19.1 when the studies are in another order, so the earlier value was the sensible one. The corrected version gives R’s value for the same order, so it has the same weakness. For this model use the likelihood-ratio test (<code>QE_LRT</code>), in every version and in R.</li>
+<li><strong><code>rma_glmm</code>, <code>model="UM.FS"</code>: standard error, estimate and tau-squared.</strong> The standard error was wrong in 19 of 95 tables with empty cells. In the worst one R gives 0.2000 and the earlier version gave a value close to zero. The estimate was off by up to 0.07%. In one table <code>QE_Wld</code> was NaN where R gives 45.83.</li>
+<li><strong>A data column named <code>pi</code> or <code>e</code> in a moderator formula.</strong> The formula used the mathematical constant and not your column. With <code>mods="~ I(pi*x)"</code> all coefficients were wrong, and with <code>mods="~ log(pi)"</code> only the intercept was fitted.</li>
+<li><strong>A confidence level below 50 set in the model fit</strong> (for example <code>level=10</code> in <code>rma_uni</code> or <code>rma_mv</code>) and used later by <code>hc()</code> or by <code>predict()</code> of an <code>rma_mv</code> fit. R gives the 90% interval here; the earlier version gave the 10% interval. The corrected version follows R. A level given directly to <code>predict()</code> is not affected: <code>level=10</code> gives the 10% interval, as in R.</li>
+<li><strong><code>anova()</code> and <code>predict()</code> after <code>robust(..., clubSandwich=True)</code>.</strong> They used the degrees of freedom stored in the fit; R computes new ones for each test and each predicted value. P-values and interval limits were wrong, and a conclusion can change. Example (<code>dat.bcg</code>, log risk ratios, moderators <code>ablat</code> and <code>year</code>, <code>ablat</code> = 50, <code>year</code> = 1940): R gives (-2.145, -0.346), the earlier version gave (-2.498, 0.007). Fits from <code>robust()</code> without clubSandwich were not affected.</li>
+<li><strong>Other calls on such a robust fit.</strong> <code>anova()</code> of a fit with <code>wald_test="chi-sq"</code> gave NaN as the p-value (R 0.0287 in the example tested). <code>robust()</code> applied a second time gave a slightly different standard error (R 0.084458, earlier version 0.084351). <code>anova(..., X=1, rhs=-0.5)</code> tested against -0.5; R ignores <code>rhs</code> with a warning and tests against 0.</li>
+<li><strong><code>summary()</code> after <code>conv_delta()</code> or <code>conv_wald()</code> with new column names.</strong> The standard errors, tests and intervals belonged to the old columns. For three proportions the earlier version gave standard errors 0.089, 0.110 and 0.110, where those of the new columns are 0.559, 0.456 and 0.456.</li>
+</ol>
+<h3 id="calls-that-should-have-stopped-or-should-have-worked">Calls that should have stopped, or should have worked</h3>
+<ol start="8" type="1">
+<li><strong><code>permutest(..., exact=True)</code> with a very large number of permutations</strong> started to reserve memory for all of them (read from the code, not run to the end). It now stops at once above 2,147,483,647 permutations, as R does.</li>
+<li><strong><code>factor(t, levels=...)</code> in a moderator formula</strong> stopped with an error. It works now.</li>
+</ol>
+<h3 id="statements-on-this-site">Statements on this site</h3>
+<p>Of 703 sentences checked on the documentation sites of both implementations that said something is missing, limited or different from R, 191 were wrong, 84 of them on this site. In most cases the feature exists and works. Later checks found several dozen more wrong or unclear sentences. The errors found have been corrected.</p></section>
 
 
   </main>
@@ -100,7 +119,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

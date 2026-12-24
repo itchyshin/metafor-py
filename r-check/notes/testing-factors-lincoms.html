@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: Testing factors and linear combinations of coefficients<a class="headerlink" href="#numbers-checked-against-r-testing-factors-and-linear-combinations-of-coefficients" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Testing factors and linear combinations of coefficients</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/testing-factors-lincoms.html"><span class="std std-doc">Testing factors and linear combinations of coefficients</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../notes/testing-factors-lincoms.html"><span class="std std-doc">Back to the lesson: Testing factors and linear combinations of coefficients</span></a></p>
-<p class="count-line" data-n="71" data-big="6.8e-05" data-bad="4"><strong>Values listed on this page: 71</strong> (Python beside R, in the tables below). Largest difference 6.8e-05; 4 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="71" data-big="4.3e-13" data-bad="0"><strong>Values listed on this page: 71</strong> (Python beside R, in the tables below). Largest difference 4.3e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Testing a factor and linear combinations of its coefficients: the BCG vaccine trials</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -151,8 +151,7 @@
 <span class="n">perm</span>
 
 <span class="c1"># The random version (1000 draws) is a Monte Carlo approximation of the exact test</span>
-<span class="nf">set.seed</span><span class="p">(</span><span class="m">1234</span><span class="p">)</span>
-<span class="n">permr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">permutest</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="n">progbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="n">permr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">permutest</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1234</span><span class="p">,</span><span class="w"> </span><span class="n">progbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -173,67 +172,67 @@
 <tr class="row-even"><td><p>alternate (intercept): estimate</p></td>
 <td><p>-0.517956</p></td>
 <td><p>-0.517956</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>alternate (intercept): standard error</p></td>
 <td><p>0.441194</p></td>
 <td><p>0.441194</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>alternate (intercept): p value</p></td>
 <td><p>0.2404</p></td>
 <td><p>0.2404</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random minus alternate: estimate</p></td>
 <td><p>-0.447818</p></td>
 <td><p>-0.447818</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random minus alternate: standard error</p></td>
 <td><p>0.515821</p></td>
 <td><p>0.515821</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random minus alternate: p value</p></td>
 <td><p>0.385304</p></td>
 <td><p>0.385304</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: estimate</p></td>
 <td><p>0.0890381</p></td>
 <td><p>0.0890381</p></td>
-<td><p>6.0e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic minus alternate: standard error</p></td>
 <td><p>0.560035</p></td>
 <td><p>0.560035</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: p value</p></td>
 <td><p>0.873679</p></td>
 <td><p>0.873679</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Residual τ²</p></td>
 <td><p>0.361503</p></td>
 <td><p>0.361503</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>QE (10 df)</p></td>
 <td><p>132.368</p></td>
 <td><p>132.368</p></td>
-<td><p>4.0e-13</p></td>
+<td><p>4.3e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -251,19 +250,19 @@
 <tr class="row-even"><td><p>anova(btt = 2:3): QM</p></td>
 <td><p>1.76751</p></td>
 <td><p>1.76751</p></td>
-<td><p>2.9e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>anova(btt = 2:3): p value</p></td>
 <td><p>0.413228</p></td>
 <td><p>0.413228</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Mean of the random level (intercept + first difference): estimate</p></td>
 <td><p>-0.965774</p></td>
 <td><p>-0.965774</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean of the random level: standard error</p></td>
@@ -275,7 +274,7 @@
 <tr class="row-even"><td><p>Mean of the random level: p value</p></td>
 <td><p>0.000301706</p></td>
 <td><p>0.000301706</p></td>
-<td><p>5.4e-19</p></td>
+<td><p>3.8e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -314,7 +313,7 @@
 <tr class="row-odd"><td><p>random minus alternate: estimate</p></td>
 <td><p>-0.447818</p></td>
 <td><p>-0.447818</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random minus alternate: standard error</p></td>
@@ -326,25 +325,25 @@
 <tr class="row-odd"><td><p>random minus alternate: p value</p></td>
 <td><p>0.385304</p></td>
 <td><p>0.385304</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: estimate</p></td>
 <td><p>0.0890381</p></td>
 <td><p>0.0890381</p></td>
-<td><p>3.1e-16</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic minus alternate: standard error</p></td>
 <td><p>0.560035</p></td>
 <td><p>0.560035</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: p value</p></td>
 <td><p>0.873679</p></td>
 <td><p>0.873679</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic minus random: estimate</p></td>
@@ -362,7 +361,7 @@
 <tr class="row-odd"><td><p>systematic minus random: p value</p></td>
 <td><p>0.218578</p></td>
 <td><p>0.218578</p></td>
-<td><p>1.9e-16</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -383,43 +382,43 @@
 <tr class="row-even"><td><p>alternate: predicted mean</p></td>
 <td><p>-0.517956</p></td>
 <td><p>-0.517956</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>alternate: standard error</p></td>
 <td><p>0.441194</p></td>
 <td><p>0.441194</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>alternate: confidence interval, lower</p></td>
 <td><p>-1.38268</p></td>
 <td><p>-1.38268</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>6.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>alternate: confidence interval, upper</p></td>
 <td><p>0.346769</p></td>
 <td><p>0.346769</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>alternate: prediction interval, lower</p></td>
 <td><p>-1.97961</p></td>
 <td><p>-1.97961</p></td>
-<td><p>3.6e-15</p></td>
+<td><p>3.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>alternate: prediction interval, upper</p></td>
 <td><p>0.943703</p></td>
 <td><p>0.943703</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random: predicted mean</p></td>
 <td><p>-0.965774</p></td>
 <td><p>-0.965774</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random: standard error</p></td>
@@ -431,13 +430,13 @@
 <tr class="row-even"><td><p>random: confidence interval, lower</p></td>
 <td><p>-1.48956</p></td>
 <td><p>-1.48956</p></td>
-<td><p>4.4e-15</p></td>
+<td><p>4.2e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random: confidence interval, upper</p></td>
 <td><p>-0.441986</p></td>
 <td><p>-0.441986</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random: prediction interval, lower</p></td>
@@ -449,19 +448,19 @@
 <tr class="row-odd"><td><p>random: prediction interval, upper</p></td>
 <td><p>0.32382</p></td>
 <td><p>0.32382</p></td>
-<td><p>1.0e-15</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic: predicted mean</p></td>
 <td><p>-0.428918</p></td>
 <td><p>-0.428918</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic: standard error</p></td>
 <td><p>0.344945</p></td>
 <td><p>0.344945</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic: confidence interval, lower</p></td>
@@ -473,19 +472,19 @@
 <tr class="row-odd"><td><p>systematic: confidence interval, upper</p></td>
 <td><p>0.247162</p></td>
 <td><p>0.247162</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>3.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic: prediction interval, lower</p></td>
 <td><p>-1.78751</p></td>
 <td><p>-1.78751</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic: prediction interval, upper</p></td>
 <td><p>0.929678</p></td>
 <td><p>0.929678</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -506,49 +505,49 @@
 <tr class="row-even"><td><p>alternate: mean</p></td>
 <td><p>-0.517956</p></td>
 <td><p>-0.517956</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>alternate: standard error</p></td>
 <td><p>0.421947</p></td>
 <td><p>0.421947</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random: mean</p></td>
 <td><p>-0.965774</p></td>
 <td><p>-0.965774</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random: standard error</p></td>
 <td><p>0.255585</p></td>
 <td><p>0.255585</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic: mean</p></td>
 <td><p>-0.428918</p></td>
 <td><p>-0.428918</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic: standard error</p></td>
 <td><p>0.329897</p></td>
 <td><p>0.329897</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Omnibus test of all three means: F value</p></td>
 <td><p>5.82521</p></td>
 <td><p>5.82521</p></td>
-<td><p>0</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Omnibus test: p value</p></td>
 <td><p>0.014421</p></td>
 <td><p>0.014421</p></td>
-<td><p>1.4e-17</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Omnibus test: numerator df</p></td>
@@ -566,25 +565,25 @@
 <tr class="row-even"><td><p>random minus alternate: difference</p></td>
 <td><p>-0.447818</p></td>
 <td><p>-0.447818</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random minus alternate: standard error</p></td>
 <td><p>0.493319</p></td>
 <td><p>0.493319</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>random minus alternate: p value</p></td>
 <td><p>0.385355</p></td>
 <td><p>0.385355</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>systematic minus alternate: difference</p></td>
 <td><p>0.0890381</p></td>
 <td><p>0.0890381</p></td>
-<td><p>3.1e-16</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: standard error</p></td>
@@ -596,7 +595,7 @@
 <tr class="row-odd"><td><p>systematic minus alternate: p value</p></td>
 <td><p>0.871282</p></td>
 <td><p>0.871282</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus random: difference</p></td>
@@ -614,7 +613,7 @@
 <tr class="row-even"><td><p>systematic minus random: p value</p></td>
 <td><p>0.227274</p></td>
 <td><p>0.227274</p></td>
-<td><p>8.6e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Degrees of freedom of each contrast test</p></td>
@@ -641,32 +640,32 @@
 <tr class="row-even"><td><p>QM</p></td>
 <td><p>1.76751</p></td>
 <td><p>1.76751</p></td>
-<td><p>2.9e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Permutation p value of the omnibus test</p></td>
-<td><p>0.46115</p></td>
 <td><p>0.461186</p></td>
-<td><p>3.6e-05</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.461186</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Intercept: permutation p value</p></td>
-<td><p>0.658741</p></td>
 <td><p>0.658792</p></td>
-<td><p>5.1e-05</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.658792</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>random minus alternate: permutation p value</p></td>
-<td><p>0.422533</p></td>
 <td><p>0.422566</p></td>
-<td><p>3.3e-05</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.422566</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>systematic minus alternate: permutation p value</p></td>
-<td><p>0.869542</p></td>
 <td><p>0.869609</p></td>
-<td><p>6.8e-05</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.869609</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
 </tr>
 </tbody>
 </table>
@@ -674,9 +673,7 @@
 </section>
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
-<p><em>About the counts.</em> The tables on this page list 71 values. The text below may count saved quantities that are not all listed in a table (it names 4, 71), so its numbers can differ from the 71 listed here.</p>
-<p>The tables above set the R 5.3-4 value beside the Python value for 71 quantities. The largest absolute difference from R in any of them is 6.8e-05; 4 quantities differ by more than 1e-6, all in the exact permutation test: the Python value of the omnibus p value differs from R by 3.6e-05. The gap is 0.92 of one rearrangement out of 25740, so one rearrangement is counted differently in Python (probably a tie at the observed statistic decided differently by floating-point rounding; this reading is an inference, not verified). Everything above the permutation section agrees to machine precision.
-The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder. The random permutation p values differ between R and Python by 0.021 at most, as expected for different random streams (not part of the table).</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 71 quantities. The largest absolute difference from R in any of them is 4.3e-13; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Python code. The random permutation p values are the same in R and Python (not part of the table).</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -712,7 +709,7 @@ The tolerance used for the check column is 1e-6. Every value was produced by the
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

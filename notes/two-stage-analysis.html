@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -151,7 +151,7 @@
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Longitudinal (growth curve) data, in which each person is measured repeatedly over time, are usually analysed with a linear mixed-effects model with a random intercept and a random slope for every person. The same information can be summarised in two stages: first fit a straight line to each person’s own data, then combine the intercepts and slopes of all persons in a second step that respects their sampling errors. That second step is a multivariate meta-analysis, which <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> fits with a block-diagonal sampling covariance matrix built by <code class="docutils literal notranslate"><span class="pre">bldiag()</span></code>.</p>
-<p>The data are simulated for this page and described by <code class="docutils literal notranslate"><span class="pre">make_data.R</span></code>: 24 subjects, each measured at four time points (0, 2, 4 and 6 years after baseline), with average intercept 22, average slope 0.6, SD of the true intercepts 2.0, SD of the true slopes 0.25, correlation 0.2 between them and residual SD 1.3.</p>
+<p>The data are simulated for this page: 24 subjects, each measured at four time points (0, 2, 4 and 6 years after baseline), with average intercept 22, average slope 0.6, SD of the true intercepts 2.0, SD of the true slopes 0.25, correlation 0.2 between them and residual SD 1.3.</p>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
@@ -161,6 +161,7 @@
 <li><p>Stage 2: fit <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> to the coefficients with an indicator for the type of coefficient (intercept or slope) as the only moderator, no overall intercept, and an unstructured covariance matrix (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code>) for the true coefficients of a subject.</p></li>
 <li><p>Compare the two sets of estimates, and draw both average lines over the subject profiles.</p></li>
 </ol>
+<p>Download <a class="reference download internal" download="" href="../_downloads/7aaf5cdf1e9637ad2f0e250d8470df79/growth.csv"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">growth.csv</span></code></span></a> and save it in the folder you run the code from.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Two-stage analysis versus a linear mixed-effects model for longitudinal data (simulated growth data)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -353,7 +354,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 </section>
 <section id="not-yet-available">
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
-<p>Nothing needed for this page is missing from the Python copy of <code>metafor</code>: <code class="docutils literal notranslate"><span class="pre">bldiag()</span></code>, <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code> and a model matrix built from a formula in <code class="docutils literal notranslate"><span class="pre">mods</span></code> all ran here in Python (the scripts above). The mixed-effects model itself is not part of <code>metafor</code>: it is fitted with nlme in R and statsmodels in Python, and the two programs differ slightly in the optimiser and in how they report variance components.</p>
+<p>Nothing needed for this page is missing from the Python copy of <code>metafor</code>: <code class="docutils literal notranslate"><span class="pre">bldiag()</span></code>, <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code> and a model matrix built from a formula in <code class="docutils literal notranslate"><span class="pre">mods</span></code> all ran here in Python (the code above). The mixed-effects model itself is not part of <code>metafor</code>: it is fitted with nlme in R and statsmodels in Python, and the two programs differ slightly in the optimiser and in how they report variance components.</p>
 </section>
 <section id="credit">
 <h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
@@ -395,7 +396,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

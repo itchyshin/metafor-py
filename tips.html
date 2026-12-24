@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -111,7 +111,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.7145323483651012 -0.7451777718370627 -0.025173500036728885
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.714532348365101 -0.7451777718370631 -0.02517350003672889
 </pre></div>
 </div>
 <p><em>How to read this.</em> The pooled values are -0.7145 (log risk ratio), -0.7452 (log odds ratio) and -0.0252 (risk difference). The first two are logs of ratios and the third is a difference of proportions, so compare their direction and precision, not their size.</p>
@@ -126,7 +126,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.3087602628623761 0.3132433259808948 0.280028171049595 0.31809371186301505 0.31806851577130507 0.32856385799576876
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.3087602628623761 0.31324332598089494 0.28002817104959504 0.3180937118630151 0.31806851577130507 0.32856385799576876
 </pre></div>
 </div>
 <p><em>How to read this.</em> tau squared is 0.3088 (DL), 0.3132 (REML), 0.2800 (ML), 0.3181 (PM), 0.3181 (EB) and 0.3286 (HE). The values lie between 0.28 and 0.33, so for these 13 trials the estimator changes tau squared a little.</p>
@@ -142,7 +142,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.25146429437428525 -0.029101660928014833 5.245855974306111e-05
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.2514642943742843 -0.029101660928014826 5.245855974306129e-05
 </pre></div>
 </div>
 <p><em>How to read this.</em> The intercept is 0.2515, the slope for absolute latitude is -0.0291 per degree (the farther from the equator, the lower the log risk ratio), and the p value of the moderator test is 5.2e-05.</p>
@@ -157,7 +157,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.517955810531561 -0.9657740341734209 -0.42891766287664423
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.5179558105315611 -0.9657740341734214 -0.42891766287664407
 </pre></div>
 </div>
 <p><em>How to read this.</em> The three values are the pooled log risk ratios for alternate (-0.5180), random (-0.9658) and systematic (-0.4289) allocation, in that order.</p>
@@ -173,7 +173,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>5 -1.0585852430799787
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>5 -1.0585852430799791
 </pre></div>
 </div>
 <p><em>How to read this.</em> The fit used 5 studies, numbers 1 to 5, and the pooled estimate is -1.0586.</p>
@@ -191,7 +191,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>12 -0.6540312003978143
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>12 -0.654031200397814
 </pre></div>
 </div>
 <p><em>How to read this.</em> The count drops from 13 to 12 and the pooled estimate becomes -0.6540. The warning is printed to the screen, not shown in the output block.</p>
@@ -207,7 +207,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-1.10844372300005 -0.32062097373015236
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-1.1084437230000497 -0.32062097373015236
 </pre></div>
 </div>
 <p><em>How to read this.</em> The 95% confidence interval runs from -1.1084 to -0.3206. It is wider than the default interval of the same model.</p>
@@ -225,7 +225,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.4894209367882132 0.34407429340021567 0.69616608378248 0.15463429349882568 1.5490280192502786
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.48942093678821325 0.34407429340021567 0.6961660837824801 0.15463429349882568 1.549028019250279
 </pre></div>
 </div>
 <p><em>How to read this.</em> The pooled risk ratio is 0.4894 (95% confidence interval 0.3441 to 0.6962). The prediction interval, 0.1546 to 1.5490, includes 1: a new trial could show no benefit.</p>
@@ -260,7 +260,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.06506194430683694 0.03273651702137972 0.06506194696460937 0.03273651755739275
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.06506194427561414 0.032736517031211165 0.06506194835353062 0.03273651702566474
 </pre></div>
 </div>
 <p><em>How to read this.</em> Both optimisers give the same two variance components: 0.0651 (districts) and 0.0327 (schools), shown as the first pair for <code class="docutils literal notranslate"><span class="pre">nlminb</span></code> and the second for <code class="docutils literal notranslate"><span class="pre">optim</span></code> with BFGS.</p>
@@ -276,7 +276,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.08450221715322637
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.08450221715210425
 </pre></div>
 </div>
 <p><em>How to read this.</em> The cluster-robust standard error of the overall effect is 0.0845.</p>
@@ -292,7 +292,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.3087602628623761 92.11734685456204 -1.036170574103463 -0.39206387004299054
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.3087602628623761 92.11734685456204 -1.0361705741034637 -0.39206387004299087
 </pre></div>
 </div>
 <p><em>How to read this.</em> The call uses the DerSimonian-Laird estimator, the Knapp-Hartung test and a 90 percent level. It prints tau squared (0.3088), I squared (92.12 percent) and the interval -1.0362 to -0.3921.</p>
@@ -308,7 +308,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.42178453567222884 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.42178453567222784 1
 </pre></div>
 </div>
 <p><em>How to read this.</em> The p value of the regression test is 0.4218 and trim-and-fill adds 1 study. For the BCG data there is no clear asymmetry.</p>
@@ -325,7 +325,7 @@
 </pre></div>
 </div>
 <p>What it prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.7947676109482869 -0.6284094078625053
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-0.794767610948287 -0.6284094078625052
 </pre></div>
 </div>
 <p><em>How to read this.</em> Across the thirteen refits the pooled log risk ratio stays between -0.7948 and -0.6284.</p>
@@ -374,7 +374,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

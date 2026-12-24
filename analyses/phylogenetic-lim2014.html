@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -159,7 +159,7 @@
   <section id="phylogenetic-meta-analysis-a-known-correlation-matrix-among-species">
 <h1>Phylogenetic meta-analysis: a known correlation matrix among species<a class="headerlink" href="#phylogenetic-meta-analysis-a-known-correlation-matrix-among-species" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Phylogenetic meta-analysis: a known correlation matrix among species</p><p>R functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.mv.html"><code class="docutils literal notranslate"><span class="pre">rma.mv</span></code></a> (R has no separate write-up of this analysis).</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 69 values, largest difference 1.6e-08. <a class="reference internal" href="../r-check/analyses/phylogenetic-lim2014.html"><span class="std std-doc">Details</span></a></p>
+<p>Checked against R <code>metafor</code> 5.3-4: 69 values, largest difference 4.0e-08. <a class="reference internal" href="../r-check/analyses/phylogenetic-lim2014.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Meta-analyses in ecology and evolution combine studies of many species, and species are not independent: close relatives share ancestry, so they tend
@@ -183,7 +183,6 @@ and offspring number within species, for 120 species that include arthropods, fi
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Phylogenetic meta-analysis: offspring size against offspring number, with a known correlation matrix among species</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize</span><span class="p">,</span> <span class="n">stats</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
 
 <span class="n">lim</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.lim2014"</span><span class="p">)</span>                           <span class="c1"># a dict: four data sets and four trees</span>
@@ -249,26 +248,8 @@ and offspring number within species, for 120 species that include arthropods, fi
 <span class="n">lrt</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">res_p</span><span class="p">,</span> <span class="n">res_s</span><span class="p">)</span>
 
 <span class="c1"># Profile likelihood intervals for the species and the phylogenetic variance</span>
-<span class="c1"># (confint does not yet work for a fit with an R matrix in Python, see the text; the same interval by hand)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">profile_interval</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""(estimate, lower, upper) for variance component 1 to 4 of res_p: the values at which twice the drop</span>
-<span class="sd">    in the restricted log-likelihood equals the chi-square cut-off."""</span>
-    <span class="n">cut</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">estimate</span> <span class="o">=</span> <span class="n">res_p</span><span class="o">.</span><span class="n">sigma2</span><span class="p">[</span><span class="n">component</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-        <span class="n">fixed</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span>                                <span class="c1"># NaN = estimate this component</span>
-        <span class="n">fixed</span><span class="p">[</span><span class="n">component</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="n">held</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">random</span><span class="o">=</span><span class="n">four</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="p">{</span><span class="s2">"phylo"</span><span class="p">:</span> <span class="n">A</span><span class="p">},</span> <span class="n">sigma2</span><span class="o">=</span><span class="n">fixed</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
-        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">res_p</span><span class="p">)</span> <span class="o">-</span> <span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">held</span><span class="p">))</span> <span class="o">-</span> <span class="n">cut</span>
-
-    <span class="n">lower</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">gap</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
-    <span class="n">upper</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">estimate</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span>
-
-
-<span class="n">ci_s</span> <span class="o">=</span> <span class="n">profile_interval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">ci_p</span> <span class="o">=</span> <span class="n">profile_interval</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ci_s</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">confint</span><span class="p">(</span><span class="n">res_p</span><span class="p">,</span> <span class="n">sigma2</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="p">{</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">})</span><span class="o">.</span><span class="n">random</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># (estimate, lower, upper) of the variance</span>
+<span class="n">ci_p</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">confint</span><span class="p">(</span><span class="n">res_p</span><span class="p">,</span> <span class="n">sigma2</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="p">{</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">})</span><span class="o">.</span><span class="n">random</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="c1"># Share of the total heterogeneity that follows the tree</span>
 <span class="n">h2</span> <span class="o">=</span> <span class="n">res_p</span><span class="o">.</span><span class="n">sigma2</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">/</span> <span class="n">res_p</span><span class="o">.</span><span class="n">sigma2</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -287,7 +268,6 @@ and offspring number within species, for 120 species that include arthropods, fi
 <li><p><strong>Tree handling.</strong> R uses the ape package (<code class="docutils literal notranslate"><span class="pre">compute.brlen</span></code>, <code class="docutils literal notranslate"><span class="pre">vcv</span></code>). Python has <code class="docutils literal notranslate"><span class="pre">vcv_phylo</span></code>, which reads a Newick text with branch lengths and returns the matrix and the tip labels, but it has no function that adds branch lengths. The snippet therefore carries a short helper, <code class="docutils literal notranslate"><span class="pre">add_branch_lengths</span></code>, written as a nested function with a recursive reader. It was checked against ape: the matrix <code class="docutils literal notranslate"><span class="pre">A</span></code> agrees with <code class="docutils literal notranslate"><span class="pre">ape::vcv</span></code> to rounding error (table below).</p></li>
 <li><p><strong>Labelled matrix.</strong> <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> matches the rows of <code class="docutils literal notranslate"><span class="pre">A</span></code> to the species names. In R the names are the dimnames of the matrix. In Python the natural carrier is a pandas DataFrame with the species as index and columns.</p></li>
 <li><p><strong>Staying in pandas.</strong> <code class="docutils literal notranslate"><span class="pre">escalc</span></code> in Python returns its own table type; <code class="docutils literal notranslate"><span class="pre">.to_pandas()</span></code> turns it back into a DataFrame so the rest of the snippet can keep using pandas.</p></li>
-<li><p><strong>confint.</strong> See the note under “Not yet available” below: R calls <code class="docutils literal notranslate"><span class="pre">confint</span></code> directly, and Python computes the same interval with a few lines of scipy.</p></li>
 </ul>
 </section>
 <section id="output">
@@ -373,9 +353,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Full     5 177.8373 193.4868 178.2054 -83.9187               1823.4239 
 Reduced  4 184.4803 196.9999 184.7242 -88.2401 8.6429 0.0033 1823.4239 
 
-species variance, 95% profile interval: (np.float64(1.7169631676086084e-10), 0.0, 0.03993296181957925)
-phylogenetic variance, 95% profile interval: (np.float64(0.05721489611982019), 0.009929362637379476, 0.23263085276947293)
-share of the heterogeneity that follows the tree: 0.2788173301194109
+species variance, 95% profile interval: [1.65765829e-10 0.00000000e+00 3.99329618e-02]
+phylogenetic variance, 95% profile interval: [0.0572149  0.00992936 0.23263085]
+share of the heterogeneity that follows the tree: 0.27881735665412977
 
     pred   ci.lb  ci.ub   pi.lb  pi.ub 
  -0.1551 -0.3857 0.0937 -0.7928 0.6447 
@@ -478,6 +458,26 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>The figure is drawn with matplotlib: the correlation matrix <code class="docutils literal notranslate"><span class="pre">A</span></code> among the 120 species,
 in the order of the tree. Bright blocks on the diagonal are groups of close relatives; the dark band along the first rows and columns is the first split at the root, which separates twelve arthropod species from the rest.</p>
 <p><img alt="Heat map of the phylogenetic correlation matrix among the 120 species, Python" src="../_images/fig_lim2014_Python.png" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+</section>
+<section id="python-figure-script">
+<h3>Python figure script<a class="headerlink" href="#python-figure-script" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="n">ticks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xticks</span><span class="o">=</span><span class="n">ticks</span><span class="p">,</span> <span class="n">yticks</span><span class="o">=</span><span class="n">ticks</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Species (order of the tree)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Species (order of the tree)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Correlation"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig_lim2014_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="how-to-read-this">
@@ -504,6 +504,7 @@ in the order of the tree. Bright blocks on the diagonal are groups of close rela
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#data-and-correlation-matrix-a-120-x-120">Data and correlation matrix A (120 x 120)</a></li>
 <li><a class="reference internal" href="#figure">Figure</a></li>
+<li><a class="reference internal" href="#python-figure-script">Python figure script</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
@@ -518,7 +519,7 @@ in the order of the tree. Bright blocks on the diagonal are groups of close rela
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

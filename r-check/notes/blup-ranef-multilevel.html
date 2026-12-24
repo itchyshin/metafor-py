@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: Study-level predictions from multilevel models: ranef(), blup() and predict()<a class="headerlink" href="#numbers-checked-against-r-study-level-predictions-from-multilevel-models-ranef-blup-and-predict" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Study-level predictions from multilevel models: ranef(), blup() and predict()</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/blup-ranef-multilevel.html"><span class="std std-doc">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../notes/blup-ranef-multilevel.html"><span class="std std-doc">Back to the lesson: Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></p>
-<p class="count-line" data-n="46" data-big="2.8e-10" data-bad="0"><strong>Values listed on this page: 46</strong> (Python beside R, in the tables below). Largest difference 2.8e-10; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="46" data-big="6.1e-16" data-bad="0"><strong>Values listed on this page: 46</strong> (Python beside R, in the tables below). Largest difference 6.1e-16; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Study-level predictions from multilevel models: schools nested in districts, then a bivariate model</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -178,43 +178,43 @@
 <tr class="row-even"><td><p>Pooled estimate</p></td>
 <td><p>0.184713</p></td>
 <td><p>0.184713</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
 <td><p>0.0845559</p></td>
 <td><p>0.0845559</p></td>
-<td><p>1.6e-11</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>σ².1 (between districts)</p></td>
 <td><p>0.0650619</p></td>
 <td><p>0.0650619</p></td>
-<td><p>3.1e-11</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>σ².2 (between schools within districts)</p></td>
 <td><p>0.0327365</p></td>
 <td><p>0.0327365</p></td>
-<td><p>9.8e-12</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Pooled prediction: estimate</p></td>
 <td><p>0.184713</p></td>
 <td><p>0.184713</p></td>
-<td><p>3.0e-12</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pooled prediction: prediction interval lower</p></td>
 <td><p>-0.450231</p></td>
 <td><p>-0.450231</p></td>
-<td><p>7.0e-11</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Pooled prediction: prediction interval upper</p></td>
 <td><p>0.819657</p></td>
 <td><p>0.819657</p></td>
-<td><p>7.6e-11</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -235,121 +235,121 @@
 <tr class="row-even"><td><p>District 11: BLUP</p></td>
 <td><p>-0.189986</p></td>
 <td><p>-0.189986</p></td>
-<td><p>4.2e-11</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 11: standard error</p></td>
 <td><p>0.16654</p></td>
 <td><p>0.16654</p></td>
-<td><p>1.7e-11</p></td>
+<td><p>4.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 11: interval lower</p></td>
 <td><p>-0.516398</p></td>
 <td><p>-0.516398</p></td>
-<td><p>7.6e-11</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 11: interval upper</p></td>
 <td><p>0.136426</p></td>
 <td><p>0.136426</p></td>
-<td><p>7.3e-12</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 27: BLUP</p></td>
 <td><p>0.240648</p></td>
 <td><p>0.240648</p></td>
-<td><p>2.4e-11</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 27: standard error</p></td>
 <td><p>0.118859</p></td>
 <td><p>0.118859</p></td>
-<td><p>7.3e-12</p></td>
+<td><p>4.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 27: interval lower</p></td>
-<td><p>0.00768887</p></td>
 <td><p>0.00768886</p></td>
-<td><p>1.0e-11</p></td>
+<td><p>0.00768886</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 27: interval upper</p></td>
 <td><p>0.473607</p></td>
 <td><p>0.473607</p></td>
-<td><p>3.9e-11</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 71: BLUP</p></td>
 <td><p>0.534278</p></td>
 <td><p>0.534278</p></td>
-<td><p>7.0e-11</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 71: standard error</p></td>
 <td><p>0.129789</p></td>
 <td><p>0.129789</p></td>
-<td><p>7.4e-12</p></td>
+<td><p>2.5e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 71: interval lower</p></td>
 <td><p>0.279896</p></td>
 <td><p>0.279896</p></td>
-<td><p>5.6e-11</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 71: interval upper</p></td>
 <td><p>0.78866</p></td>
 <td><p>0.78866</p></td>
-<td><p>8.5e-11</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 644: BLUP</p></td>
 <td><p>-0.0121568</p></td>
 <td><p>-0.0121568</p></td>
-<td><p>5.0e-12</p></td>
+<td><p>1.9e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 644: standard error</p></td>
 <td><p>0.150422</p></td>
 <td><p>0.150422</p></td>
-<td><p>1.3e-11</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 644: interval lower</p></td>
 <td><p>-0.306979</p></td>
 <td><p>-0.306979</p></td>
-<td><p>3.1e-11</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 644: interval upper</p></td>
 <td><p>0.282665</p></td>
 <td><p>0.282665</p></td>
-<td><p>2.1e-11</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>District 11: interval lower with level = 90</p></td>
 <td><p>-0.463919</p></td>
 <td><p>-0.463919</p></td>
-<td><p>7.0e-11</p></td>
+<td><p>6.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>District 11: interval upper with level = 90</p></td>
 <td><p>0.0839474</p></td>
 <td><p>0.0839474</p></td>
-<td><p>1.3e-11</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Covariance of the BLUPs of districts 11 and 12 (vcov = TRUE)</p></td>
 <td><p>0.00370032</p></td>
 <td><p>0.00370032</p></td>
-<td><p>2.6e-12</p></td>
+<td><p>7.8e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Variance of the BLUP of district 11 (vcov = TRUE)</p></td>
 <td><p>0.0277355</p></td>
 <td><p>0.0277355</p></td>
-<td><p>5.8e-12</p></td>
+<td><p>2.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -370,61 +370,61 @@
 <tr class="row-even"><td><p>School 1 in the data: school BLUP</p></td>
 <td><p>-0.0379467</p></td>
 <td><p>-0.0379467</p></td>
-<td><p>1.7e-11</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School 1 in the data: standard error of the BLUP</p></td>
 <td><p>0.163882</p></td>
 <td><p>0.163882</p></td>
-<td><p>2.0e-11</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School 1 in the data: predicted true effect</p></td>
 <td><p>-0.0432195</p></td>
 <td><p>-0.0432195</p></td>
-<td><p>2.1e-11</p></td>
+<td><p>1.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School 2 in the data: school BLUP</p></td>
 <td><p>-0.0466338</p></td>
 <td><p>-0.0466338</p></td>
-<td><p>1.9e-11</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School 2 in the data: standard error of the BLUP</p></td>
 <td><p>0.163882</p></td>
 <td><p>0.163882</p></td>
-<td><p>2.0e-11</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School 2 in the data: predicted true effect</p></td>
 <td><p>-0.0519066</p></td>
 <td><p>-0.0519066</p></td>
-<td><p>1.9e-11</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School 56 in the data: school BLUP</p></td>
 <td><p>-0.0730497</p></td>
 <td><p>-0.0730497</p></td>
-<td><p>1.5e-11</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>School 56 in the data: standard error of the BLUP</p></td>
 <td><p>0.155274</p></td>
 <td><p>0.155274</p></td>
-<td><p>1.7e-11</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>School 56 in the data: predicted true effect</p></td>
 <td><p>0.0995067</p></td>
 <td><p>0.0995067</p></td>
-<td><p>1.3e-11</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Covariance of the BLUPs of schools 1 and 2 (vcov = TRUE)</p></td>
 <td><p>0.0012304</p></td>
 <td><p>0.0012304</p></td>
-<td><p>4.2e-13</p></td>
+<td><p>2.2e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Variance of the observed effects</p></td>
@@ -436,7 +436,7 @@
 <tr class="row-odd"><td><p>Variance of the predicted true effects</p></td>
 <td><p>0.0694747</p></td>
 <td><p>0.0694747</p></td>
-<td><p>1.4e-12</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -457,43 +457,43 @@
 <tr class="row-even"><td><p>τ², attachment loss</p></td>
 <td><p>0.0299986</p></td>
 <td><p>0.0299986</p></td>
-<td><p>2.3e-11</p></td>
+<td><p>3.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>τ², probing depth</p></td>
 <td><p>0.0218118</p></td>
 <td><p>0.0218118</p></td>
-<td><p>5.5e-11</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Correlation of the random effects</p></td>
 <td><p>0.400749</p></td>
 <td><p>0.400749</p></td>
-<td><p>2.8e-10</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>BLUP, trial 1, attachment loss</p></td>
 <td><p>0.0273562</p></td>
 <td><p>0.0273562</p></td>
-<td><p>4.0e-14</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>BLUP, trial 1, probing depth</p></td>
 <td><p>0.0920758</p></td>
 <td><p>0.0920758</p></td>
-<td><p>2.7e-13</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>BLUP, trial 2, attachment loss</p></td>
 <td><p>-0.252564</p></td>
 <td><p>-0.252564</p></td>
-<td><p>2.1e-13</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>BLUP, trial 5, probing depth</p></td>
 <td><p>0.180747</p></td>
 <td><p>0.180747</p></td>
-<td><p>3.6e-12</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -508,7 +508,7 @@
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
 <p><em>About the counts.</em> The tables on this page list 46 values. The text below may count saved quantities that are not all listed in a table (it names 0, 46), so its numbers can differ from the 46 listed here.</p>
-<p>The tables set the R 5.3-4 value beside the Python value for 46 quantities. The check column uses the scaled difference |a - b| / max(1, |a|) against a tolerance of 1e-6. The largest scaled difference is 2.8e-10 and 0 quantities exceed the tolerance, so the predicted random effects, their standard errors, prediction intervals, covariance matrices and the combined study predictions agree between R and Python to optimiser accuracy.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 46 quantities. The check column uses the scaled difference |a - b| / max(1, |a|) against a tolerance of 1e-6. The largest scaled difference is 6.1e-16 and 0 quantities exceed the tolerance, so the predicted random effects, their standard errors, prediction intervals, covariance matrices and the combined study predictions agree between R and Python to optimiser accuracy.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -544,7 +544,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

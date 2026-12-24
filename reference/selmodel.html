@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -355,7 +355,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="selmodel">
 <h1><code class="docutils literal notranslate"><span class="pre">selmodel</span></code><a class="headerlink" href="#selmodel" title="Link to this heading">¶</a></h1>
-<p class="rd-title sig-summary">Selection Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.selmodel(</span><span class="sig-l">    x, type=None, alternative=&quot;greater&quot;, prec=None, subset=None, delta=None,</span><span class="sig-l">    steps=None, decreasing=False, verbose=False, digits=None, control=None,</span><span class="sig-l">    **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/bca1ba8e/src/metafor/_selmodel.py#L881-L891">Source on GitHub</a></p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/selmodel.html"><code>selmodel</code></a> on the R <code>metafor</code> site.</p><p class="small site-pointers">Worked example: <a href="../analyses/selection-models.html">selection models</a>.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: selmodel() / selmodel.rma.uni().  ``type`` is matched as R does (grep against the type names).</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, the argument must be a boolean vector with one element per study used in the model fit (for example dat[&quot;Preregistered&quot;] == &quot;Not Pre-Registered&quot; when no studies were dropped for missing values).</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>Also available are nlminb (a translation of R&#x27;s nlminb routine) and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;).</li><li>The many other optimizers that R offers (the minqa, nloptr, alabama, dfoptim, ucminf, lbfgsb3c, subplex, BB, optimx and optimParallel packages, and nlm) are not available in Python yet.</li><li>The R options hesspack=&quot;pracma&quot; and hesspack=&quot;calculus&quot; are not available in Python yet.</li><li>The more detailed progress output of R (verbose=2, and verbose=3, which draws the selection function as the optimization proceeds) is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaUniSelmodel (a subclass of RmaUni). It contains the same components as a regular fitted model, but the parameter estimates are based on the selection model. Most importantly, the elements beta to se_tau2 below are modified based on the selection model, and the elements from delta onwards are added. With ptable=True, only the table of p-value counts is returned.</p></div><section id="description">
+<p class="rd-title sig-summary">Selection Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.selmodel(</span><span class="sig-l">    x, type=None, alternative=&quot;greater&quot;, prec=None, subset=None, delta=None,</span><span class="sig-l">    steps=None, decreasing=False, verbose=False, digits=None, control=None,</span><span class="sig-l">    **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/parity/metafor-5.3-4/src/metafor/_selmodel.py#L888-L898">Source on GitHub</a></p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/selmodel.html"><code>selmodel</code></a> on the R <code>metafor</code> site.</p><p class="small site-pointers">Worked example: <a href="../analyses/selection-models.html">selection models</a>.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: selmodel() / selmodel.rma.uni().  ``type`` is matched as R does (grep against the type names).</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, the argument must be a boolean vector with one element per study used in the model fit (for example dat[&quot;Preregistered&quot;] == &quot;Not Pre-Registered&quot; when no studies were dropped for missing values).</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>Also available are nlminb (a translation of R&#x27;s nlminb routine) and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;).</li><li>The many other optimizers that R offers (the minqa, dfoptim, ucminf, lbfgsb3c, subplex, BB, optimx and optimParallel packages, and nlm) are not available in Python.</li><li>The R options hesspack=&quot;pracma&quot; and hesspack=&quot;calculus&quot; are available in Python and equal R on the case checked.</li><li>The more detailed progress output of R (verbose=2, and verbose=3, which draws the selection function as the optimization proceeds) is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaUniSelmodel (a subclass of RmaUni). It contains the same components as a regular fitted model, but the parameter estimates are based on the selection model. Most importantly, the elements beta to se_tau2 below are modified based on the selection model, and the elements from delta onwards are added. With ptable=True, only the table of p-value counts is returned.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to fit selection models.</p></section>
 <section id="usage">
@@ -376,7 +376,7 @@
 </section>
 <section id="arguments">
 <h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of class RmaUni (from rma() or rma_uni()).</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>None</code></td><td>string to specify the type of selection model. Possible options are &quot;beta&quot;, &quot;halfnorm&quot;, &quot;negexp&quot;, &quot;logistic&quot;, &quot;power&quot;, &quot;negexppow&quot;, &quot;stepfun&quot;, &quot;trunc&quot;, and &quot;truncest&quot;. Can be abbreviated (matched as a pattern against the type names, as in R). Must be specified.<br><span class="small">Python: Type=&quot;stepcon&quot; is fitted with a translation of Rsolnp::solnp(); the main fit equals R to about 1e-8 in the log-likelihood and 1e-5 in the estimates (checked by an independent reviewer on fresh R cases); the LRT.tau2 refit of stepcon depends on the linear-algebra library and can differ from R (see the notes on accuracy).</span></td></tr><tr data-args="alternative" data-r="alternative"><td><code>alternative</code></td><td><code>alternative</code></td><td><code>&quot;greater&quot;</code></td><td>string to specify the sidedness of the hypothesis when testing the effect size estimates. Possible options are &quot;greater&quot; (the default), &quot;less&quot;, or &quot;two.sided&quot;. Can be abbreviated.</td></tr><tr data-args="prec" data-r="prec"><td><code>prec</code></td><td><code>prec</code></td><td><code>None</code></td><td>optional string to specify the measure of precision (only relevant for selection models that can incorporate this into the selection function). Possible options are &quot;sei&quot;, &quot;vi&quot;, &quot;ninv&quot;, or &quot;sqrtninv&quot;.</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>optional boolean vector (list or numpy array of length k, the number of studies used in the model) to specify the subset of studies to which the selection function applies.<br><span class="small">Python: Numeric index vectors and expressions evaluated within the data of the original model fit (as in R) are not available in Python yet; build the boolean vector yourself.</span></td></tr><tr data-args="delta" data-r="delta"><td><code>delta</code></td><td><code>delta</code></td><td><code>None</code></td><td>optional numeric vector (of the same length as the number of selection model parameters) to fix the corresponding $\delta$ value(s). A $\delta$ value can be fixed by setting the corresponding element of this argument to the desired value. A $\delta$ value will be estimated if the corresponding element is set equal to numpy.nan.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>None</code></td><td>numeric vector of one or more values that can or must be specified for certain selection functions.</td></tr><tr data-args="decreasing" data-r="decreasing"><td><code>decreasing</code></td><td><code>decreasing</code></td><td><code>False</code></td><td>logical to specify whether the $\delta$ values in a step function selection model must be a monotonically decreasing function of the p-values (the default is False). Only relevant when type=&quot;stepfun&quot;.</td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the model fitting (the default is False). See Note.<br><span class="small">Python: Only a short start message is shown; the integer levels of R (more detail, and drawing the selection function while fitting) are not available in Python yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>optional dict of control values for the estimation algorithm. Names may use &#x27;.&#x27; or &#x27;_&#x27; (for example delta.max or delta_max). See Note.<br><span class="small">Python: The optim optimizer with method &quot;BFGS&quot; (default) or &quot;Nelder-Mead&quot;, nlminb, and solnp (the default for type=&quot;stepcon&quot;) are available in Python; nloptr (it stops with a not-implemented error), alabama, constrOptim.nl for stepcon, the other R optimizers and hesspack=&quot;calculus&quot; are not available yet.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: The recognised extra arguments are listed next; others give a warning.</span><br><span class="small">Python: also accepted here: <code>tau2</code> (Fix the value of $\tau^2$ in the selection model instead of estimating it.); <code>beta</code> (Fix the values of the model coefficients instead of estimating them.); <code>skiphes</code> (Skip computing the Hessian (no standard errors).); <code>skiphet</code> (Skip the likelihood ratio test for $\tau^2$.); <code>skipintcheck</code> (Skip the check that the integral of the weighted density can be computed.); <code>scaleprec</code> (Set to False to switch off the automatic rescaling of the chosen precision measure (R documents this in Note).); <code>defmap</code> (Use the default parameter mapping for the $\delta$ parameters.); <code>ptable</code> (If True, only return the table of p-value counts per interval defined by steps, without fitting the model.); <code>retopt</code> (Return the raw optimizer output.); <code>pval</code> (Supply the p-values used by the selection function directly.); <code>mapfun</code> (Custom function mapping the unconstrained parameters to the $\delta$ scale.); <code>mapinvfun</code> (Inverse of mapfun.); <code>time</code> (Accepted for compatibility with R.)</span></td></tr></tbody></table></section>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of class RmaUni (from rma() or rma_uni()).</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>None</code></td><td>string to specify the type of selection model. Possible options are &quot;beta&quot;, &quot;halfnorm&quot;, &quot;negexp&quot;, &quot;logistic&quot;, &quot;power&quot;, &quot;negexppow&quot;, &quot;stepfun&quot;, &quot;trunc&quot;, and &quot;truncest&quot;. Can be abbreviated (matched as a pattern against the type names, as in R). Must be specified.<br><span class="small">Python: Type=&quot;stepcon&quot; is fitted with a translation of Rsolnp::solnp(); the main fit equals R to about 1e-8 in the log-likelihood and 1e-5 in the estimates (checked by an independent reviewer on fresh R cases); the LRT.tau2 refit of stepcon depends on the linear-algebra library and can differ from R (see the notes on accuracy).</span></td></tr><tr data-args="alternative" data-r="alternative"><td><code>alternative</code></td><td><code>alternative</code></td><td><code>&quot;greater&quot;</code></td><td>string to specify the sidedness of the hypothesis when testing the effect size estimates. Possible options are &quot;greater&quot; (the default), &quot;less&quot;, or &quot;two.sided&quot;. Can be abbreviated.</td></tr><tr data-args="prec" data-r="prec"><td><code>prec</code></td><td><code>prec</code></td><td><code>None</code></td><td>optional string to specify the measure of precision (only relevant for selection models that can incorporate this into the selection function). Possible options are &quot;sei&quot;, &quot;vi&quot;, &quot;ninv&quot;, or &quot;sqrtninv&quot;.</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>optional boolean vector or numeric index vector (1-based, as in R) to specify the subset of studies to which the selection function applies.<br><span class="small">Python: Expressions evaluated within the data of the original model fit (as in R) are not available in Python yet.</span></td></tr><tr data-args="delta" data-r="delta"><td><code>delta</code></td><td><code>delta</code></td><td><code>None</code></td><td>optional numeric vector (of the same length as the number of selection model parameters) to fix the corresponding $\delta$ value(s). A $\delta$ value can be fixed by setting the corresponding element of this argument to the desired value. A $\delta$ value will be estimated if the corresponding element is set equal to numpy.nan.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>None</code></td><td>numeric vector of one or more values that can or must be specified for certain selection functions.</td></tr><tr data-args="decreasing" data-r="decreasing"><td><code>decreasing</code></td><td><code>decreasing</code></td><td><code>False</code></td><td>logical to specify whether the $\delta$ values in a step function selection model must be a monotonically decreasing function of the p-values (the default is False). Only relevant when type=&quot;stepfun&quot;.</td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the model fitting (the default is False). See Note.<br><span class="small">Python: Only a short start message is shown; the integer levels of R (more detail, and drawing the selection function while fitting) are not available in Python yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>optional dict of control values for the estimation algorithm. Names may use &#x27;.&#x27; or &#x27;_&#x27; (for example delta.max or delta_max). See Note.<br><span class="small">Python: The optim optimizer with method &quot;BFGS&quot; (default) or &quot;Nelder-Mead&quot;, nlminb, and solnp (the default for type=&quot;stepcon&quot;) are available in Python. For type=&quot;stepcon&quot;, alabama (constrOptim.nl and auglag; equal to R on the BCG cases checked) and nloptr (NLOPT_LN_COBYLA only) are also available; nloptr gave R&#x27;s same non-convergence error on the BCG cases tried, so no successful nloptr fit was shown here. nlm, the minqa optimizers, ucminf and the other R optimizers are not available. For types other than stepcon they stop with an error; for stepcon they give a warning, as in R, and the fit runs with solnp. hesspack may be &quot;numDeriv&quot;, &quot;pracma&quot; or &quot;calculus&quot; (equal to R on the case checked).</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: The recognised extra arguments are listed next; others give a warning.</span><br><span class="small">Python: also accepted here: <code>tau2</code> (Fix the value of $\tau^2$ in the selection model instead of estimating it.); <code>beta</code> (Fix the values of the model coefficients instead of estimating them.); <code>skiphes</code> (Skip computing the Hessian (no standard errors).); <code>skiphet</code> (Skip the likelihood ratio test for $\tau^2$.); <code>skipintcheck</code> (Skip the check that the integral of the weighted density can be computed.); <code>scaleprec</code> (Set to False to switch off the automatic rescaling of the chosen precision measure (R documents this in Note).); <code>defmap</code> (Use the default parameter mapping for the $\delta$ parameters.); <code>ptable</code> (If True, only return the table of p-value counts per interval defined by steps, without fitting the model.); <code>retopt</code> (Return the raw optimizer output.); <code>pval</code> (Supply the p-values used by the selection function directly.); <code>mapfun</code> (Custom function mapping the unconstrained parameters to the $\delta$ scale.); <code>mapinvfun</code> (Inverse of mapfun.); <code>time</code> (Accepted for compatibility with R.)</span></td></tr></tbody></table></section>
 <section id="details">
 <h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p>Selection models are a general class of models that attempt to model the process by which the studies included in a meta-analysis may have been influenced by some form of publication bias. If a particular selection model is an adequate approximation for the underlying selection process, then the model provides estimates of the parameters of interest (e.g., the average true effect and the amount of heterogeneity in the true effects) that are &#x27;corrected&#x27; for this selection process (i.e., they are estimates of the parameters in the population of studies before any selection has taken place). The present function fits a variety of such selection models. To do so, one should pass an object fitted with the rma_uni() function to the first argument. The model that will then be fitted is of the same form as the original model combined with the specific selection model chosen (see below for possible options). For example, if the original model was a random-effects model, then a random-effects selection model will be fitted. Similarly, if the original model included moderators, then they will also be accounted for in the selection model fitted. Model fitting is done via maximum likelihood (ML) estimation over the fixed- and random-effects parameters (e.g., $\mu$ and $\tau^2$ in a random-effects model) and the selection model parameters.</p><p>Argument type determines the specific type of selection model that should be fitted. Many selection models are based on the idea that selection may have taken place based on the p-values of the studies. In particular, let $y_i$ and $v_i$ denote the effect size estimate and the corresponding sampling variance of the ith study. Then $z_i = y_i / \sqrt{v_i}$ is the (Wald-type) test statistic for testing the null hypothesis $H_0: \theta_i = 0$ and $p_i = 1 - \Phi(z_i)$ (if alternative=&quot;greater&quot;), $p_i = \Phi(z_i)$ (if alternative=&quot;less&quot;), or $p_i = 2(1 - \Phi(|z_i|))$ (if alternative=&quot;two.sided&quot;) the corresponding (one- or two-sided) p-value, where $\Phi()$ denotes the cumulative distribution function of a standard normal distribution. Finally, let $w(p_i)$ denote some function that specifies the relative likelihood of selection given the p-value of a study.</p><p>If $w(p_i) &gt; w(p_{i&#x27;})$ when $p_i &lt; p_{i&#x27;}$ (i.e., $w(p_i)$ is larger for smaller p-values), then alternative=&quot;greater&quot; implies selection in favor of increasingly significant positive effects, alternative=&quot;less&quot; implies selection in favor of increasingly significant negative effects, and alternative=&quot;two.sided&quot; implies selection in favor of increasingly significant effects regardless of their direction.</p><h3 class="rd-sub">Beta Selection Model</h3><p>When type=&quot;beta&quot;, the function can be used to fit the &#x27;beta selection model&#x27; by Citkowicz and Vevea (2017). For this model, the selection function is given by $w(p_i) = p_i^{\delta_1 - 1} \times (1 - p_i)^{\delta_2 - 1}$ where $\delta_1 &gt; 0$ and $\delta_2 &gt; 0$. The null hypothesis $H_0: \delta_1 = \delta_2 = 1$ represents the case where there is no selection according to the model. Note that the model allows for a non-monotonic selection function.</p><p>As suggested by Pustejovsky (2024), the model can be modified by truncating p-values smaller or larger than certain thresholds. The modified selection function is then given by $w(p_i) = \tilde{p}_i^{\delta_1 - 1} \times (1 - \tilde{p}_i)^{\delta_2 - 1}$ where $\tilde{p}_i = \min(\max(\alpha_1, p_i), \alpha_2)$. To fit such a selection model, one should specify the two $\alpha$ values (with $0 &lt; \alpha &lt; 1$) via the steps argument.</p><h3 class="rd-sub">Half-Normal, Negative-Exponential, Logistic, and Power Selection Models</h3><p>Preston et al. (2004) suggested the first three of the following selection functions: half-normal (type=&quot;halfnorm&quot;): $w(p_i) = \exp(-\delta \times p_i^2)$; negative-exponential (type=&quot;negexp&quot;): $w(p_i) = \exp(-\delta \times p_i)$; logistic (type=&quot;logistic&quot;): $w(p_i) = 2 \times \exp(-\delta \times p_i) / (1 + \exp(-\delta \times p_i))$; power (type=&quot;power&quot;): $w(p_i) = (1 - p_i)^\delta$.</p><p>The power selection model is added here as it has similar properties as the models suggested by Preston et al. (2004). For all models, assume $\delta \ge 0$, so that all functions imply a monotonically decreasing relationship between the p-value and the selection probability. For all functions, $H_0: \delta = 0$ implies no selection.</p><p>Here, these functions are extended to allow for the possibility that $w(p_i) = 1$ for p-values below a certain significance threshold denoted by $\alpha$ (e.g., to model the case that the relative likelihood of selection is equally high for all significant studies but decreases monotonically for p-values above the significance threshold). To fit such a selection model, one should specify the $\alpha$ value (with $0 &lt; \alpha &lt; 1$) via the steps argument. There should be at least one observed p-value below and one observed p-value above the chosen threshold to fit these models. The selection functions are then given by $\min(1, w(p_i) / w(\alpha))$.</p><p>Preston et al. (2004) also suggested selection functions where the relative likelihood of selection not only depends on the p-value, but also the precision (e.g., standard error) of the estimate (if two studies have similar p-values, it may be plausible to assume that the larger / more precise study has a higher probability of selection). These selection functions (plus the corresponding power function) are given by: half-normal: $w(p_i) = \exp(-\delta \times \mathrm{prec}_i \times p_i^2)$; negative-exponential: $w(p_i) = \exp(-\delta \times \mathrm{prec}_i \times p_i)$; logistic: $w(p_i) = 2 \times \exp(-\delta \times \mathrm{prec}_i \times p_i) / (1 + \exp(-\delta \times \mathrm{prec}_i \times p_i))$; power: $w(p_i) = (1 - p_i)^{\delta \times \mathrm{prec}_i}$,</p><p>where $\mathrm{prec}_i = \sqrt{v_i}$ (i.e., the standard error of the ith study) according to Preston et al. (2004). Here, this idea is generalized to allow the user to specify the specific measure of precision to use (via the prec argument). Possible options are prec=&quot;sei&quot; for the standard errors, prec=&quot;vi&quot; for the sampling variances, prec=&quot;ninv&quot; for the inverse of the sample sizes, and prec=&quot;sqrtninv&quot; for the inverse square root of the sample sizes.</p><p>Using some function of the sample sizes as a measure of precision is only possible when information about the sample sizes is actually stored within the object passed to the selmodel function. See Note.</p><p>Note that $\mathrm{prec}_i$ is really a measure of imprecision (with higher values corresponding to lower precision). Also, regardless of the specific measure chosen, the values are actually rescaled with $\mathrm{prec}_i = \mathrm{prec}_i / \max(\mathrm{prec}_i)$ inside of the function, such that $\mathrm{prec}_i = 1$ for the least precise study and $\mathrm{prec}_i &lt; 1$ for the remaining studies (the rescaling does not actually change the fit of the model, it only helps to improve the stability of the model fitting algorithm).</p><p>One can also use the steps argument as described above in combination with these selection functions (studies with p-values below the chosen threshold then have $w(p_i) = 1$ regardless of their exact p-value or precision).</p><h3 class="rd-sub">Negative Exponential Power Selection Model</h3><p>As an extension of the half-normal and negative-exponential models, one can also choose type=&quot;negexppow&quot; for a &#x27;negative exponential power selection model&#x27;. The selection function for this model is given by $w(p_i) = \exp(-\delta_1 \times p_i^{1/\delta_2})$ where $\delta_1 \ge 0$ and $\delta_2 \ge 0$ (see Begg &amp; Mazumdar, 1994, although here a different parameterization is used, such that increasing $\delta_2$ leads to more severe selection).</p><p>This model affords greater flexibility in the shape of the selection function, but requires the estimation of the additional power parameter (the half-normal and negative-exponential models are therefore special cases when fixing $\delta_2$ to 0.5 or 1, respectively). $H_0: \delta_1 = 0$ again implies no selection, but so does $H_0: \delta_2 = 0$.</p><p>One can again use the steps argument to specify a single significance threshold, $\alpha$, so that $w(p_i) = 1$ for p-values below this threshold and otherwise $w(p_i)$ follows the selection function as given above. One can also use the prec argument to specify a measure of precision in combination with this model, which leads to the selection function $w(p_i) = \exp(-\delta_1 \times \mathrm{prec}_i \times p_i^{1/\delta_2})$ and hence is the logical extension of the negative exponential power selection model that also incorporates some measure of precision into the selection process.</p><h3 class="rd-sub">Step Function Selection Models</h3><p>When type=&quot;stepfun&quot;, the function can be used to fit &#x27;step function models&#x27; as described by Iyengar and Greenhouse (1988), Hedges (1992), Vevea and Hedges (1995), Vevea and Woods (2005), and others. For these models, one must specify one or multiple values via the steps argument, which define intervals in which the relative likelihood of selection is constant. Let $\alpha_1 &lt; \alpha_2 &lt; \ldots &lt; \alpha_c$ denote these cutpoints sorted in increasing order, with the constraint that $\alpha_c = 1$ (if the highest value specified via steps is not 1, the function will automatically add this cutpoint), and define $\alpha_0 = 0$. The selection function is then given by $w(p_i) = \delta_j$ for $\alpha_{j-1} &lt; p_i \le \alpha_j$ where $\delta_j \ge 0$. To make the model identifiable, we set $\delta_1 = 1$. The $\delta_j$ values therefore denote the likelihood of selection in the various intervals relative to the interval for p-values between 0 and $\alpha_1$. Hence, the null hypothesis $H_0: \delta_j = 1$ for $j = 1, \ldots, c$ implies no selection.</p><p>For example, if steps=[0.05, 0.10, 0.50, 1], then $\delta_2$ is the likelihood of selection for p-values between 0.05 and 0.10, $\delta_3$ is the likelihood of selection for p-values between 0.10 and 0.50, and $\delta_4$ is the likelihood of selection for p-values between 0.50 and 1 relative to the likelihood of selection for p-values between 0 and 0.05.</p><p>There should be at least one observed p-value within each interval to fit this model. If there are no p-values between $\alpha_0 = 0$ and $\alpha_1$ (i.e., within the first interval for which $\delta_1 = 1$), then estimates of $\delta_2, \ldots, \delta_c$ will try to drift to infinity. If there are no p-values between $\alpha_{j-1}$ and $\alpha_j$ for $j = 2, \ldots, c$, then $\delta_j$ will try to drift to zero. In either case, results should be treated with great caution. A common practice is then to collapse and/or adjust the intervals until all intervals contain at least one study. By setting ptable=True, the function simply returns the p-value table and does not attempt any model fitting.</p><p>Note that when alternative=&quot;greater&quot; or alternative=&quot;less&quot; (i.e., when we assume that the relative likelihood of selection is not only related to the p-values of the studies, but also the directionality of the effects), then it would usually make sense to divide conventional levels of significance (e.g., 0.05) by 2 before passing these values to the steps argument. For example, if we think that studies were selected for positive effects that are significant at two-tailed $\alpha = 0.05$, then we should use alternative=&quot;greater&quot; in combination with steps=[0.025, 1].</p><p>When specifying a single cutpoint in the context of a random-effects model (typically steps=[0.025, 1] with either alternative=&quot;greater&quot; or alternative=&quot;less&quot;), this model is sometimes called the &#x27;three-parameter selection model&#x27; (3PSM), corresponding to the parameters $\mu$, $\tau^2$, and $\delta_2$ (e.g., Carter et al., 2019; McShane et al., 2016; Pustejovsky &amp; Rodgers, 2019). The same idea but in the context of an equal-effects model was also described by Iyengar and Greenhouse (1988).</p><p>Note that $\delta_j$ (for $j = 2, \ldots, c$) can be larger than 1 (implying a greater likelihood of selection for p-values in the corresponding interval relative to the first interval). With control={&quot;delta_max&quot;: 1}, one can enforce that the likelihood of selection for p-values above the first cutpoint can never be greater than the likelihood of selection for p-values below it. This constraint should be used with caution, as it may force $\delta_j$ estimates to fall on the boundary of the parameter space. Alternatively, one can set decreasing=True, in which case the $\delta_j$ values must be a monotonically decreasing function of the p-values (which also forces $\delta_j \le 1$). This feature should be considered experimental.</p><p>One of the challenges when fitting this model with many cutpoints is the large number of parameters that need to be estimated (which is especially problematic when the number of studies is small). An alternative approach suggested by Vevea and Woods (2005) is to fix the $\delta_j$ values to some a priori chosen values instead of estimating them. One can then conduct a sensitivity analysis by examining the results (e.g., the estimates of $\mu$ and $\tau^2$ in a random-effects model) for a variety of different sets of $\delta_j$ values (reflecting more or less severe forms of selection). This can be done by specifying the $\delta_j$ values via the delta argument. Table 1 in Vevea and Woods (2005) provides some illustrative examples of moderate and severe selection functions for one- and two-tailed selection. The code below creates a dict that contains these functions.</p><p>tab = {<br>
@@ -393,7 +393,7 @@
 <p>The results of the fitted model are printed with print() (or render_selmodel() for the text). The estimated selection function can be drawn with plot_selmodel(). The profile_selmodel() function can be used to obtain a plot of the log-likelihood as a function of $\tau^2$ and/or the selection model parameter(s) of the model. Corresponding confidence intervals can be obtained with confint_selmodel().</p></section>
 <section id="note">
 <h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
-<p>Model fitting is done via numerical optimization over the model parameters. By default, a quasi-Newton (BFGS) optimizer that follows R&#x27;s optim() with method &quot;BFGS&quot; is used. One can also choose the Nelder-Mead method via the control argument (e.g., control={&quot;optimizer&quot;: &quot;Nelder-Mead&quot;}). Also available are nlminb and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;).</p><p>Additional control parameters for the optimizer can be specified via the control argument (e.g., control={&quot;maxit&quot;: 1000, &quot;reltol&quot;: 1e-8}); the optim options maxit, reltol, abstol and ndeps are recognised.</p><p>All selection models (except for type=&quot;stepfun&quot;, type=&quot;trunc&quot;, and type=&quot;truncest&quot;) require repeated evaluations of an integral, which is done via adaptive quadrature (the same QUADPACK routine as R&#x27;s integrate() function). One can adjust the settings of the integration via control element intCtrl, which is a dict of named settings (e.g., control={&quot;intCtrl&quot;: {&quot;rel_tol&quot;: 1e-4, &quot;subdivisions&quot;: 100}}).</p><p>The starting values for the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) are chosen automatically by the function, but one can also set the starting values manually via the control argument by specifying a vector of the appropriate length for beta_init, a single value for tau2_init, and a vector of the appropriate length for delta_init (the R spellings beta.init, tau2.init and delta.init are also accepted).</p><p>By default, the $\delta$ parameter(s) are constrained to a certain range, which improves the stability of the optimization algorithm. For all models, the maximum is set to 100 and the minimum to 0 (except for type=&quot;beta&quot;, where the minimum for both parameters is 1e-5, and when type=&quot;stepfun&quot; with decreasing=True, in which case the maximum is set to 1). These defaults can be changed via the control argument by specifying a scalar or a vector of the appropriate length for delta_min and/or delta_max. For example, control={&quot;delta_max&quot;: float(&quot;inf&quot;)} lifts the upper bound. Note that when a parameter estimate drifts close to its imposed bound, a warning will be issued.</p><p>A difficulty with fitting the beta selection model (i.e., type=&quot;beta&quot;) is the behavior of $w(p_i)$ when $p_i = 0$ or $p_i = 1$. When $\delta_1 &lt; 1$ or $\delta_2 &lt; 1$, then this leads to selection weights equal to infinity, which causes problems when computing the likelihood function. Following Citkowicz and Vevea (2017), this problem can be avoided by censoring p-values too close to 0 or 1. The specific censoring point can be set via the pval_min element of the control argument. The default for this selection model is pval_min=1e-5. A similar issue arises for the power selection model (i.e., type=&quot;power&quot;) when $p_i = 1$. Again, pval_min=1e-5 is used to circumvent this issue. For all other selection models, the default is pval_min=0.</p><p>The variance-covariance matrix corresponding to the estimates of the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) is obtained by inverting the Hessian, which is numerically approximated with the Richardson extrapolation method of the numDeriv R package (reproduced natively). This may fail, leading to missing values for the standard errors and hence test statistics, p-values, and confidence interval bounds. One can set control argument hessianCtrl to named settings for the Hessian approximation (the default is r=6). When $\tau^2$ is estimated to be smaller than either $10^{-4}$ or $\min(v_1, \ldots, v_k)/10$ (where $v_i$ denotes the sampling variances of the ith study), then $\tau^2$ is effectively treated as zero for computing the standard errors (which helps to avoid numerical problems in approximating the Hessian). This cutoff can be adjusted via the tau2tol control argument (e.g., tau2tol=0 to switch off this behavior). Similarly, for type=&quot;beta&quot; and type=&quot;stepfun&quot;, $\delta$ estimates below $10^{-4}$ are treated as effectively zero for computing the standard errors. In this case, the corresponding standard errors are missing. This cutoff can be adjusted via the deltatol control argument (e.g., deltatol=0 to switch off this behavior).</p><p>Setting verbose=True prints a short message when fitting starts. The more detailed progress output of R (verbose=2, and verbose=3.</p><p>For selection functions where the prec argument is relevant, using a function of the sample sizes as the measure of precision (i.e., prec=&quot;ninv&quot; or prec=&quot;sqrtninv&quot;) is only possible when information about the sample sizes is actually stored within the object passed to the selmodel function. That should automatically be the case when the effect size estimates were computed with the escalc function or when the estimates were computed within the model fitting function. Otherwise, one can pass the sample sizes to rma_uni() via its ni argument.</p><p>Finally, the automatic rescaling of the chosen precision measure can be switched off by setting scaleprec=False.</p></section>
+<p>Model fitting is done via numerical optimization over the model parameters. By default, a quasi-Newton (BFGS) optimizer that follows R&#x27;s optim() with method &quot;BFGS&quot; is used. One can also choose the Nelder-Mead method via the control argument (e.g., control={&quot;optimizer&quot;: &quot;Nelder-Mead&quot;}). Also available are nlminb and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;). For type=&quot;stepcon&quot;, alabama (constrOptim.nl and auglag) and nloptr (NLOPT_LN_COBYLA only) can also be used. For types other than stepcon they stop with an error; for stepcon they give a warning, as in R, and the fit runs with solnp.</p><p>Additional control parameters for the optimizer can be specified via the control argument (e.g., control={&quot;maxit&quot;: 1000, &quot;reltol&quot;: 1e-8}); the optim options maxit, reltol, abstol and ndeps are recognised.</p><p>All selection models (except for type=&quot;stepfun&quot;, type=&quot;trunc&quot;, and type=&quot;truncest&quot;) require repeated evaluations of an integral, which is done via adaptive quadrature (the same QUADPACK routine as R&#x27;s integrate() function). One can adjust the settings of the integration via control element intCtrl, which is a dict of named settings (e.g., control={&quot;intCtrl&quot;: {&quot;rel_tol&quot;: 1e-4, &quot;subdivisions&quot;: 100}}).</p><p>The starting values for the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) are chosen automatically by the function, but one can also set the starting values manually via the control argument by specifying a vector of the appropriate length for beta_init, a single value for tau2_init, and a vector of the appropriate length for delta_init (the R spellings beta.init, tau2.init and delta.init are also accepted).</p><p>By default, the $\delta$ parameter(s) are constrained to a certain range, which improves the stability of the optimization algorithm. For all models, the maximum is set to 100 and the minimum to 0 (except for type=&quot;beta&quot;, where the minimum for both parameters is 1e-5, and when type=&quot;stepfun&quot; with decreasing=True, in which case the maximum is set to 1). These defaults can be changed via the control argument by specifying a scalar or a vector of the appropriate length for delta_min and/or delta_max. For example, control={&quot;delta_max&quot;: float(&quot;inf&quot;)} lifts the upper bound. Note that when a parameter estimate drifts close to its imposed bound, a warning will be issued.</p><p>A difficulty with fitting the beta selection model (i.e., type=&quot;beta&quot;) is the behavior of $w(p_i)$ when $p_i = 0$ or $p_i = 1$. When $\delta_1 &lt; 1$ or $\delta_2 &lt; 1$, then this leads to selection weights equal to infinity, which causes problems when computing the likelihood function. Following Citkowicz and Vevea (2017), this problem can be avoided by censoring p-values too close to 0 or 1. The specific censoring point can be set via the pval_min element of the control argument. The default for this selection model is pval_min=1e-5. A similar issue arises for the power selection model (i.e., type=&quot;power&quot;) when $p_i = 1$. Again, pval_min=1e-5 is used to circumvent this issue. For all other selection models, the default is pval_min=0.</p><p>The variance-covariance matrix corresponding to the estimates of the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) is obtained by inverting the Hessian, which is numerically approximated with the Richardson extrapolation method of the numDeriv R package (reproduced natively). This may fail, leading to missing values for the standard errors and hence test statistics, p-values, and confidence interval bounds. One can set control argument hessianCtrl to named settings for the Hessian approximation (the default is r=6). When $\tau^2$ is estimated to be smaller than either $10^{-4}$ or $\min(v_1, \ldots, v_k)/10$ (where $v_i$ denotes the sampling variances of the ith study), then $\tau^2$ is effectively treated as zero for computing the standard errors (which helps to avoid numerical problems in approximating the Hessian). This cutoff can be adjusted via the tau2tol control argument (e.g., tau2tol=0 to switch off this behavior). Similarly, for type=&quot;beta&quot; and type=&quot;stepfun&quot;, $\delta$ estimates below $10^{-4}$ are treated as effectively zero for computing the standard errors. In this case, the corresponding standard errors are missing. This cutoff can be adjusted via the deltatol control argument (e.g., deltatol=0 to switch off this behavior).</p><p>Setting verbose=True prints a short message when fitting starts. The more detailed progress output of R (verbose=2, and verbose=3.</p><p>For selection functions where the prec argument is relevant, using a function of the sample sizes as the measure of precision (i.e., prec=&quot;ninv&quot; or prec=&quot;sqrtninv&quot;) is only possible when information about the sample sizes is actually stored within the object passed to the selmodel function. That should automatically be the case when the effect size estimates were computed with the escalc function or when the estimates were computed within the model fitting function. Otherwise, one can pass the sample sizes to rma_uni() via its ni argument.</p><p>Finally, the automatic rescaling of the chosen precision measure can be switched off by setting scaleprec=False.</p></section>
 <section id="author">
 <h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
 <p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
@@ -609,7 +609,7 @@
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (1017 lines, click to show)</summary><pre class="out">              author  year  score design  ...  hours  tailor   smd    se
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1021 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">              author  year  score design  ...  hours  tailor   smd    se
 0      Kottke et al.  1992      6    cct  ...   1.00       1  1.01  0.52
 1     McBride et al.  2000      6    rct  ...   1.00       1  0.82  0.46
 2      Stange et al.  2000      6    rct  ...   1.50       1  0.59  0.23
@@ -634,9 +634,7 @@
 21       Mold et al.  2008     10    rct  ...   4.00       1  0.94  0.53
 22       Hogg et al.  2008     12    rct  ...   0.75       1  0.11  0.27
 
-[23 rows x 18 columns]
-
-Random-Effects Model (k = 23; tau^2 estimator: ML)
+[23 rows x 18 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.016 (SE = 0.024)
 tau (square root of estimated tau^2 value):      0.127
@@ -652,10 +650,7 @@ estimate     se   zval   pval  ci.lb  ci.ub
    0.555  0.063  8.775  &lt;.001  0.431  0.679  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 23; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0000
 tau (square root of estimated tau^2 value):      0.0016
@@ -666,7 +661,7 @@ LRT(df = 1) = 0.0088, p-val = 0.9252
 Model Results:
 
 estimate      se    zval    pval    ci.lb   ci.ub    
-  0.1148  0.1664  0.6896  0.4905  -0.2114  0.4409    
+  0.1147  0.1664  0.6895  0.4905  -0.2114  0.4409    
 
 Test for Selection Model Parameters:
 LRT(df = 2) = 7.8469, p-val = 0.0198
@@ -675,13 +670,10 @@ Selection Model Results:
 
          estimate      se     zval    pval   ci.lb   ci.ub    
 delta.1    0.4731  0.2352  -2.2397  0.0251  0.0120  0.9342  * 
-delta.2    4.4614  2.1843   1.5847  0.1130  0.1803  8.7424    
+delta.2    4.4613  2.1842   1.5847  0.1130  0.1803  8.7423    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 23; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0000
 tau (square root of estimated tau^2 value):      0.0017
@@ -704,10 +696,7 @@ delta.1    0.6299  0.2266  -1.6334  0.1024  0.1858  1.0740
 delta.2    4.7259  2.5148   1.4816  0.1384  0.0000  9.6547    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 23; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0574 (SE = 0.1278)
 tau (square root of estimated tau^2 value):      0.2395
@@ -718,7 +707,7 @@ LRT(df = 1) = 0.8804, p-val = 0.3481
 Model Results:
 
 estimate      se    zval    pval    ci.lb   ci.ub    
-  0.1884  0.5050  0.3731  0.7091  -0.8014  1.1781    
+  0.1884  0.5049  0.3731  0.7091  -0.8013  1.1781    
 
 Test for Selection Model Parameters:
 LRT(df = 2) = 9.5406, p-val = 0.0085
@@ -726,14 +715,11 @@ LRT(df = 2) = 9.5406, p-val = 0.0085
 Selection Model Results:
 
          estimate      se     zval    pval   ci.lb   ci.ub    
-delta.1    0.0000  0.5331  -1.8758  0.0607  0.0000  1.0448  . 
+delta.1    0.0000  0.5330  -1.8763  0.0606  0.0000  1.0446  . 
 delta.2    1.7412  2.1753   0.3408  0.7333  0.0000  6.0047    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 23; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.016 (SE = 0.024)
 tau (square root of estimated tau^2 value):             0.128
@@ -754,15 +740,9 @@ intrcpt     0.573  0.093   6.192  &lt;.001   0.392  0.754  ***
 blind      -0.033  0.127  -0.263  0.792  -0.282  0.215      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-   pred    se ci.lb ci.ub pi.lb pi.ub 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[0, 1]))</code></p><pre class="out">   pred    se ci.lb ci.ub pi.lb pi.ub 
 1 0.573 0.093 0.392 0.754 0.264 0.882 
-2 0.540 0.087 0.370 0.710 0.237 0.842 
-
-
-Mixed-Effects Model (k = 23; tau^2 estimator: ML)
+2 0.540 0.087 0.370 0.710 0.237 0.842 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Mixed-Effects Model (k = 23; tau^2 estimator: ML)
 
 tau^2 (estimated amount of residual heterogeneity): 0.0000
 tau (square root of estimated tau^2 value):         0.0014
@@ -789,14 +769,9 @@ delta.1    0.4201  0.2391  -2.4251  0.0153  0.0000  0.8888  *
 delta.2    5.0960  2.4109   1.6990  0.0893  0.3707  9.8212  . 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(sel, newmods=[0, 1]))</code></p><pre class="out">     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
 1  0.1343 0.1707 -0.2003 0.4689 -0.2003 0.4689 
-2 -0.0021 0.1991 -0.3922 0.3881 -0.3922 0.3881 
-
-               study  ai  n1i  ci  n2i
+2 -0.0021 0.1991 -0.3922 0.3881 -0.3922 0.3881 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">               study  ai  n1i  ci  n2i
 0   Banhladesh 1995a   4   19   5   19
 1   Banhladesh 1996a   0   18   0   18
 2        CHOICE 2001  34  341  50  334
@@ -808,9 +783,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 8       Mexico 1990a   2   82   7   84
 9        Panama 1982   0   33   0   30
 10          USA 1982   0   15   1   20
-11          WHO 1995  33  221  43  218
-
-Equal-Effects Model (k = 12)
+11          WHO 1995  33  221  43  218</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Equal-Effects Model (k = 12)
 
 I^2 (total heterogeneity / total variability):  0.00%
 H^2 (total variability / sampling variability): 0.82
@@ -829,10 +802,7 @@ estimate  ci.lb  ci.ub
     0.61   0.46   0.80 
 
 Cochran-Mantel-Haenszel Test:    CMH = 12.00, df = 1, p-val &lt; 0.01
-Tarone&#x27;s Test for Heterogeneity: X^2 =  7.58, df = 8, p-val = 0.48
-
-
-              study ai n1i ci n2i      yi     vi 
+Tarone&#x27;s Test for Heterogeneity: X^2 =  7.58, df = 8, p-val = 0.48</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">              study ai n1i ci n2i      yi     vi 
 1  Banhladesh 1995a  4  19  5  19 -0.2921 0.5881 
 2  Banhladesh 1996a  0  18  0  18      NA     NA 
 3       CHOICE 2001 34 341 50 334 -0.4635 0.0562 
@@ -844,102 +814,85 @@ Tarone&#x27;s Test for Heterogeneity: X^2 =  7.58, df = 8, p-val = 0.48
 9      Mexico 1990a  2  82  7  84 -1.2910 0.6683 
 10      Panama 1982  0  33  0  30      NA     NA 
 11         USA 1982  0  15  1  20 -0.8690 2.7825 
-12         WHO 1995 33 221 43 218 -0.3363 0.0646 
-
-
-   pred  ci.lb  ci.ub 
- 0.6298 0.4763 0.8328 
-
-Half-normal            delta = 3.16  se = 2.99
+12         WHO 1995 33 221 43 218 -0.3363 0.0646 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, digits=2))</code></p><pre class="out"> pred ci.lb ci.ub 
+ 0.63  0.48  0.83 </pre><p class="small ex-call">Printed by <code class="ex-call-src">for lab, s in zip(labels, sels):
+    print(f&quot;{lab:22s} delta = {float(np.ravel(s.delta)[0]):.2f}  se = {float(np.ravel(s.se_delta)[0]):.2f}&quot;)</code></p><pre class="out">Half-normal            delta = 3.16  se = 2.99
 Negative-exponential   delta = 2.66  se = 2.35
 Logistic               delta = 3.34  se = 2.39
-Power                  delta = 1.46  se = 1.39
-
-   pred  ci.lb  ci.ub 
- 0.6298 0.4763 0.8328 
-
-
-   pred  ci.lb  ci.ub 
- 0.7134 0.4878 1.0434 
+Power                  delta = 1.46  se = 1.39</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, digits=2))</code></p><pre class="out"> pred ci.lb ci.ub 
+ 0.63  0.48  0.83 </pre><p class="small ex-call">Printed by <code class="ex-call-src">for s in sels:
+    print(predict(s, transf=np.exp, digits=2))</code></p><pre class="out"> pred ci.lb ci.ub 
+ 0.71  0.49  1.04 
 
 
-   pred  ci.lb  ci.ub 
- 0.7573 0.4793 1.1965 
+ pred ci.lb ci.ub 
+ 0.76  0.48  1.20 
 
 
-   pred  ci.lb  ci.ub 
- 0.7415 0.4856 1.1324 
+ pred ci.lb ci.ub 
+ 0.74  0.49  1.13 
 
 
-   pred  ci.lb  ci.ub 
- 0.7382 0.4878 1.1169 
-
-Half-normal            delta = 3.51  se = 3.39
+ pred ci.lb ci.ub 
+ 0.74  0.49  1.12 </pre><p class="small ex-call">Printed by <code class="ex-call-src">for lab, s in zip(labels, sels):
+    print(f&quot;{lab:22s} delta = {float(np.ravel(s.delta)[0]):.2f}  se = {float(np.ravel(s.se_delta)[0]):.2f}&quot;)</code></p><pre class="out">Half-normal            delta = 3.51  se = 3.39
 Negative-exponential   delta = 2.28  se = 2.13
 Logistic               delta = 3.02  se = 2.32
-Power                  delta = 1.44  se = 1.38
-
-   pred  ci.lb  ci.ub 
- 0.6298 0.4763 0.8328 
-
-
-   pred  ci.lb  ci.ub 
- 0.6847 0.4949 0.9473 
+Power                  delta = 1.44  se = 1.38</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, digits=2))</code></p><pre class="out"> pred ci.lb ci.ub 
+ 0.63  0.48  0.83 </pre><p class="small ex-call">Printed by <code class="ex-call-src">for s in sels:
+    print(predict(s, transf=np.exp, digits=2))</code></p><pre class="out"> pred ci.lb ci.ub 
+ 0.68  0.49  0.95 
 
 
-   pred  ci.lb  ci.ub 
- 0.6871 0.4950 0.9537 
+ pred ci.lb ci.ub 
+ 0.69  0.50  0.95 
 
 
-   pred  ci.lb  ci.ub 
- 0.6798 0.4960 0.9316 
+ pred ci.lb ci.ub 
+ 0.68  0.50  0.93 
 
 
-   pred  ci.lb  ci.ub 
- 0.6907 0.4965 0.9610 
+ pred ci.lb ci.ub 
+ 0.69  0.50  0.96 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">    study        author  year    country  ... or.lb  or.ub        yi        vi
+0       1     Garfinkel  1981        USA  ...  0.90   1.54  0.165514  0.018777
+1       2      Hirayama  1984      Japan  ...  1.02   2.08  0.371564  0.033044
+2       3        Butler  1988        USA  ...  0.48   8.56  0.703098  0.540196
+3       4      Cardenas  1997        USA  ...  0.80   1.60  0.182322  0.031268
+4       5          Chan  1982  Hong Kong  ...  0.43   1.30 -0.287682  0.079656
+5       6        Correa  1983        USA  ...  0.81   5.25  0.727549  0.227321
+6       7  Trichopolous  1983     Greece  ...  1.19   3.83  0.756122  0.088922
+7       8       Buffler  1984        USA  ...  0.34   1.90 -0.223144  0.192680
+8       9         Kabat  1984        USA  ...  0.25   2.45 -0.235722  0.339016
+9      10           Lam  1985  Hong Kong  ...  1.09   3.72  0.698135  0.098066
+10     11     Garfinkel  1985        USA  ...  0.81   1.87  0.207014  0.045556
+11     12            Wu  1985        USA  ...  0.50   3.30  0.182322  0.231750
+12     13         Akiba  1986      Japan  ...  0.87   2.63  0.418710  0.079643
+13     14           Lee  1986         UK  ...  0.41   2.55  0.029559  0.217395
+14     15           Koo  1987  Hong Kong  ...  0.90   2.67  0.438255  0.076958
+15     16     Pershagen  1987     Sweden  ...  0.61   1.74  0.029559  0.071502
+16     17        Humble  1987        USA  ...  0.81   6.75  0.850151  0.292566
+17     18           Lam  1987  Hong Kong  ...  1.16   2.35  0.500775  0.032438
+18     19           Gao  1987      China  ...  0.82   1.73  0.173953  0.036273
+19     20      Brownson  1987        USA  ...  0.39   5.96  0.418710  0.483851
+20     21          Geng  1988      China  ...  1.08   4.29  0.770108  0.123816
+21     22       Shimizu  1988      Japan  ...  0.64   1.82  0.076961  0.071085
+22     23         Inoue  1988      Japan  ...  0.74   8.78  0.936093  0.398195
+23     24     Kalandidi  1990     Greece  ...  0.90   2.91  0.482426  0.089623
+24     25         Sobue  1990      Japan  ...  0.74   1.52  0.058269  0.033720
+25     26   Wu-Williams  1990      China  ...  0.62   1.02 -0.235722  0.016129
+26     27           Liu  1991      China  ...  0.32   1.69 -0.301105  0.180233
+27     28        Jockel  1991    Germany  ...  0.75   6.82  0.819780  0.317148
+28     29      Brownson  1992        USA  ...  0.78   1.21 -0.030459  0.012547
+29     30     Stockwell  1992        USA  ...  0.80   3.00  0.470004  0.113696
+30     31            Du  1993      China  ...  0.66   2.13  0.173953  0.089337
+31     32           Liu  1993      China  ...  0.73   3.78  0.506818  0.175986
+32     33       Fontham  1994        USA  ...  1.04   1.54  0.231112  0.010029
+33     34         Kabat  1995        USA  ...  0.62   1.96  0.095310  0.086214
+34     35       Zaridze  1995     Russia  ...  1.12   2.45  0.506818  0.039875
+35     36           Sun  1996      China  ...  0.80   1.69  0.148420  0.036400
+36     37          Wang  1996      China  ...  0.67   1.84  0.104360  0.066420
 
-    study        author  year    country  ...  or.lb  or.ub        yi        vi
-0       1     Garfinkel  1981        USA  ...   0.90   1.54  0.165514  0.018777
-1       2      Hirayama  1984      Japan  ...   1.02   2.08  0.371564  0.033044
-2       3        Butler  1988        USA  ...   0.48   8.56  0.703098  0.540196
-3       4      Cardenas  1997        USA  ...   0.80   1.60  0.182322  0.031268
-4       5          Chan  1982  Hong Kong  ...   0.43   1.30 -0.287682  0.079656
-5       6        Correa  1983        USA  ...   0.81   5.25  0.727549  0.227321
-6       7  Trichopolous  1983     Greece  ...   1.19   3.83  0.756122  0.088922
-7       8       Buffler  1984        USA  ...   0.34   1.90 -0.223144  0.192680
-8       9         Kabat  1984        USA  ...   0.25   2.45 -0.235722  0.339016
-9      10           Lam  1985  Hong Kong  ...   1.09   3.72  0.698135  0.098066
-10     11     Garfinkel  1985        USA  ...   0.81   1.87  0.207014  0.045556
-11     12            Wu  1985        USA  ...   0.50   3.30  0.182322  0.231750
-12     13         Akiba  1986      Japan  ...   0.87   2.63  0.418710  0.079643
-13     14           Lee  1986         UK  ...   0.41   2.55  0.029559  0.217395
-14     15           Koo  1987  Hong Kong  ...   0.90   2.67  0.438255  0.076958
-15     16     Pershagen  1987     Sweden  ...   0.61   1.74  0.029559  0.071502
-16     17        Humble  1987        USA  ...   0.81   6.75  0.850151  0.292566
-17     18           Lam  1987  Hong Kong  ...   1.16   2.35  0.500775  0.032438
-18     19           Gao  1987      China  ...   0.82   1.73  0.173953  0.036273
-19     20      Brownson  1987        USA  ...   0.39   5.96  0.418710  0.483851
-20     21          Geng  1988      China  ...   1.08   4.29  0.770108  0.123816
-21     22       Shimizu  1988      Japan  ...   0.64   1.82  0.076961  0.071085
-22     23         Inoue  1988      Japan  ...   0.74   8.78  0.936093  0.398195
-23     24     Kalandidi  1990     Greece  ...   0.90   2.91  0.482426  0.089623
-24     25         Sobue  1990      Japan  ...   0.74   1.52  0.058269  0.033720
-25     26   Wu-Williams  1990      China  ...   0.62   1.02 -0.235722  0.016129
-26     27           Liu  1991      China  ...   0.32   1.69 -0.301105  0.180233
-27     28        Jockel  1991    Germany  ...   0.75   6.82  0.819780  0.317148
-28     29      Brownson  1992        USA  ...   0.78   1.21 -0.030459  0.012547
-29     30     Stockwell  1992        USA  ...   0.80   3.00  0.470004  0.113696
-30     31            Du  1993      China  ...   0.66   2.13  0.173953  0.089337
-31     32           Liu  1993      China  ...   0.73   3.78  0.506818  0.175986
-32     33       Fontham  1994        USA  ...   1.04   1.54  0.231112  0.010029
-33     34         Kabat  1995        USA  ...   0.62   1.96  0.095310  0.086214
-34     35       Zaridze  1995     Russia  ...   1.12   2.45  0.506818  0.039875
-35     36           Sun  1996      China  ...   0.80   1.69  0.148420  0.036400
-36     37          Wang  1996      China  ...   0.67   1.84  0.104360  0.066420
-
-[37 rows x 11 columns]
-
-Random-Effects Model (k = 37; tau^2 estimator: ML)
+[37 rows x 11 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 37; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)
 tau (square root of estimated tau^2 value):      0.1427
@@ -955,10 +908,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.2171  0.0486  4.4712  &lt;.0001  0.1219  0.3123  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 37; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 37; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0096 (SE = 0.0128)
 tau (square root of estimated tau^2 value):      0.0981
@@ -983,10 +933,7 @@ Selection Model Results:
 0.5   &lt; p &lt;= 1       6    0.0618  0.0689  -13.6171  &lt;.0001  0.0000  0.1969  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 37; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 37; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0268 (SE = 0.0206)
 tau (square root of estimated tau^2 value):      0.1636
@@ -1008,9 +955,7 @@ estimate      se     zval    pval   ci.lb   ci.ub
   0.3818  0.2236  -2.7652  0.0057  0.0000  0.8200  ** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-{&#x27;Short_Title&#x27;: array([&#x27;Roberts et al., 2010 - Exp 2&#x27;,
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;Short_Title&#x27;: array([&#x27;Roberts et al., 2010 - Exp 2&#x27;,
        &#x27;Gilston &amp; Privitera, 2016 - Exp 1 - Healthy&#x27;,
        &#x27;Roberts et al., 2010 - Exp 1&#x27;, &#x27;Roberts et al., 2010 - Exp 3&#x27;,
        &#x27;Young, 2015 - Exp 1 - More Attractive&#x27;,
@@ -1158,8 +1103,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        &#x27;Clothing&#x27;, &#x27;Clothing&#x27;, &#x27;Background&#x27;, &#x27;Clothing&#x27;, &#x27;Clothing&#x27;,
        &#x27;Background&#x27;, &#x27;Background&#x27;, &#x27;Clothing&#x27;, &#x27;Clothing&#x27;, &#x27;Background&#x27;,
        &#x27;Clothing&#x27;], dtype=object), &#x27;Photo_Type&#x27;: array([&#x27;Bust&#x27;, &#x27;Head Shot&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Head Shot&#x27;, &#x27;Head Shot&#x27;,
-       &#x27;Full Body&#x27;, &#x27;Full Body&#x27;, nan, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, nan,
-       &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Full Body&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
+       &#x27;Full Body&#x27;, &#x27;Full Body&#x27;, None, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
+       None, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Full Body&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
        &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
        &#x27;Bust&#x27;, &#x27;Head Shot&#x27;, &#x27;Bust&#x27;, &#x27;Full Body&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
        &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;, &#x27;Bust&#x27;,
@@ -1250,11 +1195,11 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        &#x27;Undergrads and Grads&#x27;, &#x27;Undergrad&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;,
        &#x27;Undergrads&#x27;, &#x27;Undergrads and Grads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;,
        &#x27;Mturk&#x27;, &#x27;Mturk&#x27;, &#x27;Mturk&#x27;, &#x27;Undergrads&#x27;, &#x27;Mturk&#x27;, &#x27;Undergrads&#x27;,
-       &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, nan, &#x27;Undergrads&#x27;,
+       &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, None, &#x27;Undergrads&#x27;,
        &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;,
        &#x27;Undergrads&#x27;, &#x27;Undergrads and Grads&#x27;, &#x27;Mturk&#x27;, &#x27;Undergrads&#x27;,
-       &#x27;Mturk&#x27;, &#x27;Undergrads&#x27;, nan, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;,
-       &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, nan, &#x27;Undergrads&#x27;],
+       &#x27;Mturk&#x27;, &#x27;Undergrads&#x27;, None, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;,
+       &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, &#x27;Undergrads&#x27;, None, &#x27;Undergrads&#x27;],
       dtype=object), &#x27;Design&#x27;: array([&#x27;Within Subjects&#x27;, &#x27;Within Subjects&#x27;, &#x27;Within Subjects&#x27;,
        &#x27;Within Subjects&#x27;, &#x27;Within Subjects&#x27;, &#x27;Within Subjects&#x27;,
        &#x27;Within Subjects&#x27;, &#x27;Within Subjects&#x27;, &#x27;Between Subjects&#x27;,
@@ -1270,30 +1215,32 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;,
        &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;,
        &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;, &#x27;Between Subjects&#x27;],
-      dtype=object), &#x27;Eth_Majority&#x27;: array([&#x27;White&#x27;, nan, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Mixed&#x27;, &#x27;Mixed&#x27;, nan, &#x27;White&#x27;,
-       nan, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Asian&#x27;, &#x27;White&#x27;, nan, &#x27;White&#x27;, nan,
+      dtype=object), &#x27;Eth_Majority&#x27;: array([&#x27;White&#x27;, None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Mixed&#x27;, &#x27;Mixed&#x27;, None, &#x27;White&#x27;,
+       None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Asian&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, None,
        &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
-       &#x27;White&#x27;, &#x27;White&#x27;, nan, &#x27;White&#x27;, &#x27;White&#x27;, nan, &#x27;White&#x27;, nan, nan,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, nan, nan, nan, &#x27;Mixed&#x27;,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Asian&#x27;], dtype=object), &#x27;Eth_Majority_Detail&#x27;: array([&#x27;Noted in manuscript all caucasian&#x27;, nan,
+       &#x27;White&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, None,
+       None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, None, None, None,
+       &#x27;Mixed&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Asian&#x27;], dtype=object), &#x27;Eth_Majority_Detail&#x27;: array([&#x27;Noted in manuscript all caucasian&#x27;, None,
        &#x27;Noted in manuscript all caucasian&#x27;,
-       &#x27;Noted in manuscript all caucasian&#x27;, &#x27;Mixed&#x27;, &#x27;Mixed&#x27;, nan, nan,
-       nan, &#x27;White&#x27;, &#x27;White&#x27;, nan, &#x27;White&#x27;, nan, &#x27;White&#x27;, nan, &#x27;White&#x27;,
-       &#x27;White&#x27;, &#x27;White (170 white, 142 Asian)&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, nan, &#x27;White (noted by authors)&#x27;,
-       &#x27;White&#x27;, nan, &#x27;White&#x27;, nan, nan, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
-       &#x27;White&#x27;, nan, nan, nan, &#x27;Mixed&#x27;, &#x27;White (noted by authors)&#x27;,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Asian&#x27;], dtype=object), &#x27;Eth_Stim&#x27;: array([&#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
-       &#x27;White&#x27;, nan, &#x27;Asian&#x27;, &#x27;White&#x27;, &#x27;Asian&#x27;, &#x27;White&#x27;, nan, &#x27;White&#x27;,
-       nan, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, nan,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, nan,
-       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Asian&#x27;], dtype=object), &#x27;Eth_Match&#x27;: array([&#x27;Matched&#x27;, nan, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Mis-match&#x27;, &#x27;Mis-match&#x27;,
-       nan, &#x27;Matched&#x27;, nan, &#x27;Mis-match&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;,
-       nan, &#x27;Matched&#x27;, nan, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;,
-       &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, nan,
-       &#x27;Matched&#x27;, &#x27;Matched&#x27;, nan, &#x27;Matched&#x27;, nan, nan, &#x27;Matched&#x27;,
-       &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, nan, nan, nan, &#x27;Mis-match&#x27;,
+       &#x27;Noted in manuscript all caucasian&#x27;, &#x27;Mixed&#x27;, &#x27;Mixed&#x27;, None, None,
+       None, &#x27;White&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, None, &#x27;White&#x27;, None,
+       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White (170 white, 142 Asian)&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, None,
+       &#x27;White (noted by authors)&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, None, None,
+       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, None, None, None, &#x27;Mixed&#x27;,
+       &#x27;White (noted by authors)&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;Black&#x27;, &#x27;Asian&#x27;],
+      dtype=object), &#x27;Eth_Stim&#x27;: array([&#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;White&#x27;, None, &#x27;Asian&#x27;, &#x27;White&#x27;, &#x27;Asian&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;,
+       None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;White&#x27;, None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;White&#x27;, &#x27;White&#x27;, None, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;, &#x27;White&#x27;,
+       &#x27;Black&#x27;, &#x27;Asian&#x27;], dtype=object), &#x27;Eth_Match&#x27;: array([&#x27;Matched&#x27;, None, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Mis-match&#x27;, &#x27;Mis-match&#x27;,
+       None, &#x27;Matched&#x27;, None, &#x27;Mis-match&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;,
+       &#x27;Matched&#x27;, None, &#x27;Matched&#x27;, None, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;,
+       &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;,
+       None, &#x27;Matched&#x27;, &#x27;Matched&#x27;, None, &#x27;Matched&#x27;, None, None, &#x27;Matched&#x27;,
+       &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, None, None, None, &#x27;Mis-match&#x27;,
        &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;, &#x27;Matched&#x27;],
       dtype=object), &#x27;Red_Age&#x27;: array([  nan, 19.85,   nan,   nan, 19.9 , 21.1 , 19.76, 37.43, 26.7 ,
        22.6 , 19.26,   nan, 19.26, 25.5 , 23.5 , 19.2 , 34.56, 34.56,
@@ -1307,24 +1254,25 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        &#x27;LCh(62.7, 84.6, 34.1)&#x27;, &#x27;LCh(62.7, 84.6, 34.1)&#x27;,
        &#x27;red LCh(42.00, 57.92, 348.89), green LCh(41.50, 56.71, 92.17)&#x27;,
        &#x27;red LCh(42.00, 57.92, 348.89), green LCh(41.50, 56.71, 92.17)&#x27;,
-       &#x27;RGB(255.0.0)&#x27;, nan, nan, &#x27;No Data&#x27;, nan, &#x27;No Data&#x27;,
-       &#x27;LCh(40.6, 40.4, 20.1)&#x27;, &#x27;No Data&#x27;, nan, nan, &#x27;No Data&#x27;, &#x27;No Data&#x27;,
-       &#x27;No Data&#x27;, &#x27;LCh(46.1, 51.2, 29.3)&#x27;, &#x27;LCh(50.0, 58.7, 30.3)&#x27;,
-       &#x27;LCh(45.9, 54.8, 32.5)&#x27;, &#x27;LCh(55.5, 78.0, 28.0)&#x27;,
+       &#x27;RGB(255.0.0)&#x27;, None, None, &#x27;No Data&#x27;, None, &#x27;No Data&#x27;,
+       &#x27;LCh(40.6, 40.4, 20.1)&#x27;, &#x27;No Data&#x27;, None, None, &#x27;No Data&#x27;,
+       &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;LCh(46.1, 51.2, 29.3)&#x27;,
+       &#x27;LCh(50.0, 58.7, 30.3)&#x27;, &#x27;LCh(45.9, 54.8, 32.5)&#x27;,
+       &#x27;LCh(55.5, 78.0, 28.0)&#x27;,
        &#x27;Lum: 35.2, Chroma: 39.3, Hue no specified&#x27;, &#x27;RGB(183,70,60)&#x27;,
        &#x27;No Data&#x27;, &#x27;RGB(185, 26, 23)&#x27;, &#x27;LCh(50.3, 58.8, 29.9)&#x27;,
-       &#x27;Lab(37.43/59.24/47.63)&#x27;, &#x27;RGB(185, 26, 23)&#x27;, nan, &#x27;No Data&#x27;, nan,
-       nan, &#x27;Lum: 35.2, Chroma: 39.3, Hue no specified&#x27;, &#x27;No Data&#x27;,
-       &#x27;No Data&#x27;, &#x27;LCh(51.3, 58.2, 29.5)&#x27;, &#x27;RGB(183,70,60)&#x27;, nan, nan,
+       &#x27;Lab(37.43/59.24/47.63)&#x27;, &#x27;RGB(185, 26, 23)&#x27;, None, &#x27;No Data&#x27;,
+       None, None, &#x27;Lum: 35.2, Chroma: 39.3, Hue no specified&#x27;, &#x27;No Data&#x27;,
+       &#x27;No Data&#x27;, &#x27;LCh(51.3, 58.2, 29.5)&#x27;, &#x27;RGB(183,70,60)&#x27;, None, None,
        &#x27;LCh(42.7, 51.5, 20.4)&#x27;, &#x27;LCh(51.1, 57.7, 27.8)&#x27;], dtype=object), &#x27;Color_Control&#x27;: array([&#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;LCh(62.6, -, 265.5)&#x27;,
-       &#x27;LCh(62.7, 84.6, 34.1)&#x27;, nan, nan, &#x27;RGB(0.139.0)&#x27;, nan, nan,
-       &#x27;No Data&#x27;, nan, &#x27;No Data&#x27;, &#x27;LCh(40.3, 41.2, 146.8)&#x27;, &#x27;No Data&#x27;,
-       nan, nan, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;,
+       &#x27;LCh(62.7, 84.6, 34.1)&#x27;, None, None, &#x27;RGB(0.139.0)&#x27;, None, None,
+       &#x27;No Data&#x27;, None, &#x27;No Data&#x27;, &#x27;LCh(40.3, 41.2, 146.8)&#x27;, &#x27;No Data&#x27;,
+       None, None, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;,
        &#x27;LCh(46.1, 51.0, 147.6)&#x27;, &#x27;LCh(50.0, -, 52.6)&#x27;,
        &#x27;LCh(46.0, 54.9, 283.0)&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;RGB(76,105,200)&#x27;,
        &#x27;No Data&#x27;, &#x27;RGB(216,216,216)&#x27;, &#x27;No Data&#x27;, &#x27;Lab(36.68/34.86/87.99)&#x27;,
-       &#x27;RGB(216,216,216)&#x27;, nan, &#x27;No Data&#x27;, nan, nan, &#x27;No Data&#x27;, &#x27;No Data&#x27;,
-       &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;RGB(76,105,200)&#x27;, nan, nan,
+       &#x27;RGB(216,216,216)&#x27;, None, &#x27;No Data&#x27;, None, None, &#x27;No Data&#x27;,
+       &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;No Data&#x27;, &#x27;RGB(76,105,200)&#x27;, None, None,
        &#x27;LCh(43.4, 51.5, 269.8)&#x27;, &#x27;LCh(51.6, 57.6, 278.3)&#x27;], dtype=object), &#x27;Red_Original&#x27;: array([&#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;,
        &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;Yes&#x27;,
        &#x27;Yes&#x27;, &#x27;Yes&#x27;, &#x27;Yes&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;No&#x27;, &#x27;Yes&#x27;, &#x27;No&#x27;, &#x27;No&#x27;,
@@ -1342,7 +1290,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;, &#x27;Screen&#x27;, &#x27;Screen&#x27;, &#x27;Screen&#x27;,
        &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;,
        &#x27;Screen&#x27;, &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;, &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;,
-       &#x27;Paper&#x27;, &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;, nan, &#x27;Paper&#x27;, &#x27;Screen&#x27;,
+       &#x27;Paper&#x27;, &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Screen&#x27;, None, &#x27;Paper&#x27;, &#x27;Screen&#x27;,
        &#x27;Screen&#x27;, &#x27;Screen&#x27;, &#x27;Paper&#x27;, &#x27;Paper&#x27;], dtype=object), &#x27;Red_N&#x27;: array([ 15,  54,  30,  25,  19,  46, 115, 228,  12,  65,  20,  20,  17,
         46,  27,  30,  28,  34, 109,  45,  56,  16,  20,  12,  16,  30,
         16,  21,  13,  15,   4,  13,  18, 104,  34,  33,  30,  57,  28,
@@ -1399,21 +1347,22 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        0.64125   , 0.64375   , 0.65178571, 0.6552267 , 0.65625   ,
        0.66      , 0.66624685, 0.67171717, 0.6725    , 0.6735    ,
        0.6735    , 0.675     , 0.677125  , 0.68975   , 0.69      ,
-       0.6947125 , 0.728375  , 0.76525   , 0.785     ,        nan]), &#x27;Notes&#x27;: array([&#x27;Age range includes both male and female participants.&#x27;, nan,
+       0.6947125 , 0.728375  , 0.76525   , 0.785     ,        nan]), &#x27;Notes&#x27;: array([&#x27;Age range includes both male and female participants.&#x27;, None,
        &#x27;Age range includes both male and female participants.&#x27;,
-       &#x27;Age range includes both male and female participants.&#x27;, nan,
+       &#x27;Age range includes both male and female participants.&#x27;, None,
        &#x27;Blue and Gray ratings averaged, then compared to red; original data provided&#x27;,
-       nan, nan, nan, nan, nan,
+       None, None, None, None, None,
        &#x27;Control condition is blue; silver condition is dropped as it is not an original control color&#x27;,
-       nan, nan, nan, &#x27;Control is average of  blue, white, and green&#x27;,
-       nan, nan, nan, nan, nan, nan, nan, nan,
-       &#x27;Age includes both male and female participants.&#x27;, nan,
+       None, None, None, &#x27;Control is average of  blue, white, and green&#x27;,
+       None, None, None, None, None, None, None, None,
+       &#x27;Age includes both male and female participants.&#x27;, None,
        &#x27;Data provided by Elliot&#x27;,
        &#x27;Age recorded as dichotomy (younger then 20, older than 20) so not included&#x27;,
-       nan, nan, nan, nan, &#x27;Data provided by Elliot&#x27;, nan, nan, nan, nan,
+       None, None, None, None, &#x27;Data provided by Elliot&#x27;, None, None,
+       None, None,
        &#x27;Cross-gender rating (males rating females). Age includes participants in all conditions.&#x27;,
        &#x27;Means are only for cross-gender rating (males rating females)&#x27;,
-       nan, &#x27;Data provided by Elliot&#x27;, nan, nan, nan,
+       None, &#x27;Data provided by Elliot&#x27;, None, None, None,
        &#x27;Control is average of blue and white conditions; only normalized scores provided. Age range includes participants in all conditions.&#x27;],
       dtype=object), &#x27;Total.SampleSize&#x27;: array([ 15,  54,  30,  25,  19,  46, 115, 228,  26, 129,  32,  40,  29,
         87,  49, 120,  63,  69, 234,  93, 102,  31,  37,  23,  32,  60,
@@ -1442,9 +1391,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
        0.06697049, 0.13458696, 0.11905181, 0.1556018 , 0.17164836,
        0.53354343, 0.15384853, 0.12364642, 0.01907227, 0.06016608,
        0.05816023, 0.06685719, 0.03886501, 0.07143557, 0.13852814,
-       0.07708591, 0.03785935, 0.03349452, 0.10017032, 0.06837292])}
-
-Random-Effects Model (k = 45; tau^2 estimator: ML)
+       0.07708591, 0.03785935, 0.03349452, 0.10017032, 0.06837292])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 45; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.1334 (SE = 0.0405)
 tau (square root of estimated tau^2 value):      0.3652
@@ -1460,10 +1407,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.2604  0.0665  3.9139  &lt;.0001  0.1300  0.3908  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 45; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 45; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.1235 (SE = 0.0417)
 tau (square root of estimated tau^2 value):      0.3515
@@ -1486,10 +1430,7 @@ Selection Model Results:
 0.025 &lt; p &lt;= 1      29    0.6974  0.3764  -0.8039  0.4214  0.0000  1.4352    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 45; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sel)</code></p><pre class="out">Random-Effects Model (k = 45; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.1212 (SE = 0.0409)
 tau (square root of estimated tau^2 value):      0.3481
@@ -1512,9 +1453,7 @@ Selection Model Results (k_subset = 42):
 0.025 &lt; p &lt;= 1      27    0.6371  0.3381  -1.0735  0.2830  0.0000  1.2997    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-{&#x27;study&#x27;: 0         Bolton et al. 1979
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;study&#x27;: 0         Bolton et al. 1979
 1                Bryson 1974
 2                Centra 1977
 3                Centra 1977
@@ -1534,7 +1473,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 17    Sullivan &amp; Skanes 1974
 18    Sullivan &amp; Skanes 1974
 19               Wherry 1952
-Name: study, dtype: str, &#x27;ni&#x27;: 0      10
+Name: study, dtype: object, &#x27;ni&#x27;: 0      10
 1      20
 2      13
 3      22
@@ -1574,9 +1513,7 @@ Name: ni, dtype: int64, &#x27;ri&#x27;: 0     0.68
 17    0.34
 18    0.42
 19    0.16
-Name: ri, dtype: float64}
-
-                    study  ni    ri      yi     vi 
+Name: ri, dtype: float64}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">                    study  ni    ri      yi     vi 
 1      Bolton et al. 1979  10  0.68  0.8291 0.1429 
 2             Bryson 1974  20  0.56  0.6328 0.0588 
 3             Centra 1977  13  0.23  0.2342 0.1000 
@@ -1596,10 +1533,7 @@ Name: ri, dtype: float64}
 17 Sullivan &amp; Skanes 1974  40  0.40  0.4236 0.0270 
 18 Sullivan &amp; Skanes 1974  16  0.34  0.3541 0.0769 
 19 Sullivan &amp; Skanes 1974  14  0.42  0.4477 0.0909 
-20            Wherry 1952  20  0.16  0.1614 0.0588 
-
-
-Random-Effects Model (k = 20; tau^2 estimator: ML)
+20            Wherry 1952  20  0.16  0.1614 0.0588 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 20; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.001 (SE = 0.009)
 tau (square root of estimated tau^2 value):      0.034
@@ -1615,13 +1549,9 @@ estimate     se   zval   pval  ci.lb  ci.ub
    0.380  0.045  8.505  &lt;.001  0.292  0.468  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-  pred ci.lb ci.ub pi.lb pi.ub 
- 0.363 0.284 0.436 0.263 0.455 
-
-res          estimate = 0.38  varcomp = 0.001
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_ztor))</code></p><pre class="out">  pred ci.lb ci.ub pi.lb pi.ub 
+ 0.363 0.284 0.436 0.263 0.455 </pre><p class="small ex-call">Printed by <code class="ex-call-src">for k, s in [(&quot;res&quot;, res)] + list(sel.items()):
+    print(f&quot;{k:12s} estimate = {float(np.ravel(s.beta)[0]):.2f}  varcomp = {float(s.tau2):.3f}&quot;)</code></p><pre class="out">res          estimate = 0.38  varcomp = 0.001
 delta.mod.1  estimate = 0.35  varcomp = 0.005
 delta.sev.1  estimate = 0.32  varcomp = 0.010
 delta.mod.2  estimate = 0.36  varcomp = 0.003
@@ -1632,27 +1562,27 @@ delta.sev.2  estimate = 0.33  varcomp = 0.006</pre></details></section>
 <dl class="ev">
 <dt>Group</dt><dd>selmodel (7 types, alternatives, step functions, fixed delta, prec, control, errors; 4 data sets)</dd>
 <dt>R reference cases</dt><dd>106</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>106 of the 106 R cases matched, 0 did not; 17 of the 106 are R errors, which Python also raised with the same text in 17 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r14); post-fix rerun of 13 December 2026 on the committed source of the package (local commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder docs-wire-py-14dec/fits); post-fix rerun of 15 December 2026 on the committed source of the package (local commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder docs-wire-py-15dec-c/fits); post-fix rerun of 17 December 2026 on the committed source of the package (local commit 72925641, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind; comparison folder e2-rerun-17dec/suite/fits); post-fix rerun of 20 December 2026 on the committed source of the package (local commit 45768da2, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder p100/rerun-merge/fits))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>106 of the 106 R cases matched, 0 did not; 17 of the 106 are R errors, which Python also raised with the same text in 17 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind); post-fix rerun of 13 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind); post-fix rerun of 15 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind); post-fix rerun of 17 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind); post-fix rerun of 20 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder records/p100/rerun-merge/fits))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Script repair carried from the 9 December rerun, made after the results were seen (not blind): the encoder writes R&#x27;s one-column string data frame (the hyp of anova with X =) in the same shape as the package&#x27;s dict, so an equivalent representation is no longer counted as different; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated. On 13 December 2026 the Python side alone was run again on the committed source of local commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): 2 cases changed to matched and 4 to not matched (ls/bcg/optimizer=BFGS, ls/bcg/optimizer=optim, ls/bcg/scale=ablatc/ML, uni/hack/mods); the comparison as a whole then matched 1227 of 1318 cases (1229 before). On 15 December 2026 the Python side alone was run again on the committed source of local commit d85341f4 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 24 cases changed to matched and none to not matched; the comparison as a whole now matches 1251 of its 1318 compared cases (1227 of 1318 before; skipped cases and rows not run are not counted). Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison (1318 cases) was run again, Python side only, on the committed source of local commit 6c4b8e49 (the source of the run of 15 December 2026 plus the later commits of the package, and one change to ranef() for an rma_mv fit: the tables it returns now give R&#x27;s column names pi.lb and pi.ub in their data-frame view, to_dict(); printed text already used them), on a miniconda installation of Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64), the rma_mv R-order path on, with the runner, the specification, the stored R results, the comparison and the tolerances unchanged. Two cases changed to matched (mvranef/kon, mvranef/berkey), none to not matched; the comparison as a whole then matched 1253 of its 1318 cases. This site and its checks were built on Python 3.13.2 in a separate virtual environment, not on the stack of that run. On 17 December 2026 the Python side alone was run again on the committed source of local commit 72925641 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 50 cases changed to matched and none to not matched; the comparison as a whole now matches 1303 of its 1318 compared cases (1253 of 1318 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of local commit 45768da2 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 3 cases changed to matched (ls/bcg/optimizer=nlm, ls/bcg/optimizer=uobyqa, predict/vcov) and none to not matched; the comparison as a whole now matches 1306 of its 1318 compared cases (1303 of 1318 before; skipped cases and rows not run are not counted). </p>
+<p class="note">Script repair carried from the 9 December rerun, made after the results were seen (not blind): the encoder writes R&#x27;s one-column string data frame (the hyp of anova with X =) in the same shape as the package&#x27;s dict, so an equivalent representation is no longer counted as different; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated. On 13 December 2026 the Python side alone was run again on the committed source of an earlier development version, against the same stored R results and tolerances (post-fix rerun, not blind): 2 cases changed to matched and 4 to not matched (ls/bcg/optimizer=BFGS, ls/bcg/optimizer=optim, ls/bcg/scale=ablatc/ML, uni/hack/mods); the comparison as a whole then matched 1227 of 1318 cases (1229 before). On 15 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 24 cases changed to matched and none to not matched; the comparison as a whole now matches 1251 of its 1318 compared cases (1227 of 1318 before; skipped cases and rows not run are not counted). Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison (1318 cases) was run again, Python side only, on the committed source of an earlier development version (the source of the run of 15 December 2026 plus the later commits of the package, and one change to ranef() for an rma_mv fit: the tables it returns now give R&#x27;s column names pi.lb and pi.ub in their data-frame view, to_dict(); printed text already used them), on a miniconda installation of Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64), the rma_mv R-order path on, with the runner, the specification, the stored R results, the comparison and the tolerances unchanged. Two cases changed to matched (mvranef/kon, mvranef/berkey), none to not matched; the comparison as a whole then matched 1253 of its 1318 cases. This site and its checks were built on Python 3.14.8 in a separate virtual environment, not on the stack of that run. On 17 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 50 cases changed to matched and none to not matched; the comparison as a whole now matches 1303 of its 1318 compared cases (1253 of 1318 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 3 cases changed to matched (ls/bcg/optimizer=nlm, ls/bcg/optimizer=uobyqa, predict/vcov) and none to not matched; the comparison as a whole now matches 1306 of its 1318 compared cases (1303 of 1318 before; skipped cases and rows not run are not counted). </p>
 <dl class="ev">
 <dt>Group</dt><dd>print of selmodel fits</dd>
 <dt>R reference cases</dt><dd>11</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>11 of the 11 R cases matched, 0 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r14); post-fix rerun of 13 December 2026 on the committed source of the package (local commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder docs-wire-py-14dec/fits); post-fix rerun of 15 December 2026 on the committed source of the package (local commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder docs-wire-py-15dec-c/fits); post-fix rerun of 17 December 2026 on the committed source of the package (local commit 72925641, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind; comparison folder e2-rerun-17dec/suite/fits); post-fix rerun of 20 December 2026 on the committed source of the package (local commit 45768da2, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder p100/rerun-merge/fits))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>11 of the 11 R cases matched, 0 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind); post-fix rerun of 13 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind); post-fix rerun of 15 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind); post-fix rerun of 17 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind); post-fix rerun of 20 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder records/p100/rerun-merge/fits))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Script repair carried from the 9 December rerun, made after the results were seen (not blind): the encoder writes R&#x27;s one-column string data frame (the hyp of anova with X =) in the same shape as the package&#x27;s dict, so an equivalent representation is no longer counted as different; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated. On 13 December 2026 the Python side alone was run again on the committed source of local commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): 2 cases changed to matched and 4 to not matched (ls/bcg/optimizer=BFGS, ls/bcg/optimizer=optim, ls/bcg/scale=ablatc/ML, uni/hack/mods); the comparison as a whole then matched 1227 of 1318 cases (1229 before). On 15 December 2026 the Python side alone was run again on the committed source of local commit d85341f4 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 24 cases changed to matched and none to not matched; the comparison as a whole now matches 1251 of its 1318 compared cases (1227 of 1318 before; skipped cases and rows not run are not counted). Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison (1318 cases) was run again, Python side only, on the committed source of local commit 6c4b8e49 (the source of the run of 15 December 2026 plus the later commits of the package, and one change to ranef() for an rma_mv fit: the tables it returns now give R&#x27;s column names pi.lb and pi.ub in their data-frame view, to_dict(); printed text already used them), on a miniconda installation of Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64), the rma_mv R-order path on, with the runner, the specification, the stored R results, the comparison and the tolerances unchanged. Two cases changed to matched (mvranef/kon, mvranef/berkey), none to not matched; the comparison as a whole then matched 1253 of its 1318 cases. This site and its checks were built on Python 3.13.2 in a separate virtual environment, not on the stack of that run. On 17 December 2026 the Python side alone was run again on the committed source of local commit 72925641 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 50 cases changed to matched and none to not matched; the comparison as a whole now matches 1303 of its 1318 compared cases (1253 of 1318 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of local commit 45768da2 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 3 cases changed to matched (ls/bcg/optimizer=nlm, ls/bcg/optimizer=uobyqa, predict/vcov) and none to not matched; the comparison as a whole now matches 1306 of its 1318 compared cases (1303 of 1318 before; skipped cases and rows not run are not counted). </p>
+<p class="note">Script repair carried from the 9 December rerun, made after the results were seen (not blind): the encoder writes R&#x27;s one-column string data frame (the hyp of anova with X =) in the same shape as the package&#x27;s dict, so an equivalent representation is no longer counted as different; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated. On 13 December 2026 the Python side alone was run again on the committed source of an earlier development version, against the same stored R results and tolerances (post-fix rerun, not blind): 2 cases changed to matched and 4 to not matched (ls/bcg/optimizer=BFGS, ls/bcg/optimizer=optim, ls/bcg/scale=ablatc/ML, uni/hack/mods); the comparison as a whole then matched 1227 of 1318 cases (1229 before). On 15 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 24 cases changed to matched and none to not matched; the comparison as a whole now matches 1251 of its 1318 compared cases (1227 of 1318 before; skipped cases and rows not run are not counted). Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison (1318 cases) was run again, Python side only, on the committed source of an earlier development version (the source of the run of 15 December 2026 plus the later commits of the package, and one change to ranef() for an rma_mv fit: the tables it returns now give R&#x27;s column names pi.lb and pi.ub in their data-frame view, to_dict(); printed text already used them), on a miniconda installation of Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64), the rma_mv R-order path on, with the runner, the specification, the stored R results, the comparison and the tolerances unchanged. Two cases changed to matched (mvranef/kon, mvranef/berkey), none to not matched; the comparison as a whole then matched 1253 of its 1318 cases. This site and its checks were built on Python 3.14.8 in a separate virtual environment, not on the stack of that run. On 17 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 50 cases changed to matched and none to not matched; the comparison as a whole now matches 1303 of its 1318 compared cases (1253 of 1318 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 3 cases changed to matched (ls/bcg/optimizer=nlm, ls/bcg/optimizer=uobyqa, predict/vcov) and none to not matched; the comparison as a whole now matches 1306 of its 1318 compared cases (1303 of 1318 before; skipped cases and rows not run are not counted). </p>
 <dl class="ev">
 <dt>Group</dt><dd>selmodel (one non-default value for each of the 12 formal arguments of R&#x27;s selmodel.rma.uni; each argument tried once on small data)</dd>
 <dt>R reference cases</dt><dd>12</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 12 argument rows matched, 0 did not; previous run 11 of 12 (first used run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; its rules were written after an earlier, unused run had been seen); post-fix reruns of the Python side only on 6 and 7 December 2026 against the same stored R results and tolerances; post-fix rerun, not blind; on 8 December 2026 the counting of rows where both stop with the same message was repaired with the results already seen (not blind); post-fix rerun of 12 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-funnel-profile-r2-12dec/argsweep); post-fix rerun of 15 December 2026 on the committed source of the package (local commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder docs-wire-py-15dec-c/aw); post-fix rerun of 17 December 2026 on the committed source of the package (local commit 72925641, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind; comparison folder e2-rerun-17dec/suite/aw); post-fix rerun of 20 December 2026 on the committed source of the package (local commit 4465222c, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder p100/rerun/aw))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 12 argument rows matched, 0 did not; previous run 11 of 12 (first used run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; its rules were written after an earlier, unused run had been seen); post-fix reruns of the Python side only on 6 and 7 December 2026 against the same stored R results and tolerances; post-fix rerun, not blind; on 8 December 2026 the counting of rows where both stop with the same message was repaired with the results already seen (not blind); post-fix rerun of 12 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind); post-fix rerun of 15 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind); post-fix rerun of 17 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind); post-fix rerun of 20 December 2026 on the committed source of the package (an earlier development version, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder records/p100/rerun/aw))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run matched 701 argument rows (61 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 713 matched (62 differed, 0 rejected, 9 where R also stops, 5 not run). The package now accepts an unknown extra argument with a warning, where it raised an error before: 13 such rows now match and 0 plot rows now differ; 1 rows changed from matched to not matched. 2 rows are classed as differences of the package, all of one kind: Python plots do not forward graphics arguments to the drawing calls, as R does. What a match shows: in 577 of the 713 matches R&#x27;s own result changes with the argument; in 103 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows were named by the comparison itself; none of those rows is counted as a match. Of the 28 rows classed as R numerical noise, 23 meet the noise rule themselves and 5 inherit the class from the default call; only the 23 count as noise here. R also stops in 9 rows. In 8 of them Python stops with the same message, and they count as matched in the groups by name, as in the other comparisons (the counting was repaired on 8 December 2026 after the results were seen, so this is not blind; the previous-run counts of a group are recounted the same way); the other 1 count as not matched and are not shown to be differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. The reruns of 7 December have not been independently verified (an independent check covered the run of 6 December). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy as it stood on 7 December 2026 (not a released version). Of the 12 matched rows of this name, 12 return a result: R&#x27;s own result changes with the argument in 9, it does not in 2 (the row shows only that Python accepts the argument), and in 1 this is not measured. On 15 December 2026 the Python side alone was run again on the committed source of local commit d85341f4 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 27 cases changed to matched and none to not matched; the comparison as a whole now matches 829 of its 887 compared cases (802 of 887 before; skipped cases and rows not run are not counted). On 17 December 2026 the Python side alone was run again on the committed source of local commit 72925641 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 22 cases changed to matched and none to not matched; the comparison as a whole now matches 863 of its 888 compared cases (841 of 888 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of local commit 4465222c (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 13 cases changed to matched and none to not matched; the comparison as a whole now matches 880 of its 892 compared cases (867 of 892 before; skipped cases and rows not run are not counted). </p>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run matched 701 argument rows (61 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 713 matched (62 differed, 0 rejected, 9 where R also stops, 5 not run). The package now accepts an unknown extra argument with a warning, where it raised an error before: 13 such rows now match and 0 plot rows now differ; 1 rows changed from matched to not matched. 2 rows are classed as differences of the package, all of one kind: Python plots do not forward graphics arguments to the drawing calls, as R does. What a match shows: in 577 of the 713 matches R&#x27;s own result changes with the argument; in 103 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows were named by the comparison itself; none of those rows is counted as a match. Of the 28 rows classed as R numerical noise, 23 meet the noise rule themselves and 5 inherit the class from the default call; only the 23 count as noise here. R also stops in 9 rows. In 8 of them Python stops with the same message, and they count as matched in the groups by name, as in the other comparisons (the counting was repaired on 8 December 2026 after the results were seen, so this is not blind; the previous-run counts of a group are recounted the same way); the other 1 count as not matched and are not shown to be differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. The reruns of 7 December have not been independently verified (an independent check covered the run of 6 December). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy as it stood on 7 December 2026 (not a released version). Of the 12 matched rows of this name, 12 return a result: R&#x27;s own result changes with the argument in 9, it does not in 2 (the row shows only that Python accepts the argument), and in 1 this is not measured. On 15 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 27 cases changed to matched and none to not matched; the comparison as a whole now matches 829 of its 887 compared cases (802 of 887 before; skipped cases and rows not run are not counted). On 17 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 22 cases changed to matched and none to not matched; the comparison as a whole now matches 863 of its 888 compared cases (841 of 888 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of an earlier development version (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 13 cases changed to matched and none to not matched; the comparison as a whole now matches 880 of its 892 compared cases (867 of 892 before; skipped cases and rows not run are not counted). </p>
 <div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> The comparisons behind this label (fits_selmodel, fits_sel_print, argsweep_selmodel_fresh) were run on macOS arm64, where rma_uni computes every fit (the heterogeneity estimators, moderators and rma.ls) and the methods that refit one (selmodel, profile, confint, influence, leave1out, permutest, vif, update) in the call order of R&#x27;s LINPACK and BLAS (the default on this platform since 17 December 2026; a fit runs about 2 to 5 times slower). With the Mac defaults switched off the same comparisons were run again and at least one case of these groups no longer matches R; the three switches METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 were set together in that one rerun (17 December 2026), so it does not show which of the switches a given case depends on. On other systems the earlier path is used, and the comparisons with R behind this label were not run there; METAFOR_MV_RLINALG=0 in the environment opts out on macOS arm64, and =1 opts in elsewhere (the same call order through SciPy&#x27;s BLAS, not R&#x27;s bits).</p></div>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_selmodel">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
@@ -1694,7 +1624,7 @@ delta.sev.2  estimate = 0.33  varcomp = 0.006</pre></details></section>
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

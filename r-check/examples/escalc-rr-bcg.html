@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -122,17 +122,16 @@
 <p>Each trial reports vaccinated and control counts with and without tuberculosis. escalc turns the four counts into a log risk ratio (yi) and its sampling variance (vi). The example loads the data the way a user would and shows only the resulting yi and vi.</p>
 <p><strong>R function call:</strong> <code>escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)</code></p>
 <h2>Data access</h2>
-<p>dat.bcg comes from the R package metadat (version 1.6.0) in your own installation; no data are bundled here, and no rows are printed on this page. In R, export it once with write.csv(metadat::dat.bcg, &#x27;export/dat.bcg.csv&#x27;, row.names = FALSE). Python: load_metadat(&#x27;dat.bcg&#x27;, dir=&#x27;export&#x27;).</p>
+<p>The data are the BCG vaccine trials. The data set dat.bcg ships with the Python package, so nothing has to be exported from R: load_dataset(&quot;dat.bcg&quot;) reads it by name. load_dataset needs pandas, which a bare installation of the package does not bring with it; the install steps on Getting started include it. In R, the same data set comes with the package metadat. No data rows are printed on this page.</p>
 <h2>Code</h2>
-<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-ex-escalc-rr-bcg" id="tabs-ex-escalc-rr-bcg-py" checked><label for="tabs-ex-escalc-rr-bcg-py">Python</label><input type="radio" class="t-r" name="tabs-ex-escalc-rr-bcg" id="tabs-ex-escalc-rr-bcg-r"><label for="tabs-ex-escalc-rr-bcg-r">R</label><div class="tabpanel p-py"><pre><code>from metafor import load_metadat, escalc
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-ex-escalc-rr-bcg" id="tabs-ex-escalc-rr-bcg-py" checked><label for="tabs-ex-escalc-rr-bcg-py">Python</label><input type="radio" class="t-r" name="tabs-ex-escalc-rr-bcg" id="tabs-ex-escalc-rr-bcg-r"><label for="tabs-ex-escalc-rr-bcg-r">R</label><div class="tabpanel p-py"><pre><code>from metafor import load_dataset, escalc
 
-bcg = load_metadat(&quot;dat.bcg&quot;, dir=&quot;export&quot;)
+bcg = load_dataset(&quot;dat.bcg&quot;)
 dat = escalc(measure=&quot;RR&quot;, ai=bcg[&quot;tpos&quot;], bi=bcg[&quot;tneg&quot;], ci=bcg[&quot;cpos&quot;], di=bcg[&quot;cneg&quot;])
 
 print(&quot;     yi      vi&quot;)
 for i, (y, v) in enumerate(zip(dat[&quot;yi&quot;], dat[&quot;vi&quot;]), start=1):
-    print(f&quot;{i:&gt;2} {y:8.4f} {v:7.4f}&quot;)
-</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+    print(f&quot;{i:&gt;2} {y:8.4f} {v:7.4f}&quot;)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
 library(metadat)
 dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
 print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</code></pre></div></div>
@@ -150,8 +149,7 @@ print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</code></pre></div></di
 10  -1.3713  0.0730
 11  -0.3394  0.0124
 12   0.4459  0.5325
-13  -0.0173  0.0714
-</pre><h2>Reading this</h2>
+13  -0.0173  0.0714</pre><h2>Reading this</h2>
 <p>yi is the log risk ratio of each trial and vi its sampling variance (the uncertainty of that one trial). A negative yi means fewer tuberculosis cases among the vaccinated than among the controls. 11 of the 13 trials are negative; trial 7 has the most negative value (-1.6209), and only trials 8 (0.0120) and 12 (0.4459) are positive. "26 compared quantities" means 26 numbers were checked against R; the largest absolute difference is about 4.66e-15 (far below anything that could change a conclusion). The differences are computed from full-precision values, so they cannot be reproduced from the 15 digits printed in the table.</p>
 <h2>R <code>metafor</code> 5.3-4 reference output</h2>
 <p>The provenance column says where each R value comes from. Differences are absolute, computed as |value - R|.</p>
@@ -185,9 +183,9 @@ print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</code></pre></div></di
 </tbody></table>
 <h2>Source</h2>
 <p>R <code>metafor</code> 5.3-4 reference output. The printed yi/vi table (4 digits) is the yi/vi columns of the printed escalc result; the full-precision yi and vi values come from the same 5.3-4 run. No R call was made for this page: the locally installed <code>metafor</code> is 5.0-1, not 5.3-4.</p>
-<p class="note">Data identity: the page code loads dat.bcg from your own metadat export. That this copy is the one behind the stored 5.3-4 reference output rests on the agreement of all 26 yi and vi values; the two copies were not compared row by row. No R call was made for this page.</p>
+<p class="note">Data identity: the page code reads the copy of dat.bcg that ships with <code>metafor</code> for Python. That this copy is the one behind the stored 5.3-4 reference output rests on the agreement of all 26 yi and vi values; the two copies were not compared row by row. No R call was made for this page.</p>
 <h2 id="not-verified">NOT VERIFIED</h2>
-<p class="small"><strong>NOT VERIFIED</strong> (the items in this section) means we could not compare that item with R's answer, so treat it as unchecked, not as wrong.</p><ul><li>A fresh run of R <code>metafor</code> 5.3-4 for this page: no R call was made here (the installed R has <code>metafor</code> 5.0-1), so the R column is the stored 5.3-4 reference output, not a re-run.</li><li>That the CSV export used here (from your own metadat) is identical to the data behind the 5.3-4 reference output, beyond the agreement of all 26 yi and vi values; the two copies were not compared row by row.</li></ul>
+<p class="small"><strong>NOT VERIFIED</strong> (the items in this section) means we could not compare that item with R's answer, so treat it as unchecked, not as wrong.</p><ul><li>A fresh run of R <code>metafor</code> 5.3-4 for this page: no R call was made here (the installed R has <code>metafor</code> 5.0-1), so the R column is the stored 5.3-4 reference output, not a re-run.</li><li>That the copy of dat.bcg that ships with <code>metafor</code> for Python is identical to the data behind the 5.3-4 reference output, beyond the agreement of all 26 yi and vi values; the two copies were not compared row by row.</li></ul>
 <h2>Notes</h2>
 <p>All 26 rows compare against R <code>metafor</code> 5.3-4 reference output at full precision. Maximum absolute difference over the 26 values: Python 4.66e-15 (the differences in the table are computed from the full-precision values, so they cannot be reproduced from the 15 digits printed in the table). The printed 4-digit tables match the R text. escalc has no iterative fit, so there is no control argument (threshold, maxiter) to set. The Python block was run exactly as shown and its output is pasted unchanged. The R block is the equivalent call; the R reference printed the full data frame, and only the yi and vi columns are shown here.</p>
 <h2>Licence and credit</h2>
@@ -209,7 +207,7 @@ print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</code></pre></div></di
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: Meta-regression models with or without an intercept<a class="headerlink" href="#numbers-checked-against-r-meta-regression-models-with-or-without-an-intercept" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Meta-regression models with or without an intercept</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/models-with-or-without-intercept.html"><span class="std std-doc">Meta-regression models with or without an intercept</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../notes/models-with-or-without-intercept.html"><span class="std std-doc">Back to the lesson: Meta-regression models with or without an intercept</span></a></p>
-<p class="count-line" data-n="59" data-big="4.0e-13" data-bad="0"><strong>Values listed on this page: 59</strong> (Python beside R, in the tables below). Largest difference 4.0e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="59" data-big="4.3e-13" data-bad="0"><strong>Values listed on this page: 59</strong> (Python beside R, in the tables below). Largest difference 4.3e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Meta-regression with and without an intercept: the BCG vaccine trials</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -167,79 +167,79 @@
 <tr class="row-even"><td><p>Intercept (mean of the reference level): estimate</p></td>
 <td><p>-0.517956</p></td>
 <td><p>-0.517956</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Intercept (mean of the reference level): standard error</p></td>
 <td><p>0.441194</p></td>
 <td><p>0.441194</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Intercept (mean of the reference level): p value</p></td>
 <td><p>0.2404</p></td>
 <td><p>0.2404</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Difference, random minus alternate: estimate</p></td>
 <td><p>-0.447818</p></td>
 <td><p>-0.447818</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Difference, random minus alternate: standard error</p></td>
 <td><p>0.515821</p></td>
 <td><p>0.515821</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Difference, random minus alternate: p value</p></td>
 <td><p>0.385304</p></td>
 <td><p>0.385304</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Difference, systematic minus alternate: estimate</p></td>
 <td><p>0.0890381</p></td>
 <td><p>0.0890381</p></td>
-<td><p>6.0e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Difference, systematic minus alternate: standard error</p></td>
 <td><p>0.560035</p></td>
 <td><p>0.560035</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Difference, systematic minus alternate: p value</p></td>
 <td><p>0.873679</p></td>
 <td><p>0.873679</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Residual τ²</p></td>
 <td><p>0.361503</p></td>
 <td><p>0.361503</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>QE (10 df)</p></td>
 <td><p>132.368</p></td>
 <td><p>132.368</p></td>
-<td><p>4.0e-13</p></td>
+<td><p>4.3e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>QM, test of the two differences</p></td>
 <td><p>1.76751</p></td>
 <td><p>1.76751</p></td>
-<td><p>2.9e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>p value of QM</p></td>
 <td><p>0.413228</p></td>
 <td><p>0.413228</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>R²</p></td>
@@ -263,7 +263,7 @@
 <tr class="row-even"><td><p>Mean, alternate: estimate</p></td>
 <td><p>-0.517956</p></td>
 <td><p>-0.517956</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean, alternate: standard error</p></td>
@@ -275,37 +275,37 @@
 <tr class="row-even"><td><p>Mean, alternate: p value</p></td>
 <td><p>0.2404</p></td>
 <td><p>0.2404</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean, random: estimate</p></td>
 <td><p>-0.965774</p></td>
 <td><p>-0.965774</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Mean, random: standard error</p></td>
 <td><p>0.267244</p></td>
 <td><p>0.267244</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean, random: p value</p></td>
 <td><p>0.000301706</p></td>
 <td><p>0.000301706</p></td>
-<td><p>1.8e-18</p></td>
+<td><p>4.3e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Mean, systematic: estimate</p></td>
 <td><p>-0.428918</p></td>
 <td><p>-0.428918</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mean, systematic: standard error</p></td>
 <td><p>0.344945</p></td>
 <td><p>0.344945</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Mean, systematic: p value</p></td>
@@ -317,25 +317,25 @@
 <tr class="row-odd"><td><p>Residual τ²</p></td>
 <td><p>0.361503</p></td>
 <td><p>0.361503</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>QE (10 df)</p></td>
 <td><p>132.368</p></td>
 <td><p>132.368</p></td>
-<td><p>4.0e-13</p></td>
+<td><p>4.3e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>QM, test that all three means are zero</p></td>
 <td><p>15.9842</p></td>
 <td><p>15.9842</p></td>
-<td><p>2.7e-14</p></td>
+<td><p>4.1e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>p value of QM</p></td>
 <td><p>0.0011425</p></td>
 <td><p>0.0011425</p></td>
-<td><p>3.7e-18</p></td>
+<td><p>3.0e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -356,31 +356,31 @@
 <tr class="row-even"><td><p>anova(btt = 2:3) on the intercept model: QM</p></td>
 <td><p>1.76751</p></td>
 <td><p>1.76751</p></td>
-<td><p>2.9e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>anova(btt = 2:3) on the intercept model: p value</p></td>
 <td><p>0.413228</p></td>
 <td><p>0.413228</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>anova(btt = 1:3) on the no-intercept model: QM</p></td>
 <td><p>15.9842</p></td>
 <td><p>15.9842</p></td>
-<td><p>2.7e-14</p></td>
+<td><p>4.1e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>anova(btt = 1:3) on the no-intercept model: p value</p></td>
 <td><p>0.0011425</p></td>
 <td><p>0.0011425</p></td>
-<td><p>3.7e-18</p></td>
+<td><p>3.0e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Contrast random minus alternate: estimate</p></td>
 <td><p>-0.447818</p></td>
 <td><p>-0.447818</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Contrast random minus alternate: standard error</p></td>
@@ -392,25 +392,25 @@
 <tr class="row-even"><td><p>Contrast random minus alternate: p value</p></td>
 <td><p>0.385304</p></td>
 <td><p>0.385304</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Contrast systematic minus alternate: estimate</p></td>
 <td><p>0.0890381</p></td>
 <td><p>0.0890381</p></td>
-<td><p>3.1e-16</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Contrast systematic minus alternate: standard error</p></td>
 <td><p>0.560035</p></td>
 <td><p>0.560035</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Contrast systematic minus alternate: p value</p></td>
 <td><p>0.873679</p></td>
 <td><p>0.873679</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Contrast systematic minus random: estimate</p></td>
@@ -428,7 +428,7 @@
 <tr class="row-even"><td><p>Contrast systematic minus random: p value</p></td>
 <td><p>0.218578</p></td>
 <td><p>0.218578</p></td>
-<td><p>1.9e-16</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -449,13 +449,13 @@
 <tr class="row-even"><td><p>With intercept: intercept</p></td>
 <td><p>0.251464</p></td>
 <td><p>0.251464</p></td>
-<td><p>1.2e-15</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>With intercept: slope</p></td>
 <td><p>-0.0291017</p></td>
 <td><p>-0.0291017</p></td>
-<td><p>3.5e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>With intercept: slope standard error</p></td>
@@ -473,19 +473,19 @@
 <tr class="row-even"><td><p>With intercept: QM</p></td>
 <td><p>16.3571</p></td>
 <td><p>16.3571</p></td>
-<td><p>3.2e-14</p></td>
+<td><p>3.9e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>With intercept: R²</p></td>
 <td><p>75.6245</p></td>
 <td><p>75.6245</p></td>
-<td><p>1.4e-14</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Without intercept: slope</p></td>
 <td><p>-0.0229953</p></td>
 <td><p>-0.0229953</p></td>
-<td><p>1.0e-17</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Without intercept: slope standard error</p></td>
@@ -503,7 +503,7 @@
 <tr class="row-odd"><td><p>Without intercept: QE (12 df)</p></td>
 <td><p>209.686</p></td>
 <td><p>209.686</p></td>
-<td><p>8.5e-14</p></td>
+<td><p>1.1e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Without intercept: QM</p></td>
@@ -515,7 +515,7 @@
 <tr class="row-odd"><td><p>Centred moderator: intercept</p></td>
 <td><p>-0.722322</p></td>
 <td><p>-0.722322</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Centred moderator: slope</p></td>
@@ -533,31 +533,31 @@
 <tr class="row-even"><td><p>Predicted log risk ratio at 10 degrees</p></td>
 <td><p>-0.0395523</p></td>
 <td><p>-0.0395523</p></td>
-<td><p>9.2e-16</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Predicted log risk ratio at 30 degrees</p></td>
 <td><p>-0.621586</p></td>
 <td><p>-0.621586</p></td>
-<td><p>1.2e-15</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Predicted log risk ratio at 50 degrees</p></td>
 <td><p>-1.20362</p></td>
 <td><p>-1.20362</p></td>
-<td><p>3.8e-15</p></td>
+<td><p>2.9e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>95% interval lower bound at 50 degrees</p></td>
 <td><p>-1.54004</p></td>
 <td><p>-1.54004</p></td>
-<td><p>5.6e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>95% prediction interval upper bound at 50 degrees</p></td>
 <td><p>-0.566049</p></td>
 <td><p>-0.566049</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -571,7 +571,7 @@
 </section>
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
-<p>The tables above set the R 5.3-4 value beside the Python value for 59 quantities. The largest absolute difference from R in any of them is 4.0e-13; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 59 quantities. The largest absolute difference from R in any of them is 4.3e-13; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Python code.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -606,7 +606,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

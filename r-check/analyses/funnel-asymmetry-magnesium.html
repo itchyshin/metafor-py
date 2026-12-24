@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: Funnel asymmetry tests and their options: the magnesium trials<a class="headerlink" href="#numbers-checked-against-r-funnel-asymmetry-tests-and-their-options-the-magnesium-trials" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Funnel asymmetry tests and their options: the magnesium trials</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/funnel-asymmetry-magnesium.html"><span class="std std-doc">Funnel asymmetry tests and their options: the magnesium trials</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../analyses/funnel-asymmetry-magnesium.html"><span class="std std-doc">Back to the lesson: Funnel asymmetry tests and their options: the magnesium trials</span></a></p>
-<p class="count-line" data-n="234" data-big="1.1e-12" data-bad="0"><strong>Values listed on this page: 234</strong> (Python beside R, in the tables below). Largest difference 1.1e-12; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="239" data-big="3.6e-14" data-bad="0"><strong>Values listed on this page: 239</strong> (Python beside R, in the tables below). Largest difference 3.6e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Funnel plot asymmetry in the magnesium trials: how much the answer depends on the options</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -190,13 +190,13 @@
 <tr class="row-odd"><td><p>Equal-effects: estimate</p></td>
 <td><p>0.0147545</p></td>
 <td><p>0.0147545</p></td>
-<td><p>1.9e-17</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Equal-effects: standard error</p></td>
 <td><p>0.0305129</p></td>
 <td><p>0.0305129</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Equal-effects: odds ratio</p></td>
@@ -220,7 +220,7 @@
 <tr class="row-even"><td><p>Random-effects: estimate</p></td>
 <td><p>-0.766589</p></td>
 <td><p>-0.766589</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Random-effects: standard error</p></td>
@@ -232,7 +232,7 @@
 <tr class="row-even"><td><p>Random-effects: odds ratio</p></td>
 <td><p>0.464595</p></td>
 <td><p>0.464595</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Random-effects: odds ratio CI lower</p></td>
@@ -244,31 +244,31 @@
 <tr class="row-even"><td><p>Random-effects: odds ratio CI upper</p></td>
 <td><p>0.703655</p></td>
 <td><p>0.703655</p></td>
-<td><p>≤ 1.1e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Random-effects: τ²</p></td>
 <td><p>0.292636</p></td>
 <td><p>0.292636</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Random-effects: I²</p></td>
 <td><p>73.6401</p></td>
 <td><p>73.6401</p></td>
-<td><p>9.9e-14</p></td>
+<td><p>2.8e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Q statistic</p></td>
 <td><p>47.0593</p></td>
 <td><p>47.0593</p></td>
-<td><p>1.1e-12</p></td>
+<td><p>3.6e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Q test p value</p></td>
 <td><p>3.60222e-05</p></td>
 <td><p>3.60222e-05</p></td>
-<td><p>1.5e-17</p></td>
+<td><p>1.4e-20</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -289,181 +289,181 @@
 <tr class="row-even"><td><p>rma, sei: statistic</p></td>
 <td><p>-4.66865</p></td>
 <td><p>-4.66865</p></td>
-<td><p>6.2e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sei: p value</p></td>
 <td><p>3.03186e-06</p></td>
 <td><p>3.03186e-06</p></td>
-<td><p>2.3e-20</p></td>
+<td><p>5.1e-21</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, sei: limit estimate</p></td>
 <td><p>0.0419181</p></td>
 <td><p>0.0419181</p></td>
-<td><p>1.9e-16</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sei: limit CI lower</p></td>
 <td><p>-0.160445</p></td>
 <td><p>-0.160445</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, sei: limit CI upper</p></td>
 <td><p>0.244281</p></td>
 <td><p>0.244281</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, vi: statistic</p></td>
 <td><p>-2.09136</p></td>
 <td><p>-2.09136</p></td>
-<td><p>6.2e-15</p></td>
+<td><p>4.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, vi: p value</p></td>
 <td><p>0.036496</p></td>
 <td><p>0.036496</p></td>
-<td><p>1.9e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, vi: limit estimate</p></td>
 <td><p>-0.400077</p></td>
 <td><p>-0.400077</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, vi: limit CI lower</p></td>
 <td><p>-0.809619</p></td>
 <td><p>-0.809619</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, vi: limit CI upper</p></td>
 <td><p>0.00946619</p></td>
 <td><p>0.00946619</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, ni: statistic</p></td>
 <td><p>2.01175</p></td>
 <td><p>2.01175</p></td>
-<td><p>4.0e-15</p></td>
+<td><p>2.2e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, ni: p value</p></td>
 <td><p>0.0442468</p></td>
 <td><p>0.0442468</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, ninv: statistic</p></td>
 <td><p>-2.11246</p></td>
 <td><p>-2.11246</p></td>
-<td><p>5.8e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, ninv: p value</p></td>
 <td><p>0.0346472</p></td>
 <td><p>0.0346472</p></td>
-<td><p>1.6e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, ninv: limit estimate</p></td>
 <td><p>-0.359101</p></td>
 <td><p>-0.359101</p></td>
-<td><p>0</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, ninv: limit CI lower</p></td>
 <td><p>-0.79154</p></td>
 <td><p>-0.79154</p></td>
-<td><p>0</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, ninv: limit CI upper</p></td>
 <td><p>0.073337</p></td>
 <td><p>0.073337</p></td>
-<td><p>3.6e-16</p></td>
+<td><p>1.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sqrtni: statistic</p></td>
 <td><p>2.346</p></td>
 <td><p>2.346</p></td>
-<td><p>7.5e-15</p></td>
+<td><p>4.9e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, sqrtni: p value</p></td>
 <td><p>0.0189762</p></td>
 <td><p>0.0189762</p></td>
-<td><p>1.6e-16</p></td>
+<td><p>4.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sqrtninv: statistic</p></td>
 <td><p>-4.97725</p></td>
 <td><p>-4.97725</p></td>
-<td><p>9.8e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, sqrtninv: p value</p></td>
 <td><p>6.44948e-07</p></td>
 <td><p>6.44948e-07</p></td>
-<td><p>2.6e-20</p></td>
+<td><p>1.3e-21</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sqrtninv: limit estimate</p></td>
 <td><p>0.0735084</p></td>
 <td><p>0.0735084</p></td>
-<td><p>2.5e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>rma, sqrtninv: limit CI lower</p></td>
 <td><p>-0.0867101</p></td>
 <td><p>-0.0867101</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>6.9e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>rma, sqrtninv: limit CI upper</p></td>
 <td><p>0.233727</p></td>
 <td><p>0.233727</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, sei: statistic</p></td>
 <td><p>-5.78462</p></td>
 <td><p>-5.78462</p></td>
-<td><p>0</p></td>
+<td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, sei: p value</p></td>
 <td><p>4.72866e-05</p></td>
 <td><p>4.72866e-05</p></td>
-<td><p>1.0e-19</p></td>
+<td><p>6.8e-21</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, sei: limit estimate</p></td>
 <td><p>0.0996171</p></td>
 <td><p>0.0996171</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, sei: limit CI lower</p></td>
 <td><p>0.0272528</p></td>
 <td><p>0.0272528</p></td>
-<td><p>3.0e-14</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, sei: limit CI upper</p></td>
 <td><p>0.171981</p></td>
 <td><p>0.171981</p></td>
-<td><p>2.9e-14</p></td>
+<td><p>1.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, vi: statistic</p></td>
 <td><p>-3.34729</p></td>
 <td><p>-3.34729</p></td>
-<td><p>4.9e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, vi: p value</p></td>
@@ -475,79 +475,79 @@
 <tr class="row-odd"><td><p>lm, vi: limit estimate</p></td>
 <td><p>0.033642</p></td>
 <td><p>0.033642</p></td>
-<td><p>0</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, vi: limit CI lower</p></td>
 <td><p>-0.056597</p></td>
 <td><p>-0.056597</p></td>
-<td><p>3.7e-14</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, vi: limit CI upper</p></td>
 <td><p>0.123881</p></td>
 <td><p>0.123881</p></td>
-<td><p>3.7e-14</p></td>
+<td><p>1.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, ni: statistic</p></td>
 <td><p>4.28219</p></td>
 <td><p>4.28219</p></td>
-<td><p>9.8e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, ni: p value</p></td>
 <td><p>0.000759276</p></td>
 <td><p>0.000759276</p></td>
-<td><p>8.8e-18</p></td>
+<td><p>3.3e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, ninv: statistic</p></td>
 <td><p>-3.61617</p></td>
 <td><p>-3.61617</p></td>
-<td><p>1.3e-15</p></td>
+<td><p>2.2e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, ninv: p value</p></td>
 <td><p>0.00280697</p></td>
 <td><p>0.00280697</p></td>
-<td><p>1.3e-17</p></td>
+<td><p>1.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, ninv: limit estimate</p></td>
 <td><p>0.0371727</p></td>
 <td><p>0.0371727</p></td>
-<td><p>1.4e-17</p></td>
+<td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, ninv: limit CI lower</p></td>
 <td><p>-0.0501224</p></td>
 <td><p>-0.0501224</p></td>
-<td><p>3.6e-14</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, ninv: limit CI upper</p></td>
 <td><p>0.124468</p></td>
 <td><p>0.124468</p></td>
-<td><p>3.6e-14</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, sqrtni: statistic</p></td>
 <td><p>4.64104</p></td>
 <td><p>4.64104</p></td>
-<td><p>7.1e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, sqrtni: p value</p></td>
 <td><p>0.000381514</p></td>
 <td><p>0.000381514</p></td>
-<td><p>2.1e-18</p></td>
+<td><p>2.2e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, sqrtninv: statistic</p></td>
 <td><p>-5.60829</p></td>
 <td><p>-5.60829</p></td>
-<td><p>5.3e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>lm, sqrtninv: p value</p></td>
@@ -565,25 +565,25 @@
 <tr class="row-even"><td><p>lm, sqrtninv: limit CI lower</p></td>
 <td><p>0.0300096</p></td>
 <td><p>0.0300096</p></td>
-<td><p>3.1e-14</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>lm, sqrtninv: limit CI upper</p></td>
 <td><p>0.18002</p></td>
 <td><p>0.18002</p></td>
-<td><p>3.1e-14</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>equal-effects fit, rma, sei: statistic</p></td>
 <td><p>-5.76004</p></td>
 <td><p>-5.76004</p></td>
-<td><p>7.1e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>equal-effects fit, rma, sei: p value</p></td>
 <td><p>8.40934e-09</p></td>
 <td><p>8.40934e-09</p></td>
-<td><p>1.7e-22</p></td>
+<td><p>1.3e-23</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -637,13 +637,13 @@
 <tr class="row-odd"><td><p>EE, L0, left: estimate</p></td>
 <td><p>0.0147545</p></td>
 <td><p>0.0147545</p></td>
-<td><p>1.9e-17</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>EE, L0, left: standard error</p></td>
 <td><p>0.0305129</p></td>
 <td><p>0.0305129</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>EE, L0, left: odds ratio</p></td>
@@ -679,13 +679,13 @@
 <tr class="row-even"><td><p>EE, L0, right: estimate</p></td>
 <td><p>0.0352058</p></td>
 <td><p>0.0352058</p></td>
-<td><p>4.9e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>EE, L0, right: standard error</p></td>
 <td><p>0.030305</p></td>
 <td><p>0.030305</p></td>
-<td><p>3.8e-17</p></td>
+<td><p>4.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>EE, L0, right: odds ratio</p></td>
@@ -721,13 +721,13 @@
 <tr class="row-odd"><td><p>EE, R0, left: estimate</p></td>
 <td><p>0.0147545</p></td>
 <td><p>0.0147545</p></td>
-<td><p>1.9e-17</p></td>
+<td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>EE, R0, left: standard error</p></td>
 <td><p>0.0305129</p></td>
 <td><p>0.0305129</p></td>
-<td><p>2.8e-17</p></td>
+<td><p>4.2e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>EE, R0, left: odds ratio</p></td>
@@ -763,13 +763,13 @@
 <tr class="row-even"><td><p>EE, R0, right: estimate</p></td>
 <td><p>0.0423762</p></td>
 <td><p>0.0423762</p></td>
-<td><p>4.9e-17</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>EE, R0, right: standard error</p></td>
 <td><p>0.0301766</p></td>
 <td><p>0.0301766</p></td>
-<td><p>3.8e-17</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>EE, R0, right: odds ratio</p></td>
@@ -787,7 +787,7 @@
 <tr class="row-even"><td><p>EE, R0, right: odds ratio CI upper</p></td>
 <td><p>1.10685</p></td>
 <td><p>1.10685</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>1.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>EE, R0, right: τ²</p></td>
@@ -805,7 +805,7 @@
 <tr class="row-odd"><td><p>RE, L0, left: estimate</p></td>
 <td><p>-0.766589</p></td>
 <td><p>-0.766589</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, L0, left: standard error</p></td>
@@ -817,7 +817,7 @@
 <tr class="row-odd"><td><p>RE, L0, left: odds ratio</p></td>
 <td><p>0.464595</p></td>
 <td><p>0.464595</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, L0, left: odds ratio CI lower</p></td>
@@ -829,13 +829,13 @@
 <tr class="row-odd"><td><p>RE, L0, left: odds ratio CI upper</p></td>
 <td><p>0.703655</p></td>
 <td><p>0.703655</p></td>
-<td><p>≤ 1.1e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, L0, left: τ²</p></td>
 <td><p>0.292636</p></td>
 <td><p>0.292636</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, L0, right: k0</p></td>
@@ -847,7 +847,7 @@
 <tr class="row-even"><td><p>RE, L0, right: estimate</p></td>
 <td><p>-0.391534</p></td>
 <td><p>-0.391534</p></td>
-<td><p>0</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, L0, right: standard error</p></td>
@@ -859,19 +859,19 @@
 <tr class="row-even"><td><p>RE, L0, right: odds ratio</p></td>
 <td><p>0.676019</p></td>
 <td><p>0.676019</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, L0, right: odds ratio CI lower</p></td>
 <td><p>0.443221</p></td>
 <td><p>0.443221</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, L0, right: odds ratio CI upper</p></td>
 <td><p>1.03109</p></td>
 <td><p>1.03109</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>6.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, L0, right: τ²</p></td>
@@ -889,7 +889,7 @@
 <tr class="row-odd"><td><p>RE, R0, left: estimate</p></td>
 <td><p>-0.766589</p></td>
 <td><p>-0.766589</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, R0, left: standard error</p></td>
@@ -901,7 +901,7 @@
 <tr class="row-odd"><td><p>RE, R0, left: odds ratio</p></td>
 <td><p>0.464595</p></td>
 <td><p>0.464595</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, R0, left: odds ratio CI lower</p></td>
@@ -913,13 +913,13 @@
 <tr class="row-odd"><td><p>RE, R0, left: odds ratio CI upper</p></td>
 <td><p>0.703655</p></td>
 <td><p>0.703655</p></td>
-<td><p>≤ 1.1e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, R0, left: τ²</p></td>
 <td><p>0.292636</p></td>
 <td><p>0.292636</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, R0, right: k0</p></td>
@@ -937,31 +937,31 @@
 <tr class="row-odd"><td><p>RE, R0, right: standard error</p></td>
 <td><p>0.205679</p></td>
 <td><p>0.205679</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, R0, right: odds ratio</p></td>
 <td><p>0.556055</p></td>
 <td><p>0.556055</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, R0, right: odds ratio CI lower</p></td>
 <td><p>0.371572</p></td>
 <td><p>0.371572</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>RE, R0, right: odds ratio CI upper</p></td>
 <td><p>0.832131</p></td>
 <td><p>0.832131</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>RE, R0, right: τ²</p></td>
 <td><p>0.318185</p></td>
 <td><p>0.318185</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Default call: side is right (1 = yes)</p></td>
@@ -1072,13 +1072,13 @@
 <tr class="row-odd"><td><p>General: estimate with the added trials</p></td>
 <td><p>-0.260263</p></td>
 <td><p>-0.260263</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>General: τ² with the added trials</p></td>
 <td><p>0.434858</p></td>
 <td><p>0.434858</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>General: p value with the added trials</p></td>
@@ -1096,7 +1096,7 @@
 <tr class="row-odd"><td><p>General (target OR 0.9): estimate with the added trials</p></td>
 <td><p>-0.10359</p></td>
 <td><p>-0.10359</p></td>
-<td><p>6.9e-17</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -1135,13 +1135,13 @@
 <tr class="row-odd"><td><p>after 2 trials: odds ratio</p></td>
 <td><p>0.911938</p></td>
 <td><p>0.911938</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 2 trials: CI lower</p></td>
 <td><p>0.645703</p></td>
 <td><p>0.645703</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 2 trials: CI upper</p></td>
@@ -1159,7 +1159,7 @@
 <tr class="row-odd"><td><p>after 3 trials: CI lower</p></td>
 <td><p>0.425572</p></td>
 <td><p>0.425572</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 3 trials: CI upper</p></td>
@@ -1171,13 +1171,13 @@
 <tr class="row-odd"><td><p>after 4 trials: odds ratio</p></td>
 <td><p>0.805693</p></td>
 <td><p>0.805693</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 4 trials: CI lower</p></td>
 <td><p>0.527013</p></td>
 <td><p>0.527013</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 4 trials: CI upper</p></td>
@@ -1189,13 +1189,13 @@
 <tr class="row-even"><td><p>after 5 trials: odds ratio</p></td>
 <td><p>0.770149</p></td>
 <td><p>0.770149</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 5 trials: CI lower</p></td>
 <td><p>0.52028</p></td>
 <td><p>0.52028</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 5 trials: CI upper</p></td>
@@ -1207,13 +1207,13 @@
 <tr class="row-odd"><td><p>after 6 trials: odds ratio</p></td>
 <td><p>0.64654</p></td>
 <td><p>0.64654</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 6 trials: CI lower</p></td>
 <td><p>0.399299</p></td>
 <td><p>0.399299</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 6 trials: CI upper</p></td>
@@ -1231,13 +1231,13 @@
 <tr class="row-odd"><td><p>after 7 trials: CI lower</p></td>
 <td><p>0.402868</p></td>
 <td><p>0.402868</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 7 trials: CI upper</p></td>
 <td><p>0.980191</p></td>
 <td><p>0.980191</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 8 trials: odds ratio</p></td>
@@ -1249,55 +1249,55 @@
 <tr class="row-even"><td><p>after 8 trials: CI lower</p></td>
 <td><p>0.408433</p></td>
 <td><p>0.408433</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 8 trials: CI upper</p></td>
 <td><p>0.934281</p></td>
 <td><p>0.934281</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 9 trials: odds ratio</p></td>
 <td><p>0.548895</p></td>
 <td><p>0.548895</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 9 trials: CI lower</p></td>
 <td><p>0.351667</p></td>
 <td><p>0.351667</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 9 trials: CI upper</p></td>
 <td><p>0.856736</p></td>
 <td><p>0.856736</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 10 trials: odds ratio</p></td>
 <td><p>0.52951</p></td>
 <td><p>0.52951</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 10 trials: CI lower</p></td>
 <td><p>0.343469</p></td>
 <td><p>0.343469</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 10 trials: CI upper</p></td>
 <td><p>0.816321</p></td>
 <td><p>0.816321</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 11 trials: odds ratio</p></td>
 <td><p>0.488761</p></td>
 <td><p>0.488761</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 11 trials: CI lower</p></td>
@@ -1309,97 +1309,97 @@
 <tr class="row-even"><td><p>after 11 trials: CI upper</p></td>
 <td><p>0.764028</p></td>
 <td><p>0.764028</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 12 trials: odds ratio</p></td>
 <td><p>0.459172</p></td>
 <td><p>0.459172</p></td>
-<td><p>0</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 12 trials: CI lower</p></td>
 <td><p>0.292106</p></td>
 <td><p>0.292106</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 12 trials: CI upper</p></td>
 <td><p>0.721791</p></td>
 <td><p>0.721791</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 13 trials: odds ratio</p></td>
 <td><p>0.454085</p></td>
 <td><p>0.454085</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 13 trials: CI lower</p></td>
 <td><p>0.291787</p></td>
 <td><p>0.291787</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 13 trials: CI upper</p></td>
 <td><p>0.706656</p></td>
 <td><p>0.706656</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 14 trials: odds ratio</p></td>
 <td><p>0.456568</p></td>
 <td><p>0.456568</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 14 trials: CI lower</p></td>
 <td><p>0.29684</p></td>
 <td><p>0.29684</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 14 trials: CI upper</p></td>
 <td><p>0.702247</p></td>
 <td><p>0.702247</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 15 trials: odds ratio</p></td>
 <td><p>0.466601</p></td>
 <td><p>0.466601</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 15 trials: CI lower</p></td>
 <td><p>0.306579</p></td>
 <td><p>0.306579</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 15 trials: CI upper</p></td>
 <td><p>0.710148</p></td>
 <td><p>0.710148</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 16 trials: odds ratio</p></td>
 <td><p>0.464595</p></td>
 <td><p>0.464595</p></td>
-<td><p>0</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 16 trials: CI lower</p></td>
 <td><p>0.306753</p></td>
 <td><p>0.306753</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 16 trials: CI upper</p></td>
 <td><p>0.703655</p></td>
 <td><p>0.703655</p></td>
-<td><p>≤ 1.1e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -1471,19 +1471,19 @@
 <tr class="row-odd"><td><p>after 4 trials: odds ratio</p></td>
 <td><p>0.36034</p></td>
 <td><p>0.36034</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 4 trials: CI lower</p></td>
 <td><p>0.183944</p></td>
 <td><p>0.183944</p></td>
-<td><p>5.3e-16</p></td>
+<td><p>3.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 4 trials: CI upper</p></td>
 <td><p>0.705894</p></td>
 <td><p>0.705894</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 5 trials: odds ratio</p></td>
@@ -1495,7 +1495,7 @@
 <tr class="row-odd"><td><p>after 5 trials: CI lower</p></td>
 <td><p>0.254837</p></td>
 <td><p>0.254837</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 5 trials: CI upper</p></td>
@@ -1507,31 +1507,31 @@
 <tr class="row-odd"><td><p>after 6 trials: odds ratio</p></td>
 <td><p>0.450307</p></td>
 <td><p>0.450307</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 6 trials: CI lower</p></td>
 <td><p>0.207195</p></td>
 <td><p>0.207195</p></td>
-<td><p>4.7e-16</p></td>
+<td><p>4.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 6 trials: CI upper</p></td>
 <td><p>0.978677</p></td>
 <td><p>0.978677</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 7 trials: odds ratio</p></td>
 <td><p>0.437069</p></td>
 <td><p>0.437069</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 7 trials: CI lower</p></td>
 <td><p>0.213415</p></td>
 <td><p>0.213415</p></td>
-<td><p>1.4e-16</p></td>
+<td><p>8.3e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 7 trials: CI upper</p></td>
@@ -1543,7 +1543,7 @@
 <tr class="row-odd"><td><p>after 8 trials: odds ratio</p></td>
 <td><p>0.432866</p></td>
 <td><p>0.432866</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 8 trials: CI lower</p></td>
@@ -1555,7 +1555,7 @@
 <tr class="row-odd"><td><p>after 8 trials: CI upper</p></td>
 <td><p>0.861173</p></td>
 <td><p>0.861173</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 9 trials: odds ratio</p></td>
@@ -1579,7 +1579,7 @@
 <tr class="row-odd"><td><p>after 10 trials: odds ratio</p></td>
 <td><p>0.416286</p></td>
 <td><p>0.416286</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 10 trials: CI lower</p></td>
@@ -1591,61 +1591,61 @@
 <tr class="row-odd"><td><p>after 10 trials: CI upper</p></td>
 <td><p>0.728642</p></td>
 <td><p>0.728642</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 11 trials: odds ratio</p></td>
 <td><p>0.365452</p></td>
 <td><p>0.365452</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 11 trials: CI lower</p></td>
 <td><p>0.208132</p></td>
 <td><p>0.208132</p></td>
-<td><p>2.5e-16</p></td>
+<td><p>1.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 11 trials: CI upper</p></td>
 <td><p>0.641684</p></td>
 <td><p>0.641684</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 12 trials: odds ratio</p></td>
 <td><p>0.380245</p></td>
 <td><p>0.380245</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 12 trials: CI lower</p></td>
 <td><p>0.231817</p></td>
 <td><p>0.231817</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 12 trials: CI upper</p></td>
 <td><p>0.623706</p></td>
 <td><p>0.623706</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 13 trials: odds ratio</p></td>
 <td><p>0.393936</p></td>
 <td><p>0.393936</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 13 trials: CI lower</p></td>
 <td><p>0.253285</p></td>
 <td><p>0.253285</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 13 trials: CI upper</p></td>
 <td><p>0.612693</p></td>
 <td><p>0.612693</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 14 trials: odds ratio</p></td>
@@ -1669,25 +1669,25 @@
 <tr class="row-even"><td><p>after 15 trials: odds ratio</p></td>
 <td><p>0.41705</p></td>
 <td><p>0.41705</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 15 trials: CI lower</p></td>
 <td><p>0.27743</p></td>
 <td><p>0.27743</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 15 trials: CI upper</p></td>
 <td><p>0.626938</p></td>
 <td><p>0.626938</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>after 16 trials: odds ratio</p></td>
 <td><p>0.464595</p></td>
 <td><p>0.464595</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>after 16 trials: CI lower</p></td>
@@ -1699,7 +1699,7 @@
 <tr class="row-odd"><td><p>after 16 trials: CI upper</p></td>
 <td><p>0.703655</p></td>
 <td><p>0.703655</p></td>
-<td><p>≤ 1.1e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -1714,7 +1714,6 @@
 </section>
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
-<p><em>About the counts.</em> The tables on this page list 234 values. The text below may count saved quantities that are not all listed in a table (it names 239), so its numbers can differ from the 234 listed here.</p>
 <p>The tables set the R 5.3-4 value beside the Python value for 239 quantities. 239 of them agree with R to within 1e-6. The largest difference is 1.1e-12.</p>
 <p>All of these methods are closed-form or use the same one-dimensional REML fit, so agreement to many digits is expected. The three rows “stops with an error” and the row
 “side is right” are yes or no checks coded as 1 or 0; they agree because Python stops where R stops and picks the side that R picks.</p>
@@ -1755,7 +1754,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

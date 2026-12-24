@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -159,7 +159,7 @@
   <section id="is-the-pooled-effect-inflated-by-publication-bias">
 <h1>Is the pooled effect inflated by publication bias?<a class="headerlink" href="#is-the-pooled-effect-inflated-by-publication-bias" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Is the pooled effect inflated by publication bias?</p><p>Related R write-up: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:funnel_plot_variations">the <code>metafor</code> project page</a>.</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 71 values, 1 of them above the tolerance of the check (largest difference 1.3e-06). The recorded reason is on the <a class="reference internal" href="../r-check/analyses/pubbias.html"><span class="std std-doc">details page</span></a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 71 values, largest difference 7.1e-15. <a class="reference internal" href="../r-check/analyses/pubbias.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p><strong>The question.</strong> Studies with small samples and unimpressive results are less likely to be published. If that happens, the studies we can find overestimate the effect, and a funnel plot of effect size against precision looks lopsided. How strong is the evidence of such a pattern here, and how much would the pooled effect change if we allowed for it?</p>
@@ -218,24 +218,34 @@
 </div>
 <section id="code-for-the-figures-steps-2-and-6">
 <h3>Code for the figures (Steps 2 and 6)<a class="headerlink" href="#code-for-the-figures-steps-2-and-6" title="Link to this heading">¶</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">)</span>
+<p>The Python block saves each picture to the current folder; the R block draws to the current graphics device (the R pictures shown were saved at 6.5 by 5 inches and 150 dpi).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>             <span class="c1"># draw to files, without a window</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>                                   <span class="c1"># render a recorded drawing to a picture file</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">));</span> <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">-py.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+
 <span class="n">tf</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">trimfill</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="p">[</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"gray55"</span><span class="p">,</span> <span class="s2">"gray75"</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log odds ratio"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="p">[</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"gray55"</span><span class="p">,</span> <span class="s2">"gray75"</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log odds ratio"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="s2">"seinv"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="p">[</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"gray55"</span><span class="p">,</span> <span class="s2">"gray75"</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log odds ratio"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">plot_selmodel</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"negexp"</span><span class="p">))</span>
+<span class="n">lab</span> <span class="o">=</span> <span class="s2">"Log odds ratio"</span>
+<span class="n">shade</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"gray55"</span><span class="p">,</span> <span class="s2">"gray75"</span><span class="p">]</span>
+<span class="n">save</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="n">shade</span><span class="p">,</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="n">lab</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="s2">"funnel-contour"</span><span class="p">)</span>
+<span class="n">save</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="n">shade</span><span class="p">,</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="n">lab</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="s2">"funnel-trimfill"</span><span class="p">)</span>
+<span class="n">save</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="s2">"seinv"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="n">shade</span><span class="p">,</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="n">lab</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="s2">"funnel-precision"</span><span class="p">)</span>
+<span class="n">save</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">plot_selmodel</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"negexp"</span><span class="p">),</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="s2">"selmodel-negexp"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>In Python the calls are made with <code class="docutils literal notranslate"><span class="pre">draw=False</span></code> and the recorded drawing is rendered to an image with <code class="docutils literal notranslate"><span class="pre">metafor.plot_render.render</span></code>. The scripts hold the exact code, including the image sizes.</p>
+<p>In Python the calls are made with <code class="docutils literal notranslate"><span class="pre">draw=False</span></code> and the recorded drawing is rendered to an image with <code class="docutils literal notranslate"><span class="pre">metafor.plot_render.render</span></code>.</p>
 </section>
 </section>
 <section id="output">
 <h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
 <p>What the code above prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>random-effects fit [0.21888977] [0.04939579] 0.02239517493128792
-regtest sei 2.1055070024313447 0.035247198423027495 0.021609667878164235 -0.17744167387677065 0.22066100963309912
-regtest vi 1.839607373815951 0.0658259010168085 0.14054684231394285 0.0194981323718494 0.2615955522560363
-regtest lm 2.3824144166025643 0.02276419970340669 35 0.005037323075463597 -0.16935367122428294 0.17942831737521012
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>random-effects fit [0.21888977] [0.04939579] 0.022395174931287946
+regtest sei 2.1055070024313425 0.035247198423027676 0.02160966787816436 -0.17744167387677057 0.22066100963309931
+regtest vi 1.8396073738159537 0.06582590101680809 0.1405468423139429 0.01949813237184944 0.26159555225603637
+regtest lm 2.3824144166025634 0.02276419970340673 35 0.005037323075463496 -0.16935367122428305 0.17942831737521006
 ranktest 0.14414414414414414 0.2156881246696123
 trimfill L0 7 4.039937260046916 [0.17447117] [0.07954674] [0.2693956]
 trimfill R0 7 4.0 [0.17447117] [0.07954674] [0.2693956]
@@ -243,11 +253,11 @@ fsn Rosenthal 393.0
 fsn Orwin 37.0
 fsn Rosenberg 202.0
 fsn General 112.0
-tes 7 7.0244184718049105 0.9965237731916282 0.00010477572921915179 0.5040835025207542 0.10283370342677209
-selmodel stepfun [0.19440154] 0.016622629712481487 0.7643952430312769 0.5989381987525157 0.11705272748246287 0.7322532918273605
-selmodel negexp [0.00488639] 0.026217277234634243 [2.77677842] [1.54162094] 4.127702396899533 0.0421865910856211
-selmodel halfnorm [0.10111117] 0.032101963477261984 [2.02868338] [1.41262153] 2.5336618708308087 0.11144132599183898
-selmodel logistic [0.03238775] 0.029190412710735837 [3.19686912] [1.54012655] 3.6886984682368933 0.05478234869617624
+tes 7 7.024418471804916 0.9965237731916274 0.00010477572921920074 0.5040835025207552 0.10283370342677164
+selmodel stepfun [0.19440154] 0.016622629712507914 0.764395243031215 0.5989381989591857 0.11705272748246287 0.7322532918273605
+selmodel negexp [0.00488639] 0.026217277234641744 [2.77677842] [1.54161999] 4.12770239689954 0.0421865910856208
+selmodel halfnorm [0.10111117] 0.032101963477303014 [2.02868338] [1.41262152] 2.5336618708308123 0.11144132599183858
+selmodel logistic [0.03238775] 0.02919041271071568 [3.19686912] [1.54012657] 3.6886984682368897 0.054782348696176306
 </pre></div>
 </div>
 </section>
@@ -307,7 +317,7 @@ selmodel logistic [0.03238775] 0.029190412710735837 [3.19686912] [1.54012655] 3.
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

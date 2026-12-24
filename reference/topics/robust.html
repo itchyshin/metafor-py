@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -408,7 +408,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]))</span>
 
 <span class="c1">### use methods from the clubSandwich package</span>
-<span class="c1"># Python: skipped, clubSandwich=TRUE fails in R itself (package not installed)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">clubSandwich</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
 <span class="c1">### fit meta-regression model</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ length"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
@@ -418,7 +418,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]))</span>
 
 <span class="c1">### use methods from the clubSandwich package</span>
-<span class="c1"># Python: skipped, clubSandwich=TRUE fails in R itself (package not installed)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">clubSandwich</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
 <span class="c1">############################################################################</span>
 
@@ -433,7 +433,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]))</span>
 
 <span class="c1">### use methods from the clubSandwich package</span>
-<span class="c1"># Python: skipped, clubSandwich=TRUE fails in R itself (package not installed)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"district"</span><span class="p">],</span> <span class="n">clubSandwich</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
 <span class="c1">############################################################################</span>
 
@@ -453,10 +453,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">]))</span>
 
 <span class="c1">### use methods from the clubSandwich package</span>
-<span class="c1"># Python: skipped, clubSandwich=TRUE fails in R itself (package not installed)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">robust</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">],</span> <span class="n">clubSandwich</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
 </div>
-<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (215 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (337 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -495,7 +495,30 @@ estimate      se¹    tval¹  df¹    pval¹   ci.lb¹   ci.ub¹
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;], clubSandwich=True))</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Number of estimates:   48
+Number of clusters:    48
+Estimates per cluster: 1
+
+Model Results:
+
+estimate      se¹    tval¹     df¹    pval¹   ci.lb¹   ci.ub¹      
+  0.2219  0.0460   4.8280   41.04   &lt;.0001   0.1291   0.3148   *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t-test and confidence interval, df: Satterthwaite approx)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
 tau (square root of estimated tau^2 value):             0.2100
@@ -544,7 +567,35 @@ length     0.0149  0.0059   2.5464   44   0.0145    0.0031   0.0268   *
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t/F-tests and confidence intervals, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+   approx t/F-tests and confidence intervals, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;], clubSandwich=True))</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
+tau (square root of estimated tau^2 value):             0.2100
+I^2 (residual heterogeneity / unaccounted variability): 55.26%
+H^2 (unaccounted variability / sampling variability):   2.24
+R^2 (amount of heterogeneity accounted for):            5.08%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 96.2810, p-val &lt; .0001
+
+Number of estimates:   46
+Number of clusters:    46
+Estimates per cluster: 1
+
+Test of Moderators (coefficient 2):¹
+F(df1 = 1, df2 = 19.16) = 6.3961, p-val = 0.0204
+
+Model Results:
+
+         estimate      se¹    tval¹     df¹    pval¹    ci.lb¹   ci.ub¹    
+intrcpt    0.0692  0.0655   1.0560   16.51   0.3062   -0.0694   0.2077     
+length     0.0149  0.0059   2.5290   19.16   0.0204    0.0026   0.0273   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t/F-tests and confidence intervals, df: Satterthwaite approx)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
 
 Variance Components:
 
@@ -585,7 +636,31 @@ estimate      se¹    tval¹  df¹    pval¹    ci.lb¹   ci.ub¹
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;district&quot;], clubSandwich=True))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Number of estimates:   56
+Number of clusters:    11
+Estimates per cluster: 3-11 (mean: 5.09, median: 4)
+
+Model Results:
+
+estimate      se¹    tval¹    df¹    pval¹    ci.lb¹   ci.ub¹    
+  0.1847  0.0845   2.1870   9.86   0.0540   -0.0038   0.3733   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t-test and confidence interval, df: Satterthwaite approx)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
 
 Variance Components:
 
@@ -648,7 +723,42 @@ outcomePD    0.3534  0.0675    5.2338    3   0.0136    0.1385    0.5683   *
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t/F-tests and confidence intervals, df: residual method)</pre></details></section>
+   approx t/F-tests and confidence intervals, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;trial&quot;], clubSandwich=True))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val &lt; .0001
+
+Number of estimates:   10
+Number of clusters:    5
+Estimates per cluster: 2
+
+Test of Moderators (coefficients 1:2):¹
+F(df1 = 2, df2 = 2.76) = 40.7911, p-val = 0.0089
+
+Model Results:
+
+           estimate      se¹     tval¹    df¹    pval¹    ci.lb¹    ci.ub¹     
+outcomeAL   -0.3392  0.0892   -3.8031   3.81   0.0208   -0.5919   -0.0866    * 
+outcomePD    0.3534  0.0582    6.0776   3.79   0.0044    0.1884    0.5185   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t/F-tests and confidence intervals, df: Satterthwaite approx)</pre></details></section>
 </section>
 
 
@@ -677,7 +787,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

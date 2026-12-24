@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -115,7 +115,7 @@
   <section id="figures-checked-against-r-plot-of-a-permutation-distribution">
 <h1>Figures checked against R: Plot of a permutation distribution<a class="headerlink" href="#figures-checked-against-r-plot-of-a-permutation-distribution" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Plot of a permutation distribution</p><p><a class="reference internal" href="../../plots/permutation-distribution.html"><span class="std std-doc">Back to the lesson: Plot of a permutation distribution</span></a></p>
-<p class="count-line" data-n="58" data-big="9.1e-15" data-bad="0"><strong>Values listed on this page: 58</strong> (Python beside R, in the tables below). Largest difference 9.1e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
+<p class="count-line" data-n="58" data-big="4.4e-15" data-bad="0"><strong>Values listed on this page: 58</strong> (Python beside R, in the tables below). Largest difference 4.4e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>A permutation test asks how unusual the observed test statistic is among the values it would take if the data were rearranged in every way the null hypothesis allows. For an
 intercept-only meta-analysis the null hypothesis says the effects are symmetric around zero, so the rearrangements are all the ways of flipping the signs of the effects; for a meta-regression
@@ -214,20 +214,17 @@ plot(perm3, beta = 2)
 dev.off()
 
 # The random version: iter = 1000 random rearrangements instead of all of them (a Monte Carlo approximation of the exact test)
-set.seed(1234)
-permr &lt;- permutest(res2, iter = 1000, progbar = FALSE)
+permr &lt;- permutest(res2, iter = 1000, seed = 1234, progbar = FALSE)
 permr
 
 # Part 3: too many rearrangements to list (13 BCG trials, latitude): the random version is then a real Monte Carlo approximation
 dat3 &lt;- escalc(measure = &quot;RR&quot;, ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
 res3 &lt;- rma(yi, vi, mods = ~ ablat, data = dat3, method = &quot;REML&quot;)
-set.seed(1234)
-permr3 &lt;- permutest(res3, iter = 2000, progbar = FALSE)
+permr3 &lt;- permutest(res3, iter = 2000, seed = 1234, progbar = FALSE)
 permr3
 png(&quot;perm_bcg_R.png&quot;, width = 7, height = 4.5, units = &quot;in&quot;, res = 200)
 plot(permr3, lwd = c(2, 2, 0, 4), legend = TRUE)
-dev.off()</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.py</span></code>) run these snippets and
-additionally write the numbers to a results file. In Python the arguments are <code class="docutils literal notranslate"><span class="pre">mf.permutest(res,</span> <span class="pre">exact=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">mf.plot_permutest(perm)</span></code> (R’s <code class="docutils literal notranslate"><span class="pre">plot</span></code> method is a function of its own there).</p>
+dev.off()</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). In Python the arguments are <code class="docutils literal notranslate"><span class="pre">mf.permutest(res,</span> <span class="pre">exact=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">mf.plot_permutest(perm)</span></code> (R’s <code class="docutils literal notranslate"><span class="pre">plot</span></code> method is a function of its own there).</p>
 </section>
 <section id="figures">
 <h2>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h2>
@@ -244,9 +241,9 @@ that normal theory would use. R, Python:</p>
 <p>The random version for the BCG trials (latitude as the moderator, 2000 random rearrangements). R, Python:</p>
 <p><img alt="Random permutation distribution, BCG trials, Python" src="../../_images/perm_bcg_Python.png" /></p>
 <p><img alt="Random permutation distribution, BCG trials, R" src="../../_images/perm_bcg_R.png" /></p>
-<p>Both languages draw the same histograms with the same bins and the same marked lines, because the permutation distributions are the same. They differ in styling: fonts, line widths, the colour of the shaded tail and the
-shape of the figure, which is each language’s own drawing code (R base graphics, matplotlib). The R and Python figures follow the sizes asked for (1400 by 900, and 1400 by 1400 for the meta-regression).
-One further visible difference is in the meta-regression figure, in the title of the coefficient panel: R titles it “Coefficient: sei” (the name of the moderator), Python “Coefficient: X2”. Python falls back to a generic label “X” plus a number when the result carries no coefficient names, and counts the intercept in that number. Why the name is missing in Python was not investigated, so the cause is untested; the slope itself is the same coefficient in both.</p>
+<p>Both languages draw the same histograms with the same bins and the same marked lines for the exact tests, because the permutation distributions are the same. The BCG figures of the random version also show the same histogram, because <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">1234</span></code> gives the same rearrangements in each language. The figures also differ in styling: fonts, line widths, the colour of the shaded tail and the
+layout, which is each language’s own drawing code (R base graphics, matplotlib). Both sets are drawn at 1400 by 900 pixels, except the meta-regression figure, which is 1400 by 1400.
+In the meta-regression figure, R and Python both title the coefficient panel “Coefficient: sei”, the name of the moderator.</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
@@ -341,13 +338,13 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-odd"><td><p>5th percentile</p></td>
 <td><p>-1.66184</p></td>
 <td><p>-1.66184</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>6.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>First quartile</p></td>
 <td><p>-0.721939</p></td>
 <td><p>-0.721939</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Median</p></td>
@@ -359,13 +356,13 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-even"><td><p>Third quartile</p></td>
 <td><p>0.721939</p></td>
 <td><p>0.721939</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>95th percentile</p></td>
 <td><p>1.66184</p></td>
 <td><p>1.66184</p></td>
-<td><p>2.0e-15</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Maximum</p></td>
@@ -398,31 +395,31 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-odd"><td><p>Intercept</p></td>
 <td><p>0.582918</p></td>
 <td><p>0.582918</p></td>
-<td><p>3.8e-15</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Slope</p></td>
 <td><p>-0.0223213</p></td>
 <td><p>-0.0223213</p></td>
-<td><p>1.6e-15</p></td>
+<td><p>1.7e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>z value of the slope</p></td>
 <td><p>-0.0111868</p></td>
 <td><p>-0.0111868</p></td>
-<td><p>7.9e-16</p></td>
+<td><p>1.0e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>QM statistic</p></td>
 <td><p>0.000125144</p></td>
 <td><p>0.000125144</p></td>
-<td><p>1.8e-17</p></td>
+<td><p>4.6e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>p value of QM, normal theory (chi-square)</p></td>
 <td><p>0.991074</p></td>
 <td><p>0.991074</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Number of permutations</p></td>
@@ -479,55 +476,55 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-even"><td><p>Mean</p></td>
 <td><p>-0.000362338</p></td>
 <td><p>-0.000362338</p></td>
-<td><p>2.0e-16</p></td>
+<td><p>1.5e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard deviation</p></td>
 <td><p>0.563096</p></td>
 <td><p>0.563096</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Minimum</p></td>
 <td><p>-1.03727</p></td>
 <td><p>-1.03727</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>5th percentile</p></td>
 <td><p>-0.883207</p></td>
 <td><p>-0.883207</p></td>
-<td><p>4.0e-15</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>First quartile</p></td>
 <td><p>-0.44555</p></td>
 <td><p>-0.44555</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Median</p></td>
 <td><p>-0.0372726</p></td>
 <td><p>-0.0372726</p></td>
-<td><p>6.2e-17</p></td>
+<td><p>4.3e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Third quartile</p></td>
 <td><p>0.49782</p></td>
 <td><p>0.49782</p></td>
-<td><p>7.2e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>95th percentile</p></td>
 <td><p>0.869802</p></td>
 <td><p>0.869802</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>3.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Maximum</p></td>
 <td><p>0.983326</p></td>
 <td><p>0.983326</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -548,55 +545,55 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-even"><td><p>Mean</p></td>
 <td><p>0.316637</p></td>
 <td><p>0.316637</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard deviation</p></td>
 <td><p>0.287856</p></td>
 <td><p>0.287856</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Minimum</p></td>
 <td><p>5.94712e-07</p></td>
 <td><p>5.94712e-07</p></td>
-<td><p>3.3e-19</p></td>
+<td><p>5.3e-22</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>5th percentile</p></td>
 <td><p>0.00344488</p></td>
 <td><p>0.00344488</p></td>
-<td><p>7.0e-17</p></td>
+<td><p>4.3e-19</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>First quartile</p></td>
 <td><p>0.0679415</p></td>
 <td><p>0.0679415</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Median</p></td>
 <td><p>0.212611</p></td>
 <td><p>0.212611</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>1.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Third quartile</p></td>
 <td><p>0.534502</p></td>
 <td><p>0.534502</p></td>
-<td><p>7.8e-16</p></td>
+<td><p>1.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>95th percentile</p></td>
 <td><p>0.870899</p></td>
 <td><p>0.870899</p></td>
-<td><p>1.4e-15</p></td>
+<td><p>7.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Maximum</p></td>
 <td><p>1.07594</p></td>
 <td><p>1.07594</p></td>
-<td><p>1.6e-15</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -635,64 +632,64 @@ One further visible difference is in the meta-regression figure, in the title of
 <tr class="row-odd"><td><p>Mean of the permuted slopes</p></td>
 <td><p>0.00869848</p></td>
 <td><p>0.00869848</p></td>
-<td><p>2.3e-16</p></td>
+<td><p>2.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Standard deviation of the permuted slopes</p></td>
 <td><p>0.722414</p></td>
 <td><p>0.722414</p></td>
-<td><p>0</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Minimum of the permuted slopes</p></td>
 <td><p>-1.38326</p></td>
 <td><p>-1.38326</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>5th percentile of the permuted slopes</p></td>
 <td><p>-1.17265</p></td>
 <td><p>-1.17265</p></td>
-<td><p>6.2e-15</p></td>
+<td><p>3.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>First quartile of the permuted slopes</p></td>
 <td><p>-0.522161</p></td>
 <td><p>-0.522161</p></td>
-<td><p>1.6e-15</p></td>
+<td><p>2.7e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Median of the permuted slopes</p></td>
 <td><p>-0.0522303</p></td>
 <td><p>-0.0522303</p></td>
-<td><p>3.2e-16</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Third quartile of the permuted slopes</p></td>
 <td><p>0.713112</p></td>
 <td><p>0.713112</p></td>
-<td><p>1.0e-15</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>95th percentile of the permuted slopes</p></td>
 <td><p>1.0276</p></td>
 <td><p>1.0276</p></td>
-<td><p>9.1e-15</p></td>
+<td><p>2.2e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Maximum of the permuted slopes</p></td>
 <td><p>1.32205</p></td>
 <td><p>1.32205</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="the-random-version-not-compared-draw-for-draw">
-<h3>The random version (not compared draw for draw)<a class="headerlink" href="#the-random-version-not-compared-draw-for-draw" title="Link to this heading">¶</a></h3>
-<p>The random version fits the model to randomly chosen rearrangements, so its p value is an estimate that depends on the random numbers. R and Python each use their own generator, so their draws, and therefore
-their p values, are expected to differ by Monte Carlo error; the other rows (the data and the fit) are the same. Each language was run once with its own seed (1234); the values are single runs, not averages.</p>
+<section id="the-random-version">
+<h3>The random version<a class="headerlink" href="#the-random-version" title="Link to this heading">¶</a></h3>
+<p>The random version fits the model to randomly chosen rearrangements, so its p value is an estimate that depends on the random numbers. With <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">1234</span></code> in <code class="docutils literal notranslate"><span class="pre">permutest</span></code>, R and Python draw the same rearrangements,
+so their p values agree. The values are from a single run, not averages. In R, calling <code class="docutils literal notranslate"><span class="pre">set.seed(1234)</span></code> before <code class="docutils literal notranslate"><span class="pre">permutest</span></code> instead of passing <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">1234</span></code> gives other draws (p value 0.011 here).</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
@@ -719,7 +716,7 @@ their p values, are expected to differ by Monte Carlo error; the other rows (the
 </tr>
 <tr class="row-even"><td><p>p value, 2000 random rearrangements</p></td>
 <td><p>0.004</p></td>
-<td><p>0.011</p></td>
+<td><p>0.004</p></td>
 </tr>
 </tbody>
 </table>
@@ -729,14 +726,12 @@ their p values, are expected to differ by Monte Carlo error; the other rows (the
 </section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<p>The tables compare 58 quantities for the exact tests. The largest absolute difference from R in any of them is 2.2e-14; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The random version is excluded from this
-statement, for the reason given above. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>The tables compare 58 quantities for the exact tests. The largest absolute difference from R in any of them is 2.2e-14; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The random version is not part of this count; its values are in the table above.</p>
 </section>
 <section id="what-each-language-provides">
 <h2>What each language provides<a class="headerlink" href="#what-each-language-provides" title="Link to this heading">¶</a></h2>
 <p>Everything this page uses runs in both languages: exact and random <code class="docutils literal notranslate"><span class="pre">permutest</span></code> on <code class="docutils literal notranslate"><span class="pre">rma.uni</span></code> fits, the plot of the permutation distribution of the z value, of the coefficient (<code class="docutils literal notranslate"><span class="pre">stat</span> <span class="pre">=</span> <span class="pre">&quot;coef&quot;</span></code>) and of the omnibus test, and
-the switch from random to exact enumeration when the number of rearrangements is below <code class="docutils literal notranslate"><span class="pre">iter</span></code>. Checked by running each option above. What cannot match R is the random version, as explained above: Python does not reproduce R’s <code class="docutils literal notranslate"><span class="pre">set.seed()</span></code> stream.
-If you need the same random rearrangements in R and Python, one way is to generate the permutation indices once, save them to a file and read them in both; this page does not do that.</p>
+the switch from random to exact enumeration when the number of rearrangements is below <code class="docutils literal notranslate"><span class="pre">iter</span></code>. Checked by running each option above. To get the same random rearrangements as R, pass <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span></code> to <code class="docutils literal notranslate"><span class="pre">permutest</span></code>.</p>
 </section>
 <section id="how-to-read-it">
 <h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
@@ -775,7 +770,7 @@ so each of those two patterns occurs twice: 4 of 64 patterns, p = 0.0625. This i
 <li><a class="reference internal" href="#permutation-distribution-of-the-slope-s-z-value-720-values">Permutation distribution of the slope’s z value (720 values)</a></li>
 <li><a class="reference internal" href="#permutation-distribution-of-the-qm-statistic-720-values">Permutation distribution of the QM statistic (720 values)</a></li>
 <li><a class="reference internal" href="#distribution-of-the-slope-itself-stat-coef">Distribution of the slope itself (stat = coef)</a></li>
-<li><a class="reference internal" href="#the-random-version-not-compared-draw-for-draw">The random version (not compared draw for draw)</a></li>
+<li><a class="reference internal" href="#the-random-version">The random version</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
@@ -792,7 +787,7 @@ so each of those two patterns occurs twice: 4 of 64 patterns, p = 0.0625. This i
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

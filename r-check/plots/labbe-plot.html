@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -115,7 +115,7 @@
   <section id="figures-checked-against-r-the-l-abbe-plot-for-binary-outcomes">
 <h1>Figures checked against R: The L’Abbe plot for binary outcomes<a class="headerlink" href="#figures-checked-against-r-the-l-abbe-plot-for-binary-outcomes" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / The L&#x27;Abbe plot for binary outcomes</p><p><a class="reference internal" href="../../plots/labbe-plot.html"><span class="std std-doc">Back to the lesson: The L’Abbe plot for binary outcomes</span></a></p>
-<p class="count-line" data-n="54" data-big="5.7e-14" data-bad="0"><strong>Values listed on this page: 54</strong> (Python beside R, in the tables below). Largest difference 5.7e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:labbe_plot">the <code>metafor</code> project page</a>.</p>
+<p class="count-line" data-n="54" data-big="5.0e-14" data-bad="0"><strong>Values listed on this page: 54</strong> (Python beside R, in the tables below). Largest difference 5.0e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:labbe_plot">the <code>metafor</code> project page</a>.</p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>A L’Abbe plot compares, study by study, the outcome in the two arms of a trial with a binary (or event-rate) outcome. Every
@@ -301,7 +301,7 @@ peto &lt;- tryCatch({ png(&quot;labbe_tmp_R.png&quot;); labbe(res_peto, ci = TRU
 # The other two person-time measures, IRD and IRSD, on the same trials (only the plotted coordinates are kept)
 ird &lt;- sapply(c(&quot;IRD&quot;, &quot;IRSD&quot;), function(m) {
   r &lt;- rma(measure = m, x1i = x1i, t1i = t1i, x2i = x2i, t2i = t2i, data = dat_ir, method = &quot;REML&quot;)
-  png(&quot;labbe_tmp_R.png&quot;); d &lt;- labbe(r); dev.off(); unlink(&quot;labbe_tmp_R.png&quot;); sum(d$x) + sum(d$y) })</code></pre></div></div><p>The snippets run on their own from the project folder (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, <code class="docutils literal notranslate"><span class="pre">draw=False</span></code>, and <code class="docutils literal notranslate"><span class="pre">render()</span></code> draws it). The scripts <code class="docutils literal notranslate"><span class="pre">labbe_plot.R</span></code> and <code class="docutils literal notranslate"><span class="pre">labbe_plot.py</span></code> run these snippets and also write the numbers compared below to a results file; <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">build_page.py</span></code> rebuilds this page from those files.</p>
+  png(&quot;labbe_tmp_R.png&quot;); d &lt;- labbe(r); dev.off(); unlink(&quot;labbe_tmp_R.png&quot;); sum(d$x) + sum(d$y) })</code></pre></div></div><p>The snippets run on their own from the project folder (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, <code class="docutils literal notranslate"><span class="pre">draw=False</span></code>, and <code class="docutils literal notranslate"><span class="pre">render()</span></code> draws it).</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
@@ -363,7 +363,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 </tr>
 </tbody>
 </table>
-<p>The three drawing systems differ in fonts, line widths and the legend frame, so the figures are not identical pixel by pixel. The coordinates behind them are compared numerically below.</p>
+<p>The drawing systems differ in fonts, line widths and the legend frame, so the figures are not identical pixel by pixel. The coordinates behind them are compared numerically below.</p>
 </section>
 <section id="fitted-models-and-plotted-coordinates">
 <h3>Fitted models and plotted coordinates<a class="headerlink" href="#fitted-models-and-plotted-coordinates" title="Link to this heading">¶</a></h3>
@@ -381,19 +381,19 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <tr class="row-even"><td><p>Pooled estimate (log scale)</p></td>
 <td><p>-0.864355</p></td>
 <td><p>-0.864355</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
 <td><p>0.122768</p></td>
 <td><p>0.122768</p></td>
-<td><p>5.1e-16</p></td>
+<td><p>5.0e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>τ²</p></td>
 <td><p>0.118259</p></td>
 <td><p>0.118259</p></td>
-<td><p>3.1e-16</p></td>
+<td><p>3.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Q statistic</p></td>
@@ -483,7 +483,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <tr class="row-even"><td><p>Pooled estimate (log scale)</p></td>
 <td><p>-1.30012</p></td>
 <td><p>-1.30012</p></td>
-<td><p>4.2e-15</p></td>
+<td><p>4.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
@@ -501,7 +501,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <tr class="row-odd"><td><p>Q statistic</p></td>
 <td><p>33.5329</p></td>
 <td><p>33.5329</p></td>
-<td><p>5.7e-14</p></td>
+<td><p>5.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>I² (%)</p></td>
@@ -651,13 +651,13 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <tr class="row-even"><td><p>Pooled estimate (log scale)</p></td>
 <td><p>-1.01682</p></td>
 <td><p>-1.01682</p></td>
-<td><p>2.7e-15</p></td>
+<td><p>2.9e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Standard error</p></td>
 <td><p>0.163459</p></td>
 <td><p>0.163459</p></td>
-<td><p>1.9e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>τ²</p></td>
@@ -669,7 +669,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <tr class="row-odd"><td><p>Q statistic</p></td>
 <td><p>2.96246</p></td>
 <td><p>2.96246</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>I² (%)</p></td>
@@ -767,7 +767,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 </section>
 <section id="agreement">
 <h3>Agreement<a class="headerlink" href="#agreement" title="Link to this heading">¶</a></h3>
-<p>The largest difference between R and Python over all 54 compared quantities is 5.7e-14, below the 1e-6 tolerance.</p>
+<p>The largest difference between R and Python over all 54 compared quantities is 5.0e-14, below the 1e-6 tolerance.</p>
 </section>
 <section id="notes-on-reading-the-plot">
 <h3>Notes on reading the plot<a class="headerlink" href="#notes-on-reading-the-plot" title="Link to this heading">¶</a></h3>
@@ -824,7 +824,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: The random-effects Mantel-Haenszel method<a class="headerlink" href="#numbers-checked-against-r-the-random-effects-mantel-haenszel-method" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / The random-effects Mantel-Haenszel method</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/random-effects-mh-method.html"><span class="std std-doc">The random-effects Mantel-Haenszel method</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../notes/random-effects-mh-method.html"><span class="std std-doc">Back to the lesson: The random-effects Mantel-Haenszel method</span></a></p>
-<p class="count-line" data-n="27" data-big="5.7e-14" data-bad="0"><strong>Values listed on this page: 27</strong> (Python beside R, in the tables below). Largest difference 5.7e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="27" data-big="4.3e-14" data-bad="0"><strong>Values listed on this page: 27</strong> (Python beside R, in the tables below). Largest difference 4.3e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># The "random-effects Mantel-Haenszel" calculation, step by step (five invented trials)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -202,43 +202,43 @@
 <tr class="row-even"><td><p>Q statistic (around the inverse-variance estimate)</p></td>
 <td><p>6.86318</p></td>
 <td><p>6.86318</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>I2 (%)</p></td>
 <td><p>41.718</p></td>
 <td><p>41.718</p></td>
-<td><p>5.7e-14</p></td>
+<td><p>3.6e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>tau2</p></td>
 <td><p>0.0613831</p></td>
 <td><p>0.0613831</p></td>
-<td><p>6.9e-18</p></td>
+<td><p>2.8e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>pooled log risk ratio</p></td>
 <td><p>-0.422181</p></td>
 <td><p>-0.422181</p></td>
-<td><p>6.1e-16</p></td>
+<td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>standard error</p></td>
 <td><p>0.175083</p></td>
 <td><p>0.175083</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>pooled risk ratio</p></td>
 <td><p>0.655615</p></td>
 <td><p>0.655615</p></td>
-<td><p>0</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>risk ratio, CI lower</p></td>
 <td><p>0.465177</p></td>
 <td><p>0.465177</p></td>
-<td><p>1.7e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>risk ratio, CI upper</p></td>
@@ -250,7 +250,7 @@
 <tr class="row-even"><td><p>risk ratio, prediction interval lower</p></td>
 <td><p>0.361755</p></td>
 <td><p>0.361755</p></td>
-<td><p>5.0e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>risk ratio, prediction interval upper</p></td>
@@ -352,37 +352,37 @@
 <tr class="row-odd"><td><p>pooled log risk ratio</p></td>
 <td><p>-0.422467</p></td>
 <td><p>-0.422467</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>standard error</p></td>
 <td><p>0.175304</p></td>
 <td><p>0.175304</p></td>
-<td><p>3.6e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>pooled risk ratio</p></td>
 <td><p>0.655428</p></td>
 <td><p>0.655428</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>risk ratio, CI lower</p></td>
 <td><p>0.464843</p></td>
 <td><p>0.464843</p></td>
-<td><p>3.9e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>risk ratio, CI upper</p></td>
 <td><p>0.924153</p></td>
 <td><p>0.924153</p></td>
-<td><p>5.6e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>risk ratio, prediction interval lower</p></td>
 <td><p>0.361168</p></td>
 <td><p>0.361168</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>risk ratio, prediction interval upper</p></td>
@@ -403,8 +403,7 @@
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
 <p><em>About the counts.</em> The tables on this page list 27 values. The text below may count saved quantities that are not all listed in a table (it names 29), so its numbers can differ from the 27 listed here.</p>
-<p>The tables above set the R 5.3-4 value beside the Python value for 29 quantities (a vector counts as one quantity, and the difference shown is the largest over its elements). The largest absolute difference from R is 5.7e-14. No quantity differs by more than 1e-6, the tolerance of the check column. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.
-All quantities on this page are closed-form calculations (no iterative estimation is involved once tau2 is fixed), so the agreement is at the level of rounding error.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 29 quantities (a vector counts as one quantity, and the difference shown is the largest over its elements). The largest absolute difference from R is 5.7e-14. No quantity differs by more than 1e-6, the tolerance of the check column. Every value was produced by running the R and Python code. All quantities on this page are closed-form calculations (no iterative estimation is involved once tau2 is fixed), so the agreement is at the level of rounding error.</p>
 </section>
 <section id="licence-and-credit">
 <h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
@@ -440,7 +439,7 @@ All quantities on this page are closed-form calculations (no iterative estimatio
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

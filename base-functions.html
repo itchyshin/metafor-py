@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -101,9 +101,9 @@
 <section id="optimisation-and-root-finding">
 <h2>Optimisation and root finding<a class="headerlink" href="#optimisation-and-root-finding" title="Link to this heading">¶</a></h2>
 <table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
-<tr id="b-optim"><td><code>optim</code></td><td>scipy.optimize.minimize (BFGS, CG, L-BFGS-B) with analytic gradient; Nelder-Mead via own _simplex (this is Python&#x27;s general-purpose optimiser; R&#x27;s Nelder-Mead option for selection models is a different thing and is not implemented)<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:444; src/metafor/_glmm.py:310; src/metafor/_rhelp.py:799 (optim_bfgs implementation)</code></span></td><td>Not R&#x27;s optim() code: scipy iterates and tolerances differ, so estimates match only to optimiser tolerance. R control list is partly mapped. optim_bfgs in _rhelp.py is a translation of R&#x27;s BFGS for some paths.</td><td><span class="badge ok">confirmed</span></td></tr>
-<tr id="b-nlminb"><td><code>nlminb</code></td><td>own minimize_newton (BFGS + Newton); NOT a translation of <code>PORT</code><br><span class="small">In the source: <code>src/metafor/_optim.py:166; src/metafor/_mv_optim.py:412</code></span></td><td>The default <code>metafor</code> optimiser is replaced. Warning is emitted if another optimizer is requested (rma_uni.py:724). Converged values agree to tolerance; iteration paths and convergence codes differ.</td><td><span class="badge ok">confirmed</span></td></tr>
-<tr id="b-nlm"><td><code>nlm</code></td><td>scipy BFGS stand-in<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:447</code></span></td><td>Stand-in only; the engine string records this.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-optim"><td><code>optim</code></td><td>scipy.optimize.minimize (BFGS, CG, L-BFGS-B) with analytic gradient; Nelder-Mead via own _simplex (this is Python&#x27;s general-purpose optimiser; R&#x27;s Nelder-Mead option for selection models is a different thing (it is optimizer=&#x27;optim&#x27; with optmethod=&#x27;Nelder-Mead&#x27;, and it also works)<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:444; src/metafor/_glmm.py:310; src/metafor/_rhelp.py:799 (optim_bfgs implementation)</code></span></td><td>Not R&#x27;s optim() code: scipy iterates and tolerances differ, so estimates match only to optimiser tolerance. R control list is partly mapped. optim_bfgs in _rhelp.py is a translation of R&#x27;s BFGS for some paths.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-nlminb"><td><code>nlminb</code></td><td>translation of the <code>PORT</code> routine DRMNF (R&#x27;s nlminb without bounds and without a gradient); the variant with bounds is not translated (as the Limitations page says; not re-checked here)<br><span class="small">In the source: <code>src/metafor/_nlminb.py</code></span></td><td>It is the default engine of rma_mv, and the translation is also used elsewhere (see the Limitations page).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-nlm"><td><code>nlm</code></td><td>translation of R&#x27;s nlm (optif9, method 1)<br><span class="small">In the source: <code>src/metafor/_nlm.py</code></span></td><td>Selectable in rma_mv (control optimizer = &quot;nlm&quot;; the default is nlminb); the engine string of the fit records &quot;nlm&quot;.</td><td><span class="badge ok">confirmed</span></td></tr>
 <tr id="b-uniroot"><td><code>uniroot</code></td><td>own translation of R zeroin2/uniroot (Brent)<br><span class="small">In the source: <code>src/metafor/_optim.py:73; src/metafor/_rhelp.py:742; src/metafor/bias_tests.py:150</code></span></td><td>Translated from R&#x27;s method (Brent) so that it follows R&#x27;s steps. The steps (iterates) were not compared with R. extendInt is handled only in bias_tests.uniroot_ext. Not scipy.brentq.</td><td><span class="badge ok">confirmed</span></td></tr>
 <tr id="b-optimize"><td><code>optimize</code></td><td>own translation of Brent_fmin<br><span class="small">In the source: <code>src/metafor/_rhelp.py:592; _rhelp.py:670</code></span></td><td>Not scipy.optimize.minimize_scalar; translated from R&#x27;s Brent_fmin. The steps (iterates) were not compared with R.</td><td><span class="badge ok">confirmed</span></td></tr>
 <tr id="b-integrate"><td><code>integrate</code></td><td>scipy.integrate.quad wrapped as r_integrate<br><span class="small">In the source: <code>src/metafor/_rhelp.py:775</code></span></td><td>R uses QUADPACK dqags with rel.tol=eps^0.25; scipy quad is also QUADPACK but error estimates and subdivision limits may differ slightly.</td><td><span class="badge ok">confirmed</span></td></tr>
@@ -183,7 +183,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

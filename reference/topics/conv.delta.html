@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -391,10 +391,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">conv_delta</span><span class="p">,</span> <span class="n">conv_wald</span><span class="p">,</span> <span class="n">conv_2x2</span><span class="p">,</span> <span class="n">transf_logit</span><span class="p">,</span> <span class="n">transf_dtolnor_norm</span><span class="p">,</span> <span class="n">transf_dtorpb</span><span class="p">,</span>
                      <span class="n">transf_lnortod_norm</span><span class="p">,</span> <span class="n">transf_rtod</span><span class="p">,</span> <span class="n">transf_lnortortet_pearson</span><span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">metafor._rhelp</span><span class="w"> </span><span class="kn">import</span> <span class="n">R_NA</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">na</span><span class="p">(</span><span class="o">*</span><span class="n">v</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">R_NA</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">names</span><span class="p">):</span>
     <span class="c1"># R: dat$name &lt;- NULL</span>
@@ -576,27 +575,17 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>
 </pre></div>
 </div>
-<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (270 lines, click to show)</summary><pre class="out">
-       yi     vi 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (270 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;PLO&quot;, xi=[5, 12], ni=[40, 80]))</code></p><pre class="out">       yi     vi 
 1 -1.9459 0.2286 
-2 -1.7346 0.0980 
-
-
-      yi     vi 
+2 -1.7346 0.0980 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">      yi     vi 
 1 0.1250 0.0027 
-2 0.1500 0.0016 
-
-         yi        vi
+2 0.1500 0.0016 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_delta(dat[&quot;yi&quot;], dat[&quot;vi&quot;], transf=transf_logit).to_pandas())</code></p><pre class="out">         yi        vi
 0 -1.945910  0.228571
-1 -1.734601  0.098039
-      yi        vi      yi.t      vi.t
+1 -1.734601  0.098039</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_delta(&quot;yi&quot;, &quot;vi&quot;, data=dat, transf=transf_logit, var_names=(&quot;yi.t&quot;, &quot;vi.t&quot;)).to_pandas())</code></p><pre class="out">      yi        vi      yi.t      vi.t
 0  0.125  0.002734 -1.945910  0.228571
-1  0.150  0.001594 -1.734601  0.098039
-         yi        vi
-0 -1.945910  0.228571
-1 -1.734601  0.098039
-
-  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
+1  0.150  0.001594 -1.734601  0.098039</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_delta(&quot;yi&quot;, &quot;vi&quot;, data=dat, transf=transf_logit, replace=&quot;all&quot;).to_pandas())</code></p><pre class="out">      yi        vi      yi.t      vi.t
+0  0.125  0.002734 -1.945910  0.228571
+1  0.150  0.001594 -1.734601  0.098039</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;D2ORN&quot;, m1i=&quot;m1i&quot;, sd1i=&quot;sd1i&quot;, n1i=&quot;n1i&quot;, m2i=&quot;m2i&quot;, sd2i=&quot;sd2i&quot;, n2i=&quot;n2i&quot;, data=dn))</code></p><pre class="out">  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
 1     1          Edinburgh 155  55   47 156  75   64 -0.5875 0.0356 
 2     2     Orpington-Mild  31  27    7  32  29    4 -0.5813 0.1756 
 3     3 Orpington-Moderate  75  64   17  71 119   29 -3.8441 0.1253 
@@ -605,9 +594,7 @@
 6     6  Montreal-Transfer  57  19    7  52  18    4  0.2861 0.1005 
 7     7          Newcastle  34  52   45  33  41   34  0.4541 0.1641 
 8     8               Umea 110  21   16 183  31   27 -0.7024 0.0405 
-9     9            Uppsala  60  30   27  52  23   20  0.4811 0.0988 
-
-   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
+9     9            Uppsala  60  30   27  52  23   20  0.4811 0.0988 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_delta(&quot;yi&quot;, &quot;vi&quot;, data=dat, transf=transf_dtolnor_norm, replace=&quot;all&quot;).to_pandas())</code></p><pre class="out">   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
 0      1           Edinburgh  155   55  ...   75    64 -0.587457  0.035571
 1      2      Orpington-Mild   31   27  ...   29     4 -0.581282  0.175582
 2      3  Orpington-Moderate   75   64  ...  119    29 -3.844051  0.125250
@@ -618,9 +605,7 @@
 7      8                Umea  110   21  ...   31    27 -0.702396  0.040469
 8      9             Uppsala   60   30  ...   23    20  0.481056  0.098764
 
-[9 rows x 10 columns]
-
-  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
+[9 rows x 10 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;RPB&quot;, m1i=&quot;m1i&quot;, sd1i=&quot;sd1i&quot;, n1i=&quot;n1i&quot;, m2i=&quot;m2i&quot;, sd2i=&quot;sd2i&quot;, n2i=&quot;n2i&quot;, data=dn))</code></p><pre class="out">  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
 1     1          Edinburgh 155  55   47 156  75   64 -0.1758 0.0030 
 2     2     Orpington-Mild  31  27    7  32  29    4 -0.1762 0.0151 
 3     3 Orpington-Moderate  75  64   17  71 119   29 -0.7609 0.0009 
@@ -629,9 +614,7 @@
 6     6  Montreal-Transfer  57  19    7  52  18    4  0.0871 0.0092 
 7     7          Newcastle  34  52   45  33  41   34  0.1384 0.0147 
 8     8               Umea 110  21   16 183  31   27 -0.2026 0.0031 
-9     9            Uppsala  60  30   27  52  23   20  0.1452 0.0086 
-
-   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
+9     9            Uppsala  60  30   27  52  23   20  0.1452 0.0086 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_delta(&quot;yi&quot;, &quot;vi&quot;, data=dat, transf=transf_dtorpb, n1i=&quot;n1i&quot;, n2i=&quot;n2i&quot;, replace=&quot;all&quot;).to_pandas())</code></p><pre class="out">   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
 0      1           Edinburgh  155   55  ...   75    64 -0.175810  0.002992
 1      2      Orpington-Mild   31   27  ...   29     4 -0.176188  0.015145
 2      3  Orpington-Moderate   75   64  ...  119    29 -0.760853  0.000870
@@ -642,10 +625,7 @@
 7      8                Umea  110   21  ...   31    27 -0.202555  0.003095
 8      9             Uppsala   60   30  ...   23    20  0.145164  0.008618
 
-[9 rows x 10 columns]
-{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;m1i&#x27;: array([2.03,  nan,  nan,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([0.95,  nan,  nan,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([ 32.,  95., 145.,  nan,  nan,  nan]), &#x27;m2i&#x27;: array([1.25,  nan,  nan,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([1.04,  nan,  nan,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([ 30.,  99., 155.,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.12,  nan,  nan,  nan,  nan]), &#x27;dval&#x27;: array([ nan,  nan, 0.37,  nan,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, 26., nan, nan]), &#x27;bi&#x27;: array([nan, nan, nan, 58., nan, nan]), &#x27;ci&#x27;: array([nan, nan, nan, 11., nan, nan]), &#x27;di&#x27;: array([nan, nan, nan, 74., nan, nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan, 2.56,  nan]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan, 1.23,  nan]), &#x27;upper&#x27;: array([nan, nan, nan, nan, 5.3, nan]), &#x27;corr&#x27;: array([ nan,  nan,  nan,  nan,  nan, 0.32]), &#x27;ntot&#x27;: array([nan, nan, nan, nan, nan, 86.])}
-
-  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+[9 rows x 10 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;m1i&#x27;: array([2.03,  nan,  nan,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([0.95,  nan,  nan,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([ 32.,  95., 145.,  nan,  nan,  nan]), &#x27;m2i&#x27;: array([1.25,  nan,  nan,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([1.04,  nan,  nan,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([ 30.,  99., 155.,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.12,  nan,  nan,  nan,  nan]), &#x27;dval&#x27;: array([ nan,  nan, 0.37,  nan,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, 26., nan, nan]), &#x27;bi&#x27;: array([nan, nan, nan, 58., nan, nan]), &#x27;ci&#x27;: array([nan, nan, nan, 11., nan, nan]), &#x27;di&#x27;: array([nan, nan, nan, 74., nan, nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan, 2.56,  nan]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan, 1.23,  nan]), &#x27;upper&#x27;: array([nan, nan, nan, nan, 5.3, nan]), &#x27;corr&#x27;: array([ nan,  nan,  nan,  nan,  nan, 0.32]), &#x27;ntot&#x27;: array([nan, nan, nan, nan, nan, 86.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
 1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
 2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
 3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
@@ -658,10 +638,7 @@
 3   NA 0.3691 0.0136 
 4   NA     NA     NA 
 5   NA     NA     NA 
-6   86     NA     NA 
-
-
-  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+6   86     NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
 1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
 2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
 3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
@@ -674,9 +651,7 @@
 3   NA 0.3691 0.0136 
 4   NA 0.6690 0.0588 
 5   NA     NA     NA 
-6   86     NA     NA 
-
-   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
+6   86     NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
 0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420       NaN       NaN
 1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864       NaN       NaN
 2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575       NaN       NaN
@@ -684,8 +659,7 @@
 4    5.0   NaN   NaN    NaN  ...       NaN       NaN  0.940007  0.138855
 5    6.0   NaN   NaN    NaN  ...       NaN       NaN       NaN       NaN
 
-[6 rows x 22 columns]
-   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
+[6 rows x 22 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
 0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420       NaN       NaN
 1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864       NaN       NaN
 2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575       NaN       NaN
@@ -693,9 +667,7 @@
 4    5.0   NaN   NaN    NaN  ...  0.569701  0.051003  0.940007  0.138855
 5    6.0   NaN   NaN    NaN  ...       NaN       NaN       NaN       NaN
 
-[6 rows x 22 columns]
-
-  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+[6 rows x 22 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
 1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
 2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
 3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
@@ -708,9 +680,7 @@
 3   NA 0.3690679 0.01357518     NA     NA 
 4   NA 0.6689838 0.05881562     NA     NA 
 5   NA 0.5697014 0.05100275     NA     NA 
-6   86        NA         NA 0.3200 0.0095 
-
-   study   m1i  sd1i    n1i  ...        yi        vi    ri       vri
+6   86        NA         NA 0.3200 0.0095 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study   m1i  sd1i    n1i  ...        yi        vi    ri       vri
 0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420   NaN       NaN
 1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864   NaN       NaN
 2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575   NaN       NaN
@@ -718,8 +688,7 @@
 4    5.0   NaN   NaN    NaN  ...  0.569701  0.051003   NaN       NaN
 5    6.0   NaN   NaN    NaN  ...  0.528151  0.029547  0.32  0.009479
 
-[6 rows x 22 columns]
-   study   m1i  sd1i    n1i   m2i  ...  upper  corr  ntot        yi        vi
+[6 rows x 22 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study   m1i  sd1i    n1i   m2i  ...  upper  corr  ntot        yi        vi
 0    1.0  2.03  0.95   32.0  1.25  ...    NaN   NaN   NaN  0.774448  0.069420
 1    2.0   NaN   NaN   95.0   NaN  ...    NaN   NaN   NaN  0.303288  0.020864
 2    3.0   NaN   NaN  145.0   NaN  ...    NaN   NaN   NaN  0.369068  0.013575
@@ -727,9 +696,7 @@
 4    5.0   NaN   NaN    NaN   NaN  ...    5.3   NaN   NaN  0.569701  0.051003
 5    6.0   NaN   NaN    NaN   NaN  ...    NaN  0.32  86.0  0.528151  0.029547
 
-[6 rows x 20 columns]
-
-Equal-Effects Model (k = 6)
+[6 rows x 20 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;EE&quot;))</code></p><pre class="out">Equal-Effects Model (k = 6)
 
 I^2 (total heterogeneity / total variability):   0.00%
 H^2 (total variability / sampling variability):  0.87
@@ -743,11 +710,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.4519  0.0696  6.4933  &lt;.0001  0.3155  0.5883  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;ri&#x27;: array([0.42,  nan,  nan,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.85,  nan,  nan,  nan,  nan]), &#x27;phi&#x27;: array([ nan,  nan,  nan, 0.27,  nan,  nan]), &#x27;ni&#x27;: array([ 93., 182.,  nan, 112.,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, nan, 61., nan]), &#x27;bi&#x27;: array([nan, nan, nan, nan, 36., nan]), &#x27;ci&#x27;: array([nan, nan, nan, nan, 39., nan]), &#x27;di&#x27;: array([nan, nan, nan, nan, 57., nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.86]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.12]), &#x27;upper&#x27;: array([nan, nan, nan, nan, nan, 3.1]), &#x27;m1i&#x27;: array([ nan,  nan, 54.1,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([ nan,  nan, 5.79,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([nan, nan, 66., 75., nan, nan]), &#x27;m2i&#x27;: array([ nan,  nan, 51.7,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([ nan,  nan, 6.23,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([nan, nan, 65., 88., nan, nan])}
-
-  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;ri&#x27;: array([0.42,  nan,  nan,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.85,  nan,  nan,  nan,  nan]), &#x27;phi&#x27;: array([ nan,  nan,  nan, 0.27,  nan,  nan]), &#x27;ni&#x27;: array([ 93., 182.,  nan, 112.,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, nan, 61., nan]), &#x27;bi&#x27;: array([nan, nan, nan, nan, 36., nan]), &#x27;ci&#x27;: array([nan, nan, nan, nan, 39., nan]), &#x27;di&#x27;: array([nan, nan, nan, nan, 57., nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.86]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.12]), &#x27;upper&#x27;: array([nan, nan, nan, nan, nan, 3.1]), &#x27;m1i&#x27;: array([ nan,  nan, 54.1,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([ nan,  nan, 5.79,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([nan, nan, 66., 75., nan, nan]), &#x27;m2i&#x27;: array([ nan,  nan, 51.7,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([ nan,  nan, 6.23,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([nan, nan, 65., 88., nan, nan])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
 1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
@@ -760,10 +723,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 3  65     NA     NA 
 4  88     NA     NA 
 5  NA     NA     NA 
-6  NA     NA     NA 
-
-
-  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+6  NA     NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
 1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
@@ -776,19 +736,15 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 3  65 0.2471 0.0109 
 4  88     NA     NA 
 5  NA     NA     NA 
-6  NA     NA     NA 
+6  NA     NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
+1    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373
+2    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058
+3    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938
+4    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0       NaN       NaN
+5    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
+6    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
 
-   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
-0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373
-1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058
-2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938
-3    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0       NaN       NaN
-4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
-5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
-
-[6 rows x 20 columns]
-
-  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+[6 rows x 20 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
 1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
 3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
@@ -801,9 +757,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 3  65 0.2471 0.0109 
 4  88 0.4654 0.0203 
 5  NA 0.3429 0.0107 
-6  NA     NA     NA 
-
-   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
+6  NA     NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
 0    1.0  0.42   NaN   NaN  ...  0.420000  0.007373       NaN       NaN
 1    2.0   NaN  2.85   NaN  ...  0.207790  0.005058       NaN       NaN
 2    3.0   NaN   NaN   NaN  ...  0.247129  0.010938       NaN       NaN
@@ -811,8 +765,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 4    5.0   NaN   NaN   NaN  ...  0.342922  0.010729       NaN       NaN
 5    6.0   NaN   NaN   NaN  ...       NaN       NaN  0.620576  0.067453
 
-[6 rows x 22 columns]
-   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
+[6 rows x 22 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
 0    1.0  0.42   NaN   NaN  ...  0.420000  0.007373       NaN       NaN
 1    2.0   NaN  2.85   NaN  ...  0.207790  0.005058       NaN       NaN
 2    3.0   NaN   NaN   NaN  ...  0.247129  0.010938       NaN       NaN
@@ -820,8 +773,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 4    5.0   NaN   NaN   NaN  ...  0.342922  0.010729       NaN       NaN
 5    6.0   NaN   NaN   NaN  ...  0.239415  0.009347  0.620576  0.067453
 
-[6 rows x 22 columns]
-   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
+[6 rows x 22 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
 0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373
 1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058
 2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938
@@ -829,9 +781,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.342922  0.010729
 5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.239415  0.009347
 
-[6 rows x 20 columns]
-
-Equal-Effects Model (k = 6)
+[6 rows x 20 columns]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;EE&quot;))</code></p><pre class="out">Equal-Effects Model (k = 6)
 
 I^2 (total heterogeneity / total variability):   13.82%
 H^2 (total variability / sampling variability):  1.16
@@ -873,7 +823,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

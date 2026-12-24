@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -116,7 +116,7 @@
 <h1>Numbers checked against R: Pooling single proportions: transformations against a binomial model<a class="headerlink" href="#numbers-checked-against-r-pooling-single-proportions-transformations-against-a-binomial-model" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="../index.html">R checks</a> / Pooling single proportions: transformations against a binomial model</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/proportions-glmm.html"><span class="std std-doc">Pooling single proportions: transformations against a binomial model</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
 <p><a class="reference internal" href="../../analyses/proportions-glmm.html"><span class="std std-doc">Back to the lesson: Pooling single proportions: transformations against a binomial model</span></a></p>
-<p class="count-line" data-n="120" data-big="2.9e-02" data-bad="4"><strong>Values listed on this page: 120</strong> (Python beside R, in the tables below). Largest difference 2.9e-02; 4 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<p class="count-line" data-n="116" data-big="7.1e-13" data-bad="0"><strong>Values listed on this page: 116</strong> (Python beside R, in the tables below). Largest difference 7.1e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pooling single proportions: four transformations under a normal model, and a binomial model</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
@@ -225,19 +225,19 @@
 <tr class="row-even"><td><p>Raw proportion (PR): estimate</p></td>
 <td><p>0.796752</p></td>
 <td><p>0.796752</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Raw proportion (PR): standard error</p></td>
 <td><p>0.0423373</p></td>
 <td><p>0.0423373</p></td>
-<td><p>2.1e-17</p></td>
+<td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Raw proportion (PR): τ²</p></td>
 <td><p>0.0166498</p></td>
 <td><p>0.0166498</p></td>
-<td><p>1.4e-17</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Raw proportion (PR): I²</p></td>
@@ -249,19 +249,19 @@
 <tr class="row-even"><td><p>Raw proportion (PR): proportion</p></td>
 <td><p>0.796752</p></td>
 <td><p>0.796752</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Raw proportion (PR): CI lower</p></td>
 <td><p>0.713772</p></td>
 <td><p>0.713772</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Raw proportion (PR): CI upper</p></td>
 <td><p>0.879732</p></td>
 <td><p>0.879732</p></td>
-<td><p>0</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Raw proportion (PR): prediction interval lower</p></td>
@@ -273,19 +273,19 @@
 <tr class="row-even"><td><p>Raw proportion (PR): prediction interval upper</p></td>
 <td><p>1.06292</p></td>
 <td><p>1.06292</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Logit (PLO): estimate</p></td>
 <td><p>1.13891</p></td>
 <td><p>1.13891</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>3.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Logit (PLO): standard error</p></td>
 <td><p>0.241478</p></td>
 <td><p>0.241478</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Logit (PLO): τ²</p></td>
@@ -303,7 +303,7 @@
 <tr class="row-odd"><td><p>Logit (PLO): proportion</p></td>
 <td><p>0.757479</p></td>
 <td><p>0.757479</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Logit (PLO): CI lower</p></td>
@@ -321,7 +321,7 @@
 <tr class="row-even"><td><p>Logit (PLO): prediction interval lower</p></td>
 <td><p>0.466135</p></td>
 <td><p>0.466135</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Logit (PLO): prediction interval upper</p></td>
@@ -399,7 +399,7 @@
 <tr class="row-odd"><td><p>Freeman-Tukey (PFT): τ²</p></td>
 <td><p>0.0257611</p></td>
 <td><p>0.0257611</p></td>
-<td><p>2.4e-17</p></td>
+<td><p>3.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Freeman-Tukey (PFT): I²</p></td>
@@ -456,13 +456,13 @@
 <tr class="row-even"><td><p>1/2 where needed (default): estimate</p></td>
 <td><p>1.13891</p></td>
 <td><p>1.13891</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>3.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>1/2 where needed (default): standard error</p></td>
 <td><p>0.241478</p></td>
 <td><p>0.241478</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 where needed (default): τ²</p></td>
@@ -480,7 +480,7 @@
 <tr class="row-even"><td><p>1/2 where needed (default): proportion</p></td>
 <td><p>0.757479</p></td>
 <td><p>0.757479</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>1/2 where needed (default): CI lower</p></td>
@@ -498,7 +498,7 @@
 <tr class="row-odd"><td><p>1/2 where needed (default): prediction interval lower</p></td>
 <td><p>0.466135</p></td>
 <td><p>0.466135</p></td>
-<td><p>5.6e-17</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 where needed (default): prediction interval upper</p></td>
@@ -510,31 +510,31 @@
 <tr class="row-odd"><td><p>1/2 in every study: estimate</p></td>
 <td><p>1.0694</p></td>
 <td><p>1.0694</p></td>
-<td><p>3.3e-15</p></td>
+<td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 in every study: standard error</p></td>
 <td><p>0.222013</p></td>
 <td><p>0.222013</p></td>
-<td><p>4.7e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>1/2 in every study: τ²</p></td>
 <td><p>0.305247</p></td>
 <td><p>0.305247</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 in every study: I²</p></td>
 <td><p>54.1452</p></td>
 <td><p>54.1452</p></td>
-<td><p>1.4e-14</p></td>
+<td><p>7.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>1/2 in every study: proportion</p></td>
 <td><p>0.744482</p></td>
 <td><p>0.744482</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 in every study: CI lower</p></td>
@@ -546,7 +546,7 @@
 <tr class="row-odd"><td><p>1/2 in every study: CI upper</p></td>
 <td><p>0.81825</p></td>
 <td><p>0.81825</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 in every study: prediction interval lower</p></td>
@@ -564,13 +564,13 @@
 <tr class="row-even"><td><p>0.1 where needed: estimate</p></td>
 <td><p>1.07004</p></td>
 <td><p>1.07004</p></td>
-<td><p>1.1e-15</p></td>
+<td><p>2.0e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.1 where needed: standard error</p></td>
 <td><p>0.237171</p></td>
 <td><p>0.237171</p></td>
-<td><p>2.8e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>0.1 where needed: τ²</p></td>
@@ -588,19 +588,19 @@
 <tr class="row-even"><td><p>0.1 where needed: proportion</p></td>
 <td><p>0.744605</p></td>
 <td><p>0.744605</p></td>
-<td><p>6.7e-16</p></td>
+<td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.1 where needed: CI lower</p></td>
 <td><p>0.646844</p></td>
 <td><p>0.646844</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>0.1 where needed: CI upper</p></td>
 <td><p>0.822721</p></td>
 <td><p>0.822721</p></td>
-<td><p>2.2e-16</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.1 where needed: prediction interval lower</p></td>
@@ -612,7 +612,7 @@
 <tr class="row-even"><td><p>0.1 where needed: prediction interval upper</p></td>
 <td><p>0.906791</p></td>
 <td><p>0.906791</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 </tbody>
@@ -633,7 +633,7 @@
 <tr class="row-even"><td><p>Normal model, ML: estimate</p></td>
 <td><p>1.11778</p></td>
 <td><p>1.11778</p></td>
-<td><p>8.9e-16</p></td>
+<td><p>1.1e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Normal model, ML: standard error</p></td>
@@ -645,25 +645,25 @@
 <tr class="row-even"><td><p>Normal model, ML: τ²</p></td>
 <td><p>0.300652</p></td>
 <td><p>0.300652</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Normal model, ML: I²</p></td>
 <td><p>51.7765</p></td>
 <td><p>51.7765</p></td>
-<td><p>3.6e-14</p></td>
+<td><p>2.1e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Normal model, ML: proportion</p></td>
 <td><p>0.753577</p></td>
 <td><p>0.753577</p></td>
-<td><p>3.3e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Normal model, ML: CI lower</p></td>
 <td><p>0.661412</p></td>
 <td><p>0.661412</p></td>
-<td><p>1.1e-16</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Normal model, ML: CI upper</p></td>
@@ -675,7 +675,7 @@
 <tr class="row-odd"><td><p>Normal model, ML: prediction interval lower</p></td>
 <td><p>0.488349</p></td>
 <td><p>0.488349</p></td>
-<td><p>4.4e-16</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Normal model, ML: prediction interval upper</p></td>
@@ -687,73 +687,73 @@
 <tr class="row-odd"><td><p>Binomial model: estimate</p></td>
 <td><p>1.3766</p></td>
 <td><p>1.3766</p></td>
-<td><p>1.7e-09</p></td>
+<td><p>2.4e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: standard error</p></td>
 <td><p>0.288387</p></td>
 <td><p>0.288387</p></td>
-<td><p>4.5e-09</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: τ²</p></td>
 <td><p>0.589331</p></td>
 <td><p>0.589331</p></td>
-<td><p>8.3e-09</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: I²</p></td>
 <td><p>67.7897</p></td>
 <td><p>67.7897</p></td>
-<td><p>3.1e-07</p></td>
+<td><p>5.7e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: proportion</p></td>
 <td><p>0.798445</p></td>
 <td><p>0.798445</p></td>
-<td><p>2.7e-10</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: CI lower</p></td>
 <td><p>0.692403</p></td>
 <td><p>0.692403</p></td>
-<td><p>1.5e-09</p></td>
+<td><p>1.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: CI upper</p></td>
 <td><p>0.874553</p></td>
 <td><p>0.874553</p></td>
-<td><p>1.1e-09</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: prediction interval lower</p></td>
 <td><p>0.442584</p></td>
 <td><p>0.442584</p></td>
-<td><p>2.8e-09</p></td>
+<td><p>5.6e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: prediction interval upper</p></td>
 <td><p>0.951841</p></td>
 <td><p>0.951841</p></td>
-<td><p>6.7e-10</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: log-likelihood</p></td>
 <td><p>-21.6607</p></td>
 <td><p>-21.6607</p></td>
-<td><p>4.1e-08</p></td>
+<td><p>1.4e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: Wald heterogeneity statistic</p></td>
 <td><p>25.0979</p></td>
 <td><p>25.0979</p></td>
-<td><p>7.0e-13</p></td>
+<td><p>7.1e-13</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model: Wald heterogeneity p value</p></td>
 <td><p>0.0224093</p></td>
 <td><p>0.0224093</p></td>
-<td><p>4.5e-15</p></td>
+<td><p>4.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model: likelihood ratio heterogeneity statistic</p></td>
@@ -771,55 +771,55 @@
 <tr class="row-odd"><td><p>Binomial model, Laplace: estimate</p></td>
 <td><p>1.37438</p></td>
 <td><p>1.37438</p></td>
-<td><p>1.7e-09</p></td>
+<td><p>1.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model, Laplace: standard error</p></td>
 <td><p>0.283361</p></td>
 <td><p>0.283361</p></td>
-<td><p>1.1e-08</p></td>
+<td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model, Laplace: τ²</p></td>
 <td><p>0.572647</p></td>
 <td><p>0.572647</p></td>
-<td><p>8.2e-09</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model, Laplace: I²</p></td>
 <td><p>67.1595</p></td>
 <td><p>67.1595</p></td>
-<td><p>3.1e-07</p></td>
+<td><p>2.8e-14</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model, Laplace: proportion</p></td>
 <td><p>0.798087</p></td>
 <td><p>0.798087</p></td>
-<td><p>2.7e-10</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model, Laplace: CI lower</p></td>
 <td><p>0.694025</p></td>
 <td><p>0.694025</p></td>
-<td><p>4.1e-09</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model, Laplace: CI upper</p></td>
 <td><p>0.873222</p></td>
 <td><p>0.873222</p></td>
-<td><p>2.5e-09</p></td>
+<td><p>0</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model, Laplace: prediction interval lower</p></td>
 <td><p>0.447849</p></td>
 <td><p>0.447849</p></td>
-<td><p>3.9e-09</p></td>
+<td><p>5.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>Binomial model, Laplace: prediction interval upper</p></td>
 <td><p>0.950646</p></td>
 <td><p>0.950646</p></td>
-<td><p>8.9e-10</p></td>
+<td><p>3.3e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>Binomial model, no heterogeneity: estimate</p></td>
@@ -858,25 +858,25 @@
 <tr class="row-even"><td><p>PR: estimate from rma(measure = …)</p></td>
 <td><p>0.796752</p></td>
 <td><p>0.796752</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>PR: τ² from rma(measure = …)</p></td>
 <td><p>0.0166498</p></td>
 <td><p>0.0166498</p></td>
-<td><p>1.4e-17</p></td>
+<td><p>2.1e-17</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>PR: estimate from escalc() then rma()</p></td>
 <td><p>0.796752</p></td>
 <td><p>0.796752</p></td>
-<td><p>0</p></td>
+<td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>PLO: estimate from rma(measure = …)</p></td>
 <td><p>1.13891</p></td>
 <td><p>1.13891</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>3.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>PLO: τ² from rma(measure = …)</p></td>
@@ -888,20 +888,20 @@
 <tr class="row-odd"><td><p>PLO: estimate from escalc() then rma()</p></td>
 <td><p>1.13891</p></td>
 <td><p>1.13891</p></td>
-<td><p>3.1e-15</p></td>
+<td><p>3.8e-15</p></td>
 <td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>PAS: estimate from rma(measure = …)</p></td>
-<td><p>1.09444</p></td>
 <td><p>1.12363</p></td>
-<td><p>2.9e-02</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>1.12363</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>PAS: τ² from rma(measure = …)</p></td>
-<td><p>0.0247495</p></td>
 <td><p>0.0425728</p></td>
-<td><p>1.8e-02</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.0425728</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>PAS: estimate from escalc() then rma()</p></td>
 <td><p>1.12363</p></td>
@@ -910,16 +910,16 @@
 <td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>PFT: estimate from rma(measure = …)</p></td>
-<td><p>1.06842</p></td>
 <td><p>1.08468</p></td>
-<td><p>1.6e-02</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>1.08468</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-even"><td><p>PFT: τ² from rma(measure = …)</p></td>
-<td><p>0.0183172</p></td>
 <td><p>0.0257611</p></td>
-<td><p>7.4e-03</p></td>
-<td><p>DIFFERENCE over 1e-6</p></td>
+<td><p>0.0257611</p></td>
+<td><p>3.1e-17</p></td>
+<td><p>ok</p></td>
 </tr>
 <tr class="row-odd"><td><p>PFT: estimate from escalc() then rma()</p></td>
 <td><p>1.08468</p></td>
@@ -938,38 +938,10 @@
 </section>
 <section id="summary-of-the-check">
 <h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
-<p><em>About the counts.</em> The tables on this page list 120 values. The text below may count saved quantities that are not all listed in a table (it names 116), so its numbers can differ from the 120 listed here.</p>
-<p>The tables set the R 5.3-4 value beside the Python value for 116 quantities. 112 of them agree with R to within 1e-6. 4 differ by more than 1e-6; the largest difference is 2.9e-02. The quantities that differ:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Section</p></th>
-<th class="head"><p>Quantity</p></th>
-<th class="head"><p>Python minus R</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>One call in place of two steps</p></td>
-<td><p>PAS: estimate from rma(measure = …)</p></td>
-<td><p>-2.9e-02</p></td>
-</tr>
-<tr class="row-odd"><td><p>One call in place of two steps</p></td>
-<td><p>PAS: τ² from rma(measure = …)</p></td>
-<td><p>-1.8e-02</p></td>
-</tr>
-<tr class="row-even"><td><p>One call in place of two steps</p></td>
-<td><p>PFT: estimate from rma(measure = …)</p></td>
-<td><p>-1.6e-02</p></td>
-</tr>
-<tr class="row-odd"><td><p>One call in place of two steps</p></td>
-<td><p>PFT: τ² from rma(measure = …)</p></td>
-<td><p>-7.4e-03</p></td>
-</tr>
-</tbody>
-</table>
+<p>The tables set the R 5.3-4 value beside the Python value for 116 quantities. 116 of them agree with R to within 1e-6. The largest difference is 7.1e-13.</p>
 <p>What lies behind this:</p>
 <ul class="simple">
-<li><p><strong>Everything that the page uses agrees.</strong> The two-step fits on all four scales, the three corrections, the back-transformations and the binomial model with its two variations agree with R to 1e-6 or better in Python. For <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> this is not a given, since Python does not call lme4; for this model (one arm, logit link) it reaches the same optimum.</p></li>
-<li><p><strong>The four rows that differ are one defect in the Python package.</strong> In R, the correction <code class="docutils literal notranslate"><span class="pre">add</span> <span class="pre">=</span> <span class="pre">1/2</span></code> is used for the logit but not for the arcsine and Freeman-Tukey measures, which are defined at 0% and 100%. The Python <code class="docutils literal notranslate"><span class="pre">rma(measure=&quot;PAS&quot;,</span> <span class="pre">...)</span></code> and <code class="docutils literal notranslate"><span class="pre">rma(measure=&quot;PFT&quot;,</span> <span class="pre">...)</span></code> calls apply the correction all the same, in the two studies in which every patient improved, and so pool slightly different effect sizes (<code class="docutils literal notranslate"><span class="pre">check_onestep.py</span></code> shows which rows change). The Python <code class="docutils literal notranslate"><span class="pre">escalc</span></code> function does not do this and matches R, which is why the snippet above computes the effect sizes with <code class="docutils literal notranslate"><span class="pre">escalc</span></code> first. Passing <code class="docutils literal notranslate"><span class="pre">add=0</span></code> to the one-step call also gives the R value.</p></li>
+<li><p><strong>Everything that the page uses agrees.</strong> The one-step and two-step fits on all four scales, the three corrections, the back-transformations and the binomial model with its two variations agree with R to 1e-6 or better in Python. For <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> this is not a given, since Python does not call lme4; for this model (one arm, logit link) it reaches the same optimum.</p></li>
 </ul>
 </section>
 <section id="licence-and-credit">
@@ -1007,7 +979,7 @@
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

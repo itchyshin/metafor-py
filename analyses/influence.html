@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -159,7 +159,7 @@
   <section id="outliers-and-influential-studies-residuals-leave-one-out-cook-s-distance-and-dfbetas">
 <h1>Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS<a class="headerlink" href="#outliers-and-influential-studies-residuals-leave-one-out-cook-s-distance-and-dfbetas" title="Link to this heading">¶</a></h1>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Outliers and influential studies: residuals, leave-one-out, Cook&#x27;s distance and DFBETAS</p><p>Related R write-up: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:plot_of_influence_diagnostics">the <code>metafor</code> project page</a>.</p>
-<p>Checked against R <code>metafor</code> 5.3-4: 16 values, largest difference 3.1e-12. <a class="reference internal" href="../r-check/analyses/influence.html"><span class="std std-doc">Details</span></a></p>
+<p>Checked against R <code>metafor</code> 5.3-4: 15 values, largest difference 4.0e-13. <a class="reference internal" href="../r-check/analyses/influence.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p><strong>The question.</strong> A pooled estimate can be dominated by one study that does not look like the others. Before trusting a random-effects result we ask three things: which studies fit the model poorly (outliers), which studies move the result most when they are removed (influential studies), and what happens to the conclusions if we set the worst offender aside.</p>
@@ -225,22 +225,22 @@
 <h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
 <p>What the code above prints:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>full estimate [-0.5371082586]
-full tau2 0.7908429210483969
-resid raw {'1': np.float64(0.18193861762667923), '2': np.float64(0.1891682358276876), '3': np.float64(-1.7804609015969444), '4': np.float64(-1.3508739943700605), '5': np.float64(0.15314411739708483), '6': np.float64(0.7092569276363772), '7': np.float64(0.8091603324197181), '8': np.float64(0.11251198667252527), '9': np.float64(0.8266644886475412)}
+full tau2 0.790842921048458
+resid raw {'1': np.float64(0.18193861762669045), '2': np.float64(0.18916823582769388), '3': np.float64(-1.7804609015970652), '4': np.float64(-1.3508739943700494), '5': np.float64(0.15314411739709605), '6': np.float64(0.7092569276363884), '7': np.float64(0.8091603324197254), '8': np.float64(0.11251198667258477), '9': np.float64(0.8266644886475525)}
 rstandard z [ 0.2161291686  0.2169851552 -2.0678122117 -1.4599234519  0.1613380827  0.8287150655  0.9307224409  0.1334863663  0.9663187306]
 rstudent z [ 0.2031431735  0.2053917175 -3.2100341708 -1.5640377516  0.1552711302  0.8087747734  0.9200822703  0.1261676653  0.9596687145]
-hat [0.1185110289 0.1113885214 0.1138724    0.100132271  0.0956280161 0.1150969672 0.1119384229 0.1182465083 0.1151858643]
-weights [11.8511028879 11.1388521371 11.3872400007 10.0132271047  9.5628016055 11.5096967184 11.1938422939 11.8246508265 11.5185864252]
+hat {'1': np.float64(0.11851102887911298), '2': np.float64(0.11138852137123646), '3': np.float64(0.11387240000734662), '4': np.float64(0.10013227104686605), '5': np.float64(0.09562801605528748), '6': np.float64(0.11509696718391167), '7': np.float64(0.11193842293874309), '8': np.float64(0.11824650826530592), '9': np.float64(0.11518586425219007)}
+weights {'1': np.float64(11.851102887911294), '2': np.float64(11.138852137123642), '3': np.float64(11.387240000734659), '4': np.float64(10.013227104686601), '5': np.float64(9.562801605528744), '6': np.float64(11.509696718391163), '7': np.float64(11.193842293874305), '8': np.float64(11.824650826530588), '9': np.float64(11.518586425219004)}
 loo estimate [-0.5636384894 -0.5629941003 -0.2817641164 -0.3867549829 -0.5555125728 -0.6300533183 -0.6395089515 -0.5544035592 -0.6449139124]
 loo tau2 [0.9162370862 0.9096931014 0.3096683219 0.6699753542 0.8966233494 0.8338380629 0.8114289298 0.9194719362 0.8027343352]
-cooks [0.0073878345 0.0070333087 0.684363592  0.2372798654 0.0035552847 0.0906750327 0.1100628842 0.003139723  0.1219882986]
+cooks {'1': np.float64(0.007387834472715457), '2': np.float64(0.007033308735275657), '3': np.float64(0.6843635919785491), '4': np.float64(0.2372798653689696), '5': np.float64(0.0035552846663747645), '6': np.float64(0.09067503269939348), '7': np.float64(0.11006288424648607), '8': np.float64(0.003139722970788369), '9': np.float64(0.12198829863696986)}
 dfbetas [ 0.0802618629  0.0785752168 -1.2564576371 -0.525788636   0.056244334   0.2938152958  0.3278279284  0.0522372908  0.346860558 ]
 infl dffits [ 0.0799435195  0.0785826164 -1.2691378964 -0.5213527926  0.0566924352  0.293594537   0.3278164651  0.0520334534  0.3467842732]
 infl flagged [0. 0. 1. 0. 0. 0. 0. 0. 0.]
 without3 estimate [-0.2817641164]
 without3 se [0.2161706505]
-without3 tau2 0.30966832194360217
-without3 I2 89.37451765293999
+without3 tau2 0.3096683219435972
+without3 I2 89.37451765293984
 </pre></div>
 </div>
 </section>
@@ -325,7 +325,7 @@ without3 I2 89.37451765293999
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

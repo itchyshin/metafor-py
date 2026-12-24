@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-20, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-24, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-20">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-24">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -122,11 +122,11 @@
 <p>A funnel plot is only a picture, so asymmetry is often checked with a test. The regression test regresses the effect sizes on their standard errors, and the rank correlation test asks whether effect size and sampling variance are correlated. Both are run here on the BCG vaccine trials, using log risk ratios from a REML random-effects model fitted with control = list(threshold = 1e-12, maxiter = 1000).</p>
 <p><strong>R function call:</strong> <code>regtest(res) [model=&quot;rma&quot;, predictor=&quot;sei&quot; default]; ranktest(res)</code></p>
 <h2>Data access</h2>
-<p>The data are the BCG vaccine trials, dat.bcg, from the R package metadat (1.6.0). No rows are shown or bundled here. In R, dat.bcg is available after library(metadat). For Python, export it once with write.csv(metadat::dat.bcg, &quot;export/dat.bcg.csv&quot;, row.names = FALSE), then load it with load_metadat(&quot;dat.bcg&quot;, dir=&quot;export&quot;).</p>
+<p>The data are the BCG vaccine trials. The data set dat.bcg ships with the Python package, so nothing has to be exported from R: load_dataset(&quot;dat.bcg&quot;) reads it by name. load_dataset needs pandas, which a bare installation of the package does not bring with it; the install steps on Getting started include it. In R, the same data set comes with the package metadat. No data rows are printed on this page.</p>
 <h2>Code</h2>
-<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-ex-regtest-ranktest-bcg" id="tabs-ex-regtest-ranktest-bcg-py" checked><label for="tabs-ex-regtest-ranktest-bcg-py">Python</label><input type="radio" class="t-r" name="tabs-ex-regtest-ranktest-bcg" id="tabs-ex-regtest-ranktest-bcg-r"><label for="tabs-ex-regtest-ranktest-bcg-r">R</label><div class="tabpanel p-py"><pre><code>from metafor import load_metadat, escalc, rma_uni, regtest, ranktest
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-ex-regtest-ranktest-bcg" id="tabs-ex-regtest-ranktest-bcg-py" checked><label for="tabs-ex-regtest-ranktest-bcg-py">Python</label><input type="radio" class="t-r" name="tabs-ex-regtest-ranktest-bcg" id="tabs-ex-regtest-ranktest-bcg-r"><label for="tabs-ex-regtest-ranktest-bcg-r">R</label><div class="tabpanel p-py"><pre><code>from metafor import load_dataset, escalc, rma_uni, regtest, ranktest
 
-bcg = load_metadat(&quot;dat.bcg&quot;, dir=&quot;export&quot;)
+bcg = load_dataset(&quot;dat.bcg&quot;)
 dat = escalc(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg)
 ctl = dict(threshold=1e-12, maxiter=1000)
 res = rma_uni(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;, control=ctl)
@@ -155,8 +155,8 @@ print(c(rl$zval, rl$pval, rl$dfs, rl$est, rl$ci.lb, rl$ci.ub), digits = 15)
 print(c(rk$tau, rk$pval), digits = 15)
 print(c(rn$tau, rn$pval), digits = 15)</code></pre></div></div>
 <h2>Output: Python</h2>
-<pre class="out">regtest, model = rma: -0.8033291930908062 0.4217844888553176 -0.5104318741030354 -1.1182239890087824 0.09736024080271155
-regtest, model = lm: -1.4012820022893318 0.18870699508197886 11 -0.19092864235982027 -0.675332350276082 0.2934750655564415
+<pre class="out">regtest, model = rma: -0.8033291930908012 0.4217844888553206 -0.5104318741030363 -1.1182239890087833 0.09736024080271077
+regtest, model = lm: -1.4012820022893322 0.18870699508197886 11 -0.19092864235982024 -0.6753323502760818 0.29347506555644143
 ranktest: 0.02564102564102564 0.9523619079608663
 ranktest, exact = False: 0.02564102564102564 0.9028849408697099</pre><h2>Reading this</h2>
 <p>If small studies with weak results are missing from the literature (publication bias), the funnel plot looks lopsided. These two tests check for that; a small p-value (below .05) suggests asymmetry. Neither test is significant here: p = 0.4218 for the regression test and p = 0.9524 for the rank test, so these tests give no evidence of funnel asymmetry. With only 13 trials these tests have little power, so a non-significant result does not rule asymmetry out. (The regression test is also shown with an ordinary linear model, model = lm, p = 0.1887.)</p>
@@ -180,7 +180,7 @@ ranktest, exact = False: 0.02564102564102564 0.9028849408697099</pre><h2>Reading
 <h2>Source</h2>
 <p>R <code>metafor</code> 5.3-4 reference output (stored full-precision values, 15 significant digits) for the four calls regtest(res), regtest(res, model = &quot;lm&quot;), ranktest(res) and ranktest(yi, vi, exact = FALSE). These were produced by fitting rma() with control = list(threshold = 1e-12, maxiter = 1000), as in the R code above. The R output block lists those stored values; it is not a console transcript. As a cross-check, the R code above was also run as written in R 5.0-1 (the only R <code>metafor</code> available here); its printed values match the 5.3-4 reference values to the digits printed.</p>
 <h2 id="not-verified">NOT VERIFIED</h2>
-<p class="small"><strong>NOT VERIFIED</strong> (the items in this section) means we could not compare that item with R's answer, so treat it as unchecked, not as wrong.</p><ul><li>R&#x27;s formatted print() text of regtest() and ranktest() was not captured from 5.3-4; the R output block restates the stored reference values only.</li><li>The R code block was run live only in <code>metafor</code> 5.0-1 (cross-check), not in 5.3-4.</li><li>The BCG data used for the reference output are the 13 trials stored with it; the page code loads dat.bcg from your own metadat export, and the match of those two copies was not separately checked row by row on this page.</li></ul>
+<p class="small"><strong>NOT VERIFIED</strong> (the items in this section) means we could not compare that item with R's answer, so treat it as unchecked, not as wrong.</p><ul><li>R&#x27;s formatted print() text of regtest() and ranktest() was not captured from 5.3-4; the R output block restates the stored reference values only.</li><li>The R code block was run live only in <code>metafor</code> 5.0-1 (cross-check), not in 5.3-4.</li><li>That the copy of dat.bcg that ships with <code>metafor</code> for Python is identical to the data behind the 5.3-4 reference output, beyond the agreement of the computed quantities in the table; the two copies were not compared row by row.</li></ul>
 <h2>Notes</h2>
 <p>With the same control (threshold = 1e-12, maxiter = 1000) used in the R reference fit, Python agrees with R <code>metafor</code> 5.3-4 for all 13 compared quantities. The largest absolute difference is 5.2e-15 and the largest relative difference is 9.8e-15. The reference values carry 15 significant digits, so differences of this size are at the limit of what can be compared. regtest and ranktest return a result object in Python, whose fields can be read either as rt.zval or as rt[&quot;zval&quot;] (both are used on this site), not R&#x27;s formatted text.</p>
 <h2>Licence and credit</h2>
@@ -202,7 +202,7 @@ ranktest, exact = False: 0.02564102564102564 0.9028849408697099</pre><h2>Reading
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-20.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package includes 110 data sets (in metafor/data). They come from the R package metadat, which is distributed under GPL version 2 or later. Built 2026-12-24.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
