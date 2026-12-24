@@ -66,6 +66,8 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
         if draw and ax is None and cur is not None and cur.get("ax") is not None:
             ax = cur["ax"]
             ax.cla()        # the axes are redrawn from the whole trace, the new polygons included
+    if isinstance(trace, dict):     # the object that forest() returned, in place of its trace
+        trace = trace.get("trace")
     if trace is None or trace.usr is None:
         raise ValueError("addpoly() needs an existing forest plot: call forest() first.")
     tr = trace
