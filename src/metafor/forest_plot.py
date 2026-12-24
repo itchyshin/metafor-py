@@ -64,6 +64,21 @@ def apply_f(f, v, targs=None):
     return np.array(out, float)
 
 
+def _reflines(tr, refline, y0, y1):
+    """R: if (is.numeric(refline)) lsegments(refline, ...): one dotted line for each value; NA draws none."""
+    if refline is None or isinstance(refline, str):
+        return
+    if np.ndim(refline) == 0:
+        if not (isinstance(refline, float) and np.isnan(refline)):
+            tr.segments(refline, y0, refline, y1, lty="dotted")
+        return
+    v = np.asarray(refline)
+    if v.dtype.kind == "O":                     # None among numbers is R's NA
+        v = np.array([np.nan if e is None else e for e in v.ravel()])
+    if v.dtype.kind in "iuf" and v.size:
+        tr.segments(v.ravel(), y0, v.ravel(), y1, lty="dotted")
+
+
 def pct_label(level_alpha, digits):
     """R: round(100*(1-level), digits) pasted."""
     v = float(np.round(100 * (1 - level_alpha), int(digits)))
@@ -612,9 +627,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle=None, sho
 
     tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[2]))
     usr = tr.usr
-    if refline is not None and np.ndim(refline) == 0 and not isinstance(refline, str) \
-            and not (isinstance(refline, float) and np.isnan(refline)):
-        tr.segments(refline, usr[2], refline, ylim[1] - (top - 1), lty="dotted")
+    _reflines(tr, refline, usr[2], ylim[1] - (top - 1))
 
     height = usr[3] - usr[2]
     cex_adj = strheight_cex_adj(k, height, par_cex, mfrow, em=strheight_em(*fnt[0]))
@@ -1277,9 +1290,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
             tr.rect(xlim[0], r - 0.5, xlim[1], r + 0.5, border=colshade, col=colshade)
     tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[1]))
     usr = tr.usr
-    if refline is not None and np.ndim(refline) == 0 and not isinstance(refline, str) \
-            and not (isinstance(refline, float) and np.isnan(refline)):
-        tr.segments(refline, usr[2], refline, ylim[1] - (top - 1), lty="dotted")
+    _reflines(tr, refline, usr[2], ylim[1] - (top - 1))
     height = usr[3] - usr[2]
     cex_adj = strheight_cex_adj(k, height, par_cex, mfrow, em=strheight_em(*fnt[0]))
     if cex is None:
@@ -1663,8 +1674,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
             tr.rect(xlim[0], r - 0.5, xlim[1], r + 0.5, border=colshade, col=colshade)
     tr.abline(h=ylim[1] - (top - 1), lty=lty_ok(lty[1]))
     usr = tr.usr
-    if refline is not None and np.ndim(refline) == 0 and not (isinstance(refline, float) and np.isnan(refline)):
-        tr.segments(refline, usr[2], refline, ylim[1] - (top - 1), lty="dotted")
+    _reflines(tr, refline, usr[2], ylim[1] - (top - 1))
     height = usr[3] - usr[2]
     cex_adj = strheight_cex_adj(k, height, par_cex, mfrow, em=strheight_em(*fnt[0]))
     if cex is None:
