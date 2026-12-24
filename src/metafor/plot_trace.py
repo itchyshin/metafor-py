@@ -214,81 +214,145 @@ def fchar(f):
     return "FALSE"
 
 
-_EXP_FUNS = {"exp", "transf_exp_int"}
-_ILOGIT_FUNS = {"transf_ilogit", "transf_ilogit_int", "plogis", "expit"}
+# R's .setlab() (misc.func.hidden.r): per measure the short and the long label, and for each back-transformation that R
+# recognises (family, short label, long label for transf=, long label for atransf=). R's plotmath labels are plain text here.
+_BACK_FUNS = {
+    "exp": {"exp", "transf_exp_int"}, "ztor": {"tanh", "transf_ztor", "transf_ztor_int"}, "ztor2": {"transf_ztor2"},
+    "ilogit": {"transf_ilogit", "transf_ilogit_int", "plogis", "expit"},
+    "iprobit": {"transf_iprobit", "transf_iprobit_int", "pnorm"}, "iarcsin": {"transf_iarcsin", "transf_iarcsin_int"},
+    "ipft": {"transf_ipft_hm"}, "isqrt": {"transf_isqrt"}, "iahw": {"transf_iahw", "transf_iahw_int"},
+    "iabt": {"transf_iabt", "transf_iabt_int"}}
+_LABELS = {}
+for _ms, _short, _long, _back in (
+    ("RR MPRR", "Log[RR]", "Log Risk Ratio",
+     [("exp", "Risk Ratio", "Risk Ratio", "Risk Ratio (log scale)")]),
+    ("OR PETO D2OR D2ORN D2ORL MPOR MPORC MPPETO MPORM", "Log[OR]", "Log Odds Ratio",
+     [("exp", "Odds Ratio", "Odds Ratio", "Odds Ratio (log scale)")]),
+    ("RD MPRD", "Risk Difference", "Risk Difference",
+     []),
+    ("AS", "Arcsine RD", "Arcsine Transformed Risk Difference",
+     []),
+    ("PHI", "Phi", "Phi Coefficient",
+     []),
+    ("ZPHI", "Fisher's z[phi]", "Fisher's z Transformed Phi Coefficient",
+     [("ztor", "Phi", "Phi Coefficient", "Phi Coefficient")]),
+    ("YUQ", "Yule's Q", "Yule's Q",
+     []),
+    ("YUY", "Yule's Y", "Yule's Y",
+     []),
+    ("IRR", "Log[IRR]", "Log Incidence Rate Ratio",
+     [("exp", "Rate Ratio", "Incidence Rate Ratio", "Incidence Rate Ratio (log scale)")]),
+    ("IRD", "IRD", "Incidence Rate Difference",
+     []),
+    ("IRSD", "IRSD", "Square Root Transformed Incidence Rate Difference",
+     []),
+    ("MD", "MD", "Mean Difference",
+     []),
+    ("POMPMD", "POMPMD", "POMP Mean Difference",
+     []),
+    ("SMD SMDH SMD1 SMD1H PBIT OR2D OR2DN OR2DL", "SMD", "Standardized Mean Difference",
+     []),
+    ("ROM ROMC", "Log[RoM]", "Log Ratio of Means",
+     [("exp", "Ratio of Means", "Ratio of Means", "Ratio of Means (log scale)")]),
+    ("RPB", "Correlation", "Point-Biserial Correlation Coefficient",
+     []),
+    ("ZPB", "Fisher's z[phi]", "Fisher's z Transformed Point-Biserial Correlation Coefficient",
+     [("ztor", "Correlation", "Point-Biserial Correlation Coefficient", "Point-Biserial Correlation Coefficient")]),
+    ("VR VRC", "Log[VR]", "Log Variability Ratio",
+     [("exp", "VR", "Variability Ratio", "Variability Ratio (log scale)")]),
+    ("CVR CVRC", "Log[CVR]", "Log Coefficient of Variation Ratio",
+     [("exp", "CVR", "Coefficient of Variation Ratio", "Coefficient of Variation Ratio (log scale)")]),
+    ("COR UCOR RTET RBIS", "Correlation", "Correlation Coefficient",
+     []),
+    ("ZCOR ZTET ZBIS", "Fisher's z[r]", "Fisher's z Transformed Correlation Coefficient",
+     [("ztor", "Correlation", "Correlation Coefficient", "Correlation Coefficient")]),
+    ("PCOR", "Correlation", "Partial Correlation Coefficient",
+     []),
+    ("ZPCOR", "Fisher's z[r]", "Fisher's z Transformed Partial Correlation Coefficient",
+     [("ztor", "Correlation", "Partial Correlation Coefficient", "Partial Correlation Coefficient")]),
+    ("SPCOR", "Correlation", "Semi-Partial Correlation Coefficient",
+     []),
+    ("ZSPCOR", "Fisher's z[r]", "Fisher's z Transformed Semi-Partial Correlation Coefficient",
+     [("ztor", "Correlation", "Semi-Partial Correlation Coefficient", "Semi-Partial Correlation Coefficient")]),
+    ("R2 R2F", "R²", "Coefficient of Determination",
+     []),
+    ("ZR2 ZR2F", "z[R²]", "z Transformed Coefficient of Determination",
+     [("ztor2", "R²", "Coefficient of Determination", "Coefficient of Determination")]),
+    ("PR", "Proportion", "Proportion",
+     []),
+    ("PLN", "Log[Pr]", "Log Proportion",
+     [("exp", "Proportion", "Proportion", "Proportion (log scale)")]),
+    ("PLO", "Log[Odds]", "Log Odds",
+     [("ilogit", "Proportion", "Proportion", "Proportion (logit scale)"), ("exp", "Odds", "Odds", "Odds (log scale)")]),
+    ("PRZ", "Phi^-1(p)", "Probit Transformed Proportion",
+     [("iprobit", "Proportion", "Proportion", "Proportion (probit scale)")]),
+    ("PAS", "arcsin(sqrt(p))", "Arcsine Transformed Proportion",
+     [("iarcsin", "Proportion", "Proportion", "Proportion (arcsine scale)")]),
+    ("PFT", "PFT", "Double Arcsine Transformed Proportion",
+     [("ipft", "Proportion", "Proportion", "Proportion")]),
+    ("IR", "Rate", "Incidence Rate",
+     []),
+    ("IRLN", "Log[IR]", "Log Incidence Rate",
+     [("exp", "Rate", "Incidence Rate", "Incidence Rate (log scale)")]),
+    ("IRS", "Sqrt[IR]", "Square Root Transformed Incidence Rate",
+     [("isqrt", "Rate", "Incidence Rate", "Incidence Rate (square root scale)")]),
+    ("IRFT", "IRFT", "Freeman-Tukey Transformed Incidence Rate",
+     []),
+    ("MN", "Mean", "Mean",
+     []),
+    ("POMPMN", "POMP Mean", "POMP Mean",
+     []),
+    ("SMN", "Std. Mean", "Standardized Mean",
+     []),
+    ("MNLN", "Log[Mean]", "Log Mean",
+     [("exp", "Mean", "Mean", "Mean (log scale)")]),
+    ("SDLN", "Log[SD]", "Log Standard Deviation",
+     [("exp", "SD", "Standard Deviation", "Standard Deviation (log scale)")]),
+    ("CVLN", "Log[CV]", "Log Coefficient of Variation",
+     [("exp", "CV", "Coefficient of Variation", "Coefficient of Variation (log scale)")]),
+    ("MC", "Mean Change", "Mean Change",
+     []),
+    ("POMPMC", "POMPMC", "POMP Mean Change",
+     []),
+    ("SMCC SMCR SMCRH SMCRP SMCRPH", "SMC", "Standardized Mean Change",
+     []),
+    ("ARAW", "Alpha", "Cronbach's alpha",
+     []),
+    ("AHW", "Alpha[HW]", "Transformed Cronbach's alpha",
+     [("iahw", "Alpha", "Cronbach's alpha", "Cronbach's alpha")]),
+    ("ABT", "Alpha[B]", "Transformed Cronbach's alpha",
+     [("iabt", "Alpha", "Cronbach's alpha", "Cronbach's alpha")]),
+    ("REH", "Log[REH]", "Log Relative Excess Heterozygosity",
+     [("exp", "REH", "Relative Excess Heterozygosity", "Relative Excess Heterozygosity (log scale)")]),
+    ("CLES CLESN CLESCN", "CLES", "Common Language Effect Size",
+     []),
+    ("AUC AUCN AUCCN", "AUC", "Area under the Curve",
+     []),
+    ("HR", "Log[HR]", "Log Hazard Ratio",
+     [("exp", "HR", "Hazard Ratio", "Hazard Ratio (log scale)")]),
+    ("HD", "HD", "Hazard Difference",
+     []),
+):
+    for _m in _ms.split():
+        _LABELS[_m] = (_short, _long, _back)
 
 
 def setlab(measure, transf_char, atransf_char, gentype, short=False):
-    """R: .setlab() for the measures the plots need (RR, OR/PETO, RD, MD, SMD, ROM, COR, ZCOR, PR, PLN,
-    PLO, PAS, IR, IRLN, IRS, IRR, IRD; anything else falls back to the generic label)."""
+    """R: .setlab(). The axis label (or, with short=True, the column header) of a measure; a measure that R does not
+    label gets the generic label."""
     lab = {1: "Observed Outcome", 2: "Overall Estimate", 3: "Estimate"}[gentype]
-    if measure is None:
+    if measure not in _LABELS:
         return lab
-    plain = transf_char == "FALSE" and atransf_char == "FALSE"
-    ex = lambda s: s in _EXP_FUNS
-    # (short plain, long plain, exp-scale name short/long, exp-on-transf name)
-    logs = {"RR": ("Log[RR]", "Log Risk Ratio", "Risk Ratio"), "MPRR": ("Log[RR]", "Log Risk Ratio", "Risk Ratio"),
-            "OR": ("Log[OR]", "Log Odds Ratio", "Odds Ratio"), "PETO": ("Log[OR]", "Log Odds Ratio", "Odds Ratio"),
-            "ROM": ("Log[RoM]", "Log Ratio of Means", "Ratio of Means"),
-            "IRR": ("Log[IRR]", "Log Incidence Rate Ratio", "Rate Ratio"),
-            "PLN": ("Log[Pr]", "Log Proportion", "Proportion"), "IRLN": ("Log[IR]", "Log Incidence Rate", "Rate")}
-    lognames = {"RR": "Risk Ratio", "MPRR": "Risk Ratio", "OR": "Odds Ratio", "PETO": "Odds Ratio",
-                "ROM": "Ratio of Means", "IRR": "Incidence Rate Ratio", "PLN": "Proportion",
-                "IRLN": "Incidence Rate"}
-    if measure in logs:
-        s, lg, sh = logs[measure]
-        if plain:
-            return s if short else lg
-        lab = lab if short else "Transformed " + lg
-        if ex(atransf_char):
-            lab = sh if short else lognames[measure] + " (log scale)"
-        if ex(transf_char):
-            lab = sh if short else lognames[measure]
-        return lab
-    simple = {"RD": ("Risk Difference", "Risk Difference"), "MPRD": ("Risk Difference", "Risk Difference"),
-              "MD": ("MD", "Mean Difference"), "SMD": ("SMD", "Standardized Mean Difference"),
-              "SMDH": ("SMD", "Standardized Mean Difference"), "COR": ("Correlation", "Correlation Coefficient"),
-              "UCOR": ("Correlation", "Correlation Coefficient"), "PR": ("Proportion", "Proportion"),
-              "IR": ("Rate", "Incidence Rate"), "IRD": ("IRD", "Incidence Rate Difference"),
-              "AS": ("Arcsine RD", "Arcsine Transformed Risk Difference")}
-    if measure in simple:
-        s, lg = simple[measure]
-        if plain:
-            return s if short else lg
-        return lab if short else "Transformed " + lg
-    if measure == "PLO":
-        if plain:
-            return "Log[Odds]" if short else "Log Odds"
-        lab = lab if short else "Transformed Log Odds"
-        if atransf_char in _ILOGIT_FUNS:
-            lab = "Proportion" if short else "Proportion (logit scale)"
-        if transf_char in _ILOGIT_FUNS:
-            lab = "Proportion"
-        if ex(atransf_char):
-            lab = "Odds" if short else "Odds (log scale)"
-        if ex(transf_char):
-            lab = "Odds"
-        return lab
-    if measure in ("ZCOR", "ZTET", "ZBIS"):
-        if plain:
-            return "Fisher's z[r]" if short else "Fisher's z Transformed Correlation Coefficient"
-        lab = lab if short else "Transformed Fisher's z Transformed Correlation Coefficient"
-        if atransf_char in ("tanh", "transf_ztor", "transf_ztor_int") or transf_char in ("tanh", "transf_ztor",
-                                                                                         "transf_ztor_int"):
-            lab = "Correlation" if short else "Correlation Coefficient"
-        return lab
-    if measure == "PAS":
-        if plain:
-            return "arcsin(sqrt(p))" if short else "Arcsine Transformed Proportion"
-        lab = lab if short else "Transformed Arcsine Transformed Proportion"
-        if atransf_char in ("transf_iarcsin", "transf_iarcsin_int") or transf_char in ("transf_iarcsin",
-                                                                                      "transf_iarcsin_int"):
-            lab = "Proportion"
-        return lab
-    if measure == "IRS":
-        if plain:
-            return "Sqrt[IR]" if short else "Square Root Transformed Incidence Rate"
-        return lab if short else "Transformed Square Root Transformed Incidence Rate"
+    sh, lg, back = _LABELS[measure]
+    if transf_char == "FALSE" and atransf_char == "FALSE":
+        return sh if short else lg
+    if not short:
+        lab = lg if lg.startswith("Transformed ") else "Transformed " + lg
+    for fam, bshort, blong, ascale in back:
+        if atransf_char in _BACK_FUNS[fam]:
+            lab = bshort if short else ascale
+        if transf_char in _BACK_FUNS[fam]:
+            lab = bshort if short else blong
     return lab
 
 
