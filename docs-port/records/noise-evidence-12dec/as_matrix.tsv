@@ -1,0 +1,7 @@
+record_group	lane	case_id	gap_port_vs_R(max,numeric failing elements)	R_jitter_move_at_failing_elements(max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_flip	verdict
+asdfse_as_matrix	asdfse	ls16_ML/predict/default/as.matrix	9.269e-08	5.944e-07	6.414	14/20	0	NOISE
+asdfse_as_matrix	asdfse	sel_beta/predict/default/as.matrix	1.073e-05	6.149e-05	5.732	20/20	0	NOISE
+asdfse_as_matrix	asdfse	sel_power_m1/predict/default/as.matrix	0.0002693	0.001501	5.564	20/20	0	NOISE
+asdfse_as_matrix	asdfse	selNA_logistic/predict/default/as.matrix	0.006106	0.02525	4.136	20/20	0	NOISE
+wp5_matrix_list_rma	wp5	(no failing case)						no failing case in this record
+asdfse_as_matrix_vcovmat_input	asdfse	(no failing case)						no failing case in this record

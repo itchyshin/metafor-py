@@ -1,0 +1,56 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, rstudent",
+   "out": ""
+  },
+  {
+   "src": "from metafor import subset_list_rma",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.viechtbauer2021\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"OR\", ai=\"xTi\", n1i=\"nTi\", ci=\"xCi\", n2i=\"nCi\", add=1/2, to=\"all\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ dose\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "sav = rstudent(res)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n     resid     se       z \n1   0.5344 0.4849  1.1021 \n2  -0.3653 0.5163 -0.7076 \n3  -0.0468 0.4815 -0.0972 \n4  -0.3142 0.4177 -0.7522 \n5   0.1743 0.4262  0.4089 \n6  -0.9963 0.3195 -3.1187 \n7   0.0250 0.3723  0.0672 \n8   0.9197 0.7572  1.2147 \n9   0.7779 0.3678  2.1149 \n10  0.3078 0.4548  0.6768 \n11 -0.2261 0.3995 -0.5661 \n12 -0.2763 0.4113 -0.6718 \n13 -0.6072 0.4468 -1.3590 \n14  0.9350 0.7213  1.2964 \n15  0.2894 0.4754  0.6087 \n16 -0.1011 0.5738 -0.1762 \n17  0.2310 0.6001  0.3849 \n18  0.0103 0.4944  0.0207 \n19  0.3425 0.3941  0.8690 \n20 -0.3079 0.4618 -0.6667 \n\n"
+  },
+  {
+   "src": "sel = np.abs(np.asarray(sav[\"z\"], dtype=float)) > 1.96",
+   "out": ""
+  },
+  {
+   "src": "print(subset_list_rma(sav, sel))",
+   "out": "\n    resid     se       z \n6 -0.9963 0.3195 -3.1187 \n9  0.7779 0.3678  2.1149 \n\n"
+  },
+  {
+   "src": "print(subset_list_rma(sav, sel))",
+   "out": "\n    resid     se       z \n6 -0.9963 0.3195 -3.1187 \n9  0.7779 0.3678  2.1149 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

@@ -1,0 +1,253 @@
+---
+orphan: true
+---
+
+```{raw} html
+<p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p>
+```
+
+# `permutest`
+
+```{raw} html
+<p class="rd-title">Permutation Tests for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="permutest.html"><code>permutest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/permutest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>permutest</code>, <code>permutest.rma.uni</code>, <code>permutest.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../permutest.html"><code>permutest</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../permutest_ls.html"><code>permutest_ls</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Details: the Python version</h4><ul><li>For full reproducibility, pass rng (a numpy Generator or an integer seed) or the extra keyword seed (see the examples).</li><li>Random permutations are drawn from an R-compatible generator, but the seed handling differs from R&#x27;s set.seed(), so approximate p-values will generally not match R&#x27;s exactly; exact tests give the same results as R.</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>When obtaining permutation-based CIs, the function makes use of a root finder that follows R&#x27;s uniroot.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A PermutestRmaUni object (permutest) or a permutation result for location-scale models (permutest_ls). Attribute names use underscores where R uses dots. The text that R&#x27;s print method shows is produced by render_permutest; coefficients by coef; the permutation distribution can be plotted with plot_permutest.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Function to carry out permutation tests for models fitted with rma_uni, including location-scale models (permutest_ls).</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+permutest(
+    x, exact=False, iter=1000, btt=None, permci=False, progbar=False,
+    digits=None, control=None, rng=None, **ddd
+)
+# S3 method for class 'rma.uni'
+permutest(
+    x, exact=False, iter=1000, btt=None, permci=False, progbar=False,
+    digits=None, control=None, rng=None, **ddd
+)
+# S3 method for class 'rma.ls'
+permutest_ls(
+    x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None,
+    control=None, **ddd
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model from rma_uni (permutest) or a location-scale model fitted with rma_uni(..., scale=...) (permutest_ls).</td></tr><tr data-args="exact" data-r="exact"><td><code>exact</code></td><td><code>exact</code></td><td><code>False</code></td><td>Whether an exact permutation test should be carried out. Can also be &quot;i&quot; to return only the number of iterations required for an exact test. See Details.</td></tr><tr data-args="iter" data-r="iter"><td><code>iter</code></td><td><code>iter</code></td><td><code>1000</code></td><td>Integer to specify the number of iterations for the permutation test when not doing an exact test.</td></tr><tr data-args="btt" data-r="btt"><td><code>btt</code></td><td><code>btt</code></td><td><code>None</code></td><td>Optional vector of indices (or list thereof) to specify which coefficients should be included in the Wald-type test. Can also be a string to search for in the coefficient names (as R&#x27;s grep).</td></tr><tr data-args="att" data-r="att"><td><code>att</code></td><td><code>att</code></td><td><code>None</code></td><td>Optional vector of indices (or list thereof) to specify which scale coefficients should be included in the Wald-type test. Can also be a string to search for in the coefficient names.<br><span class="small">Python: permutest_ls only.</span></td></tr><tr data-args="permci" data-r="permci"><td><code>permci</code></td><td><code>permci</code></td><td><code>False</code></td><td>Whether permutation-based confidence intervals should also be constructed. Can also be a vector of indices to specify for which coefficients a permutation-based CI should be obtained.<br><span class="small">Python: Permutest only; for permutest_ls it is accepted through **ddd and gives a warning, as in R.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td>Whether a progress bar should be shown.<br><span class="small">Python: R&#x27;s default is TRUE. Accepted, but no progress bar is shown yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.</td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>A dict of control values for numerical comparisons (comptol) and for the root finder (tol and maxiter; only relevant when permci=True). Also accepted: alternative, p2defn, stat, cialt, distfac, extendInt. Names may be abbreviated, as in R. See Note.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Extra keywords: seed (seeds the random draws), tol (alias of control comptol), fixed (match btt strings literally), and for permutest_ls also skip_beta and skip_alpha (R: skip.beta, skip.alpha) and permci. Other names give R&#x27;s &#x27;Extra argument disregarded&#x27; warning.</td></tr><tr data-args="rng" data-r=""><td><code>rng</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A numpy Generator or an integer seed for the random draws (only used when the random version of the test is run). <span class="small">Permutest only.</span></td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>For models without moderators, the permutation test is carried out by permuting the signs of the estimates. The (two-sided) p-value of the permutation test is then equal to the proportion of times that the absolute value of the test statistic under the permuted data is as extreme or more extreme than under the actually observed data. See Follmann and Proschan (1999) for more details.</p><p>For models with moderators, the permutation test is carried out by permuting the rows of the model matrix (i.e., $X$). The (two-sided) p-value for a particular model coefficient is then equal to the proportion of times that the absolute value of the test statistic for the coefficient under the permuted data is as extreme or more extreme than under the actually observed data. Similarly, for the omnibus test, the p-value is the proportion of times that the test statistic for the omnibus test is as extreme or more extreme than the actually observed one (argument btt can be used to specify which coefficients should be included in this test). See Higgins and Thompson (2004) and Viechtbauer et al. (2015) for more details.</p><h3 class="rd-sub">Exact versus Approximate Permutation Tests</h3><p>If exact=True, the function will try to carry out an exact permutation test. An exact permutation test requires fitting the model to each possible permutation. However, the number of possible permutations increases rapidly with the number of estimates (i.e., $k$). For models without moderators, there are $2^k$ possible permutations of the signs. Therefore, for $k=5$, there are 32 possible permutations, for $k=10$, there are already 1024, and for $k=20$, there are over one million such permutations.</p><p>For models with moderators, the increase in the number of possible permutations is even more severe. The total number of possible permutations of the model matrix is $k!$. Therefore, for $k=5$, there are 120 possible permutations, for $k=10$, there are 3,628,800, and for $k=20$, there are over $10^{18}$ permutations of the model matrix.</p><p>Therefore, going through all possible permutations may become infeasible. Instead of using an exact permutation test, one can set exact=False (which is also the default). In that case, the function approximates the exact permutation-based p-value(s) by going through a smaller number (as specified by the iter argument) of random permutations. Therefore, running the function twice on the same data can yield (slightly) different p-values. Setting iter sufficiently large ensures that the results become stable. Note that if exact=False and iter is actually larger than the number of iterations required for an exact permutation test, then an exact test will automatically be carried out.</p><p>For models with moderators, the exact permutation test actually only requires fitting the model to each unique permutation of the model matrix. The number of unique permutations will be smaller than $k!$ when the model matrix contains recurring rows. This may be the case when only including categorical moderators (i.e., factors) in the model or when any quantitative moderators included in the model can only take on a small number of unique values. When exact=True, the function therefore uses an algorithm to restrict the test to only the unique permutations of the model matrix, which may make the use of the exact test feasible even when $k$ is large.</p><p>One can also set exact=&quot;i&quot; in which case the function simply returns the number of iterations required for an exact permutation test.</p><p>When using random permutations, the function ensures that the very first permutation will always correspond to the original data. This avoids p-values equal to 0.</p><h3 class="rd-sub">Permutation-Based Confidence Intervals</h3><p>When permci=True, the function also tries to obtain permutation-based confidence intervals (CIs) of the model coefficient(s). This is done by shifting the effect size estimates by some amount and finding the most extreme values for this amount for which the permutation-based test would just lead to non-rejection. The calculation of such CIs is computationally expensive and may take a long time to complete. For models with moderators, one can also set permci to a vector of indices to specify for which coefficient(s) a permutation-based CI should be obtained. When the algorithm fails to determine a particular CI bound, it will be shown as NaN in the output.</p><h3 class="rd-sub">Permutation Tests for Location-Scale Models</h3><p>The function permutest_ls works with location-scale models (see rma_uni for details on such models). Permutation tests will then be carried out for both the location and scale parts of the model. However, note that permutation-based CIs are not available for location-scale models.</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>&quot;permutest.rma.uni&quot;</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>pval</code></td><td><code>pval</code></td><td>p-value(s) based on the permutation test.</td></tr><tr><td><code>QMp</code></td><td><code>QMp</code></td><td>p-value for the omnibus test of moderators based on the permutation test.</td></tr><tr><td><code>zval_perm</code></td><td><code>zval.perm</code></td><td>Values of the test statistics of the coefficients under the various permutations (one row per permutation).</td></tr><tr><td><code>beta_perm</code></td><td><code>b.perm</code></td><td>The model coefficients under the various permutations.</td></tr><tr><td><code>QM_perm</code></td><td><code>QM.perm</code></td><td>The test statistic of the omnibus test of moderators under the various permutations.</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>Lower bound of the confidence intervals for the coefficients (permutation-based when permci=True).</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>Upper bound of the confidence intervals for the coefficients (permutation-based when permci=True).</td></tr><tr><td><code>...</code></td><td><code>...</code></td><td>Some additional elements (beta, se, zval, QM, QMdf, exact_iter, digits, and others) are passed on.</td></tr></tbody></table><p>The results are formatted and printed with the <code>print</code> function. One can also use <code>coef</code> to obtain the table with the model coefficients, corresponding standard errors, test statistics, p-values, and confidence interval bounds. The permutation distribution(s) can be plotted with the <code>plot</code> function.</p>
+```
+
+## Note
+
+```{raw} html
+<p>The p-values obtained with permutation tests cannot reach conventional levels of statistical significance (i.e., $p \le 0.05$) when $k$ is very small. In particular, for models without moderators, the smallest possible (two-sided) p-value is 0.0625 when $k=5$ and 0.03125 when $k=6$. Therefore, the permutation test is only able to reject the null hypothesis at $\alpha=0.05$ when $k$ is at least equal to 6. For models with moderators, the smallest possible (two-sided) p-value for a particular model coefficient is 0.0833 when $k=4$ and 0.0167 when $k=5$ (assuming that each row in the model matrix is unique). Therefore, the permutation test is only able to reject the null hypothesis at $\alpha=0.05$ when $k$ is at least equal to 5. Consequently, permutation-based CIs can also only be obtained when $k$ is sufficiently large.</p><p>When the number of permutations required for the exact test is so large as to be essentially indistinguishable from infinity (e.g., factorial(200)), the function will terminate with an error.</p><p>Determining whether a test statistic under the permuted data is as extreme or more extreme than under the actually observed data requires making &gt;= or &lt;= comparisons. To avoid problems due to the finite precision with which computers generally represent numbers, the function uses a numerical tolerance (control element comptol, which is set equal to the square root of machine epsilon by default) when making such comparisons (e.g., instead of sqrt(3)^2 &gt;= 3, which may evaluate to False, we use sqrt(3)^2 &gt;= 3 - sqrt(eps), which should evaluate to True).</p><p>By default, the desired accuracy is set equal to machine epsilon to the power 0.25 and the maximum number of iterations to 100. The desired accuracy and the maximum number of iterations can be adjusted with the control argument (i.e., control=dict(tol=value, maxiter=value)). Also, the interval searched for the CI bounds may be too narrow, leading to NaN for a bound. In this case, one can try setting control=dict(distfac=value) with a value larger than 1 to extend the interval (the value indicating a multiplicative factor by which to extend the width of the interval searched) or control=dict(extendInt=&quot;yes&quot;) to allow the interval to be extended dynamically (in which case it can happen that a bound may try to drift to $\pm\infty$).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Follmann, D. A., &amp; Proschan, M. A. (1999). Valid inference in random effects meta-analysis. Biometrics, 55(3), 732–737. <a href="https://doi.org/10.1111/j.0006-341x.1999.00732.x">https://doi.org/10.1111/j.0006-341x.1999.00732.x</a></li><li>Good, P. I. (2009). Permutation, parametric, and bootstrap tests of hypotheses (3rd ed.). New York: Springer.</li><li>Higgins, J. P. T., &amp; Thompson, S. G. (2004). Controlling the risk of spurious findings from meta-regression. Statistics in Medicine, 23(11), 1663–1682. <a href="https://doi.org/10.1002/sim.1752">https://doi.org/10.1002/sim.1752</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., López-López, J. A., Sánchez-Meca, J., &amp; Marín-Martínez, F. (2015). A comparison of procedures to test for moderators in mixed-effects meta-regression models. Psychological Methods, 20(3), 360–374. <a href="https://doi.org/10.1037/met0000023">https://doi.org/10.1037/met0000023</a></li><li>Viechtbauer, W., &amp; López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697–715. <a href="https://doi.org/10.1002/jrsm.1562">https://doi.org/10.1002/jrsm.1562</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="../rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="../render_permutest.html"><code>render_permutest</code></a>: the printed text of a permutation test</li><li><a href="../plot_permutest.html"><code>plot_permutest</code></a>: plot the permutation distribution</li><li><a href="../coef.html"><code>coef</code></a>: the estimated model coefficients</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/permutest.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python. 3 parts that R wraps in <code>\dontrun{}</code> are marked <em>not run by default (as in R)</em>.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset, render_permutest, plot
+import numpy as np
+from metafor import escalc, rma, permutest
+
+### calculate log risk ratios and corresponding sampling variances
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=load_dataset("dat.bcg"))
+
+### random-effects model
+res = rma("yi", "vi", data=dat)
+print(res)
+
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+### permutation test (approximate and exact)
+rng = np.random.default_rng(1234)  # R: set.seed(1234) (the random numbers differ from R's)
+print(render_permutest(permutest(res, rng=rng)))
+print(render_permutest(permutest(res, exact=True)))
+# ---- end of the part not run by default ----
+
+### mixed-effects model with two moderators (absolute latitude and publication year)
+res = rma("yi", "vi", mods="~ ablat + year", data=dat)
+print(res)
+
+### number of iterations required for an exact permutation test
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+### permutation test (approximate only; exact not feasible)
+rng = np.random.default_rng(1234)  # R: set.seed(1234)
+permres = permutest(res, iter=10000, rng=rng)
+print(render_permutest(permres))
+
+### plot of the permutation distribution for absolute latitude
+### dashed horizontal line: the observed value of the test statistic (in both tails)
+### black curve: standard normal density (theoretical reference/null distribution)
+### blue curve: kernel density estimate of the permutation distribution
+### note: the tail area under the permutation distribution is larger
+### than under a standard normal density (hence, the larger p-value)
+plot(permres, beta=2, lwd=[2, 3, 3, 4], xlim=[-5, 5])
+# ---- end of the part not run by default ----
+print(permutest(res, exact="i"))
+
+### mixed-effects model with a categorical and a quantitative moderator
+res = rma("yi", "vi", mods="~ ablat + alloc", data=dat)
+print(res)
+
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+### permutation test testing the allocation factor coefficients
+rng = np.random.default_rng(1234)  # R: set.seed(1234)
+print(render_permutest(permutest(res, btt="alloc", rng=rng)))
+# ---- end of the part not run by default ----
+```
+
+```{raw} html
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (128 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
+tau (square root of estimated tau^2 value):      0.5597
+I^2 (total heterogeneity / total variability):   92.22%
+H^2 (total variability / sampling variability):  12.86
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, rng=rng)))</code></p><pre class="out">Model Results:
+
+estimate      se     zval    pval¹    ci.lb    ci.ub     
+ -0.7145  0.1798  -3.9744  0.0030   -1.0669  -0.3622  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, exact=True)))</code></p><pre class="out">Model Results:
+
+estimate      se     zval    pval¹    ci.lb    ci.ub     
+ -0.7145  0.1798  -3.9744  0.0015   -1.0669  -0.3622  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Test of Moderators (coefficients 2:3):¹
+QM(df = 2) = 12.2043, p-val = 0.0247
+
+Model Results:
+
+         estimate       se     zval    pval¹     ci.lb    ci.ub    
+intrcpt   -3.5455  29.0959  -0.1219  0.9178   -60.5724  53.4814    
+ablat     -0.0280   0.0102  -2.7371  0.0191    -0.0481  -0.0080  * 
+year       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-values based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(permutest(res, exact=&quot;i&quot;))</code></p><pre class="out">6227020800</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
+
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, btt=&quot;alloc&quot;, rng=rng)))</code></p><pre class="out">Test of Moderators (coefficients 3:4):¹
+QM(df = 2) = 1.2850, p-val = 0.5670
+
+Model Results:
+
+                 estimate      se     zval    pval¹    ci.lb    ci.ub    
+intrcpt            0.2932  0.4050   0.7239  0.6800   -0.5006   1.0870    
+ablat             -0.0273  0.0092  -2.9650  0.0240   -0.0453  -0.0092  * 
+allocrandom       -0.2675  0.3504  -0.7633  0.4870   -0.9543   0.4193    
+allocsystematic    0.0585  0.3795   0.1540  0.8710   -0.6854   0.8023    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-values based on permutation testing</pre></details>
+```

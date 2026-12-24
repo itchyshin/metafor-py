@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iarcsin_mode",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.3, 0.6, 1.0])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iarcsin_mode(x, targs={\"tau2\": 0.05}))",
+   "out": "[6.61069614e-05 2.72133897e-01 7.62403013e-01]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.3,
+ "python": "3.13.2"
+}

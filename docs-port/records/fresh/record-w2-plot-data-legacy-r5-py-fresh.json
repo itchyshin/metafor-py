@@ -1,0 +1,5093 @@
+{
+ "lane": "py-w2-plot-data-legacy-r5: post-fix rerun, not blind; py-w2-plot-data-legacy-r2 (redo of r1 for its harness faults H1, H2, H3; returned plot data: addpoly, gosh, plot.gosh, llplot; the named gap paths of forest, forest.cumul, radial, qqnorm, labbe; the generics on every model class)",
+ "port": "python",
+ "date": "2026-12-06",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), BiasedUrn 2.0.12, graphics device pdf(NULL), run 2026-12-06 02:31:21",
+ "port_run": "Python 3.13.2, numpy 2.3.3, /Users/z3437171/metafor-work/metafor-py-m2/src/metafor/__init__.py, run 2026-12-08 10:30:39; port source state at run time in port-state.txt (another team was editing src/ during the lane: not blind to fixes)",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_S": "strings equal after stripping trailing blanks",
+ "tolerance_T": "when R stops the port must stop with the same message after whitespace normalisation",
+ "compared": "sequence of graphics primitives, every argument R recorded, par('usr'), hist/density results, every atomic field of the returned value (TOLERANCE.md)",
+ "groups": {
+  "grid": {
+   "cases": 396,
+   "passed": 370,
+   "failed": 26,
+   "r_errors": 153,
+   "r_errors_same_text": 152,
+   "kindA": 275,
+   "kindB": 121,
+   "kindT": 0,
+   "maxrel_A": 1.956295414952265e-15,
+   "maxrel_B": 1.3225609593745495e-07,
+   "maxabs_A": 5.002220859751105e-12,
+   "maxabs_B": 7.051668760027496e-08,
+   "values": 8326161
+  },
+  "na": {
+   "cases": 81,
+   "passed": 77,
+   "failed": 4,
+   "r_errors": 35,
+   "r_errors_same_text": 35,
+   "kindA": 52,
+   "kindB": 26,
+   "kindT": 3,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 1.5588597079840838e-09,
+   "values": 2746132
+  },
+  "named": {
+   "cases": 206,
+   "passed": 141,
+   "failed": 65,
+   "r_errors": 10,
+   "r_errors_same_text": 10,
+   "kindA": 171,
+   "kindB": 35,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 3.979039320256561e-13,
+   "maxabs_B": 1.1546319456101628e-14,
+   "values": 5013166
+  },
+  "addpoly": {
+   "cases": 212,
+   "passed": 186,
+   "failed": 26,
+   "r_errors": 21,
+   "r_errors_same_text": 16,
+   "kindA": 169,
+   "kindB": 29,
+   "kindT": 14,
+   "maxrel_A": 0.0,
+   "maxrel_B": 6.9931115269391e-07,
+   "maxabs_A": 9.325873406851315e-13,
+   "maxabs_B": 1.185097449063477e-06,
+   "values": 18221367
+  },
+  "gosh": {
+   "cases": 97,
+   "passed": 91,
+   "failed": 6,
+   "r_errors": 10,
+   "r_errors_same_text": 9,
+   "kindA": 78,
+   "kindB": 10,
+   "kindT": 9,
+   "maxrel_A": 8.883851706349913e-12,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 2.5366375666635577e-11,
+   "values": 1219226
+  },
+  "plotgosh": {
+   "cases": 196,
+   "passed": 176,
+   "failed": 20,
+   "r_errors": 28,
+   "r_errors_same_text": 18,
+   "kindA": 139,
+   "kindB": 38,
+   "kindT": 19,
+   "maxrel_A": 1.2953993606229424e-11,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 3.675104665035178e-11,
+   "values": 1075354
+  },
+  "llplot": {
+   "cases": 53,
+   "passed": 35,
+   "failed": 18,
+   "r_errors": 14,
+   "r_errors_same_text": 11,
+   "kindA": 41,
+   "kindB": 0,
+   "kindT": 12,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 9.181544413650045e-14,
+   "maxabs_B": 0.0,
+   "values": 614142
+  }
+ },
+ "total": {
+  "cases": 1241,
+  "passed": 1076,
+  "failed": 165,
+  "r_errors": 271,
+  "r_errors_same_text": 251,
+  "failed_by_class": {
+   "U": 34,
+   "B": 14,
+   "E": 5,
+   "A": 92,
+   "R": 20
+  },
+  "both_stop_text_differs": 15,
+  "values": 37215548,
+  "expr_not_compared": 412
+ },
+ "failures": [
+  {
+   "id": "grid/gl13/forest",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.0891245887588 vs Python -1.089109173456293 (abs 1.54e-05, rel 1.42e-05)",
+    "trace/3/polygon/args/x[1]: R -1.08909017519112 vs Python -1.0890747604443574 (abs 1.54e-05, rel 1.42e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.54e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.84e-06 there (0.44 to 0.44 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/funnel",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[0]: R -2.46398384408121 vs Python -2.4639739856677445 (abs 9.86e-06, rel 4e-06)",
+    "trace/0/plot/args/xlim[1]: R 0.973937193030122 vs Python 0.9739470514435857 (abs 9.86e-06, rel 1.01e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/radial",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)",
+    "trace/0/plot/usr[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 3.56e-05, R moves 3.57e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/labbe",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/2/lines/args/y[1877]: R -9.84696599914258 vs Python -9.846956140729118 (abs 9.86e-06, rel 1e-06)",
+    "trace/2/lines/args/y[1878]: R -9.8452877684968 vs Python -9.845277910083341 (abs 9.86e-06, rel 1e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13_m/funnel",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "error text differs. R: no applicable method for 'rstandard' applied to an object of class \"c('rma.glmm', 'rma')\" | Python (NotImplementedInPort): funnel() with moderators is available for rma.uni, rma.ls and rma.mv models only."
+   ],
+   "cause_class": "E",
+   "cause": "R fault not copied: funnel() on an rma.glmm fit with a moderator stops in R with an internal 'no applicable method for rstandard' error; the port stops with its own message (repro.log 21)",
+   "both_stop": true
+  },
+  {
+   "id": "grid/glNA/forest",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.06982426319452 vs Python -1.0698397975578489 (abs 1.55e-05, rel 1.45e-05)",
+    "trace/3/polygon/args/x[1]: R -1.06978614886587 vs Python -1.0698016816757623 (abs 1.55e-05, rel 1.45e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.55e-05 (relative 1.5e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 1.12e-06 there (0.072 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glNA/radial",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/12/lines/args/y[0]: R -2.77834698201098 vs Python -2.7783847957019043 (abs 3.78e-05, rel 1.36e-05)",
+    "trace/12/lines/args/y[1]: R -2.7007328083578 vs Python -2.700767656720214 (abs 3.48e-05, rel 1.29e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 3.78e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.71e-06 there (0.07 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/forest",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.47913609614871 vs Python -1.479181953794277 (abs 4.59e-05, rel 3.1e-05)",
+    "trace/3/polygon/args/x[1]: R -1.47903729175541 vs Python -1.4790831435592633 (abs 4.59e-05, rel 3.1e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 4.59e-05, R moves 2.88e-04 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/funnel",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "trace/4/polygon/args/x[0]: R -3.57117417809774 vs Python -3.5711616244629494 (abs 1.26e-05, rel 3.52e-06)",
+    "trace/4/polygon/args/x[1]: R -3.5680911118209 vs Python -3.568078558186102 (abs 1.26e-05, rel 3.52e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.26e-05 (relative 3.5e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.44e-10 there (1.9e-05 to 1.9e-05 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/radial",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/ylim[1]: R 5.26914916015111 vs Python 5.269159666227899 (abs 1.05e-05, rel 1.99e-06)",
+    "trace/0/plot/args/xlim[1]: R 0.742801863491115 vs Python 0.7428033445525111 (abs 1.48e-06, rel 1.99e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.05e-05 (relative 2.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 9.15e-08 there (0.00072 to 0.0087 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/labbe",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/2/lines/args/y[755]: R -12.5421280060909 vs Python -12.542115452456057 (abs 1.26e-05, rel 1e-06)",
+    "trace/2/lines/args/y[756]: R -12.5404315217588 vs Python -12.540418968123998 (abs 1.26e-05, rel 1e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.26e-05 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.44e-10 there (1.9e-05 to 1.9e-05 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZZ/forest",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[259]: R -1.23073637490152 vs Python -1.2307376163012653 (abs 1.24e-06, rel 1.01e-06)",
+    "trace/3/polygon/args/x[260]: R -1.23069044227173 vs Python -1.2306916857437191 (abs 1.24e-06, rel 1.01e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 1.26e-06, R moves 2.42e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZZ/funnel",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.70600101527532 vs Python 2.7059774477246217 (abs 2.36e-05, rel 8.71e-06)",
+    "trace/0/plot/usr[1]: R 3.01846117710571 vs Python 3.0184365811527916 (abs 2.46e-05, rel 8.15e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.46e-05 (relative 8.1e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 1.46e-05 there (0.59 to 0.59 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZZ/radial",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/ylim[0]: R -10.0228964181379 vs Python -10.022568174570418 (abs 0.000328, rel 3.27e-05)",
+    "trace/0/plot/args/xlim[1]: R 1.7942890943247 vs Python 1.7942303324829214 (abs 5.88e-05, rel 3.27e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 3.28e-04 (relative 3.3e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 7.05e-06 there (0.021 to 3.1 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZZ/labbe",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/2/lines/args/y[0]: R -16.7826200575902 vs Python -16.78264148263625 (abs 2.14e-05, rel 1.28e-06)",
+    "trace/2/lines/args/y[1]: R -16.7803796778443 vs Python -16.780401102890398 (abs 2.14e-05, rel 1.28e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.14e-05 (relative 1.3e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 1.27e-05 there (0.59 to 0.59 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/funnel-vi",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[0]: R -2.46398384408121 vs Python -2.4639739856677445 (abs 9.86e-06, rel 4e-06)",
+    "trace/0/plot/args/xlim[1]: R 0.973937193030122 vs Python 0.9739470514435857 (abs 9.86e-06, rel 1.01e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/funnel-seinv-level3",
+   "group": "grid",
+   "fn": "funnel.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[0]: R -3.00412038560665 vs Python -3.00411052719319 (abs 9.86e-06, rel 3.28e-06)",
+    "trace/0/plot/args/xlim[1]: R 1.51407373455557 vs Python 1.5140835929690315 (abs 9.86e-06, rel 6.51e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/forest-transf",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R 0.336510950271288 vs Python 0.33651613772936817 (abs 5.19e-06, rel 1.54e-05)",
+    "trace/3/polygon/args/x[1]: R 0.336524772881186 vs Python 0.33652996028851945 (abs 5.19e-06, rel 1.54e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 5.19e-06 (relative 1.5e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.30e-06 there (0.44 to 0.44 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/forest-addpred",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/segments/args/x0[0]: R -1.86362151930552 vs Python -1.8635945783186818 (abs 2.69e-05, rel 1.45e-05)",
+    "trace/3/segments/args/x1[0]: R 0.373574868254432 vs Python 0.3735676440945235 (abs 7.22e-06, rel 1.93e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.69e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.43e-05 there (0.44 to 0.9 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/forest-order-prec",
+   "group": "grid",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.0891245887588 vs Python -1.089109173456293 (abs 1.54e-05, rel 1.42e-05)",
+    "trace/3/polygon/args/x[1]: R -1.08909017519112 vs Python -1.0890747604443574 (abs 1.54e-05, rel 1.42e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.54e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.84e-06 there (0.44 to 0.44 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/radial-center",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)",
+    "trace/0/plot/usr[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 3.71e-05, R moves 3.72e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/radial-transf",
+   "group": "grid",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)",
+    "trace/0/plot/usr[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 3.56e-05, R moves 3.57e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/labbe-ci-pi",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/1/polygon/args/y[0]: R -14.1156031150483 vs Python -14.115576174061502 (abs 2.69e-05, rel 1.91e-06)",
+    "trace/1/polygon/args/y[1]: R -14.1139248844026 vs Python -14.113897943415722 (abs 2.69e-05, rel 1.91e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.69e-05 (relative 1.9e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.43e-05 there (0.9 to 0.9 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/gl13/labbe-flip-grid",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/4/lines/args/y[1877]: R -9.84696599914258 vs Python -9.846956140729118 (abs 9.86e-06, rel 1e-06)",
+    "trace/4/lines/args/y[1878]: R -9.8452877684968 vs Python -9.845277910083341 (abs 9.86e-06, rel 1e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/labbe-ci-pi",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/1/polygon/args/y[8516]: R -2.94318584154214 vs Python -2.9431828880884634 (abs 2.95e-06, rel 1e-06)",
+    "trace/1/polygon/args/y[8517]: R -2.94148935721008 vs Python -2.9414864037564037 (abs 2.95e-06, rel 1e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 2.95e-06, R moves 7.98e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "grid/glZ/labbe-flip-grid",
+   "group": "grid",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/4/lines/args/y[755]: R -12.5421280060909 vs Python -12.542115452456057 (abs 1.26e-05, rel 1e-06)",
+    "trace/4/lines/args/y[756]: R -12.5404315217588 vs Python -12.540418968123998 (abs 1.26e-05, rel 1e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.26e-05 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.44e-10 there (1.9e-05 to 1.9e-05 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "na/glNA/exclude/forest",
+   "group": "na",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.06982426319452 vs Python -1.0698397975578489 (abs 1.55e-05, rel 1.45e-05)",
+    "trace/3/polygon/args/x[1]: R -1.06978614886587 vs Python -1.0698016816757623 (abs 1.55e-05, rel 1.45e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.55e-05 (relative 1.5e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 1.12e-06 there (0.072 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "na/glNA/exclude/radial",
+   "group": "na",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/12/lines/args/y[0]: R -2.77834698201098 vs Python -2.7783847957019043 (abs 3.78e-05, rel 1.36e-05)",
+    "trace/12/lines/args/y[1]: R -2.7007328083578 vs Python -2.700767656720214 (abs 3.48e-05, rel 1.29e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 3.78e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.71e-06 there (0.07 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "na/glNA/pass/forest",
+   "group": "na",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/3/polygon/args/x[0]: R -1.06982426319452 vs Python -1.0698397975578489 (abs 1.55e-05, rel 1.45e-05)",
+    "trace/3/polygon/args/x[1]: R -1.06978614886587 vs Python -1.0698016816757623 (abs 1.55e-05, rel 1.45e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.55e-05 (relative 1.5e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 1.12e-06 there (0.072 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "na/glNA/pass/radial",
+   "group": "na",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/12/lines/args/y[0]: R -2.77834698201098 vs Python -2.7783847957019043 (abs 3.78e-05, rel 1.36e-05)",
+    "trace/12/lines/args/y[1]: R -2.7007328083578 vs Python -2.700767656720214 (abs 3.48e-05, rel 1.29e-05)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 3.78e-05 (relative 1.4e-05) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.71e-06 there (0.07 to 0.072 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/mh13_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/mh13_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/pe13",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/pe13",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/gl13",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/gl13",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/mv9",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/mv9",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg/y9_DL_m",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/unknown-arg-chr/y9_DL_m",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-omit/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-exclude/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-pass/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-fail/u13_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-omit/uNA_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-exclude/uNA_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-pass/uNA_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-fail/uNA_DL",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-omit/mhNA_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-exclude/mhNA_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-pass/mhNA_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-fail/mhNA_OR",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-omit/peNA",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-exclude/peNA",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-pass/peNA",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest/na.action-arg-fail/peNA",
+   "group": "named",
+   "fn": "forest.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg/u13_DL",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg-chr/u13_DL",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/plot.cumul/unknown-arg/u13_DL",
+   "group": "named",
+   "fn": "plot.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: TypeError: Unknown argument(s): zzz"
+   ],
+   "cause_class": "A",
+   "cause": "the port stops with TypeError 'Unknown argument(s)'; R ignores an unknown argument (repro.log 1, 3, 4; repro_r.log 1)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-fail/u13_DL",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/u13_DL",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg/u13_REML",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg-chr/u13_REML",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/plot.cumul/unknown-arg/u13_REML",
+   "group": "named",
+   "fn": "plot.cumul.rma",
+   "kind": "B",
+   "reason": [
+    "Python stopped, R did not: TypeError: Unknown argument(s): zzz"
+   ],
+   "cause_class": "A",
+   "cause": "the port stops with TypeError 'Unknown argument(s)'; R ignores an unknown argument (repro.log 1, 3, 4; repro_r.log 1)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-fail/u13_REML",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/u13_REML",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg/mh13_OR",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg-chr/mh13_OR",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/plot.cumul/unknown-arg/mh13_OR",
+   "group": "named",
+   "fn": "plot.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: TypeError: Unknown argument(s): zzz"
+   ],
+   "cause_class": "A",
+   "cause": "the port stops with TypeError 'Unknown argument(s)'; R ignores an unknown argument (repro.log 1, 3, 4; repro_r.log 1)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-fail/mh13_OR",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg/pe13",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/zzz: argument in R, absent in the port",
+    "trace/1/abline/zzz: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/unknown-arg-chr/pe13",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/foo: argument in R, absent in the port",
+    "trace/1/abline/foo: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/plot.cumul/unknown-arg/pe13",
+   "group": "named",
+   "fn": "plot.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: TypeError: Unknown argument(s): zzz"
+   ],
+   "cause_class": "A",
+   "cause": "the port stops with TypeError 'Unknown argument(s)'; R ignores an unknown argument (repro.log 1, 3, 4; repro_r.log 1)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-fail/pe13",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/pe13",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/na.action-arg-exclude/peNA",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/na.action: argument in R, absent in the port",
+    "trace/1/abline/na.action: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/forest.cumul/default/peTIE",
+   "group": "named",
+   "fn": "forest.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "primitive sequence differs (R 33 calls, Python 29); first difference at call 20: R ['segments', 'segments', 'segments', 'text'] vs Python ['text', 'text', 'points', 'points']",
+    "usr[3]: R 9.0 vs Python 8.0 (abs 1, rel 0.111)"
+   ],
+   "cause_class": "A",
+   "cause": "rma.peto on tied tables: for a subset (or cumulative step) made of two identical tables R gives QE = 0 and an estimate, the port gives NA (gosh) or drops the row (cumul: 5 rows where R has 6) (repro.log 16, repro_r.log 16)",
+   "both_stop": false
+  },
+  {
+   "id": "named/plot.cumul/default/peTIE",
+   "group": "named",
+   "fn": "plot.cumul.rma",
+   "kind": "A",
+   "reason": [
+    "primitive sequence differs (R 12 calls, Python 11); first difference at call 9: R ['segments', 'points', 'box'] vs Python ['points', 'box']",
+    "ret/estim: length R 6 vs Python 5"
+   ],
+   "cause_class": "A",
+   "cause": "rma.peto on tied tables: for a subset (or cumulative step) made of two identical tables R gives QE = 0 and an estimate, the port gives NA (gosh) or drops the row (cumul: 5 rows where R has 6) (repro.log 16, repro_r.log 16)",
+   "both_stop": false
+  },
+  {
+   "id": "named/radial/level99-digits2-arcres50/gl13",
+   "group": "named",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)",
+    "trace/0/plot/usr[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 3.56e-05, R moves 3.57e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "named/radial/level99-digits2L-arcres50L/gl13",
+   "group": "named",
+   "fn": "radial.rma",
+   "kind": "B",
+   "reason": [
+    "trace/0/plot/args/xlim[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)",
+    "trace/0/plot/usr[1]: R 2.37778968956654 vs Python 2.3778253003486527 (abs 3.56e-05, rel 1.5e-05)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 3.56e-05, R moves 3.57e-05 there)",
+   "both_stop": false
+  },
+  {
+   "id": "named/radial/lcol/u13_DL",
+   "group": "named",
+   "fn": "radial.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/lcol: argument in R, absent in the port",
+    "trace/2/segments/lcol: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/radial/lcol/mh13_OR",
+   "group": "named",
+   "fn": "radial.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/lcol: argument in R, absent in the port",
+    "trace/2/segments/lcol: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/radial/lcol/pe13",
+   "group": "named",
+   "fn": "radial.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/lcol: argument in R, absent in the port",
+    "trace/2/segments/lcol: argument in R, absent in the port"
+   ],
+   "cause_class": "A",
+   "cause": "port bug: the port now completes, but the graphics calls it records lack the extra argument that R passes on through '...' (annotation added at the post-fix rerun)",
+   "both_stop": false
+  },
+  {
+   "id": "named/qqnorm/nomods-label-out-pos2-seed/mh13_OR",
+   "group": "named",
+   "fn": "qqnorm.rma.mh",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: object 'temp.lb' not found"
+   ],
+   "cause_class": "A",
+   "cause": "qqnorm(rma.mh / rma.peto fit, label = 'out'): the port stops with \"object 'temp.lb' not found\"; R completes (repro.log 15, repro_r.log 15)",
+   "both_stop": false
+  },
+  {
+   "id": "named/qqnorm/nomods-label-out-pos2-seed/pe13",
+   "group": "named",
+   "fn": "qqnorm.rma.peto",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: object 'temp.lb' not found"
+   ],
+   "cause_class": "A",
+   "cause": "qqnorm(rma.mh / rma.peto fit, label = 'out'): the port stops with \"object 'temp.lb' not found\"; R completes (repro.log 15, repro_r.log 15)",
+   "both_stop": false
+  },
+  {
+   "id": "named/labbe/legend-pi-ci/gl13",
+   "group": "named",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/1/polygon/args/y[0]: R -14.1156031150483 vs Python -14.115576174061502 (abs 2.69e-05, rel 1.91e-06)",
+    "trace/1/polygon/args/y[1]: R -14.1139248844026 vs Python -14.113897943415722 (abs 2.69e-05, rel 1.91e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.69e-05 (relative 1.9e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.43e-05 there (0.9 to 0.9 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "named/labbe/legend-pi/gl13",
+   "group": "named",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/1/polygon/args/y[0]: R -14.1156031150483 vs Python -14.115576174061502 (abs 2.69e-05, rel 1.91e-06)",
+    "trace/1/polygon/args/y[1]: R -14.1139248844026 vs Python -14.113897943415722 (abs 2.69e-05, rel 1.91e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 2.69e-05 (relative 1.9e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.43e-05 there (0.9 to 0.9 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "named/labbe/legend-ci/gl13",
+   "group": "named",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/1/polygon/args/y[0]: R -13.3411061845016 vs Python -13.341090769199113 (abs 1.54e-05, rel 1.16e-06)",
+    "trace/1/polygon/args/y[1]: R -13.3394279538558 vs Python -13.339412538553335 (abs 1.54e-05, rel 1.16e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 1.54e-05 (relative 1.2e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.84e-06 there (0.44 to 0.44 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "named/labbe/legend-only/gl13",
+   "group": "named",
+   "fn": "labbe.rma",
+   "kind": "B",
+   "reason": [
+    "trace/2/lines/args/y[1877]: R -9.84696599914258 vs Python -9.846956140729118 (abs 9.86e-06, rel 1e-06)",
+    "trace/2/lines/args/y[1878]: R -9.8452877684968 vs Python -9.845277910083341 (abs 9.86e-06, rel 1e-06)"
+   ],
+   "cause_class": "B",
+   "cause": "R numerical noise on the rma.glmm fit: under the 1e-12 jitter R's own value at the failing elements moves by more than the gap (largest gap 9.86e-06, R moves 9.86e-06 there)",
+   "both_stop": false
+  },
+  {
+   "id": "named/labbe/legend-pi-ci-lty3/u13_DL",
+   "group": "named",
+   "fn": "labbe.rma",
+   "kind": "A",
+   "reason": [
+    "trace/6/legend/args/pch: length R 5 vs Python 4",
+    "trace/6/legend/args/pt.bg: length R 5 vs Python 4"
+   ],
+   "cause_class": "E",
+   "cause": "R fault not copied (known, py-plots l.legend.lty3): with lty of length 3 R's legend selection has five elements for four entries, so R draws a fifth NA entry; the port draws four",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/mh13_OR/rma-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: KeyError: 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(<rma.mh or rma.peto fit or its predict()>, addpred = TRUE): the port stops with KeyError 'pi_lb'; R completes (repro.log 10, repro_r.log 10)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/mh13_OR/predict-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: KeyError: 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(<rma.mh or rma.peto fit or its predict()>, addpred = TRUE): the port stops with KeyError 'pi_lb'; R completes (repro.log 10, repro_r.log 10)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/pe13/rma-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: KeyError: 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(<rma.mh or rma.peto fit or its predict()>, addpred = TRUE): the port stops with KeyError 'pi_lb'; R completes (repro.log 10, repro_r.log 10)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/pe13/predict-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: KeyError: 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(<rma.mh or rma.peto fit or its predict()>, addpred = TRUE): the port stops with KeyError 'pi_lb'; R completes (repro.log 10, repro_r.log 10)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-default",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-mlab",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/62/segments/args/x1[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)",
+    "trace/64/segments/args/x0[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.10e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.84 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-transf",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[0]: R 0.23279629190556 vs Python 0.2327966000076722 (abs 3.08e-07, rel 1.32e-06)",
+    "trace/63/polygon/args/x[1]: R 0.232808055775207 vs Python 0.23280836384646633 (abs 3.08e-07, rel 1.32e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 3.08e-07 (relative 1.3e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 2.50e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-level90",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[17268]: R -0.799132741689078 vs Python -0.7991335508518584 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[17269]: R -0.799098415753409 vs Python -0.799099225027366 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.10e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-annotate-off",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/62/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/62/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/rma-two",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/predict-default",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/predict-addpred",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "B",
+   "reason": [
+    "trace/62/segments/args/x1[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)",
+    "trace/64/segments/args/x0[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.10e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.84 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/predict-level90",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[17268]: R -0.799132741689078 vs Python -0.7991335508518584 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[17269]: R -0.799098415753409 vs Python -0.799099225027366 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.10e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/gl13/predict-digits-mlab",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/mv9/default-sei-2rows",
+   "group": "addpoly",
+   "fn": "addpoly.default",
+   "kind": "A",
+   "reason": [
+    "trace/45/text/args/labels[0]: R ' 0.10 [-0.29, 0.49]' vs Python '0.10 [-0.29, 0.49]'"
+   ],
+   "cause_class": "A",
+   "cause": "annotation text: R pads the estimate to a common width (' 0.10 [-0.29, 0.49]' next to '-0.20 [...]'), the port writes '0.10 [-0.29, 0.49]' on this forest of an rma.mv fit (the same call on the other four forests matches)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/predict-predstyle-shade-level90",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "A",
+   "reason": [
+    "trace/62/rect/args/xleft[0]: R -1.80501238786827 vs Python -1.9622744736064375 (abs 0.157, rel 0.0871)",
+    "trace/62/rect/args/xleft[1]: R -1.80484815922195 vs Python -1.9620787831044202 (abs 0.157, rel 0.0871)"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(predict(fit, level = 90), predstyle = 'shade' / 'dist'): the port draws the 95% predictive distribution and label, R the 90% one of the predict object (repro.log 12)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/rma-predstyle-shade-FE",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "A",
+   "reason": [
+    "error text differs. R: Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified. | Python (KeyError): 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: addpoly(<FE fit>, predstyle = 'shade' / 'dist') stops on both sides, R with \"Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified.\", the port with KeyError 'pi_lb' (repro.log 11)",
+   "both_stop": true
+  },
+  {
+   "id": "addpoly/u13_DL/predict-predstyle-dist-level90",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "A",
+   "reason": [
+    "trace/70/text/args/labels[0]: R 'Predictive Distribution [90% PI]' vs Python 'Predictive Distribution [95% PI]'"
+   ],
+   "cause_class": "A",
+   "cause": "addpoly(predict(fit, level = 90), predstyle = 'shade' / 'dist'): the port draws the 95% predictive distribution and label, R the 90% one of the predict object (repro.log 12)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/rma-predstyle-dist-FE",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "A",
+   "reason": [
+    "error text differs. R: Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified. | Python (KeyError): 'pi_lb'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: addpoly(<FE fit>, predstyle = 'shade' / 'dist') stops on both sides, R with \"Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified.\", the port with KeyError 'pi_lb' (repro.log 11)",
+   "both_stop": true
+  },
+  {
+   "id": "addpoly/u13_DL/default-preddist-draws-dist",
+   "group": "addpoly",
+   "fn": "addpoly.default",
+   "kind": "A",
+   "reason": [
+    "primitive sequence differs (R 72 calls, Python 71); first difference at call 61: R ['density', 'text', 'polygon', 'polygon'] vs Python ['text', 'polygon', 'polygon', 'polygon']"
+   ],
+   "cause_class": "A",
+   "cause": "trace record missing: with preddist given as draws R calls density() (a traced call), the port computes the density without recording it; nothing else differs (classify-details.json, D3)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/default-NA-x-exclude",
+   "group": "addpoly",
+   "fn": "addpoly.default",
+   "kind": "A",
+   "reason": [
+    "R stopped, Python did not. R: 'from' must be a finite number"
+   ],
+   "cause_class": "E",
+   "cause": "R fault not copied: under options(na.action = 'na.exclude') addpoly.default with an NA estimate stops in R with the internal \"'from' must be a finite number\"; the port completes (repro_r.log 24)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/default-NA-x-fail",
+   "group": "addpoly",
+   "fn": "addpoly.default",
+   "kind": "A",
+   "reason": [
+    "R stopped, Python did not. R: Missing values in results."
+   ],
+   "cause_class": "A",
+   "cause": "under options(na.action = 'na.fail') addpoly.default with an NA estimate stops in R ('Missing values in results.'); the port completes (repro.log 13)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/default-err-predstyle",
+   "group": "addpoly",
+   "fn": "addpoly.default",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cline\u201d, \u201cline2\u201d, \u201cpolygon\u201d, \u201cdiamond\u201d, \u201cbar\u201d, \u201cshade\u201d, \u201cdist\u201d | Python (ValueError): 'arg' should be one of 'line', 'line2', 'polygon', 'diamond', 'bar', 'shade', 'dist'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "addpoly/u13_DL/rma-glmm",
+   "group": "addpoly",
+   "fn": "addpoly.rma",
+   "kind": "B",
+   "reason": [
+    "trace/63/polygon/args/x[16100]: R -0.79911220387478 vs Python -0.7991130131040796 (abs 8.09e-07, rel 1.01e-06)",
+    "trace/63/polygon/args/x[16101]: R -0.799071301999656 vs Python -0.7990721113614305 (abs 8.09e-07, rel 1.01e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.11e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.81 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "addpoly/u13_DL/predict-glmm",
+   "group": "addpoly",
+   "fn": "addpoly.predict.rma",
+   "kind": "B",
+   "reason": [
+    "trace/62/segments/args/x1[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)",
+    "trace/64/segments/args/x0[0]: R -0.169528082531225 vs Python -0.16952867883444622 (abs 5.96e-07, rel 3.52e-06)"
+   ],
+   "cause_class": "U",
+   "cause": "rma.glmm (UM.FS) differs by 8.10e-07 (relative 1.0e-06) at the worst recorded element, above kind B; under the 1e-12 jitter R's own value moves by 6.57e-07 there (0.81 to 0.84 of the gap over the recorded elements): R is itself unstable at this level, but the jitter rule (R must move by more than the gap) does not excuse the case. For the 13 BCG tables R's jittered beta (-0.74501347) agrees with the port's to 1e-9 while R's unjittered beta is -0.74502333 (repro_r.log 19, 19b; repro.log 19)",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/all/k6/u6_DL_m",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "A",
+   "reason": [
+    "ret/res/QE[26]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "ill-conditioned QE of one 3-study subset (studies 1, 3, 6 with the moderator: p = 2 of 3): a 50-digit calculation gives 0.0320290840155; R is 4.5e-10 (relative) from it, the port 2.7e-10 (repro_exact.log); R's own value moves by 1.8e-11 under the 1e-12 jitter, the gap is 2.3e-11. One element of the QE column; every other column and element matches",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/all/k7/u7_DL_m",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "A",
+   "reason": [
+    "ret/res/QE[32]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "ill-conditioned QE of one 3-study subset (studies 1, 3, 6 with the moderator: p = 2 of 3): a 50-digit calculation gives 0.0320290840155; R is 4.5e-10 (relative) from it, the port 2.7e-10 (repro_exact.log); R's own value moves by 1.8e-11 under the 1e-12 jitter, the gap is 2.3e-11. One element of the QE column; every other column and element matches",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/all/k8/u8_DL_m",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "A",
+   "reason": [
+    "ret/res/QE[39]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "ill-conditioned QE of one 3-study subset (studies 1, 3, 6 with the moderator: p = 2 of 3): a 50-digit calculation gives 0.0320290840155; R is 4.5e-10 (relative) from it, the port 2.7e-10 (repro_exact.log); R's own value moves by 1.8e-11 under the 1e-12 jitter, the gap is 2.3e-11. One element of the QE column; every other column and element matches",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/all/k9/u9_DL_m",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "A",
+   "reason": [
+    "ret/res/QE[47]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "ill-conditioned QE of one 3-study subset (studies 1, 3, 6 with the moderator: p = 2 of 3): a 50-digit calculation gives 0.0320290840155; R is 4.5e-10 (relative) from it, the port 2.7e-10 (repro_exact.log); R's own value moves by 1.8e-11 under the 1e-12 jitter, the gap is 2.3e-11. One element of the QE column; every other column and element matches",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/edge/peTIE",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "A",
+   "reason": [
+    "ret/res/QE[6]: R 0.0 vs Python 'NA'",
+    "ret/res/QE[11]: R 0.0 vs Python 'NA'"
+   ],
+   "cause_class": "A",
+   "cause": "rma.peto on tied tables: for a subset (or cumulative step) made of two identical tables R gives QE = 0 and an estimate, the port gives NA (gosh) or drops the row (cumul: 5 rows where R has 6) (repro.log 16, repro_r.log 16)",
+   "both_stop": false
+  },
+  {
+   "id": "gosh/err/parallel/u5_DL",
+   "group": "gosh",
+   "fn": "gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cno\u201d, \u201csnow\u201d, \u201cmulticore\u201d | Python (ValueError): 'arg' should be one of 'no', 'snow', 'multicore'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g9_DL/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g9_DL/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g9_FE/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g9_FE/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g7_REML/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "B",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g7_REML/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g7_DL_m/het-QE",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "trace/0/hist/args/x[32]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)",
+    "trace/2/density/args/x[32]: R 0.0320290840298616 vs Python 0.03202908400685711 (abs 2.3e-11, rel 7.18e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "ill-conditioned QE of one 3-study subset (studies 1, 3, 6 with the moderator: p = 2 of 3): a 50-digit calculation gives 0.0320290840155; R is 4.5e-10 (relative) from it, the port 2.7e-10 (repro_exact.log); R's own value moves by 1.8e-11 under the 1e-12 jitter, the gap is 2.3e-11. One element of the QE column; every other column and element matches",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g7_DL_m/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g7_DL_m/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g8_mh/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g8_mh/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g8_pe/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g8_pe/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g13r_DL/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g13r_DL/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g4_DL/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "A",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g4_DL/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g7_REML_m/col-cex-pch",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "B",
+   "reason": [
+    "Python stopped, R did not: ValueError: unsupported colour 'darkgreen'"
+   ],
+   "cause_class": "A",
+   "cause": "the port does not know the colour name 'darkgreen' (R takes any name of colors()) (repro.log 7)",
+   "both_stop": false
+  },
+  {
+   "id": "plotgosh/g7_REML_m/err-het",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: 'arg' should be one of \u201cQE\u201d, \u201cI2\u201d, \u201cI^2\u201d, \u201cH2\u201d, \u201cH^2\u201d, \u201ctau2\u201d, \u201ctau^2\u201d, \u201ctau\u201d | Python (ValueError): 'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'"
+   ],
+   "cause_class": "A",
+   "cause": "text difference: R's match.arg message has curly quotes in a UTF-8 locale, the port's has straight quotes (repro.log 9)",
+   "both_stop": true
+  },
+  {
+   "id": "plotgosh/g9_DL/err-class",
+   "group": "plotgosh",
+   "fn": "plot.gosh.rma",
+   "kind": "T",
+   "reason": [
+    "error text differs. R: Argument 'x' must be an object of class \"gosh.rma\". | Python (AttributeError): 'RmaUni' object has no attribute 'res'"
+   ],
+   "cause_class": "A",
+   "cause": "plot_gosh on a model object: the port stops with an AttributeError text, R with its class-check message (repro.log 8)",
+   "both_stop": true
+  },
+  {
+   "id": "llplot/GEN/subset-logical",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "R stopped, Python did not. R: object 'id0' not found"
+   ],
+   "cause_class": "E",
+   "cause": "R fault not copied: llplot(measure = 'GEN', subset = <logical>) stops in R with the internal \"object 'id0' not found\"; the port completes (repro_r.log 23)",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/GEN/subset-logical-xlim-scale",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "R stopped, Python did not. R: object 'id0' not found"
+   ],
+   "cause_class": "E",
+   "cause": "R fault not copied: llplot(measure = 'GEN', subset = <logical>) stops in R with the internal \"object 'id0' not found\"; the port completes (repro_r.log 23)",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/default",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[459]: R 0.146653804448434 vs Python 0.14665380447000398 (abs 2.16e-11, rel 1.47e-10)",
+    "trace/11/lines/args/y[460]: R 0.172563131090268 vs Python 0.17256313111580532 (abs 2.55e-11, rel 1.48e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 1.17e-09. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/xvals100",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/args/ylim[1]: R 6.19259163624843 vs Python 6.192591635095498 (abs 1.15e-09, rel 1.86e-10)",
+    "trace/0/plot/usr[2]: R -0.247703665449937 vs Python -0.24770366540381994 (abs 4.61e-11, rel 1.86e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 1.20e-09. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/noscale-xvals100",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/13/lines/args/y[54]: R 0.0248133497839171 vs Python 0.02481334977927572 (abs 4.64e-12, rel 1.87e-10)",
+    "trace/13/lines/args/y[55]: R 0.0157926399638609 vs Python 0.015792639966633108 (abs 2.77e-12, rel 1.76e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 4.64e-12. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/xlim",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[144]: R 0.401718753399303 vs Python 0.40171875344263547 (abs 4.33e-11, rel 1.08e-10)",
+    "trace/11/lines/args/y[145]: R 0.273236851204806 vs Python 0.273236851238146 (abs 3.33e-11, rel 1.22e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 6.46e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/xlim-ylim-refline",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[144]: R 0.401718753399303 vs Python 0.40171875344263547 (abs 4.33e-11, rel 1.08e-10)",
+    "trace/11/lines/args/y[145]: R 0.273236851204806 vs Python 0.273236851238146 (abs 3.33e-11, rel 1.22e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 6.46e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/level90",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/13/lines/args/y[115]: R 1.74445367515134 vs Python 1.744453675575476 (abs 4.24e-10, rel 2.43e-10)",
+    "trace/13/lines/args/y[117]: R 4.01638135833154 vs Python 4.0163813578077106 (abs 5.24e-10, rel 1.3e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 6.30e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/subset-logical",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/0/plot/args/ylim[1]: R 6.24506735280186 vs Python 6.245067351733051 (abs 1.07e-09, rel 1.71e-10)",
+    "trace/0/plot/usr[2]: R -0.249802694112074 vs Python -0.24980269406932207 (abs 4.28e-11, rel 1.71e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 1.11e-09. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/n1i-n2i",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[106]: R 0.313061685923702 vs Python 0.31306168595827116 (abs 3.46e-11, rel 1.1e-10)",
+    "trace/13/lines/args/y[105]: R 0.532883788920164 vs Python 0.5328837887650736 (abs 1.55e-10, rel 2.91e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 7.86e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/lty-lwd-col",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[106]: R 0.313061685923702 vs Python 0.31306168595827116 (abs 3.46e-11, rel 1.1e-10)",
+    "trace/13/lines/args/y[105]: R 0.532883788920164 vs Python 0.5328837887650736 (abs 1.55e-10, rel 2.91e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 7.86e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/zero-cells",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/13/lines/args/y[92]: R 2.9404338193876 vs Python 2.9404338196934887 (abs 3.06e-10, rel 1.04e-10)",
+    "trace/13/lines/args/y[94]: R 0.721685731977053 vs Python 0.7216857320931799 (abs 1.16e-10, rel 1.61e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 3.06e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/double-zero-drop00",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/10/lines/args/y[141]: R 0.195354352959849 vs Python 0.19535435298098533 (abs 2.11e-11, rel 1.08e-10)",
+    "trace/12/lines/args/y[148]: R 0.371387011937075 vs Python 0.37138701199031576 (abs 5.32e-11, rel 1.43e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 3.35e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/double-zero-keep",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/11/lines/args/y[106]: R 0.173315390790754 vs Python 0.17331539081512906 (abs 2.44e-11, rel 1.41e-10)",
+    "trace/13/lines/args/y[112]: R 2.26851130887618 vs Python 2.268511309214612 (abs 3.38e-10, rel 1.49e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 3.38e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/NA",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/9/lines/args/y[106]: R 0.313061685923702 vs Python 0.31306168595827116 (abs 3.46e-11, rel 1.1e-10)",
+    "trace/11/lines/args/y[105]: R 0.532883788920164 vs Python 0.5328837887650736 (abs 1.55e-10, rel 2.91e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 7.86e-10. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/k9-default",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/9/lines/args/y[697]: R 0.00538404404484143 vs Python 0.0053840440430790604 (abs 1.76e-12, rel 3.27e-10)",
+    "trace/9/lines/args/y[700]: R 0.0134656580098932 vs Python 0.013465658006240017 (abs 3.65e-12, rel 2.71e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 1.12e-09. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/OR/k9-noscale",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "A",
+   "reason": [
+    "trace/9/lines/args/y[723]: R 0.00737020886703244 vs Python 0.0073702088689508154 (abs 1.92e-12, rel 2.6e-10)",
+    "trace/9/lines/args/y[724]: R 0.00838298325806966 vs Python 0.008382983260358955 (abs 2.29e-12, rel 2.73e-10)"
+   ],
+   "cause_class": "R",
+   "cause": "R's own rounding: R evaluates BiasedUrn::dFNCHypergeo at precision 1e-10; a 50-digit calculation of the noncentral hypergeometric probability puts R 1.8e-10 (relative) from the exact value and the port 2e-14 to 6e-14 (repro_exact.log). Largest gap in this case 4.56e-12. The jitter does not move R by more than the gap",
+   "both_stop": false
+  },
+  {
+   "id": "llplot/err/OR-xlim-len",
+   "group": "llplot",
+   "fn": "llplot",
+   "kind": "T",
+   "reason": [
+    "R stopped, Python did not. R: invalid 'xlim' value"
+   ],
+   "cause_class": "A",
+   "cause": "llplot(xlim of length 3): R stops in plot() with \"invalid 'xlim' value\"; the port completes (repro.log 14, repro_r.log 14)",
+   "both_stop": false
+  }
+ ],
+ "by_function": {
+  "forest.rma": {
+   "cases": 111,
+   "passed": 74,
+   "failed": 37,
+   "r_errors": 16,
+   "r_errors_same_text": 16,
+   "kindA": 83,
+   "kindB": 27,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 3.7711293447433954e-08,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 1.961296791641587e-08,
+   "values": 13074334,
+   "key": "w2pdl_r2_forest_rma_fresh",
+   "label": "forest.rma on every class, edge inputs, na.action option; unknown argument; na.action argument",
+   "export": [
+    "forest"
+   ],
+   "case_ids": [
+    "grid/u13_DL/forest",
+    "grid/u3_DL/forest",
+    "grid/uZ_DL/forest",
+    "grid/uZZ_DL/forest",
+    "grid/uNAM_DL_m/forest",
+    "grid/yEQ_DL/forest",
+    "grid/mh13_OR/forest",
+    "grid/mh13_RR/forest",
+    "grid/mh13_RD/forest",
+    "grid/mhNA_OR/forest",
+    "grid/mhZ_OR/forest",
+    "grid/mhZZ_OR/forest",
+    "grid/mhTIE_OR/forest",
+    "grid/mh1_OR/forest",
+    "grid/mh2_OR/forest",
+    "grid/mh3_OR/forest",
+    "grid/pe13/forest",
+    "grid/peNA/forest",
+    "grid/peZ/forest",
+    "grid/peZZ/forest",
+    "grid/peTIE/forest",
+    "grid/pe1/forest",
+    "grid/pe2/forest",
+    "grid/pe3/forest",
+    "grid/gl13/forest",
+    "grid/gl13_RS/forest",
+    "grid/gl13_m/forest",
+    "grid/glNA/forest",
+    "grid/glZ/forest",
+    "grid/glZZ/forest",
+    "grid/glTIE/forest",
+    "grid/gl1/forest",
+    "grid/gl2/forest",
+    "grid/gl3/forest",
+    "grid/mv9/forest",
+    "grid/mv9_REML/forest",
+    "grid/mv9_m/forest",
+    "grid/mvNA/forest",
+    "grid/mv1/forest",
+    "grid/mv2/forest",
+    "grid/mv3/forest",
+    "grid/mvTIE/forest",
+    "grid/mvZV/forest",
+    "grid/mvEQ/forest",
+    "grid/ls9/forest",
+    "grid/ls9_m/forest",
+    "grid/lsNA/forest",
+    "grid/lsTIE/forest",
+    "grid/mh13_OR/forest-transf",
+    "grid/mh13_OR/forest-atransf-weights",
+    "grid/mh13_OR/forest-addpred",
+    "grid/mh13_OR/forest-order-prec",
+    "grid/pe13/forest-transf",
+    "grid/pe13/forest-atransf-weights",
+    "grid/pe13/forest-addpred",
+    "grid/pe13/forest-order-prec",
+    "grid/gl13/forest-transf",
+    "grid/gl13/forest-atransf-weights",
+    "grid/gl13/forest-addpred",
+    "grid/gl13/forest-order-prec",
+    "grid/mv9/forest-transf",
+    "grid/mv9/forest-atransf-weights",
+    "grid/mv9/forest-addpred",
+    "grid/mv9/forest-order-prec",
+    "na/uNAM_DL_m/exclude/forest",
+    "na/uNAM_DL_m/pass/forest",
+    "na/uNAM_DL_m/fail/forest",
+    "na/mhNA_OR/exclude/forest",
+    "na/mhNA_OR/pass/forest",
+    "na/mhNA_OR/fail/forest",
+    "na/peNA/exclude/forest",
+    "na/peNA/pass/forest",
+    "na/peNA/fail/forest",
+    "na/glNA/exclude/forest",
+    "na/glNA/pass/forest",
+    "na/glNA/fail/forest",
+    "na/mvNA/exclude/forest",
+    "na/mvNA/pass/forest",
+    "na/mvNA/fail/forest",
+    "na/lsNA/exclude/forest",
+    "na/lsNA/pass/forest",
+    "na/lsNA/fail/forest",
+    "na/u13_DL/bad-option/forest",
+    "named/forest/unknown-arg/u13_DL",
+    "named/forest/unknown-arg-chr/u13_DL",
+    "named/forest/unknown-arg/mh13_OR",
+    "named/forest/unknown-arg-chr/mh13_OR",
+    "named/forest/unknown-arg/pe13",
+    "named/forest/unknown-arg-chr/pe13",
+    "named/forest/unknown-arg/gl13",
+    "named/forest/unknown-arg-chr/gl13",
+    "named/forest/unknown-arg/mv9",
+    "named/forest/unknown-arg-chr/mv9",
+    "named/forest/unknown-arg/y9_DL_m",
+    "named/forest/unknown-arg-chr/y9_DL_m",
+    "named/forest/na.action-arg-omit/u13_DL",
+    "named/forest/na.action-arg-exclude/u13_DL",
+    "named/forest/na.action-arg-pass/u13_DL",
+    "named/forest/na.action-arg-fail/u13_DL",
+    "named/forest/na.action-arg-omit/uNA_DL",
+    "named/forest/na.action-arg-exclude/uNA_DL",
+    "named/forest/na.action-arg-pass/uNA_DL",
+    "named/forest/na.action-arg-fail/uNA_DL",
+    "named/forest/na.action-arg-omit/mhNA_OR",
+    "named/forest/na.action-arg-exclude/mhNA_OR",
+    "named/forest/na.action-arg-pass/mhNA_OR",
+    "named/forest/na.action-arg-fail/mhNA_OR",
+    "named/forest/na.action-arg-omit/peNA",
+    "named/forest/na.action-arg-exclude/peNA",
+    "named/forest/na.action-arg-pass/peNA",
+    "named/forest/na.action-arg-fail/peNA"
+   ],
+   "failing_ids": [
+    "grid/gl13/forest",
+    "grid/glNA/forest",
+    "grid/glZ/forest",
+    "grid/glZZ/forest",
+    "grid/gl13/forest-transf",
+    "grid/gl13/forest-addpred",
+    "grid/gl13/forest-order-prec",
+    "na/glNA/exclude/forest",
+    "na/glNA/pass/forest",
+    "named/forest/unknown-arg/u13_DL",
+    "named/forest/unknown-arg-chr/u13_DL",
+    "named/forest/unknown-arg/mh13_OR",
+    "named/forest/unknown-arg-chr/mh13_OR",
+    "named/forest/unknown-arg/pe13",
+    "named/forest/unknown-arg-chr/pe13",
+    "named/forest/unknown-arg/gl13",
+    "named/forest/unknown-arg-chr/gl13",
+    "named/forest/unknown-arg/mv9",
+    "named/forest/unknown-arg-chr/mv9",
+    "named/forest/unknown-arg/y9_DL_m",
+    "named/forest/unknown-arg-chr/y9_DL_m",
+    "named/forest/na.action-arg-omit/u13_DL",
+    "named/forest/na.action-arg-exclude/u13_DL",
+    "named/forest/na.action-arg-pass/u13_DL",
+    "named/forest/na.action-arg-fail/u13_DL",
+    "named/forest/na.action-arg-omit/uNA_DL",
+    "named/forest/na.action-arg-exclude/uNA_DL",
+    "named/forest/na.action-arg-pass/uNA_DL",
+    "named/forest/na.action-arg-fail/uNA_DL",
+    "named/forest/na.action-arg-omit/mhNA_OR",
+    "named/forest/na.action-arg-exclude/mhNA_OR",
+    "named/forest/na.action-arg-pass/mhNA_OR",
+    "named/forest/na.action-arg-fail/mhNA_OR",
+    "named/forest/na.action-arg-omit/peNA",
+    "named/forest/na.action-arg-exclude/peNA",
+    "named/forest/na.action-arg-pass/peNA",
+    "named/forest/na.action-arg-fail/peNA"
+   ],
+   "failing_by_class": {
+    "U": 7,
+    "B": 2,
+    "A": 28
+   }
+  },
+  "funnel.rma": {
+   "cases": 71,
+   "passed": 65,
+   "failed": 6,
+   "r_errors": 5,
+   "r_errors_same_text": 4,
+   "kindA": 47,
+   "kindB": 23,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 2.1526043170183584e-09,
+   "values": 617376,
+   "key": "w2pdl_r2_funnel_fresh",
+   "label": "funnel.rma on every class, edge inputs, na.action option",
+   "export": [
+    "funnel"
+   ],
+   "case_ids": [
+    "grid/u13_DL/funnel",
+    "grid/u3_DL/funnel",
+    "grid/uZ_DL/funnel",
+    "grid/uZZ_DL/funnel",
+    "grid/uNAM_DL_m/funnel",
+    "grid/yEQ_DL/funnel",
+    "grid/mh13_OR/funnel",
+    "grid/mh13_RR/funnel",
+    "grid/mh13_RD/funnel",
+    "grid/mhNA_OR/funnel",
+    "grid/mhZ_OR/funnel",
+    "grid/mhZZ_OR/funnel",
+    "grid/mhTIE_OR/funnel",
+    "grid/mh1_OR/funnel",
+    "grid/mh2_OR/funnel",
+    "grid/mh3_OR/funnel",
+    "grid/pe13/funnel",
+    "grid/peNA/funnel",
+    "grid/peZ/funnel",
+    "grid/peZZ/funnel",
+    "grid/peTIE/funnel",
+    "grid/pe1/funnel",
+    "grid/pe2/funnel",
+    "grid/pe3/funnel",
+    "grid/gl13/funnel",
+    "grid/gl13_RS/funnel",
+    "grid/gl13_m/funnel",
+    "grid/glNA/funnel",
+    "grid/glZ/funnel",
+    "grid/glZZ/funnel",
+    "grid/glTIE/funnel",
+    "grid/gl1/funnel",
+    "grid/gl2/funnel",
+    "grid/gl3/funnel",
+    "grid/mv9/funnel",
+    "grid/mv9_REML/funnel",
+    "grid/mv9_m/funnel",
+    "grid/mvNA/funnel",
+    "grid/mv1/funnel",
+    "grid/mv2/funnel",
+    "grid/mv3/funnel",
+    "grid/mvTIE/funnel",
+    "grid/mvZV/funnel",
+    "grid/mvEQ/funnel",
+    "grid/ls9/funnel",
+    "grid/ls9_m/funnel",
+    "grid/lsNA/funnel",
+    "grid/lsTIE/funnel",
+    "grid/mh13_OR/funnel-vi",
+    "grid/mh13_OR/funnel-seinv-level3",
+    "grid/pe13/funnel-vi",
+    "grid/pe13/funnel-seinv-level3",
+    "grid/gl13/funnel-vi",
+    "grid/gl13/funnel-seinv-level3",
+    "grid/mv9/funnel-vi",
+    "grid/mv9/funnel-seinv-level3",
+    "grid/ls9/funnel-vi",
+    "grid/ls9/funnel-seinv-level3",
+    "na/uNAM_DL_m/exclude/funnel",
+    "na/uNAM_DL_m/pass/funnel",
+    "na/mhNA_OR/exclude/funnel",
+    "na/mhNA_OR/pass/funnel",
+    "na/peNA/exclude/funnel",
+    "na/peNA/pass/funnel",
+    "na/glNA/exclude/funnel",
+    "na/glNA/pass/funnel",
+    "na/mvNA/exclude/funnel",
+    "na/mvNA/pass/funnel",
+    "na/lsNA/exclude/funnel",
+    "na/lsNA/pass/funnel",
+    "na/pe13/bad-option/funnel"
+   ],
+   "failing_ids": [
+    "grid/gl13/funnel",
+    "grid/gl13_m/funnel",
+    "grid/glZ/funnel",
+    "grid/glZZ/funnel",
+    "grid/gl13/funnel-vi",
+    "grid/gl13/funnel-seinv-level3"
+   ],
+   "failing_by_class": {
+    "B": 3,
+    "E": 1,
+    "U": 2
+   }
+  },
+  "radial.rma": {
+   "cases": 99,
+   "passed": 86,
+   "failed": 13,
+   "r_errors": 24,
+   "r_errors_same_text": 24,
+   "kindA": 73,
+   "kindB": 25,
+   "kindT": 1,
+   "maxrel_A": 1.956295414952265e-15,
+   "maxrel_B": 1.3225609593745495e-07,
+   "maxabs_A": 5.002220859751105e-12,
+   "maxabs_B": 7.051668760027496e-08,
+   "values": 31900,
+   "key": "w2pdl_r2_radial_fresh",
+   "label": "radial.rma on every class; level = 99, digits = 2, arc.res = 50; arc.res variants; lcol",
+   "export": [
+    "radial"
+   ],
+   "case_ids": [
+    "grid/u13_DL/radial",
+    "grid/u3_DL/radial",
+    "grid/uZ_DL/radial",
+    "grid/uZZ_DL/radial",
+    "grid/uNAM_DL_m/radial",
+    "grid/yEQ_DL/radial",
+    "grid/mh13_OR/radial",
+    "grid/mh13_RR/radial",
+    "grid/mh13_RD/radial",
+    "grid/mhNA_OR/radial",
+    "grid/mhZ_OR/radial",
+    "grid/mhZZ_OR/radial",
+    "grid/mhTIE_OR/radial",
+    "grid/mh1_OR/radial",
+    "grid/mh2_OR/radial",
+    "grid/mh3_OR/radial",
+    "grid/pe13/radial",
+    "grid/peNA/radial",
+    "grid/peZ/radial",
+    "grid/peZZ/radial",
+    "grid/peTIE/radial",
+    "grid/pe1/radial",
+    "grid/pe2/radial",
+    "grid/pe3/radial",
+    "grid/gl13/radial",
+    "grid/gl13_RS/radial",
+    "grid/gl13_m/radial",
+    "grid/glNA/radial",
+    "grid/glZ/radial",
+    "grid/glZZ/radial",
+    "grid/glTIE/radial",
+    "grid/gl1/radial",
+    "grid/gl2/radial",
+    "grid/gl3/radial",
+    "grid/mv9/radial",
+    "grid/mv9_REML/radial",
+    "grid/mv9_m/radial",
+    "grid/mvNA/radial",
+    "grid/mv1/radial",
+    "grid/mv2/radial",
+    "grid/mv3/radial",
+    "grid/mvTIE/radial",
+    "grid/mvZV/radial",
+    "grid/mvEQ/radial",
+    "grid/ls9/radial",
+    "grid/ls9_m/radial",
+    "grid/lsNA/radial",
+    "grid/lsTIE/radial",
+    "grid/mh13_OR/radial-center",
+    "grid/mh13_OR/radial-transf",
+    "grid/pe13/radial-center",
+    "grid/pe13/radial-transf",
+    "grid/gl13/radial-center",
+    "grid/gl13/radial-transf",
+    "na/uNAM_DL_m/exclude/radial",
+    "na/uNAM_DL_m/pass/radial",
+    "na/mhNA_OR/exclude/radial",
+    "na/mhNA_OR/pass/radial",
+    "na/peNA/exclude/radial",
+    "na/peNA/pass/radial",
+    "na/glNA/exclude/radial",
+    "na/glNA/pass/radial",
+    "na/mvNA/exclude/radial",
+    "na/mvNA/pass/radial",
+    "na/lsNA/exclude/radial",
+    "na/lsNA/pass/radial",
+    "na/mh13_OR/bad-option/radial",
+    "named/radial/level99-digits2-arcres50/u13_DL",
+    "named/radial/level99-digits2L-arcres50L/u13_DL",
+    "named/radial/level99-digits2-arcres50/u13_FE",
+    "named/radial/level99-digits2L-arcres50L/u13_FE",
+    "named/radial/level99-digits2-arcres50/u13_REML",
+    "named/radial/level99-digits2L-arcres50L/u13_REML",
+    "named/radial/level99-digits2-arcres50/mh13_OR",
+    "named/radial/level99-digits2L-arcres50L/mh13_OR",
+    "named/radial/level99-digits2-arcres50/pe13",
+    "named/radial/level99-digits2L-arcres50L/pe13",
+    "named/radial/level99-digits2-arcres50/gl13",
+    "named/radial/level99-digits2L-arcres50L/gl13",
+    "named/radial/level99-digits2-arcres50/y9_DL",
+    "named/radial/level99-digits2L-arcres50L/y9_DL",
+    "named/radial/arcres-10/u13_DL",
+    "named/radial/arcres-50-10/u13_DL",
+    "named/radial/arcres-200-level90/u13_DL",
+    "named/radial/lcol/u13_DL",
+    "named/radial/level99/u13_DL",
+    "named/radial/arcres50/u13_DL",
+    "named/radial/arcres-10/mh13_OR",
+    "named/radial/arcres-50-10/mh13_OR",
+    "named/radial/arcres-200-level90/mh13_OR",
+    "named/radial/lcol/mh13_OR",
+    "named/radial/level99/mh13_OR",
+    "named/radial/arcres50/mh13_OR",
+    "named/radial/arcres-10/pe13",
+    "named/radial/arcres-50-10/pe13",
+    "named/radial/arcres-200-level90/pe13",
+    "named/radial/lcol/pe13",
+    "named/radial/level99/pe13",
+    "named/radial/arcres50/pe13"
+   ],
+   "failing_ids": [
+    "grid/gl13/radial",
+    "grid/glNA/radial",
+    "grid/glZ/radial",
+    "grid/glZZ/radial",
+    "grid/gl13/radial-center",
+    "grid/gl13/radial-transf",
+    "na/glNA/exclude/radial",
+    "na/glNA/pass/radial",
+    "named/radial/level99-digits2-arcres50/gl13",
+    "named/radial/level99-digits2L-arcres50L/gl13",
+    "named/radial/lcol/u13_DL",
+    "named/radial/lcol/mh13_OR",
+    "named/radial/lcol/pe13"
+   ],
+   "failing_by_class": {
+    "B": 5,
+    "U": 5,
+    "A": 3
+   }
+  },
+  "labbe.rma": {
+   "cases": 104,
+   "passed": 92,
+   "failed": 12,
+   "r_errors": 46,
+   "r_errors_same_text": 46,
+   "kindA": 77,
+   "kindB": 27,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.1514348342607263e-14,
+   "maxabs_B": 2.152649614117763e-09,
+   "values": 2251016,
+   "key": "w2pdl_r2_labbe_fresh",
+   "label": "labbe.rma on every class; legend with pi and ci",
+   "export": [
+    "labbe"
+   ],
+   "case_ids": [
+    "grid/u13_DL/labbe",
+    "grid/u3_DL/labbe",
+    "grid/uZ_DL/labbe",
+    "grid/uZZ_DL/labbe",
+    "grid/uNAM_DL_m/labbe",
+    "grid/yEQ_DL/labbe",
+    "grid/mh13_OR/labbe",
+    "grid/mh13_RR/labbe",
+    "grid/mh13_RD/labbe",
+    "grid/mhNA_OR/labbe",
+    "grid/mhZ_OR/labbe",
+    "grid/mhZZ_OR/labbe",
+    "grid/mhTIE_OR/labbe",
+    "grid/mh1_OR/labbe",
+    "grid/mh2_OR/labbe",
+    "grid/mh3_OR/labbe",
+    "grid/pe13/labbe",
+    "grid/peNA/labbe",
+    "grid/peZ/labbe",
+    "grid/peZZ/labbe",
+    "grid/peTIE/labbe",
+    "grid/pe1/labbe",
+    "grid/pe2/labbe",
+    "grid/pe3/labbe",
+    "grid/gl13/labbe",
+    "grid/gl13_RS/labbe",
+    "grid/gl13_m/labbe",
+    "grid/glNA/labbe",
+    "grid/glZ/labbe",
+    "grid/glZZ/labbe",
+    "grid/glTIE/labbe",
+    "grid/gl1/labbe",
+    "grid/gl2/labbe",
+    "grid/gl3/labbe",
+    "grid/mv9/labbe",
+    "grid/mv9_REML/labbe",
+    "grid/mv9_m/labbe",
+    "grid/mvNA/labbe",
+    "grid/mv1/labbe",
+    "grid/mv2/labbe",
+    "grid/mv3/labbe",
+    "grid/mvTIE/labbe",
+    "grid/mvZV/labbe",
+    "grid/mvEQ/labbe",
+    "grid/ls9/labbe",
+    "grid/ls9_m/labbe",
+    "grid/lsNA/labbe",
+    "grid/lsTIE/labbe",
+    "grid/mh13_OR/labbe-ci-pi",
+    "grid/mh13_OR/labbe-flip-grid",
+    "grid/mh13_RR/labbe-ci-pi",
+    "grid/mh13_RR/labbe-flip-grid",
+    "grid/mh13_RD/labbe-ci-pi",
+    "grid/mh13_RD/labbe-flip-grid",
+    "grid/gl13/labbe-ci-pi",
+    "grid/gl13/labbe-flip-grid",
+    "grid/mhZ_OR/labbe-ci-pi",
+    "grid/mhZ_OR/labbe-flip-grid",
+    "grid/glZ/labbe-ci-pi",
+    "grid/glZ/labbe-flip-grid",
+    "na/uNAM_DL_m/exclude/labbe",
+    "na/uNAM_DL_m/pass/labbe",
+    "na/mhNA_OR/exclude/labbe",
+    "na/mhNA_OR/pass/labbe",
+    "na/peNA/exclude/labbe",
+    "na/peNA/pass/labbe",
+    "na/glNA/exclude/labbe",
+    "na/glNA/pass/labbe",
+    "na/mvNA/exclude/labbe",
+    "na/mvNA/pass/labbe",
+    "na/lsNA/exclude/labbe",
+    "na/lsNA/pass/labbe",
+    "named/labbe/legend-pi-ci/u13_DL",
+    "named/labbe/legend-pi/u13_DL",
+    "named/labbe/legend-ci/u13_DL",
+    "named/labbe/legend-only/u13_DL",
+    "named/labbe/legend-pi-ci/u13_OR_DL",
+    "named/labbe/legend-pi/u13_OR_DL",
+    "named/labbe/legend-ci/u13_OR_DL",
+    "named/labbe/legend-only/u13_OR_DL",
+    "named/labbe/legend-pi-ci/u13_RD_DL",
+    "named/labbe/legend-pi/u13_RD_DL",
+    "named/labbe/legend-ci/u13_RD_DL",
+    "named/labbe/legend-only/u13_RD_DL",
+    "named/labbe/legend-pi-ci/mh13_OR",
+    "named/labbe/legend-pi/mh13_OR",
+    "named/labbe/legend-ci/mh13_OR",
+    "named/labbe/legend-only/mh13_OR",
+    "named/labbe/legend-pi-ci/mh13_RR",
+    "named/labbe/legend-pi/mh13_RR",
+    "named/labbe/legend-ci/mh13_RR",
+    "named/labbe/legend-only/mh13_RR",
+    "named/labbe/legend-pi-ci/mh13_RD",
+    "named/labbe/legend-pi/mh13_RD",
+    "named/labbe/legend-ci/mh13_RD",
+    "named/labbe/legend-only/mh13_RD",
+    "named/labbe/legend-pi-ci/gl13",
+    "named/labbe/legend-pi/gl13",
+    "named/labbe/legend-ci/gl13",
+    "named/labbe/legend-only/gl13",
+    "named/labbe/legend-pi-ci-topleft/u13_DL",
+    "named/labbe/legend-pi-ci-lty3/u13_DL",
+    "named/labbe/legend-pi-ci-topleft/mh13_OR",
+    "named/labbe/legend-pi-ci-lty3/mh13_OR"
+   ],
+   "failing_ids": [
+    "grid/gl13/labbe",
+    "grid/glZ/labbe",
+    "grid/glZZ/labbe",
+    "grid/gl13/labbe-ci-pi",
+    "grid/gl13/labbe-flip-grid",
+    "grid/glZ/labbe-ci-pi",
+    "grid/glZ/labbe-flip-grid",
+    "named/labbe/legend-pi-ci/gl13",
+    "named/labbe/legend-pi/gl13",
+    "named/labbe/legend-ci/gl13",
+    "named/labbe/legend-only/gl13",
+    "named/labbe/legend-pi-ci-lty3/u13_DL"
+   ],
+   "failing_by_class": {
+    "B": 4,
+    "U": 7,
+    "E": 1
+   }
+  },
+  "baujat.rma": {
+   "cases": 63,
+   "passed": 63,
+   "failed": 0,
+   "r_errors": 32,
+   "r_errors_same_text": 32,
+   "kindA": 44,
+   "kindB": 19,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.263256414560601e-13,
+   "maxabs_B": 0.0,
+   "values": 2758,
+   "key": "w2pdl_r2_baujat_fresh",
+   "label": "baujat.rma on every class, edge inputs, na.action option",
+   "export": [
+    "baujat"
+   ],
+   "case_ids": [
+    "grid/u13_DL/baujat",
+    "grid/u3_DL/baujat",
+    "grid/uZ_DL/baujat",
+    "grid/uZZ_DL/baujat",
+    "grid/uNAM_DL_m/baujat",
+    "grid/yEQ_DL/baujat",
+    "grid/mh13_OR/baujat",
+    "grid/mh13_RR/baujat",
+    "grid/mh13_RD/baujat",
+    "grid/mhNA_OR/baujat",
+    "grid/mhZ_OR/baujat",
+    "grid/mhZZ_OR/baujat",
+    "grid/mhTIE_OR/baujat",
+    "grid/mh1_OR/baujat",
+    "grid/mh2_OR/baujat",
+    "grid/mh3_OR/baujat",
+    "grid/pe13/baujat",
+    "grid/peNA/baujat",
+    "grid/peZ/baujat",
+    "grid/peZZ/baujat",
+    "grid/peTIE/baujat",
+    "grid/pe1/baujat",
+    "grid/pe2/baujat",
+    "grid/pe3/baujat",
+    "grid/gl13/baujat",
+    "grid/gl13_RS/baujat",
+    "grid/gl13_m/baujat",
+    "grid/glNA/baujat",
+    "grid/glZ/baujat",
+    "grid/glZZ/baujat",
+    "grid/glTIE/baujat",
+    "grid/gl1/baujat",
+    "grid/gl2/baujat",
+    "grid/gl3/baujat",
+    "grid/mv9/baujat",
+    "grid/mv9_REML/baujat",
+    "grid/mv9_m/baujat",
+    "grid/mvNA/baujat",
+    "grid/mv1/baujat",
+    "grid/mv2/baujat",
+    "grid/mv3/baujat",
+    "grid/mvTIE/baujat",
+    "grid/mvZV/baujat",
+    "grid/mvEQ/baujat",
+    "grid/ls9/baujat",
+    "grid/ls9_m/baujat",
+    "grid/lsNA/baujat",
+    "grid/lsTIE/baujat",
+    "grid/mh13_OR/baujat-slab",
+    "grid/pe13/baujat-slab",
+    "grid/mhZ_OR/baujat-slab",
+    "na/uNAM_DL_m/exclude/baujat",
+    "na/uNAM_DL_m/pass/baujat",
+    "na/mhNA_OR/exclude/baujat",
+    "na/mhNA_OR/pass/baujat",
+    "na/peNA/exclude/baujat",
+    "na/peNA/pass/baujat",
+    "na/glNA/exclude/baujat",
+    "na/glNA/pass/baujat",
+    "na/mvNA/exclude/baujat",
+    "na/mvNA/pass/baujat",
+    "na/lsNA/exclude/baujat",
+    "na/lsNA/pass/baujat"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm.rma.uni": {
+   "cases": 56,
+   "passed": 56,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 29,
+   "kindB": 27,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 1.021405182655144e-14,
+   "maxabs_B": 1.3722356584366935e-13,
+   "values": 6971,
+   "key": "w2pdl_r2_qqnorm_uni_fresh",
+   "label": "qqnorm.rma.uni (fits with moderators: label = 'out', pos = 2, 4, 13, 24, seeded envelope; rma.ls; edge inputs)",
+   "export": [
+    "qqnorm"
+   ],
+   "case_ids": [
+    "grid/u13_DL/qqnorm",
+    "grid/u3_DL/qqnorm",
+    "grid/uZ_DL/qqnorm",
+    "grid/uZZ_DL/qqnorm",
+    "grid/uNAM_DL_m/qqnorm",
+    "grid/yEQ_DL/qqnorm",
+    "grid/ls9/qqnorm",
+    "grid/ls9_m/qqnorm",
+    "grid/lsNA/qqnorm",
+    "grid/lsTIE/qqnorm",
+    "grid/ls9/qqnorm-envelope-seed",
+    "na/uNAM_DL_m/exclude/qqnorm",
+    "na/uNAM_DL_m/pass/qqnorm",
+    "na/lsNA/exclude/qqnorm",
+    "na/lsNA/pass/qqnorm",
+    "named/qqnorm/mods-label-out-pos2-seed/u13_DL_m",
+    "named/qqnorm/mods-label-out-pos4-seed/u13_DL_m",
+    "named/qqnorm/mods-label-out-pos13-seed/u13_DL_m",
+    "named/qqnorm/mods-label-out-pos24-seed/u13_DL_m",
+    "named/qqnorm/mods-label-out-pos2-noenvelope/u13_DL_m",
+    "named/qqnorm/mods-label-all-pos2/u13_DL_m",
+    "named/qqnorm/mods-label-3-pos2/u13_DL_m",
+    "named/qqnorm/mods-rstudent-label-out-pos2-seed/u13_DL_m",
+    "named/qqnorm/mods-noenvelope/u13_DL_m",
+    "named/qqnorm/mods-rstudent-noenvelope/u13_DL_m",
+    "named/qqnorm/mods-label-out-pos2-seed/u13_REML_m",
+    "named/qqnorm/mods-label-out-pos4-seed/u13_REML_m",
+    "named/qqnorm/mods-label-out-pos13-seed/u13_REML_m",
+    "named/qqnorm/mods-label-out-pos24-seed/u13_REML_m",
+    "named/qqnorm/mods-label-out-pos2-noenvelope/u13_REML_m",
+    "named/qqnorm/mods-label-all-pos2/u13_REML_m",
+    "named/qqnorm/mods-label-3-pos2/u13_REML_m",
+    "named/qqnorm/mods-rstudent-label-out-pos2-seed/u13_REML_m",
+    "named/qqnorm/mods-noenvelope/u13_REML_m",
+    "named/qqnorm/mods-rstudent-noenvelope/u13_REML_m",
+    "named/qqnorm/mods-label-out-pos2-seed/y9_DL_m",
+    "named/qqnorm/mods-label-out-pos4-seed/y9_DL_m",
+    "named/qqnorm/mods-label-out-pos13-seed/y9_DL_m",
+    "named/qqnorm/mods-label-out-pos24-seed/y9_DL_m",
+    "named/qqnorm/mods-label-out-pos2-noenvelope/y9_DL_m",
+    "named/qqnorm/mods-label-all-pos2/y9_DL_m",
+    "named/qqnorm/mods-label-3-pos2/y9_DL_m",
+    "named/qqnorm/mods-rstudent-label-out-pos2-seed/y9_DL_m",
+    "named/qqnorm/mods-noenvelope/y9_DL_m",
+    "named/qqnorm/mods-rstudent-noenvelope/y9_DL_m",
+    "named/qqnorm/mods-label-out-pos2-seed/y9_REML_m",
+    "named/qqnorm/mods-label-out-pos4-seed/y9_REML_m",
+    "named/qqnorm/mods-label-out-pos13-seed/y9_REML_m",
+    "named/qqnorm/mods-label-out-pos24-seed/y9_REML_m",
+    "named/qqnorm/mods-label-out-pos2-noenvelope/y9_REML_m",
+    "named/qqnorm/mods-label-all-pos2/y9_REML_m",
+    "named/qqnorm/mods-label-3-pos2/y9_REML_m",
+    "named/qqnorm/mods-rstudent-label-out-pos2-seed/y9_REML_m",
+    "named/qqnorm/mods-noenvelope/y9_REML_m",
+    "named/qqnorm/mods-rstudent-noenvelope/y9_REML_m",
+    "named/qqnorm/nomods-label-out-pos2-seed/u13_DL"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "regplot.rma": {
+   "cases": 48,
+   "passed": 48,
+   "failed": 0,
+   "r_errors": 44,
+   "r_errors_same_text": 44,
+   "kindA": 33,
+   "kindB": 15,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 4.973799150320701e-14,
+   "values": 40888,
+   "key": "w2pdl_r2_regplot_fresh",
+   "label": "regplot.rma on every class (glmm, mv, ls with a moderator; R's stops)",
+   "export": [
+    "regplot"
+   ],
+   "case_ids": [
+    "grid/u13_DL/regplot",
+    "grid/u3_DL/regplot",
+    "grid/uZ_DL/regplot",
+    "grid/uZZ_DL/regplot",
+    "grid/uNAM_DL_m/regplot",
+    "grid/yEQ_DL/regplot",
+    "grid/mh13_OR/regplot",
+    "grid/mh13_RR/regplot",
+    "grid/mh13_RD/regplot",
+    "grid/mhNA_OR/regplot",
+    "grid/mhZ_OR/regplot",
+    "grid/mhZZ_OR/regplot",
+    "grid/mhTIE_OR/regplot",
+    "grid/mh1_OR/regplot",
+    "grid/mh2_OR/regplot",
+    "grid/mh3_OR/regplot",
+    "grid/pe13/regplot",
+    "grid/peNA/regplot",
+    "grid/peZ/regplot",
+    "grid/peZZ/regplot",
+    "grid/peTIE/regplot",
+    "grid/pe1/regplot",
+    "grid/pe2/regplot",
+    "grid/pe3/regplot",
+    "grid/gl13/regplot",
+    "grid/gl13_RS/regplot",
+    "grid/gl13_m/regplot",
+    "grid/glNA/regplot",
+    "grid/glZ/regplot",
+    "grid/glZZ/regplot",
+    "grid/glTIE/regplot",
+    "grid/gl1/regplot",
+    "grid/gl2/regplot",
+    "grid/gl3/regplot",
+    "grid/mv9/regplot",
+    "grid/mv9_REML/regplot",
+    "grid/mv9_m/regplot",
+    "grid/mvNA/regplot",
+    "grid/mv1/regplot",
+    "grid/mv2/regplot",
+    "grid/mv3/regplot",
+    "grid/mvTIE/regplot",
+    "grid/mvZV/regplot",
+    "grid/mvEQ/regplot",
+    "grid/ls9/regplot",
+    "grid/ls9_m/regplot",
+    "grid/lsNA/regplot",
+    "grid/lsTIE/regplot"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm.rma.mh": {
+   "cases": 18,
+   "passed": 17,
+   "failed": 1,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 18,
+   "kindB": 0,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.796163466380676e-14,
+   "maxabs_B": 0.0,
+   "values": 1114,
+   "key": "w2pdl_r2_qqnorm_mh_fresh",
+   "label": "qqnorm.rma.mh",
+   "export": [
+    "qqnorm"
+   ],
+   "case_ids": [
+    "grid/mh13_OR/qqnorm",
+    "grid/mh13_RR/qqnorm",
+    "grid/mh13_RD/qqnorm",
+    "grid/mhNA_OR/qqnorm",
+    "grid/mhZ_OR/qqnorm",
+    "grid/mhZZ_OR/qqnorm",
+    "grid/mhTIE_OR/qqnorm",
+    "grid/mh1_OR/qqnorm",
+    "grid/mh2_OR/qqnorm",
+    "grid/mh3_OR/qqnorm",
+    "grid/mh13_OR/qqnorm-rstudent",
+    "grid/mh13_OR/qqnorm-label-all",
+    "grid/mhTIE_OR/qqnorm-rstudent",
+    "grid/mhTIE_OR/qqnorm-label-all",
+    "grid/mh13_OR/qqnorm-envelope-seed",
+    "na/mhNA_OR/exclude/qqnorm",
+    "na/mhNA_OR/pass/qqnorm",
+    "named/qqnorm/nomods-label-out-pos2-seed/mh13_OR"
+   ],
+   "failing_ids": [
+    "named/qqnorm/nomods-label-out-pos2-seed/mh13_OR"
+   ],
+   "failing_by_class": {
+    "A": 1
+   }
+  },
+  "qqnorm.rma.peto": {
+   "cases": 16,
+   "passed": 15,
+   "failed": 1,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 16,
+   "kindB": 0,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 0.0,
+   "values": 1061,
+   "key": "w2pdl_r2_qqnorm_peto_fresh",
+   "label": "qqnorm.rma.peto",
+   "export": [
+    "qqnorm"
+   ],
+   "case_ids": [
+    "grid/pe13/qqnorm",
+    "grid/peNA/qqnorm",
+    "grid/peZ/qqnorm",
+    "grid/peZZ/qqnorm",
+    "grid/peTIE/qqnorm",
+    "grid/pe1/qqnorm",
+    "grid/pe2/qqnorm",
+    "grid/pe3/qqnorm",
+    "grid/pe13/qqnorm-rstudent",
+    "grid/pe13/qqnorm-label-all",
+    "grid/peZ/qqnorm-rstudent",
+    "grid/peZ/qqnorm-label-all",
+    "grid/pe13/qqnorm-envelope-seed",
+    "na/peNA/exclude/qqnorm",
+    "na/peNA/pass/qqnorm",
+    "named/qqnorm/nomods-label-out-pos2-seed/pe13"
+   ],
+   "failing_ids": [
+    "named/qqnorm/nomods-label-out-pos2-seed/pe13"
+   ],
+   "failing_by_class": {
+    "A": 1
+   }
+  },
+  "qqnorm.rma.glmm": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 0,
+   "kindB": 13,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 0,
+   "key": "w2pdl_r2_qqnorm_glmm_fresh",
+   "label": "qqnorm.rma.glmm (R's stop; the stub qqnorm_rma_glmm called by name)",
+   "export": [
+    "qqnorm_rma_glmm"
+   ],
+   "case_ids": [
+    "grid/gl13/qqnorm",
+    "grid/gl13_RS/qqnorm",
+    "grid/gl13_m/qqnorm",
+    "grid/glNA/qqnorm",
+    "grid/glZ/qqnorm",
+    "grid/glZZ/qqnorm",
+    "grid/glTIE/qqnorm",
+    "grid/gl1/qqnorm",
+    "grid/gl2/qqnorm",
+    "grid/gl3/qqnorm",
+    "grid/gl13/qqnorm-envelope-seed",
+    "na/glNA/exclude/qqnorm",
+    "na/glNA/pass/qqnorm"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm.rma.mv": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 12,
+   "kindB": 1,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 0,
+   "key": "w2pdl_r2_qqnorm_mv_fresh",
+   "label": "qqnorm.rma.mv (R's stop; the stub qqnorm_rma_mv called by name)",
+   "export": [
+    "qqnorm_rma_mv"
+   ],
+   "case_ids": [
+    "grid/mv9/qqnorm",
+    "grid/mv9_REML/qqnorm",
+    "grid/mv9_m/qqnorm",
+    "grid/mvNA/qqnorm",
+    "grid/mv1/qqnorm",
+    "grid/mv2/qqnorm",
+    "grid/mv3/qqnorm",
+    "grid/mvTIE/qqnorm",
+    "grid/mvZV/qqnorm",
+    "grid/mvEQ/qqnorm",
+    "grid/mv9/qqnorm-envelope-seed",
+    "na/mvNA/exclude/qqnorm",
+    "na/mvNA/pass/qqnorm"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "forest.cumul.rma": {
+   "cases": 42,
+   "passed": 22,
+   "failed": 20,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 38,
+   "kindB": 4,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 3.375077994860476e-14,
+   "maxabs_B": 0.0,
+   "values": 15797,
+   "key": "w2pdl_r2_forest_cumul_fresh",
+   "label": "forest.cumul.rma (unknown argument, na.action argument and option; rma.mh / rma.peto cumulative results)",
+   "export": [
+    "forest",
+    "plot_cumul"
+   ],
+   "case_ids": [
+    "named/forest.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/unknown-arg-chr/u13_DL",
+    "named/forest.cumul/na.action-arg-fail/u13_DL",
+    "named/forest.cumul/na.action-arg-exclude/u13_DL",
+    "named/forest.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/unknown-arg-chr/u13_REML",
+    "named/forest.cumul/na.action-arg-fail/u13_REML",
+    "named/forest.cumul/na.action-arg-exclude/u13_REML",
+    "named/forest.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/unknown-arg-chr/mh13_OR",
+    "named/forest.cumul/na.action-arg-fail/mh13_OR",
+    "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+    "named/forest.cumul/unknown-arg/pe13",
+    "named/forest.cumul/unknown-arg-chr/pe13",
+    "named/forest.cumul/na.action-arg-fail/pe13",
+    "named/forest.cumul/na.action-arg-exclude/pe13",
+    "named/forest.cumul/na-option-omit/uNA_DL",
+    "named/forest.cumul/na-option-exclude/uNA_DL",
+    "named/forest.cumul/na-option-pass/uNA_DL",
+    "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+    "named/forest.cumul/na-option-omit/mhNA_OR",
+    "named/forest.cumul/na-option-exclude/mhNA_OR",
+    "named/forest.cumul/na-option-pass/mhNA_OR",
+    "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+    "named/forest.cumul/na-option-omit/peNA",
+    "named/forest.cumul/na-option-exclude/peNA",
+    "named/forest.cumul/na-option-pass/peNA",
+    "named/forest.cumul/na.action-arg-exclude/peNA",
+    "named/forest.cumul/default/mh13_OR",
+    "named/forest.cumul/default/pe13",
+    "named/forest.cumul/default/mhZ_OR",
+    "named/forest.cumul/default/peZ",
+    "named/forest.cumul/default/mhTIE_OR",
+    "named/forest.cumul/default/peTIE",
+    "named/forest.cumul/default/mh2_OR",
+    "named/forest.cumul/default/pe2",
+    "named/forest.cumul/default/mh1_OR",
+    "named/forest.cumul/default/pe1",
+    "named/forest.cumul/default/mh3_OR",
+    "named/forest.cumul/default/pe3",
+    "named/forest.cumul/atransf/mh13_OR",
+    "named/forest.cumul/atransf/pe13"
+   ],
+   "failing_ids": [
+    "named/forest.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/unknown-arg-chr/u13_DL",
+    "named/forest.cumul/na.action-arg-fail/u13_DL",
+    "named/forest.cumul/na.action-arg-exclude/u13_DL",
+    "named/forest.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/unknown-arg-chr/u13_REML",
+    "named/forest.cumul/na.action-arg-fail/u13_REML",
+    "named/forest.cumul/na.action-arg-exclude/u13_REML",
+    "named/forest.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/unknown-arg-chr/mh13_OR",
+    "named/forest.cumul/na.action-arg-fail/mh13_OR",
+    "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+    "named/forest.cumul/unknown-arg/pe13",
+    "named/forest.cumul/unknown-arg-chr/pe13",
+    "named/forest.cumul/na.action-arg-fail/pe13",
+    "named/forest.cumul/na.action-arg-exclude/pe13",
+    "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+    "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+    "named/forest.cumul/na.action-arg-exclude/peNA",
+    "named/forest.cumul/default/peTIE"
+   ],
+   "failing_by_class": {
+    "A": 20
+   }
+  },
+  "plot.cumul.rma": {
+   "cases": 29,
+   "passed": 24,
+   "failed": 5,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 28,
+   "kindB": 1,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 3.979039320256561e-13,
+   "maxabs_B": 0.0,
+   "values": 42244,
+   "key": "w2pdl_r2_plot_cumul_fresh",
+   "label": "plot.cumul.rma (unknown argument, na.action option; rma.mh / rma.peto cumulative results)",
+   "export": [
+    "plot_cumul"
+   ],
+   "case_ids": [
+    "named/plot.cumul/unknown-arg/u13_DL",
+    "named/plot.cumul/unknown-arg/u13_REML",
+    "named/plot.cumul/unknown-arg/mh13_OR",
+    "named/plot.cumul/unknown-arg/pe13",
+    "named/plot.cumul/na-option-omit/uNA_DL",
+    "named/plot.cumul/na-option-exclude/uNA_DL",
+    "named/plot.cumul/na-option-pass/uNA_DL",
+    "named/plot.cumul/na-option-omit/mhNA_OR",
+    "named/plot.cumul/na-option-exclude/mhNA_OR",
+    "named/plot.cumul/na-option-pass/mhNA_OR",
+    "named/plot.cumul/na-option-omit/peNA",
+    "named/plot.cumul/na-option-exclude/peNA",
+    "named/plot.cumul/na-option-pass/peNA",
+    "named/plot.cumul/default/mh13_OR",
+    "named/plot.cumul/default/pe13",
+    "named/plot.cumul/default/mhZ_OR",
+    "named/plot.cumul/default/peZ",
+    "named/plot.cumul/default/mhTIE_OR",
+    "named/plot.cumul/default/peTIE",
+    "named/plot.cumul/default/mh2_OR",
+    "named/plot.cumul/default/pe2",
+    "named/plot.cumul/default/mh1_OR",
+    "named/plot.cumul/default/pe1",
+    "named/plot.cumul/default/mh3_OR",
+    "named/plot.cumul/default/pe3",
+    "named/plot.cumul/yaxis-I2/mh13_OR",
+    "named/plot.cumul/transf/mh13_OR",
+    "named/plot.cumul/yaxis-I2/pe13",
+    "named/plot.cumul/transf/pe13"
+   ],
+   "failing_ids": [
+    "named/plot.cumul/unknown-arg/u13_DL",
+    "named/plot.cumul/unknown-arg/u13_REML",
+    "named/plot.cumul/unknown-arg/mh13_OR",
+    "named/plot.cumul/unknown-arg/pe13",
+    "named/plot.cumul/default/peTIE"
+   ],
+   "failing_by_class": {
+    "A": 5
+   }
+  },
+  "addpoly.default": {
+   "cases": 91,
+   "passed": 86,
+   "failed": 5,
+   "r_errors": 16,
+   "r_errors_same_text": 13,
+   "kindA": 69,
+   "kindB": 10,
+   "kindT": 12,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 3.375077994860476e-14,
+   "maxabs_B": 3.375077994860476e-14,
+   "values": 6574456,
+   "key": "w2pdl_r2_addpoly_default_fresh",
+   "label": "addpoly.default after forest() of rma.uni / mh / peto / glmm / mv fits (whole trace: polygons, PI lines and shapes, annotation text)",
+   "export": [
+    "addpoly"
+   ],
+   "case_ids": [
+    "addpoly/u13_DL/default-sei-2rows",
+    "addpoly/u13_DL/default-vi",
+    "addpoly/u13_DL/default-ci",
+    "addpoly/u13_DL/default-ci-pi",
+    "addpoly/u13_DL/default-mlab-level90",
+    "addpoly/u13_DL/default-transf",
+    "addpoly/u13_DL/default-atransf",
+    "addpoly/u13_DL/default-inherit-transf",
+    "addpoly/u13_DL/default-annotate-off",
+    "addpoly/u13_DL/default-digits3",
+    "addpoly/mh13_OR/default-sei-2rows",
+    "addpoly/mh13_OR/default-vi",
+    "addpoly/mh13_OR/default-ci",
+    "addpoly/mh13_OR/default-ci-pi",
+    "addpoly/mh13_OR/default-mlab-level90",
+    "addpoly/mh13_OR/default-transf",
+    "addpoly/mh13_OR/default-atransf",
+    "addpoly/mh13_OR/default-inherit-transf",
+    "addpoly/mh13_OR/default-annotate-off",
+    "addpoly/mh13_OR/default-digits3",
+    "addpoly/pe13/default-sei-2rows",
+    "addpoly/pe13/default-vi",
+    "addpoly/pe13/default-ci",
+    "addpoly/pe13/default-ci-pi",
+    "addpoly/pe13/default-mlab-level90",
+    "addpoly/pe13/default-transf",
+    "addpoly/pe13/default-atransf",
+    "addpoly/pe13/default-inherit-transf",
+    "addpoly/pe13/default-annotate-off",
+    "addpoly/pe13/default-digits3",
+    "addpoly/gl13/default-sei-2rows",
+    "addpoly/gl13/default-vi",
+    "addpoly/gl13/default-ci",
+    "addpoly/gl13/default-ci-pi",
+    "addpoly/gl13/default-mlab-level90",
+    "addpoly/gl13/default-transf",
+    "addpoly/gl13/default-atransf",
+    "addpoly/gl13/default-inherit-transf",
+    "addpoly/gl13/default-annotate-off",
+    "addpoly/gl13/default-digits3",
+    "addpoly/mv9/default-sei-2rows",
+    "addpoly/mv9/default-vi",
+    "addpoly/mv9/default-ci",
+    "addpoly/mv9/default-ci-pi",
+    "addpoly/mv9/default-mlab-level90",
+    "addpoly/mv9/default-transf",
+    "addpoly/mv9/default-atransf",
+    "addpoly/mv9/default-inherit-transf",
+    "addpoly/mv9/default-annotate-off",
+    "addpoly/mv9/default-digits3",
+    "addpoly/u13_DL/default-predstyle-line",
+    "addpoly/u13_DL/default-predstyle-line2",
+    "addpoly/u13_DL/default-predstyle-polygon",
+    "addpoly/u13_DL/default-predstyle-diamond",
+    "addpoly/u13_DL/default-predstyle-bar",
+    "addpoly/u13_DL/default-predstyle-shade",
+    "addpoly/u13_DL/default-predstyle-dist",
+    "addpoly/u13_DL/default-preddist-xy-dist",
+    "addpoly/u13_DL/default-preddist-xy-shade",
+    "addpoly/u13_DL/default-preddist-draws-dist",
+    "addpoly/u13_DL/default-preddist-xy-pi",
+    "addpoly/u13_DL/default-err-preddist-2rows",
+    "addpoly/u13_DL/default-err-preddist-len",
+    "addpoly/u13_DL/default-rows-default",
+    "addpoly/u13_DL/default-efac",
+    "addpoly/u13_DL/default-efac2-pi",
+    "addpoly/u13_DL/default-col-border",
+    "addpoly/u13_DL/default-cex-width",
+    "addpoly/u13_DL/default-constarea",
+    "addpoly/u13_DL/default-lty-pi",
+    "addpoly/u13_DL/default-digits2L",
+    "addpoly/u13_DL/default-digits-2-3",
+    "addpoly/u13_DL/default-mlab-2",
+    "addpoly/u13_DL/default-NA-x",
+    "addpoly/u13_DL/default-NA-x-exclude",
+    "addpoly/u13_DL/default-NA-x-fail",
+    "addpoly/u13_DL/default-NA-sei",
+    "addpoly/u13_DL/default-vi-zero",
+    "addpoly/u13_DL/default-ties",
+    "addpoly/u13_DL/default-unknown-arg",
+    "addpoly/u13_DL/default-level-transf-ilogit",
+    "addpoly/u13_DL/default-err-novi",
+    "addpoly/u13_DL/default-err-transf-atransf",
+    "addpoly/u13_DL/default-err-rows-len",
+    "addpoly/u13_DL/default-err-ci-len",
+    "addpoly/u13_DL/default-err-cilb-only",
+    "addpoly/u13_DL/default-err-mlab-len",
+    "addpoly/u13_DL/default-err-predstyle",
+    "addpoly/u13_DL/default-err-predstyle-2rows",
+    "addpoly/u13_DL/default-err-shade-nose",
+    "addpoly/u13_DL/default-err-sei-len"
+   ],
+   "failing_ids": [
+    "addpoly/mv9/default-sei-2rows",
+    "addpoly/u13_DL/default-preddist-draws-dist",
+    "addpoly/u13_DL/default-NA-x-exclude",
+    "addpoly/u13_DL/default-NA-x-fail",
+    "addpoly/u13_DL/default-err-predstyle"
+   ],
+   "failing_by_class": {
+    "A": 4,
+    "E": 1
+   }
+  },
+  "addpoly.rma": {
+   "cases": 71,
+   "passed": 59,
+   "failed": 12,
+   "r_errors": 4,
+   "r_errors_same_text": 2,
+   "kindA": 58,
+   "kindB": 12,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 9.325873406851315e-13,
+   "maxabs_B": 3.375077994860476e-14,
+   "values": 6455155,
+   "key": "w2pdl_r2_addpoly_rma_fresh",
+   "label": "addpoly.rma (summary polygon of a second fit of every class; addpred, predstyle, transf, level)",
+   "export": [
+    "addpoly"
+   ],
+   "case_ids": [
+    "addpoly/u13_DL/rma-default",
+    "addpoly/u13_DL/rma-mlab",
+    "addpoly/u13_DL/rma-addpred",
+    "addpoly/u13_DL/rma-transf",
+    "addpoly/u13_DL/rma-level90",
+    "addpoly/u13_DL/rma-annotate-off",
+    "addpoly/u13_DL/rma-two",
+    "addpoly/mh13_OR/rma-default",
+    "addpoly/mh13_OR/rma-mlab",
+    "addpoly/mh13_OR/rma-addpred",
+    "addpoly/mh13_OR/rma-transf",
+    "addpoly/mh13_OR/rma-level90",
+    "addpoly/mh13_OR/rma-annotate-off",
+    "addpoly/mh13_OR/rma-two",
+    "addpoly/pe13/rma-default",
+    "addpoly/pe13/rma-mlab",
+    "addpoly/pe13/rma-addpred",
+    "addpoly/pe13/rma-transf",
+    "addpoly/pe13/rma-level90",
+    "addpoly/pe13/rma-annotate-off",
+    "addpoly/pe13/rma-two",
+    "addpoly/gl13/rma-default",
+    "addpoly/gl13/rma-mlab",
+    "addpoly/gl13/rma-addpred",
+    "addpoly/gl13/rma-transf",
+    "addpoly/gl13/rma-level90",
+    "addpoly/gl13/rma-annotate-off",
+    "addpoly/gl13/rma-two",
+    "addpoly/mv9/rma-default",
+    "addpoly/mv9/rma-mlab",
+    "addpoly/mv9/rma-addpred",
+    "addpoly/mv9/rma-transf",
+    "addpoly/mv9/rma-level90",
+    "addpoly/mv9/rma-annotate-off",
+    "addpoly/mv9/rma-two",
+    "addpoly/u13_DL/rma-predstyle-line",
+    "addpoly/u13_DL/rma-predstyle-line2",
+    "addpoly/u13_DL/rma-predstyle-polygon",
+    "addpoly/u13_DL/rma-predstyle-diamond",
+    "addpoly/u13_DL/rma-predstyle-bar",
+    "addpoly/u13_DL/rma-predstyle-shade",
+    "addpoly/u13_DL/rma-predstyle-dist",
+    "addpoly/u13_DL/rma-predstyle-shade-transf",
+    "addpoly/u13_DL/rma-predstyle-shade-predlim",
+    "addpoly/u13_DL/rma-predstyle-shade-knha",
+    "addpoly/u13_DL/rma-predstyle-shade-REML",
+    "addpoly/u13_DL/rma-predstyle-shade-FE",
+    "addpoly/u13_DL/rma-predstyle-dist-transf",
+    "addpoly/u13_DL/rma-predstyle-dist-predlim",
+    "addpoly/u13_DL/rma-predstyle-dist-knha",
+    "addpoly/u13_DL/rma-predstyle-dist-REML",
+    "addpoly/u13_DL/rma-predstyle-dist-FE",
+    "addpoly/u13_DL/rma-predstyle-dist-predtail",
+    "addpoly/u13_DL/rma-err-mods",
+    "addpoly/u13_DL/rma-row-default",
+    "addpoly/u13_DL/rma-digits-efac-col",
+    "addpoly/u13_DL/rma-addpred-level90",
+    "addpoly/u13_DL/rma-atransf",
+    "addpoly/u13_DL/rma-FE",
+    "addpoly/u13_DL/rma-REML",
+    "addpoly/u13_DL/rma-k1",
+    "addpoly/u13_DL/rma-k2",
+    "addpoly/u13_DL/rma-k3",
+    "addpoly/u13_DL/rma-NA",
+    "addpoly/u13_DL/rma-zero-cells",
+    "addpoly/u13_DL/rma-ties",
+    "addpoly/u13_DL/rma-mh-RR",
+    "addpoly/u13_DL/rma-peto",
+    "addpoly/u13_DL/rma-glmm",
+    "addpoly/u13_DL/rma-mv",
+    "addpoly/u13_DL/rma-ls"
+   ],
+   "failing_ids": [
+    "addpoly/mh13_OR/rma-addpred",
+    "addpoly/pe13/rma-addpred",
+    "addpoly/gl13/rma-default",
+    "addpoly/gl13/rma-mlab",
+    "addpoly/gl13/rma-addpred",
+    "addpoly/gl13/rma-transf",
+    "addpoly/gl13/rma-level90",
+    "addpoly/gl13/rma-annotate-off",
+    "addpoly/gl13/rma-two",
+    "addpoly/u13_DL/rma-predstyle-shade-FE",
+    "addpoly/u13_DL/rma-predstyle-dist-FE",
+    "addpoly/u13_DL/rma-glmm"
+   ],
+   "failing_by_class": {
+    "A": 4,
+    "U": 8
+   }
+  },
+  "addpoly.predict.rma": {
+   "cases": 50,
+   "passed": 41,
+   "failed": 9,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 42,
+   "kindB": 7,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 6.9931115269391e-07,
+   "maxabs_A": 3.863576125695545e-14,
+   "maxabs_B": 1.185097449063477e-06,
+   "values": 5191756,
+   "key": "w2pdl_r2_addpoly_predict_fresh",
+   "label": "addpoly.predict.rma (predict() results: level, transf, newmods, addpred, predstyle)",
+   "export": [
+    "addpoly"
+   ],
+   "case_ids": [
+    "addpoly/u13_DL/predict-default",
+    "addpoly/u13_DL/predict-addpred",
+    "addpoly/u13_DL/predict-level90",
+    "addpoly/u13_DL/predict-transf",
+    "addpoly/u13_DL/predict-digits-mlab",
+    "addpoly/mh13_OR/predict-default",
+    "addpoly/mh13_OR/predict-addpred",
+    "addpoly/mh13_OR/predict-level90",
+    "addpoly/mh13_OR/predict-transf",
+    "addpoly/mh13_OR/predict-digits-mlab",
+    "addpoly/pe13/predict-default",
+    "addpoly/pe13/predict-addpred",
+    "addpoly/pe13/predict-level90",
+    "addpoly/pe13/predict-transf",
+    "addpoly/pe13/predict-digits-mlab",
+    "addpoly/gl13/predict-default",
+    "addpoly/gl13/predict-addpred",
+    "addpoly/gl13/predict-level90",
+    "addpoly/gl13/predict-transf",
+    "addpoly/gl13/predict-digits-mlab",
+    "addpoly/mv9/predict-default",
+    "addpoly/mv9/predict-addpred",
+    "addpoly/mv9/predict-level90",
+    "addpoly/mv9/predict-transf",
+    "addpoly/mv9/predict-digits-mlab",
+    "addpoly/u13_DL/predict-predstyle-line",
+    "addpoly/u13_DL/predict-predstyle-line2",
+    "addpoly/u13_DL/predict-predstyle-polygon",
+    "addpoly/u13_DL/predict-predstyle-diamond",
+    "addpoly/u13_DL/predict-predstyle-bar",
+    "addpoly/u13_DL/predict-predstyle-shade",
+    "addpoly/u13_DL/predict-predstyle-dist",
+    "addpoly/u13_DL/predict-predstyle-shade-level90",
+    "addpoly/u13_DL/predict-predstyle-dist-level90",
+    "addpoly/u13_DL/predict-newmods-2rows",
+    "addpoly/u13_DL/predict-newmods-addpred",
+    "addpoly/u13_DL/predict-all-studies",
+    "addpoly/u13_DL/predict-constarea",
+    "addpoly/u13_DL/predict-atransf",
+    "addpoly/u13_DL/predict-efac-col-cex",
+    "addpoly/u13_DL/predict-k1",
+    "addpoly/u13_DL/predict-k2-addpred",
+    "addpoly/u13_DL/predict-NA",
+    "addpoly/u13_DL/predict-mh",
+    "addpoly/u13_DL/predict-peto",
+    "addpoly/u13_DL/predict-glmm",
+    "addpoly/u13_DL/predict-mv",
+    "addpoly/u13_DL/predict-ls",
+    "addpoly/u13_DL/predict-rows-default",
+    "addpoly/u13_DL/predict-err-rows-len"
+   ],
+   "failing_ids": [
+    "addpoly/mh13_OR/predict-addpred",
+    "addpoly/pe13/predict-addpred",
+    "addpoly/gl13/predict-default",
+    "addpoly/gl13/predict-addpred",
+    "addpoly/gl13/predict-level90",
+    "addpoly/gl13/predict-digits-mlab",
+    "addpoly/u13_DL/predict-predstyle-shade-level90",
+    "addpoly/u13_DL/predict-predstyle-dist-level90",
+    "addpoly/u13_DL/predict-glmm"
+   ],
+   "failing_by_class": {
+    "A": 4,
+    "U": 5
+   }
+  },
+  "gosh.rma": {
+   "cases": 97,
+   "passed": 91,
+   "failed": 6,
+   "r_errors": 10,
+   "r_errors_same_text": 9,
+   "kindA": 78,
+   "kindB": 10,
+   "kindT": 9,
+   "maxrel_A": 8.883851706349913e-12,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 2.5366375666635577e-11,
+   "values": 1219226,
+   "key": "w2pdl_r2_gosh_fresh",
+   "label": "gosh.rma (res columns, incl, k, int.only, method, measure; all subsets k = 4..9, seeded random subsets, edge inputs, stops)",
+   "export": [
+    "gosh"
+   ],
+   "case_ids": [
+    "gosh/all/k4/u4_FE",
+    "gosh/all/k4/u4_DL",
+    "gosh/all/k4/u4_REML",
+    "gosh/all/k4/u4_DL_m",
+    "gosh/all/k4/mh4_OR",
+    "gosh/all/k4/pe4",
+    "gosh/all/k5/u5_FE",
+    "gosh/all/k5/u5_DL",
+    "gosh/all/k5/u5_REML",
+    "gosh/all/k5/u5_DL_m",
+    "gosh/all/k5/mh5_OR",
+    "gosh/all/k5/pe5",
+    "gosh/all/k6/u6_FE",
+    "gosh/all/k6/u6_DL",
+    "gosh/all/k6/u6_REML",
+    "gosh/all/k6/u6_DL_m",
+    "gosh/all/k6/mh6_OR",
+    "gosh/all/k6/pe6",
+    "gosh/all/k7/u7_FE",
+    "gosh/all/k7/u7_DL",
+    "gosh/all/k7/u7_REML",
+    "gosh/all/k7/u7_DL_m",
+    "gosh/all/k7/mh7_OR",
+    "gosh/all/k7/pe7",
+    "gosh/all/k8/u8_FE",
+    "gosh/all/k8/u8_DL",
+    "gosh/all/k8/u8_REML",
+    "gosh/all/k8/u8_DL_m",
+    "gosh/all/k8/mh8_OR",
+    "gosh/all/k8/pe8",
+    "gosh/all/k9/u9_FE",
+    "gosh/all/k9/u9_DL",
+    "gosh/all/k9/u9_REML",
+    "gosh/all/k9/u9_DL_m",
+    "gosh/all/k9/mh9_OR",
+    "gosh/all/k9/pe9",
+    "gosh/all/k7/u7_REML_m",
+    "gosh/all/k6/mh6_RR",
+    "gosh/all/k6/mh6_RD",
+    "gosh/random/N50-seed/u13_FE",
+    "gosh/random/N300-seed/u13_FE",
+    "gosh/random/N50-seed/u13_DL",
+    "gosh/random/N300-seed/u13_DL",
+    "gosh/random/N50-seed/u13_REML",
+    "gosh/random/N300-seed/u13_REML",
+    "gosh/random/N50-seed/u13_DL_m",
+    "gosh/random/N300-seed/u13_DL_m",
+    "gosh/random/N50-seed/mh13_OR",
+    "gosh/random/N300-seed/mh13_OR",
+    "gosh/random/N50-seed/pe13",
+    "gosh/random/N300-seed/pe13",
+    "gosh/random/N100-seed/u9_DL",
+    "gosh/random/N100-seed/u9_DL_m",
+    "gosh/random/N100-seed/mh9_OR",
+    "gosh/random/N100-seed/pe9",
+    "gosh/random/N100-setseed/u13_DL",
+    "gosh/random/N100-setseed/mh13_OR",
+    "gosh/all/subsets-ge-total/u5_DL",
+    "gosh/edge/k1/u1_DL",
+    "gosh/edge/k1/mh1_OR",
+    "gosh/edge/k1/pe1",
+    "gosh/edge/u2_DL",
+    "gosh/edge/u3_DL",
+    "gosh/edge/u2_FE",
+    "gosh/edge/u3_REML",
+    "gosh/edge/mh2_OR",
+    "gosh/edge/mh3_OR",
+    "gosh/edge/pe2",
+    "gosh/edge/pe3",
+    "gosh/edge/u3_DL_m",
+    "gosh/edge/uNA_DL",
+    "gosh/edge/mhNA_OR",
+    "gosh/edge/peNA",
+    "gosh/edge/uTIE_DL",
+    "gosh/edge/mhTIE_OR",
+    "gosh/edge/peTIE",
+    "gosh/edge/mhZ_OR",
+    "gosh/edge/peZ",
+    "gosh/edge/mhZZ_OR",
+    "gosh/edge/peZZ",
+    "gosh/edge/uZ_DL",
+    "gosh/edge/y9_DL",
+    "gosh/edge/y9_FE",
+    "gosh/edge/y9_DL_m",
+    "gosh/edge/y3_DL",
+    "gosh/edge/yZV_FE",
+    "gosh/edge/yEQ_DL",
+    "gosh/edge/yNAX_DL_m",
+    "gosh/edge/uNA_DL/na-exclude",
+    "gosh/edge/mhNA_OR/na-exclude",
+    "gosh/edge/peNA/na-exclude",
+    "gosh/err/class/gl6",
+    "gosh/err/class/mv9",
+    "gosh/err/class/ls9",
+    "gosh/err/subsets-1/u5_DL",
+    "gosh/err/parallel/u5_DL",
+    "gosh/err/na-option/u5_DL"
+   ],
+   "failing_ids": [
+    "gosh/all/k6/u6_DL_m",
+    "gosh/all/k7/u7_DL_m",
+    "gosh/all/k8/u8_DL_m",
+    "gosh/all/k9/u9_DL_m",
+    "gosh/edge/peTIE",
+    "gosh/err/parallel/u5_DL"
+   ],
+   "failing_by_class": {
+    "R": 4,
+    "A": 2
+   }
+  },
+  "plot.gosh.rma": {
+   "cases": 196,
+   "passed": 176,
+   "failed": 20,
+   "r_errors": 28,
+   "r_errors_same_text": 18,
+   "kindA": 139,
+   "kindB": 38,
+   "kindT": 19,
+   "maxrel_A": 1.2953993606229424e-11,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 3.675104665035178e-11,
+   "values": 1075354,
+   "key": "w2pdl_r2_plot_gosh_fresh",
+   "label": "plot.gosh.rma (trace: points, hist and density results, layout; het, out, alpha, breaks, pairs layout)",
+   "export": [
+    "plot_gosh"
+   ],
+   "case_ids": [
+    "plotgosh/g9_DL/default",
+    "plotgosh/g9_DL/het-I2",
+    "plotgosh/g9_DL/het-H2",
+    "plotgosh/g9_DL/het-QE",
+    "plotgosh/g9_DL/het-tau2",
+    "plotgosh/g9_DL/het-tau",
+    "plotgosh/g9_DL/out1",
+    "plotgosh/g9_DL/out-last-H2",
+    "plotgosh/g9_DL/alpha",
+    "plotgosh/g9_DL/alpha3",
+    "plotgosh/g9_DL/breaks10",
+    "plotgosh/g9_DL/breaks-2",
+    "plotgosh/g9_DL/nohist",
+    "plotgosh/g9_DL/xhist-off-hh",
+    "plotgosh/g9_DL/adjust-lwd",
+    "plotgosh/g9_DL/col-cex-pch",
+    "plotgosh/g9_DL/out2-col2-tau2",
+    "plotgosh/g9_DL/lims",
+    "plotgosh/g9_DL/trim",
+    "plotgosh/g9_DL/err-het",
+    "plotgosh/g9_DL/err-out",
+    "plotgosh/g9_FE/default",
+    "plotgosh/g9_FE/het-I2",
+    "plotgosh/g9_FE/het-H2",
+    "plotgosh/g9_FE/het-QE",
+    "plotgosh/g9_FE/het-tau2",
+    "plotgosh/g9_FE/het-tau",
+    "plotgosh/g9_FE/out1",
+    "plotgosh/g9_FE/out-last-H2",
+    "plotgosh/g9_FE/alpha",
+    "plotgosh/g9_FE/alpha3",
+    "plotgosh/g9_FE/breaks10",
+    "plotgosh/g9_FE/breaks-2",
+    "plotgosh/g9_FE/nohist",
+    "plotgosh/g9_FE/xhist-off-hh",
+    "plotgosh/g9_FE/adjust-lwd",
+    "plotgosh/g9_FE/col-cex-pch",
+    "plotgosh/g9_FE/out2-col2-tau2",
+    "plotgosh/g9_FE/lims",
+    "plotgosh/g9_FE/trim",
+    "plotgosh/g9_FE/err-het",
+    "plotgosh/g9_FE/err-out",
+    "plotgosh/g7_REML/default",
+    "plotgosh/g7_REML/het-I2",
+    "plotgosh/g7_REML/het-H2",
+    "plotgosh/g7_REML/het-QE",
+    "plotgosh/g7_REML/het-tau2",
+    "plotgosh/g7_REML/het-tau",
+    "plotgosh/g7_REML/out1",
+    "plotgosh/g7_REML/out-last-H2",
+    "plotgosh/g7_REML/alpha",
+    "plotgosh/g7_REML/alpha3",
+    "plotgosh/g7_REML/breaks10",
+    "plotgosh/g7_REML/breaks-2",
+    "plotgosh/g7_REML/nohist",
+    "plotgosh/g7_REML/xhist-off-hh",
+    "plotgosh/g7_REML/adjust-lwd",
+    "plotgosh/g7_REML/col-cex-pch",
+    "plotgosh/g7_REML/out2-col2-tau2",
+    "plotgosh/g7_REML/lims",
+    "plotgosh/g7_REML/trim",
+    "plotgosh/g7_REML/err-het",
+    "plotgosh/g7_REML/err-out",
+    "plotgosh/g7_DL_m/default",
+    "plotgosh/g7_DL_m/het-I2",
+    "plotgosh/g7_DL_m/het-H2",
+    "plotgosh/g7_DL_m/het-QE",
+    "plotgosh/g7_DL_m/het-tau2",
+    "plotgosh/g7_DL_m/het-tau",
+    "plotgosh/g7_DL_m/out1",
+    "plotgosh/g7_DL_m/out-last-H2",
+    "plotgosh/g7_DL_m/alpha",
+    "plotgosh/g7_DL_m/alpha3",
+    "plotgosh/g7_DL_m/breaks10",
+    "plotgosh/g7_DL_m/breaks-2",
+    "plotgosh/g7_DL_m/nohist",
+    "plotgosh/g7_DL_m/xhist-off-hh",
+    "plotgosh/g7_DL_m/adjust-lwd",
+    "plotgosh/g7_DL_m/col-cex-pch",
+    "plotgosh/g7_DL_m/out2-col2-tau2",
+    "plotgosh/g7_DL_m/lims",
+    "plotgosh/g7_DL_m/trim",
+    "plotgosh/g7_DL_m/err-het",
+    "plotgosh/g7_DL_m/err-out",
+    "plotgosh/g8_mh/default",
+    "plotgosh/g8_mh/het-I2",
+    "plotgosh/g8_mh/het-H2",
+    "plotgosh/g8_mh/het-QE",
+    "plotgosh/g8_mh/het-tau2",
+    "plotgosh/g8_mh/het-tau",
+    "plotgosh/g8_mh/out1",
+    "plotgosh/g8_mh/out-last-H2",
+    "plotgosh/g8_mh/alpha",
+    "plotgosh/g8_mh/alpha3",
+    "plotgosh/g8_mh/breaks10",
+    "plotgosh/g8_mh/breaks-2",
+    "plotgosh/g8_mh/nohist",
+    "plotgosh/g8_mh/xhist-off-hh",
+    "plotgosh/g8_mh/adjust-lwd",
+    "plotgosh/g8_mh/col-cex-pch",
+    "plotgosh/g8_mh/out2-col2-tau2",
+    "plotgosh/g8_mh/lims",
+    "plotgosh/g8_mh/trim",
+    "plotgosh/g8_mh/err-het",
+    "plotgosh/g8_mh/err-out",
+    "plotgosh/g8_pe/default",
+    "plotgosh/g8_pe/het-I2",
+    "plotgosh/g8_pe/het-H2",
+    "plotgosh/g8_pe/het-QE",
+    "plotgosh/g8_pe/het-tau2",
+    "plotgosh/g8_pe/het-tau",
+    "plotgosh/g8_pe/out1",
+    "plotgosh/g8_pe/out-last-H2",
+    "plotgosh/g8_pe/alpha",
+    "plotgosh/g8_pe/alpha3",
+    "plotgosh/g8_pe/breaks10",
+    "plotgosh/g8_pe/breaks-2",
+    "plotgosh/g8_pe/nohist",
+    "plotgosh/g8_pe/xhist-off-hh",
+    "plotgosh/g8_pe/adjust-lwd",
+    "plotgosh/g8_pe/col-cex-pch",
+    "plotgosh/g8_pe/out2-col2-tau2",
+    "plotgosh/g8_pe/lims",
+    "plotgosh/g8_pe/trim",
+    "plotgosh/g8_pe/err-het",
+    "plotgosh/g8_pe/err-out",
+    "plotgosh/g13r_DL/default",
+    "plotgosh/g13r_DL/het-I2",
+    "plotgosh/g13r_DL/het-H2",
+    "plotgosh/g13r_DL/het-QE",
+    "plotgosh/g13r_DL/het-tau2",
+    "plotgosh/g13r_DL/het-tau",
+    "plotgosh/g13r_DL/out1",
+    "plotgosh/g13r_DL/out-last-H2",
+    "plotgosh/g13r_DL/alpha",
+    "plotgosh/g13r_DL/alpha3",
+    "plotgosh/g13r_DL/breaks10",
+    "plotgosh/g13r_DL/breaks-2",
+    "plotgosh/g13r_DL/nohist",
+    "plotgosh/g13r_DL/xhist-off-hh",
+    "plotgosh/g13r_DL/adjust-lwd",
+    "plotgosh/g13r_DL/col-cex-pch",
+    "plotgosh/g13r_DL/out2-col2-tau2",
+    "plotgosh/g13r_DL/lims",
+    "plotgosh/g13r_DL/trim",
+    "plotgosh/g13r_DL/err-het",
+    "plotgosh/g13r_DL/err-out",
+    "plotgosh/g4_DL/default",
+    "plotgosh/g4_DL/het-I2",
+    "plotgosh/g4_DL/het-H2",
+    "plotgosh/g4_DL/het-QE",
+    "plotgosh/g4_DL/het-tau2",
+    "plotgosh/g4_DL/het-tau",
+    "plotgosh/g4_DL/out1",
+    "plotgosh/g4_DL/out-last-H2",
+    "plotgosh/g4_DL/alpha",
+    "plotgosh/g4_DL/alpha3",
+    "plotgosh/g4_DL/breaks10",
+    "plotgosh/g4_DL/breaks-2",
+    "plotgosh/g4_DL/nohist",
+    "plotgosh/g4_DL/xhist-off-hh",
+    "plotgosh/g4_DL/adjust-lwd",
+    "plotgosh/g4_DL/col-cex-pch",
+    "plotgosh/g4_DL/out2-col2-tau2",
+    "plotgosh/g4_DL/lims",
+    "plotgosh/g4_DL/trim",
+    "plotgosh/g4_DL/err-het",
+    "plotgosh/g4_DL/err-out",
+    "plotgosh/g7_REML_m/default",
+    "plotgosh/g7_REML_m/het-I2",
+    "plotgosh/g7_REML_m/het-H2",
+    "plotgosh/g7_REML_m/het-QE",
+    "plotgosh/g7_REML_m/het-tau2",
+    "plotgosh/g7_REML_m/het-tau",
+    "plotgosh/g7_REML_m/out1",
+    "plotgosh/g7_REML_m/out-last-H2",
+    "plotgosh/g7_REML_m/alpha",
+    "plotgosh/g7_REML_m/alpha3",
+    "plotgosh/g7_REML_m/breaks10",
+    "plotgosh/g7_REML_m/breaks-2",
+    "plotgosh/g7_REML_m/nohist",
+    "plotgosh/g7_REML_m/xhist-off-hh",
+    "plotgosh/g7_REML_m/adjust-lwd",
+    "plotgosh/g7_REML_m/col-cex-pch",
+    "plotgosh/g7_REML_m/out2-col2-tau2",
+    "plotgosh/g7_REML_m/lims",
+    "plotgosh/g7_REML_m/trim",
+    "plotgosh/g7_REML_m/err-het",
+    "plotgosh/g7_REML_m/err-out",
+    "plotgosh/g9_DL/het-I^2",
+    "plotgosh/g9_DL/labels",
+    "plotgosh/g7_DL_m/labels",
+    "plotgosh/g7_DL_m/hh-2",
+    "plotgosh/g9_DL/hh-2",
+    "plotgosh/g9_DL/border",
+    "plotgosh/g9_DL/err-class"
+   ],
+   "failing_ids": [
+    "plotgosh/g9_DL/col-cex-pch",
+    "plotgosh/g9_DL/err-het",
+    "plotgosh/g9_FE/col-cex-pch",
+    "plotgosh/g9_FE/err-het",
+    "plotgosh/g7_REML/col-cex-pch",
+    "plotgosh/g7_REML/err-het",
+    "plotgosh/g7_DL_m/het-QE",
+    "plotgosh/g7_DL_m/col-cex-pch",
+    "plotgosh/g7_DL_m/err-het",
+    "plotgosh/g8_mh/col-cex-pch",
+    "plotgosh/g8_mh/err-het",
+    "plotgosh/g8_pe/col-cex-pch",
+    "plotgosh/g8_pe/err-het",
+    "plotgosh/g13r_DL/col-cex-pch",
+    "plotgosh/g13r_DL/err-het",
+    "plotgosh/g4_DL/col-cex-pch",
+    "plotgosh/g4_DL/err-het",
+    "plotgosh/g7_REML_m/col-cex-pch",
+    "plotgosh/g7_REML_m/err-het",
+    "plotgosh/g9_DL/err-class"
+   ],
+   "failing_by_class": {
+    "A": 19,
+    "R": 1
+   }
+  },
+  "llplot": {
+   "cases": 53,
+   "passed": 35,
+   "failed": 18,
+   "r_errors": 14,
+   "r_errors_same_text": 11,
+   "kindA": 41,
+   "kindB": 0,
+   "kindT": 12,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 9.181544413650045e-14,
+   "maxabs_B": 0.0,
+   "values": 614142,
+   "key": "w2pdl_r2_llplot_fresh",
+   "label": "llplot (GEN and OR likelihood curves, limits, returned matrix; R's stops for other measures)",
+   "export": [
+    "llplot"
+   ],
+   "case_ids": [
+    "llplot/GEN/default",
+    "llplot/GEN/xlim-ylim",
+    "llplot/GEN/noscale",
+    "llplot/GEN/noscale-ylim",
+    "llplot/GEN/refline",
+    "llplot/GEN/refline-none",
+    "llplot/GEN/subset-logical",
+    "llplot/GEN/subset-logical-xlim-scale",
+    "llplot/GEN/level90",
+    "llplot/GEN/xvals100",
+    "llplot/GEN/lty-lwd-col",
+    "llplot/GEN/sei",
+    "llplot/GEN/xlab-ylab",
+    "llplot/GEN/NA",
+    "llplot/GEN/NA-exclude",
+    "llplot/GEN/k1",
+    "llplot/GEN/k2",
+    "llplot/GEN/k3",
+    "llplot/GEN/ties",
+    "llplot/GEN/vi-zero",
+    "llplot/GEN/all-equal",
+    "llplot/GEN/measure-missing",
+    "llplot/GEN/err-novi",
+    "llplot/GEN/err-level",
+    "llplot/GEN/bcg-RR",
+    "llplot/OR/default",
+    "llplot/OR/xvals100",
+    "llplot/OR/noscale-xvals100",
+    "llplot/OR/xlim",
+    "llplot/OR/xlim-ylim-refline",
+    "llplot/OR/level90",
+    "llplot/OR/subset-logical",
+    "llplot/OR/n1i-n2i",
+    "llplot/OR/lty-lwd-col",
+    "llplot/OR/zero-cells",
+    "llplot/OR/double-zero-drop00",
+    "llplot/OR/double-zero-keep",
+    "llplot/OR/NA",
+    "llplot/OR/ties",
+    "llplot/OR/k1",
+    "llplot/OR/k2",
+    "llplot/OR/k3",
+    "llplot/OR/k9-default",
+    "llplot/OR/k9-noscale",
+    "llplot/err/measure-PETO",
+    "llplot/err/measure-RR",
+    "llplot/err/measure-RD",
+    "llplot/err/measure-MH",
+    "llplot/err/measure-SMD",
+    "llplot/err/measure-foo",
+    "llplot/err/OR-missing-di",
+    "llplot/err/OR-xlim-len",
+    "llplot/err/GEN-length"
+   ],
+   "failing_ids": [
+    "llplot/GEN/subset-logical",
+    "llplot/GEN/subset-logical-xlim-scale",
+    "llplot/OR/default",
+    "llplot/OR/xvals100",
+    "llplot/OR/noscale-xvals100",
+    "llplot/OR/xlim",
+    "llplot/OR/xlim-ylim-refline",
+    "llplot/OR/level90",
+    "llplot/OR/subset-logical",
+    "llplot/OR/n1i-n2i",
+    "llplot/OR/lty-lwd-col",
+    "llplot/OR/zero-cells",
+    "llplot/OR/double-zero-drop00",
+    "llplot/OR/double-zero-keep",
+    "llplot/OR/NA",
+    "llplot/OR/k9-default",
+    "llplot/OR/k9-noscale",
+    "llplot/err/OR-xlim-len"
+   ],
+   "failing_by_class": {
+    "E": 2,
+    "R": 15,
+    "A": 1
+   }
+  }
+ },
+ "by_name": {
+  "forest": {
+   "cases": 153,
+   "passed": 96,
+   "failed": 57,
+   "r_errors": 16,
+   "r_errors_same_text": 16,
+   "kindA": 121,
+   "kindB": 31,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 3.7711293447433954e-08,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 1.961296791641587e-08,
+   "values": 13090131,
+   "record_ids": [
+    "w2pdl_r2_forest_rma_fresh",
+    "w2pdl_r2_forest_cumul_fresh"
+   ],
+   "failing_ids": [
+    "grid/gl13/forest",
+    "grid/glNA/forest",
+    "grid/glZ/forest",
+    "grid/glZZ/forest",
+    "grid/gl13/forest-transf",
+    "grid/gl13/forest-addpred",
+    "grid/gl13/forest-order-prec",
+    "na/glNA/exclude/forest",
+    "na/glNA/pass/forest",
+    "named/forest/unknown-arg/u13_DL",
+    "named/forest/unknown-arg-chr/u13_DL",
+    "named/forest/unknown-arg/mh13_OR",
+    "named/forest/unknown-arg-chr/mh13_OR",
+    "named/forest/unknown-arg/pe13",
+    "named/forest/unknown-arg-chr/pe13",
+    "named/forest/unknown-arg/gl13",
+    "named/forest/unknown-arg-chr/gl13",
+    "named/forest/unknown-arg/mv9",
+    "named/forest/unknown-arg-chr/mv9",
+    "named/forest/unknown-arg/y9_DL_m",
+    "named/forest/unknown-arg-chr/y9_DL_m",
+    "named/forest/na.action-arg-omit/u13_DL",
+    "named/forest/na.action-arg-exclude/u13_DL",
+    "named/forest/na.action-arg-pass/u13_DL",
+    "named/forest/na.action-arg-fail/u13_DL",
+    "named/forest/na.action-arg-omit/uNA_DL",
+    "named/forest/na.action-arg-exclude/uNA_DL",
+    "named/forest/na.action-arg-pass/uNA_DL",
+    "named/forest/na.action-arg-fail/uNA_DL",
+    "named/forest/na.action-arg-omit/mhNA_OR",
+    "named/forest/na.action-arg-exclude/mhNA_OR",
+    "named/forest/na.action-arg-pass/mhNA_OR",
+    "named/forest/na.action-arg-fail/mhNA_OR",
+    "named/forest/na.action-arg-omit/peNA",
+    "named/forest/na.action-arg-exclude/peNA",
+    "named/forest/na.action-arg-pass/peNA",
+    "named/forest/na.action-arg-fail/peNA",
+    "named/forest.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/unknown-arg-chr/u13_DL",
+    "named/forest.cumul/na.action-arg-fail/u13_DL",
+    "named/forest.cumul/na.action-arg-exclude/u13_DL",
+    "named/forest.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/unknown-arg-chr/u13_REML",
+    "named/forest.cumul/na.action-arg-fail/u13_REML",
+    "named/forest.cumul/na.action-arg-exclude/u13_REML",
+    "named/forest.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/unknown-arg-chr/mh13_OR",
+    "named/forest.cumul/na.action-arg-fail/mh13_OR",
+    "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+    "named/forest.cumul/unknown-arg/pe13",
+    "named/forest.cumul/unknown-arg-chr/pe13",
+    "named/forest.cumul/na.action-arg-fail/pe13",
+    "named/forest.cumul/na.action-arg-exclude/pe13",
+    "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+    "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+    "named/forest.cumul/na.action-arg-exclude/peNA",
+    "named/forest.cumul/default/peTIE"
+   ],
+   "failing_by_class": {
+    "U": 7,
+    "B": 2,
+    "A": 48
+   }
+  },
+  "funnel": {
+   "cases": 71,
+   "passed": 65,
+   "failed": 6,
+   "r_errors": 5,
+   "r_errors_same_text": 4,
+   "kindA": 47,
+   "kindB": 23,
+   "kindT": 1,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 2.1526043170183584e-09,
+   "values": 617376,
+   "record_ids": [
+    "w2pdl_r2_funnel_fresh"
+   ],
+   "failing_ids": [
+    "grid/gl13/funnel",
+    "grid/gl13_m/funnel",
+    "grid/glZ/funnel",
+    "grid/glZZ/funnel",
+    "grid/gl13/funnel-vi",
+    "grid/gl13/funnel-seinv-level3"
+   ],
+   "failing_by_class": {
+    "B": 3,
+    "E": 1,
+    "U": 2
+   }
+  },
+  "radial": {
+   "cases": 99,
+   "passed": 86,
+   "failed": 13,
+   "r_errors": 24,
+   "r_errors_same_text": 24,
+   "kindA": 73,
+   "kindB": 25,
+   "kindT": 1,
+   "maxrel_A": 1.956295414952265e-15,
+   "maxrel_B": 1.3225609593745495e-07,
+   "maxabs_A": 5.002220859751105e-12,
+   "maxabs_B": 7.051668760027496e-08,
+   "values": 31900,
+   "record_ids": [
+    "w2pdl_r2_radial_fresh"
+   ],
+   "failing_ids": [
+    "grid/gl13/radial",
+    "grid/glNA/radial",
+    "grid/glZ/radial",
+    "grid/glZZ/radial",
+    "grid/gl13/radial-center",
+    "grid/gl13/radial-transf",
+    "na/glNA/exclude/radial",
+    "na/glNA/pass/radial",
+    "named/radial/level99-digits2-arcres50/gl13",
+    "named/radial/level99-digits2L-arcres50L/gl13",
+    "named/radial/lcol/u13_DL",
+    "named/radial/lcol/mh13_OR",
+    "named/radial/lcol/pe13"
+   ],
+   "failing_by_class": {
+    "B": 5,
+    "U": 5,
+    "A": 3
+   }
+  },
+  "labbe": {
+   "cases": 104,
+   "passed": 92,
+   "failed": 12,
+   "r_errors": 46,
+   "r_errors_same_text": 46,
+   "kindA": 77,
+   "kindB": 27,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.1514348342607263e-14,
+   "maxabs_B": 2.152649614117763e-09,
+   "values": 2251016,
+   "record_ids": [
+    "w2pdl_r2_labbe_fresh"
+   ],
+   "failing_ids": [
+    "grid/gl13/labbe",
+    "grid/glZ/labbe",
+    "grid/glZZ/labbe",
+    "grid/gl13/labbe-ci-pi",
+    "grid/gl13/labbe-flip-grid",
+    "grid/glZ/labbe-ci-pi",
+    "grid/glZ/labbe-flip-grid",
+    "named/labbe/legend-pi-ci/gl13",
+    "named/labbe/legend-pi/gl13",
+    "named/labbe/legend-ci/gl13",
+    "named/labbe/legend-only/gl13",
+    "named/labbe/legend-pi-ci-lty3/u13_DL"
+   ],
+   "failing_by_class": {
+    "B": 4,
+    "U": 7,
+    "E": 1
+   }
+  },
+  "baujat": {
+   "cases": 63,
+   "passed": 63,
+   "failed": 0,
+   "r_errors": 32,
+   "r_errors_same_text": 32,
+   "kindA": 44,
+   "kindB": 19,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.263256414560601e-13,
+   "maxabs_B": 0.0,
+   "values": 2758,
+   "record_ids": [
+    "w2pdl_r2_baujat_fresh"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm": {
+   "cases": 90,
+   "passed": 88,
+   "failed": 2,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 63,
+   "kindB": 27,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 1.3722356584366935e-13,
+   "values": 9146,
+   "record_ids": [
+    "w2pdl_r2_qqnorm_uni_fresh",
+    "w2pdl_r2_qqnorm_mh_fresh",
+    "w2pdl_r2_qqnorm_peto_fresh"
+   ],
+   "failing_ids": [
+    "named/qqnorm/nomods-label-out-pos2-seed/mh13_OR",
+    "named/qqnorm/nomods-label-out-pos2-seed/pe13"
+   ],
+   "failing_by_class": {
+    "A": 2
+   }
+  },
+  "regplot": {
+   "cases": 48,
+   "passed": 48,
+   "failed": 0,
+   "r_errors": 44,
+   "r_errors_same_text": 44,
+   "kindA": 33,
+   "kindB": 15,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 4.973799150320701e-14,
+   "maxabs_B": 4.973799150320701e-14,
+   "values": 40888,
+   "record_ids": [
+    "w2pdl_r2_regplot_fresh"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm_rma_glmm": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 0,
+   "kindB": 13,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 0,
+   "record_ids": [
+    "w2pdl_r2_qqnorm_glmm_fresh"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "qqnorm_rma_mv": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 12,
+   "kindB": 1,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 0,
+   "record_ids": [
+    "w2pdl_r2_qqnorm_mv_fresh"
+   ],
+   "failing_ids": [],
+   "failing_by_class": {}
+  },
+  "plot_cumul": {
+   "cases": 71,
+   "passed": 46,
+   "failed": 25,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 66,
+   "kindB": 5,
+   "kindT": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 3.979039320256561e-13,
+   "maxabs_B": 0.0,
+   "values": 58041,
+   "record_ids": [
+    "w2pdl_r2_forest_cumul_fresh",
+    "w2pdl_r2_plot_cumul_fresh"
+   ],
+   "failing_ids": [
+    "named/forest.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/unknown-arg-chr/u13_DL",
+    "named/plot.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/na.action-arg-fail/u13_DL",
+    "named/forest.cumul/na.action-arg-exclude/u13_DL",
+    "named/forest.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/unknown-arg-chr/u13_REML",
+    "named/plot.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/na.action-arg-fail/u13_REML",
+    "named/forest.cumul/na.action-arg-exclude/u13_REML",
+    "named/forest.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/unknown-arg-chr/mh13_OR",
+    "named/plot.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/na.action-arg-fail/mh13_OR",
+    "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+    "named/forest.cumul/unknown-arg/pe13",
+    "named/forest.cumul/unknown-arg-chr/pe13",
+    "named/plot.cumul/unknown-arg/pe13",
+    "named/forest.cumul/na.action-arg-fail/pe13",
+    "named/forest.cumul/na.action-arg-exclude/pe13",
+    "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+    "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+    "named/forest.cumul/na.action-arg-exclude/peNA",
+    "named/forest.cumul/default/peTIE",
+    "named/plot.cumul/default/peTIE"
+   ],
+   "failing_by_class": {
+    "A": 25
+   }
+  },
+  "addpoly": {
+   "cases": 212,
+   "passed": 186,
+   "failed": 26,
+   "r_errors": 21,
+   "r_errors_same_text": 16,
+   "kindA": 169,
+   "kindB": 29,
+   "kindT": 14,
+   "maxrel_A": 0.0,
+   "maxrel_B": 6.9931115269391e-07,
+   "maxabs_A": 9.325873406851315e-13,
+   "maxabs_B": 1.185097449063477e-06,
+   "values": 18221367,
+   "record_ids": [
+    "w2pdl_r2_addpoly_default_fresh",
+    "w2pdl_r2_addpoly_rma_fresh",
+    "w2pdl_r2_addpoly_predict_fresh"
+   ],
+   "failing_ids": [
+    "addpoly/mh13_OR/rma-addpred",
+    "addpoly/mh13_OR/predict-addpred",
+    "addpoly/pe13/rma-addpred",
+    "addpoly/pe13/predict-addpred",
+    "addpoly/gl13/rma-default",
+    "addpoly/gl13/rma-mlab",
+    "addpoly/gl13/rma-addpred",
+    "addpoly/gl13/rma-transf",
+    "addpoly/gl13/rma-level90",
+    "addpoly/gl13/rma-annotate-off",
+    "addpoly/gl13/rma-two",
+    "addpoly/gl13/predict-default",
+    "addpoly/gl13/predict-addpred",
+    "addpoly/gl13/predict-level90",
+    "addpoly/gl13/predict-digits-mlab",
+    "addpoly/mv9/default-sei-2rows",
+    "addpoly/u13_DL/predict-predstyle-shade-level90",
+    "addpoly/u13_DL/rma-predstyle-shade-FE",
+    "addpoly/u13_DL/predict-predstyle-dist-level90",
+    "addpoly/u13_DL/rma-predstyle-dist-FE",
+    "addpoly/u13_DL/default-preddist-draws-dist",
+    "addpoly/u13_DL/default-NA-x-exclude",
+    "addpoly/u13_DL/default-NA-x-fail",
+    "addpoly/u13_DL/default-err-predstyle",
+    "addpoly/u13_DL/rma-glmm",
+    "addpoly/u13_DL/predict-glmm"
+   ],
+   "failing_by_class": {
+    "A": 12,
+    "U": 13,
+    "E": 1
+   }
+  },
+  "gosh": {
+   "cases": 97,
+   "passed": 91,
+   "failed": 6,
+   "r_errors": 10,
+   "r_errors_same_text": 9,
+   "kindA": 78,
+   "kindB": 10,
+   "kindT": 9,
+   "maxrel_A": 8.883851706349913e-12,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 2.5366375666635577e-11,
+   "values": 1219226,
+   "record_ids": [
+    "w2pdl_r2_gosh_fresh"
+   ],
+   "failing_ids": [
+    "gosh/all/k6/u6_DL_m",
+    "gosh/all/k7/u7_DL_m",
+    "gosh/all/k8/u8_DL_m",
+    "gosh/all/k9/u9_DL_m",
+    "gosh/edge/peTIE",
+    "gosh/err/parallel/u5_DL"
+   ],
+   "failing_by_class": {
+    "R": 4,
+    "A": 2
+   }
+  },
+  "plot_gosh": {
+   "cases": 196,
+   "passed": 176,
+   "failed": 20,
+   "r_errors": 28,
+   "r_errors_same_text": 18,
+   "kindA": 139,
+   "kindB": 38,
+   "kindT": 19,
+   "maxrel_A": 1.2953993606229424e-11,
+   "maxrel_B": 0.0,
+   "maxabs_A": 5.850075979196845e-11,
+   "maxabs_B": 3.675104665035178e-11,
+   "values": 1075354,
+   "record_ids": [
+    "w2pdl_r2_plot_gosh_fresh"
+   ],
+   "failing_ids": [
+    "plotgosh/g9_DL/col-cex-pch",
+    "plotgosh/g9_DL/err-het",
+    "plotgosh/g9_FE/col-cex-pch",
+    "plotgosh/g9_FE/err-het",
+    "plotgosh/g7_REML/col-cex-pch",
+    "plotgosh/g7_REML/err-het",
+    "plotgosh/g7_DL_m/het-QE",
+    "plotgosh/g7_DL_m/col-cex-pch",
+    "plotgosh/g7_DL_m/err-het",
+    "plotgosh/g8_mh/col-cex-pch",
+    "plotgosh/g8_mh/err-het",
+    "plotgosh/g8_pe/col-cex-pch",
+    "plotgosh/g8_pe/err-het",
+    "plotgosh/g13r_DL/col-cex-pch",
+    "plotgosh/g13r_DL/err-het",
+    "plotgosh/g4_DL/col-cex-pch",
+    "plotgosh/g4_DL/err-het",
+    "plotgosh/g7_REML_m/col-cex-pch",
+    "plotgosh/g7_REML_m/err-het",
+    "plotgosh/g9_DL/err-class"
+   ],
+   "failing_by_class": {
+    "A": 19,
+    "R": 1
+   }
+  },
+  "llplot": {
+   "cases": 53,
+   "passed": 35,
+   "failed": 18,
+   "r_errors": 14,
+   "r_errors_same_text": 11,
+   "kindA": 41,
+   "kindB": 0,
+   "kindT": 12,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 9.181544413650045e-14,
+   "maxabs_B": 0.0,
+   "values": 614142,
+   "record_ids": [
+    "w2pdl_r2_llplot_fresh"
+   ],
+   "failing_ids": [
+    "llplot/GEN/subset-logical",
+    "llplot/GEN/subset-logical-xlim-scale",
+    "llplot/OR/default",
+    "llplot/OR/xvals100",
+    "llplot/OR/noscale-xvals100",
+    "llplot/OR/xlim",
+    "llplot/OR/xlim-ylim-refline",
+    "llplot/OR/level90",
+    "llplot/OR/subset-logical",
+    "llplot/OR/n1i-n2i",
+    "llplot/OR/lty-lwd-col",
+    "llplot/OR/zero-cells",
+    "llplot/OR/double-zero-drop00",
+    "llplot/OR/double-zero-keep",
+    "llplot/OR/NA",
+    "llplot/OR/k9-default",
+    "llplot/OR/k9-noscale",
+    "llplot/err/OR-xlim-len"
+   ],
+   "failing_by_class": {
+    "E": 2,
+    "R": 15,
+    "A": 1
+   }
+  }
+ },
+ "named_paths": {
+  "forest/unknown-arg": {
+   "cases": 6,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/unknown-arg/u13_DL",
+    "named/forest/unknown-arg/mh13_OR",
+    "named/forest/unknown-arg/pe13",
+    "named/forest/unknown-arg/gl13",
+    "named/forest/unknown-arg/mv9",
+    "named/forest/unknown-arg/y9_DL_m"
+   ]
+  },
+  "forest/unknown-arg-chr": {
+   "cases": 6,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/unknown-arg-chr/u13_DL",
+    "named/forest/unknown-arg-chr/mh13_OR",
+    "named/forest/unknown-arg-chr/pe13",
+    "named/forest/unknown-arg-chr/gl13",
+    "named/forest/unknown-arg-chr/mv9",
+    "named/forest/unknown-arg-chr/y9_DL_m"
+   ]
+  },
+  "forest/na.action-arg-omit": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/na.action-arg-omit/u13_DL",
+    "named/forest/na.action-arg-omit/uNA_DL",
+    "named/forest/na.action-arg-omit/mhNA_OR",
+    "named/forest/na.action-arg-omit/peNA"
+   ]
+  },
+  "forest/na.action-arg-exclude": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/na.action-arg-exclude/u13_DL",
+    "named/forest/na.action-arg-exclude/uNA_DL",
+    "named/forest/na.action-arg-exclude/mhNA_OR",
+    "named/forest/na.action-arg-exclude/peNA"
+   ]
+  },
+  "forest/na.action-arg-pass": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/na.action-arg-pass/u13_DL",
+    "named/forest/na.action-arg-pass/uNA_DL",
+    "named/forest/na.action-arg-pass/mhNA_OR",
+    "named/forest/na.action-arg-pass/peNA"
+   ]
+  },
+  "forest/na.action-arg-fail": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest/na.action-arg-fail/u13_DL",
+    "named/forest/na.action-arg-fail/uNA_DL",
+    "named/forest/na.action-arg-fail/mhNA_OR",
+    "named/forest/na.action-arg-fail/peNA"
+   ]
+  },
+  "forest.cumul/unknown-arg": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest.cumul/unknown-arg/u13_DL",
+    "named/forest.cumul/unknown-arg/u13_REML",
+    "named/forest.cumul/unknown-arg/mh13_OR",
+    "named/forest.cumul/unknown-arg/pe13"
+   ]
+  },
+  "forest.cumul/unknown-arg-chr": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest.cumul/unknown-arg-chr/u13_DL",
+    "named/forest.cumul/unknown-arg-chr/u13_REML",
+    "named/forest.cumul/unknown-arg-chr/mh13_OR",
+    "named/forest.cumul/unknown-arg-chr/pe13"
+   ]
+  },
+  "plot.cumul/unknown-arg": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/plot.cumul/unknown-arg/u13_DL",
+    "named/plot.cumul/unknown-arg/u13_REML",
+    "named/plot.cumul/unknown-arg/mh13_OR",
+    "named/plot.cumul/unknown-arg/pe13"
+   ]
+  },
+  "forest.cumul/na.action-arg-fail": {
+   "cases": 4,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest.cumul/na.action-arg-fail/u13_DL",
+    "named/forest.cumul/na.action-arg-fail/u13_REML",
+    "named/forest.cumul/na.action-arg-fail/mh13_OR",
+    "named/forest.cumul/na.action-arg-fail/pe13"
+   ]
+  },
+  "forest.cumul/na.action-arg-exclude": {
+   "cases": 7,
+   "passed": 0,
+   "failing_ids": [
+    "named/forest.cumul/na.action-arg-exclude/u13_DL",
+    "named/forest.cumul/na.action-arg-exclude/u13_REML",
+    "named/forest.cumul/na.action-arg-exclude/mh13_OR",
+    "named/forest.cumul/na.action-arg-exclude/pe13",
+    "named/forest.cumul/na.action-arg-exclude/uNA_DL",
+    "named/forest.cumul/na.action-arg-exclude/mhNA_OR",
+    "named/forest.cumul/na.action-arg-exclude/peNA"
+   ]
+  },
+  "forest.cumul/na-option-omit": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "plot.cumul/na-option-omit": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "forest.cumul/na-option-exclude": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "plot.cumul/na-option-exclude": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "forest.cumul/na-option-pass": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "plot.cumul/na-option-pass": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "forest.cumul/default": {
+   "cases": 12,
+   "passed": 11,
+   "failing_ids": [
+    "named/forest.cumul/default/peTIE"
+   ]
+  },
+  "plot.cumul/default": {
+   "cases": 12,
+   "passed": 11,
+   "failing_ids": [
+    "named/plot.cumul/default/peTIE"
+   ]
+  },
+  "plot.cumul/yaxis-I2": {
+   "cases": 2,
+   "passed": 2,
+   "failing_ids": []
+  },
+  "plot.cumul/transf": {
+   "cases": 2,
+   "passed": 2,
+   "failing_ids": []
+  },
+  "forest.cumul/atransf": {
+   "cases": 2,
+   "passed": 2,
+   "failing_ids": []
+  },
+  "radial/level99-digits2-arcres50": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/radial/level99-digits2-arcres50/gl13"
+   ]
+  },
+  "radial/level99-digits2L-arcres50L": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/radial/level99-digits2L-arcres50L/gl13"
+   ]
+  },
+  "radial/arcres-10": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "radial/arcres-50-10": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "radial/arcres-200-level90": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "radial/lcol": {
+   "cases": 3,
+   "passed": 0,
+   "failing_ids": [
+    "named/radial/lcol/u13_DL",
+    "named/radial/lcol/mh13_OR",
+    "named/radial/lcol/pe13"
+   ]
+  },
+  "radial/level99": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "radial/arcres50": {
+   "cases": 3,
+   "passed": 3,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-out-pos2-seed": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-out-pos4-seed": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-out-pos13-seed": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-out-pos24-seed": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-out-pos2-noenvelope": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-all-pos2": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-label-3-pos2": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-rstudent-label-out-pos2-seed": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-noenvelope": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/mods-rstudent-noenvelope": {
+   "cases": 4,
+   "passed": 4,
+   "failing_ids": []
+  },
+  "qqnorm/nomods-label-out-pos2-seed": {
+   "cases": 3,
+   "passed": 1,
+   "failing_ids": [
+    "named/qqnorm/nomods-label-out-pos2-seed/mh13_OR",
+    "named/qqnorm/nomods-label-out-pos2-seed/pe13"
+   ]
+  },
+  "labbe/legend-pi-ci": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/labbe/legend-pi-ci/gl13"
+   ]
+  },
+  "labbe/legend-pi": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/labbe/legend-pi/gl13"
+   ]
+  },
+  "labbe/legend-ci": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/labbe/legend-ci/gl13"
+   ]
+  },
+  "labbe/legend-only": {
+   "cases": 7,
+   "passed": 6,
+   "failing_ids": [
+    "named/labbe/legend-only/gl13"
+   ]
+  },
+  "labbe/legend-pi-ci-topleft": {
+   "cases": 2,
+   "passed": 2,
+   "failing_ids": []
+  },
+  "labbe/legend-pi-ci-lty3": {
+   "cases": 2,
+   "passed": 1,
+   "failing_ids": [
+    "named/labbe/legend-pi-ci-lty3/u13_DL"
+   ]
+  }
+ },
+ "r_noise_cases": [
+  "grid/gl13/funnel",
+  "grid/gl13/radial",
+  "grid/gl13/labbe",
+  "grid/glZ/forest",
+  "grid/glZZ/forest",
+  "grid/gl13/funnel-vi",
+  "grid/gl13/funnel-seinv-level3",
+  "grid/gl13/radial-center",
+  "grid/gl13/radial-transf",
+  "grid/gl13/labbe-flip-grid",
+  "grid/glZ/labbe-ci-pi",
+  "named/radial/level99-digits2-arcres50/gl13",
+  "named/radial/level99-digits2L-arcres50L/gl13",
+  "named/labbe/legend-only/gl13"
+ ],
+ "r_rounding_cases": [
+  "gosh/all/k6/u6_DL_m",
+  "gosh/all/k7/u7_DL_m",
+  "gosh/all/k8/u8_DL_m",
+  "gosh/all/k9/u9_DL_m",
+  "plotgosh/g7_DL_m/het-QE",
+  "llplot/OR/default",
+  "llplot/OR/xvals100",
+  "llplot/OR/noscale-xvals100",
+  "llplot/OR/xlim",
+  "llplot/OR/xlim-ylim-refline",
+  "llplot/OR/level90",
+  "llplot/OR/subset-logical",
+  "llplot/OR/n1i-n2i",
+  "llplot/OR/lty-lwd-col",
+  "llplot/OR/zero-cells",
+  "llplot/OR/double-zero-drop00",
+  "llplot/OR/double-zero-keep",
+  "llplot/OR/NA",
+  "llplot/OR/k9-default",
+  "llplot/OR/k9-noscale"
+ ],
+ "r_faults_not_copied": [
+  "grid/gl13_m/funnel",
+  "named/labbe/legend-pi-ci-lty3/u13_DL",
+  "addpoly/u13_DL/default-NA-x-exclude",
+  "llplot/GEN/subset-logical",
+  "llplot/GEN/subset-logical-xlim-scale"
+ ],
+ "harness_faults": [],
+ "undecided_glmm": [
+  "grid/gl13/forest",
+  "grid/glNA/forest",
+  "grid/glNA/radial",
+  "grid/glZ/funnel",
+  "grid/glZ/radial",
+  "grid/glZ/labbe",
+  "grid/glZZ/funnel",
+  "grid/glZZ/radial",
+  "grid/glZZ/labbe",
+  "grid/gl13/forest-transf",
+  "grid/gl13/forest-addpred",
+  "grid/gl13/forest-order-prec",
+  "grid/gl13/labbe-ci-pi",
+  "grid/glZ/labbe-flip-grid",
+  "na/glNA/exclude/forest",
+  "na/glNA/exclude/radial",
+  "na/glNA/pass/forest",
+  "na/glNA/pass/radial",
+  "named/labbe/legend-pi-ci/gl13",
+  "named/labbe/legend-pi/gl13",
+  "named/labbe/legend-ci/gl13",
+  "addpoly/gl13/rma-default",
+  "addpoly/gl13/rma-mlab",
+  "addpoly/gl13/rma-addpred",
+  "addpoly/gl13/rma-transf",
+  "addpoly/gl13/rma-level90",
+  "addpoly/gl13/rma-annotate-off",
+  "addpoly/gl13/rma-two",
+  "addpoly/gl13/predict-default",
+  "addpoly/gl13/predict-addpred",
+  "addpoly/gl13/predict-level90",
+  "addpoly/gl13/predict-digits-mlab",
+  "addpoly/u13_DL/rma-glmm",
+  "addpoly/u13_DL/predict-glmm"
+ ],
+ "changes_from_r1": "H1 jitter by exact name; H2 qqnorm on rma.mh / rma.peto without envelope / seed (34 cases change their call); H3 plot.gosh.rma pairs layout: port 'pairs' record set aside, density object compared on x and y, final usr not compared; the stubs qqnorm_rma_mv / qqnorm_rma_glmm called by name. Not blind (r1 results known).",
+ "classes": "A port bug or port text difference; B R numerical noise (jitter moves R by more than the gap); R R's own rounding error shown by a 50-digit calculation; E R fault not copied; U numerical difference on rma.glmm above kind B that the jitter rule does not excuse (R itself moves by 0.07 to 0.9 of the gap); harness faults: none found in r2",
+ "by_function_rule": "a case belongs to the R function its call ends in (field fn, typed in make_spec.py before the run); by_name sums the functions of each exported Python name; forest.cumul.rma counts for forest (the generic that reaches it) and for plot_cumul (whose docs record covers forest.cumul); qqnorm.rma.mv / qqnorm.rma.glmm cases call the stubs qqnorm_rma_mv / qqnorm_rma_glmm by name and count for those names (the generic qqnorm() on these classes is counted in r1)"
+}

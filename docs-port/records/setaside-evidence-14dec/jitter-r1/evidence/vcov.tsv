@@ -1,0 +1,5 @@
+record_group	lane	case_id	gap_port_vs_R (abs, tightest failing element)	R_jitter_move_at_that_element (max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_at_an_element	verdict
+meth_vcov	py-methods-13dec/mh	u-ML-ls|vcov	1.618e-08	4.35e-08	2.6891	20/20	0	NOISE (R moves by 2.689099x the gap at the tightest of 4 failing elements; R NA at an element in up to 0 of 20 seeds)
+meth_vcov	py-methods-13dec/mh	u-REML-ls|vcov	1.756e-06	1.488e-06	0.8477	20/20	0	NOT NOISE (R moves by 0.8477314x the gap at the tightest of 4 failing elements; R NA at an element in up to 0 of 20 seeds; closest R seed value is 2.67e-07 from the port value, 0 of 20 seeds inside the tolerance of the port value)
+fits_ls_m_vcov	py-docs-wire-14dec/fits	lsvcov/bcg	7.385e-05	9.875e-05	1.3371	20/20	0	NOISE (R moves by 1.337149x the gap at the tightest of 4 failing elements; R NA at an element in up to 0 of 20 seeds)
+fits_ls_m_vcov	py-docs-wire-14dec/fits	lsvcov/bcg-alpha	7.385e-05	9.875e-05	1.3371	20/20	0	NOISE (R moves by 1.337149x the gap at the tightest of 4 failing elements; R NA at an element in up to 0 of 20 seeds)

@@ -1,0 +1,52 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "the companion data packages for\nPython and Julia carry the same data)",
+   "python": "the companion data package for\nPython carries the same data)",
+   "julia": "the companion data package for\nJulia carries the same data)",
+   "span": true
+  },
+  {
+   "match": "Each language keeps its own habits:",
+   "python": "Each language keeps its own habits: the Python snippet works on a pandas DataFrame (`groupby`, `assign`) and passes columns as Series.\nThe scripts that produced the saved results (`kalaian1996.R`, `kalaian1996.py`) run these snippets and additionally write the\nnumbers to `results_*.json`.",
+   "julia": "Each language keeps its own habits: the Julia snippet works on a `DataFrame` with `groupby` and `combine`, uses broadcasting (`log.(...)`) and the keyword `struct_` (because `struct` is a reserved word in Julia).\nIn Julia, `nrow` is exported by both DataFrames and Metafor, so write `DataFrames.nrow` if you need it next to `using Metafor` (the snippet counts with `length` to stay clear of the clash).\nThe scripts that produced the saved results (`kalaian1996.R`, `kalaian1996.jl`) run these snippets and additionally write the\nnumbers to `results_*.json`."
+  },
+  {
+   "match": "dropped by all three languages (each gives the same warning)",
+   "python": "dropped by both R and Python (each gives the same warning)",
+   "julia": "dropped by both R and Julia (each gives the same warning)",
+   "span": true
+  },
+  {
+   "match": "(base graphics in R, matplotlib in Python, CairoMakie in Julia)",
+   "python": "(base graphics in R, matplotlib in Python)",
+   "julia": "(base graphics in R, CairoMakie in Julia)",
+   "span": true
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 132 quantities. The largest absolute difference from R in any of them is 2.9e-08;",
+   "python": "The tables above set the R value beside the Python value for 132 quantities. The largest absolute difference from R in any of them is 1.2e-08;",
+   "julia": "The tables above set the R value beside the Julia value for 132 quantities. The largest absolute difference from R in any of them is 2.9e-08;",
+   "span": true
+  },
+  {
+   "match": "and the three languages still land on the same values",
+   "python": "and Python still lands on the same values as R",
+   "julia": "and Julia still lands on the same values as R",
+   "span": true
+  },
+  {
+   "match": "`tau2_levels` in Python and Julia. Without it the prediction interval comes back missing in all three languages (tested).",
+   "python": "`tau2_levels` in Python. Without it the prediction interval comes back missing in R and Python (tested).",
+   "julia": "`tau2_levels` in Julia. Without it the prediction interval comes back missing in R and Julia (tested).",
+   "span": true
+  },
+  {
+   "match": "every call used here works in R, Python and Julia.",
+   "python": "every call used here works in R and Python.",
+   "julia": "every call used here works in R and Julia.",
+   "span": true
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "fits:anova/att-ls": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "fits:lsanova/bcg-att": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "pc:l_1/anova/att2": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "pc:l_1/anova/Z": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "pc:l_3/anova/att2": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "aw:anova.rma/ls/att": {
+  "identical": true,
+  "differing_fields": []
+ },
+ "aw:anova.rma/ls/Z": {
+  "identical": true,
+  "differing_fields": []
+ }
+}

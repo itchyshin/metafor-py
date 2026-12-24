@@ -1,0 +1,192 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, predict, regplot",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)\ntau (square root of estimated tau^2 value):             0.2763\nI^2 (residual heterogeneity / unaccounted variability): 68.39%\nH^2 (unaccounted variability / sampling variability):   3.16\nR^2 (amount of heterogeneity accounted for):            75.62%\n\nTest for Residual Heterogeneity:\nQE(df = 11) = 30.7331, p-val = 0.0012\n\nTest of Moderators (coefficient 2):\nQM(df = 1) = 16.3571, p-val < .0001\n\nModel Results:\n\n         estimate      se     zval    pval    ci.lb    ci.ub      \nintrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      \nablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", xlab=\"Absolute Latitude\")",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", xlab=\"Absolute Latitude\", xlim=[0, 60], transf=np.exp)",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", xlab=\"Absolute Latitude\", xlim=[0, 60], predlim=[0, 60], transf=np.exp)",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", pi=True, xlab=\"Absolute Latitude\", xlim=[0, 60], predlim=[0, 60], transf=np.exp,\n        refline=1, legend=True)",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", pi=True, xlab=\"Absolute Latitude\", xlim=[0, 60], predlim=[0, 60], transf=np.exp,\n        refline=1, legend=True, label=\"piout\", labsize=0.8)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)\ntau (square root of estimated tau^2 value):             0.3328\nI^2 (residual heterogeneity / unaccounted variability): 71.98%\nH^2 (unaccounted variability / sampling variability):   3.57\nR^2 (amount of heterogeneity accounted for):            64.63%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 28.3251, p-val = 0.0016\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 12.2043, p-val = 0.0022\n\nModel Results:\n\n         estimate       se     zval    pval     ci.lb    ci.ub     \nintrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     \nablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** \nyear       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", xlab=\"Absolute Latitude\")",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"year\", xlab=\"Publication Year\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + I(ablat^2)\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.0806 (SE = 0.0658)\ntau (square root of estimated tau^2 value):             0.2840\nI^2 (residual heterogeneity / unaccounted variability): 66.62%\nH^2 (unaccounted variability / sampling variability):   3.00\nR^2 (amount of heterogeneity accounted for):            74.26%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 28.4961, p-val = 0.0015\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 16.9151, p-val = 0.0002\n\nModel Results:\n\n            estimate      se     zval    pval    ci.lb   ci.ub    \nintrcpt      -0.3889  0.6285  -0.6188  0.5360  -1.6207  0.8429    \nablat         0.0218  0.0464   0.4699  0.6385  -0.0692  0.1128    \nI(ablat^2)   -0.0008  0.0007  -1.1100  0.2670  -0.0022  0.0006    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "xs = np.linspace(0, 60, 601)",
+   "out": ""
+  },
+  {
+   "src": "tmp = predict(res, newmods=np.column_stack([xs, xs ** 2]))",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", pred=tmp, xlab=\"Absolute Latitude\", xlim=[0, 60], xvals=xs)",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"ablat\", pred=tmp, xlab=\"Absolute Latitude\", xlim=[0, 60], xvals=xs,\n                          transf=np.exp, refline=1)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat * alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.2465 (SE = 0.2085)\ntau (square root of estimated tau^2 value):             0.4965\nI^2 (residual heterogeneity / unaccounted variability): 70.49%\nH^2 (unaccounted variability / sampling variability):   3.39\nR^2 (amount of heterogeneity accounted for):            21.30%\n\nTest for Residual Heterogeneity:\nQE(df = 7) = 20.7809, p-val = 0.0041\n\nTest of Moderators (coefficients 2:6):\nQM(df = 5) = 7.4799, p-val = 0.1873\n\nModel Results:\n\n                       estimate      se     zval    pval    ci.lb   ci.ub    \nintrcpt                  0.0209  0.8027   0.0260  0.9792  -1.5525  1.5942    \nablat                   -0.0183  0.0239  -0.7658  0.4438  -0.0653  0.0286    \nallocrandom              0.0068  0.9689   0.0070  0.9944  -1.8922  1.9058    \nallocsystematic          0.4711  1.2713   0.3705  0.7110  -2.0206  2.9627    \nablat:allocrandom       -0.0098  0.0279  -0.3518  0.7250  -0.0645  0.0449    \nablat:allocsystematic   -0.0125  0.0391  -0.3193  0.7495  -0.0892  0.0642    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "tmp = regplot(res, mod=\"ablat\", xlab=\"Absolute Latitude\", xlim=[0, 60], pred=False, ci=False)",
+   "out": ""
+  },
+  {
+   "src": "xs = np.linspace(0, 60, 100)",
+   "out": ""
+  },
+  {
+   "src": "z = np.zeros_like(xs)",
+   "out": ""
+  },
+  {
+   "src": "o = np.ones_like(xs)",
+   "out": ""
+  },
+  {
+   "src": "preds = predict(res, newmods=np.column_stack([xs, z, z, z, z]))",
+   "out": ""
+  },
+  {
+   "src": "preds = predict(res, newmods=np.column_stack([xs, o, z, xs, z]))",
+   "out": ""
+  },
+  {
+   "src": "preds = predict(res, newmods=np.column_stack([xs, z, o, z, xs]))",
+   "out": ""
+  },
+  {
+   "src": "dat[\"random\"] = (np.asarray(dat[\"alloc\"], dtype=object) == \"random\").astype(float)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ random\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.3184 (SE = 0.1779)\ntau (square root of estimated tau^2 value):             0.5642\nI^2 (residual heterogeneity / unaccounted variability): 89.92%\nH^2 (unaccounted variability / sampling variability):   9.92\nR^2 (amount of heterogeneity accounted for):            0.00%\n\nTest for Residual Heterogeneity:\nQE(df = 11) = 138.5113, p-val < .0001\n\nTest of Moderators (coefficient 2):\nQM(df = 1) = 1.8327, p-val = 0.1758\n\nModel Results:\n\n         estimate      se     zval    pval    ci.lb   ci.ub    \nintrcpt   -0.4673  0.2574  -1.8157  0.0694  -0.9717  0.0371  . \nrandom    -0.4900  0.3619  -1.3538  0.1758  -1.1994  0.2194    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "regplot(res, mod=\"random\")",
+   "out": ""
+  },
+  {
+   "src": "regplot(res, mod=\"random\", xlab=\"Method of Treatment Allocation\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)\ntau (square root of estimated tau^2 value):             0.6013\nI^2 (residual heterogeneity / unaccounted variability): 88.77%\nH^2 (unaccounted variability / sampling variability):   8.91\nR^2 (amount of heterogeneity accounted for):            0.00%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 132.3676, p-val < .0001\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 1.7675, p-val = 0.4132\n\nModel Results:\n\n                 estimate      se     zval    pval    ci.lb   ci.ub    \nintrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    \nallocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    \nallocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]], dtype=float)))",
+   "out": "\n     pred     se   ci.lb   ci.ub   pi.lb  pi.ub \n1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 \n2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 \n3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 \n\n"
+  },
+  {
+   "src": "levs = sorted(set(dat[\"alloc\"]))",
+   "out": ""
+  },
+  {
+   "src": "dat[\"anum\"] = np.array([levs.index(a) + 1 for a in dat[\"alloc\"]], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ poly(anum, degree=2, raw=TRUE)\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)\ntau (square root of estimated tau^2 value):             0.6013\nI^2 (residual heterogeneity / unaccounted variability): 88.77%\nH^2 (unaccounted variability / sampling variability):   8.91\nR^2 (amount of heterogeneity accounted for):            0.00%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 132.3676, p-val < .0001\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 1.7675, p-val = 0.4132\n\nModel Results:\n\n                                     estimate      se     zval    pval    ci.lb \nintrcpt                                0.9145  1.5854   0.5768  0.5641  -2.1929 \npoly(anum, degree = 2, raw = TRUE)1   -1.9248  1.6208  -1.1876  0.2350  -5.1015 \npoly(anum, degree = 2, raw = TRUE)2    0.4923  0.3871   1.2719  0.2034  -0.2663 \n                                      ci.ub    \nintrcpt                              4.0219    \npoly(anum, degree = 2, raw = TRUE)1  1.2519    \npoly(anum, degree = 2, raw = TRUE)2  1.2510    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "pred = predict(res, newmods=np.column_stack([[1., 2., 3.], [1., 4., 9.]]))",
+   "out": ""
+  },
+  {
+   "src": "print(pred)",
+   "out": "\n     pred     se   ci.lb   ci.ub   pi.lb  pi.ub \n1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 \n2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 \n3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 \n\n"
+  },
+  {
+   "src": "regplot(res, mod=2, pred=pred, xvals=[1, 2, 3], xlim=[1, 3], xlab=\"Allocation Method\")",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.5,
+ "python": "3.13.2"
+}

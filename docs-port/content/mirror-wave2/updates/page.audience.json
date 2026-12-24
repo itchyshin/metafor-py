@@ -1,0 +1,282 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "# Updates: what changed in the Python and Julia versions, by date",
+   "span": true,
+   "python": "# Updates: what changed in the Python version, by date",
+   "julia": "# Updates: what changed in the Julia version, by date"
+  },
+  {
+   "match": "in the Python and Julia versions of metafor, in the data packages and on the two documentation sites, newest first.",
+   "span": true,
+   "python": "in the Python version of metafor, in the data package and on this documentation site, newest first.",
+   "julia": "in the Julia version of metafor, in the data package and on this documentation site, newest first."
+  },
+  {
+   "match": "in R metafor 5.3-4, Python and Julia, and the measured difference",
+   "span": true,
+   "python": "in R metafor 5.3-4 and Python, and the measured difference",
+   "julia": "in R metafor 5.3-4 and Julia, and the measured difference"
+  },
+  {
+   "match": "which both sites show on the News page",
+   "span": true,
+   "python": "which this site shows on the News page",
+   "julia": "which this site shows on the News page"
+  },
+  {
+   "match": "- **Python and Julia.** R's own optimiser for the default fits. The algorithm behind R's `nlminb()` is now part of both packages.",
+   "span": true,
+   "python": "- **Python.** R's own optimiser for the default fits. The algorithm behind R's `nlminb()` is now part of the package.",
+   "julia": "- **Julia.** R's own optimiser for the default fits. The algorithm behind R's `nlminb()` is now part of the package."
+  },
+  {
+   "match": "both packages return the same parameters, objective value, iteration counts and messages as R's `nlminb()` on arm64 macOS. On x86-64 Linux the Julia version",
+   "span": true,
+   "python": "the package returns the same parameters, objective value, iteration counts and messages as R's `nlminb()` on arm64 macOS. On x86-64 Linux the Julia version",
+   "julia": "the package returns the same parameters, objective value, iteration counts and messages as R's `nlminb()` on arm64 macOS. On x86-64 Linux the Julia version"
+  },
+  {
+   "match": " On x86-64 Linux the Julia version is identical in 2,279 of the 2,344; the remaining 65 use `exp` or `log`, which the system library rounds differently in the last digit.",
+   "span": true,
+   "python": "",
+   "julia": " On x86-64 Linux the Julia version is identical in 2,279 of the 2,344; the remaining 65 use `exp` or `log`, which the system library rounds differently in the last digit."
+  },
+  {
+   "match": "the three-level model agrees with R to 6.2e-11 and the selection model to 5.7e-11. In the location-scale model the coefficients agree to 1.4e-10, but the standard errors of the scale coefficients differ from R by up to 1.4e-03",
+   "span": true,
+   "python": "the three-level model agrees with R to 3.1e-11 and the selection model to 1.6e-11. In the location-scale model the coefficients agree to 1.3e-10, but the standard errors of the scale coefficients differ from R by up to 1.5e-06",
+   "julia": "the three-level model agrees with R to 6.2e-11 and the selection model to 5.7e-11. In the location-scale model the coefficients agree to 1.4e-10, but the standard errors of the scale coefficients differ from R by up to 1.4e-03"
+  },
+  {
+   "match": "- **Python and Julia.** Generalized linear mixed models (`rma.glmm` in R, `rma_glmm` here) moved closer to R. Python: 216 of 336 comparison cases now agree with R on every reported quantity to a relative 1e-4 (136 on 26 November). Julia: 260 of 339 (241 before), plus 51 cases where R stops with an error and Julia stops with the same error. These models use their own fitting code in Python and Julia, so small differences from R remain; one is measured below. Re-run for this page (check 4 below): largest difference from R 2.2e-05.",
+   "span": true,
+   "python": "- **Python.** Generalized linear mixed models (`rma.glmm` in R, `rma_glmm` here) moved closer to R: 216 of 336 comparison cases now agree with R on every reported quantity to a relative 1e-4 (136 on 26 November). These models use their own fitting code in Python, so small differences from R remain; one is measured below. Re-run for this page (check 4 below): largest difference from R 9.9e-06.",
+   "julia": "- **Julia.** Generalized linear mixed models (`rma.glmm` in R, `rma_glmm` here) moved closer to R: 260 of 339 comparison cases now agree (241 before), plus 51 cases where R stops with an error and Julia stops with the same error. These models use their own fitting code in Julia, so small differences from R remain; one is measured below. Re-run for this page (check 4 below): largest difference from R 2.2e-05."
+  },
+  {
+   "match": "- **Julia.** Plots for `rma_glmm` fits",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "- **Python.** `gosh` now works for Mantel-Haenszel",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Python.** `cumul` and `leave1out`",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Python.** `vif` for `rma_mv` models with a known",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia.** `anova` uses the number of digits",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "The data packages (`metadat` for Python, `Metadat` for Julia) hold",
+   "span": true,
+   "python": "The data package (`metadat`) holds",
+   "julia": "The data package (`Metadat`) holds"
+  },
+  {
+   "match": "- **Python and Julia.** New tests for hard `rma_mv` cases:",
+   "span": true,
+   "python": "- **Python.** New tests for hard `rma_mv` cases:",
+   "julia": "- **Julia.** New tests for hard `rma_mv` cases:"
+  },
+  {
+   "match": "Both languages agree with R 5.3-4 to about 1e-6 or better (the least exact quantity is a between-study variance in the unstructured model, at 1.1e-6 in relative terms).",
+   "span": true,
+   "python": "The results agree with R 5.3-4 to about 1e-6 or better (the worst case in the working notes is a between-study variance in the unstructured model, at 1.1e-6 in relative terms).",
+   "julia": "The results agree with R 5.3-4 to about 1e-6 or better (the worst case in the working notes is a between-study variance in the unstructured model, at 1.1e-6 in relative terms)."
+  },
+  {
+   "match": "- **Python and Julia.** Results that had first been checked",
+   "span": true,
+   "python": "- **Python.** Results that had first been checked",
+   "julia": "- **Julia.** Results that had first been checked"
+  },
+  {
+   "match": "each with our own text, code and figures in R, Python and Julia: 19 analyses",
+   "span": true,
+   "python": "each with our own text, code and figures in R and Python: 19 analyses",
+   "julia": "each with our own text, code and figures in R and Julia: 19 analyses"
+  },
+  {
+   "match": "- **Python.** `subset` follows R's rule",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia.** `anova` accepts lists of coefficient sets.",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "- **Python and Julia.** Model formulas:",
+   "span": true,
+   "python": "- **Python.** Model formulas:",
+   "julia": "- **Julia.** Model formulas:"
+  },
+  {
+   "match": "equal R in both languages.",
+   "span": true,
+   "python": "equal R.",
+   "julia": "equal R."
+  },
+  {
+   "match": "New sections on both sites:",
+   "span": true,
+   "python": "New sections on this site:",
+   "julia": "New sections on this site:"
+  },
+  {
+   "match": "- **Python and Julia.** Names settled: the Python package is `metafor` and the Julia module is `Metafor`.",
+   "span": true,
+   "python": "- **Python.** Name settled: the Python package is `metafor`.",
+   "julia": "- **Julia.** Name settled: the Julia module is `Metafor`."
+  },
+  {
+   "match": "- **Python.** The fit-statistic functions accept",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia.** `df_residual` for `rma_mv` fits",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "First complete builds of both documentation sites, with one page per exported name (187 in Python, 220 in Julia) arranged",
+   "span": true,
+   "python": "First complete build of the documentation site, with one page per exported name (187) arranged",
+   "julia": "First complete build of the documentation site, with one page per exported name (220) arranged"
+  },
+  {
+   "match": "- **Python and Julia.** The six work areas were merged into one package per language:",
+   "span": true,
+   "python": "- **Python.** The six work areas were merged into one package:",
+   "julia": "- **Julia.** The six work areas were merged into one package:"
+  },
+  {
+   "match": "At that point Python had 187 public names and Julia 205 exported names, each tested",
+   "span": true,
+   "python": "At that point Python had 187 public names, tested",
+   "julia": "At that point Julia had 205 exported names, tested"
+  },
+  {
+   "match": "matched R in both languages. Re-run for this page (check 1 below): largest difference from R 4.7e-16.",
+   "span": true,
+   "python": "matched R. Re-run for this page (check 1 below): largest difference from R 4.4e-16.",
+   "julia": "matched R. Re-run for this page (check 1 below): largest difference from R 4.7e-16."
+  },
+  {
+   "match": "- **Python.** First steps in the Python repository",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "run in all three languages on 30 November 2026.",
+   "span": true,
+   "python": "run in R and Python on 30 November 2026.",
+   "julia": "run in R and Julia on 30 November 2026."
+  },
+  {
+   "match": "# Five quick checks that go with the dated entries: the same models in R, Python and Julia\nlibrary(metafor)",
+   "span": true,
+   "python": "# Five quick checks that go with the dated entries: the same models in R and Python\nlibrary(metafor)",
+   "julia": "# Five quick checks that go with the dated entries: the same models in R and Julia\nlibrary(metafor)"
+  },
+  {
+   "match": "# Five quick checks that go with the dated entries: the same models in R, Python and Julia\nimport metadat",
+   "span": true,
+   "python": "# Five quick checks that go with the dated entries: the same models in R and Python\nimport metadat",
+   "julia": "# Five quick checks that go with the dated entries: the same models in R and Python\nimport metadat"
+  },
+  {
+   "match": "# Five quick checks that go with the dated entries: the same models in R, Python and Julia\nusing Metafor",
+   "span": true,
+   "python": "# Five quick checks that go with the dated entries: the same models in R and Julia\nusing Metafor",
+   "julia": "# Five quick checks that go with the dated entries: the same models in R and Julia\nusing Metafor"
+  },
+  {
+   "match": "in any of them is 1.4e-03; 5 quantities differ by more than 1e-6: Standard error of the scale intercept (1.4e-03); Standard error of the scale coefficient of latitude (4.3e-05); Pooled log odds ratio (2.2e-05); Standard error (2.8e-06); tau^2 (ML) (9.0e-06).",
+   "span": true,
+   "python": "in any of them is 9.9e-06; 4 quantities differ by more than 1e-6: Standard error of the scale intercept (1.5e-06); Pooled log odds ratio (9.9e-06); Standard error (2.8e-06); tau^2 (ML) (9.0e-06).",
+   "julia": "in any of them is 1.4e-03; 5 quantities differ by more than 1e-6: Standard error of the scale intercept (1.4e-03); Standard error of the scale coefficient of latitude (4.3e-05); Pooled log odds ratio (2.2e-05); Standard error (2.6e-06); tau^2 (ML) (6.2e-06)."
+  },
+  {
+   "match": "In relative terms the Python values are within 6.3e-07 of R and the Julia values within 6.2e-04.",
+   "span": true,
+   "python": "In relative terms the Python values are within 6.3e-07 of R.",
+   "julia": "In relative terms the Julia values are within 6.2e-04 of R."
+  },
+  {
+   "match": "Python and Julia fit this model with their own code, while R relies on the lme4 package",
+   "span": true,
+   "python": "Python fits this model with its own code, while R relies on the lme4 package",
+   "julia": "Julia fits this model with its own code, while R relies on the lme4 package"
+  },
+  {
+   "match": "Not yet available in Python and in Julia, tested for this page",
+   "span": true,
+   "python": "Not yet available in Python, tested for this page",
+   "julia": "Not yet available in Julia, tested for this page"
+  },
+  {
+   "match": "The identity link for location-scale models (`link = \"identity\"`), which both packages still refused when the first version of this entry was written, is available in both now and was compared with R on fresh cases by a second person.",
+   "span": true,
+   "python": "The identity link for location-scale models (`link = \"identity\"`), which Python still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by a second person.",
+   "julia": "The identity link for location-scale models (`link = \"identity\"`), which Julia still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by a second person."
+  },
+  {
+   "match": "Python and Julia both stop with a \"not implemented\" error, and R needs",
+   "span": true,
+   "python": "Python stops with a \"not implemented\" error, and R needs",
+   "julia": "Julia stops with a \"not implemented\" error, and R needs"
+  },
+  {
+   "match": "inside the Python and Julia packages offers 110",
+   "span": true,
+   "python": "inside the Python package offers 110",
+   "julia": "inside the Julia package offers 110"
+  },
+  {
+   "match": "load from the data packages (see",
+   "span": true,
+   "python": "load from the data package (see",
+   "julia": "load from the data package (see"
+  },
+  {
+   "match": "neither package has been published",
+   "span": true,
+   "python": "the package has not been published",
+   "julia": "the package has not been published"
+  },
+  {
+   "match": "The entries here concern the Python and Julia versions only",
+   "span": true,
+   "python": "The entries here concern the Python version only",
+   "julia": "The entries here concern the Julia version only"
+  },
+  {
+   "match": "Not yet available in Python and in Julia: the step-function selection model",
+   "span": true,
+   "python": "Not yet available in Python: the step-function selection model",
+   "julia": "Not yet available in Julia: the step-function selection model"
+  },
+  {
+   "match": "- Not yet available in Python and in Julia when this entry was written",
+   "python": "- Not yet available in Python when this entry was written: the step-function selection model with monotonic constraint (`type = \"stepcon\"`; Python stopped with a \"not implemented\" error, and R needs the additional package Rsolnp for it). Since then Python fits it with a translation of Rsolnp, and a second person compared it with R: the main fit agrees to about 1e-8 in the log-likelihood, while the test of tau^2 for `stepcon` is decided by rounding and can differ from R (see the Limitations page). The identity link for location-scale models (`link = \"identity\"`), which Python still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by a second person.",
+   "julia": "- Not yet available in Julia when this entry was written: the step-function selection model with monotonic constraint (`type = \"stepcon\"`; Julia stopped with a \"not implemented\" error, and R needs the additional package Rsolnp for it). Since then Julia fits it with a translation of Rsolnp, and a second person compared it with R: the main fit agrees to about 1e-8 in the log-likelihood, while the test of tau^2 for `stepcon` is decided by rounding and can differ from R (see the Limitations page). The identity link for location-scale models (`link = \"identity\"`), which Julia still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by a second person."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):  92.85%
+H^2 (total variability / sampling variability): 13.98
+
+Test for Heterogeneity: 
+Q(df = 12) = 167.7302, p-val < .0001
+
+Model Results (log scale):
+
+estimate      se      zval    pval    ci.lb    ci.ub 
+ -0.4744  0.0407  -11.6689  <.0001  -0.5541  -0.3948 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.6222  0.5746  0.6738 
+

@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_dtolnor_logis",
+   "out": ""
+  },
+  {
+   "src": "d = np.array([0.2, 0.5, 0.8])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_dtolnor_logis(d))",
+   "out": "[0.36275987 0.90689968 1.45103949]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.3,
+ "python": "3.13.2"
+}

@@ -1,0 +1,2382 @@
+{
+ "RSparse": {
+  "cases": {
+   "rcont_rsparse_fresh": [
+    {
+     "case": "RSparse/sp_blsplit_ties/blocks_names",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "vcalc(rho=0, sparse=TRUE) returns a ddiMatrix; R's blsplit() only accepts matrix or dgCMatrix and stops 'Argument x must be a matrix' on a valid symmetric matrix. This package returns the two named blocks (tier A)."
+    },
+    {
+     "case": "RSparse/sp_blsplit_ties/blocks_shape",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same R rejection of the ddiMatrix; this package returns two 2x2 blocks (tier A)."
+    },
+    {
+     "case": "RSparse/sp_blsplit_ties/blocks_toarray",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same R rejection; this package's block values differ from R's dense blocks by at most 8.3e-17 (tier A)."
+    },
+    {
+     "case": "RSparse/sp_blsplit_ties/blocks_cls",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same R rejection; this package returns dgCMatrix blocks as R does for rho != 0 (tier A)."
+    },
+    {
+     "case": "RSparse/sp_blsplit_ties/blocks_dimnames",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same R rejection of the ddiMatrix; this package returns its blocks with the expected dimnames (tier A)."
+    },
+    {
+     "case": "RSparse/sp_blsplit_ties/bldiag_back",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-RSparse.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same R rejection; bldiag() of this package's blocks restores the 4x4 matrix (tier A)."
+    }
+   ]
+  }
+ },
+ "RmaLs": {
+  "cases": {
+   "rtype_rma_ls_fresh": [
+    {
+     "case": "a/l_1/el/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.97). Boundary fit (tau2 1e-11 to 1e-15)."
+    },
+    {
+     "case": "a/l_1/el/va",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/se.alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/zval.alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/pval.alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/ci.lb.alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/ci.ub.alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/QS",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    },
+    {
+     "case": "a/l_1/el/QSp",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/RmaLs.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 6 of 20 seeds. Boundary fit."
+    }
+   ]
+  }
+ },
+ "anova": {
+  "cases": {
+   "pc_anova_fresh": [
+    {
+     "case": "l_1/anova/att2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 7 of 20 seeds. Boundary fit. The record's printed-text element (QS line) is not in the TSV; in R's NA seeds R prints this package's line 'QS(df = 1) = NA, p-val = NA'."
+    },
+    {
+     "case": "l_1/anova/Z",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 7 of 20 seeds. Boundary fit. The record's printed-text element is not in the TSV; in R's NA seeds R prints this package's table (estimate -5.6172, se/zval/pval NA)."
+    },
+    {
+     "case": "l_3/anova/att2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 11 of 20 seeds. Boundary fit. The record's printed-text element (QS line) is not in the TSV; in R's NA seeds R prints this package's line 'QS(df = 1) = NA, p-val = NA'."
+    }
+   ],
+   "fits_uni_m_anova": [
+    {
+     "case": "anova/att-ls",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at both failing elements over 20 seeds (smallest move/gap 33.94); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "fits_ls_m_anova": [
+    {
+     "case": "lsanova/bcg-att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at the failing element (move/gap 1.81); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "argsweep_anova_fresh": [
+    {
+     "case": "anova.rma/ls/att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at the failing element (move/gap 1.75); interior fit. The record's stored class for this row ('class' against 'class_') comes from a blanket pattern and is not evidence. Run again on the current source, the gap is not reached. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "anova.rma/ls/Z",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 6 failing elements (smallest move/gap 1.76); interior fit. The record's stored class for this row ('class' against 'class_') comes from a blanket pattern and is not evidence. Run again on the current source, the move/gap ratio is 0.85; the record's values, which the label reads, meet the rule. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ]
+  }
+ },
+ "as_data_frame": {
+  "cases": {
+   "asdfse_as_data_frame": [
+    {
+     "case": "ls10_wp5/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_wp5/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.91). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.91). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_a/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R turns NA in 1 of 20 seeds at this interior fit; R moves at least the gap on numeric elements (smallest move/gap 1.01). Thin margin."
+    },
+    {
+     "case": "ls16_a/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R turns NA in 1 of 20 seeds at this interior fit; R moves at least the gap on numeric elements (smallest move/gap 1.01). Thin margin."
+    },
+    {
+     "case": "ls16_ML/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.07). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.07). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.15). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.03). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "ls16NA/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "ls16NA/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "ls16NA_excl/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "ls16NA_excl/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "lsk3/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.24). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.24). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.51). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.81). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.05). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.09). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.12). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.04). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "sel_beta/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/anova/btt=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.85). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "as_data_frame_anova": {
+  "cases": {
+   "asdfse_as_data_frame_anova": [
+    {
+     "case": "ls10_wp5/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.91). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.91). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.40). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.15). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.03). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "lsk3/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.51). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.81). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/anova/att=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.12). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/anova/Z=(0_1)/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.04). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "sel_beta/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/anova/btt=2/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/anova/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.85). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "as_data_frame_confint": {
+  "cases": {
+   "asdfse_as_data_frame_confint": [
+    {
+     "case": "ls16_a/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R turns NA in 1 of 20 seeds at this interior fit; R moves at least the gap on numeric elements (smallest move/gap 1.01). Thin margin."
+    },
+    {
+     "case": "ls16_ML/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.07). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16NA/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "ls16NA_excl/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA where R returns a number; R itself is NA in 4 of 20 seeds. Qualifies only through the NA clause."
+    },
+    {
+     "case": "lsk3/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 2.24). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/confint/alpha=1/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.09). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/confint/fixed=True/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_confint.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "as_data_frame_list_confint": {
+  "cases": {
+   "asdfse_as_data_frame_list_confint": [
+    {
+     "case": "ls16NA/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "R 5.3-4 with a random relative 1e-12 on every non-integer input of the R call, 20 seeds (seed 0 reproduces the stored R value): R's value turns NA at every one of its 1 failing element(s) in up to 4 of 20 runs while this package returns NA at the stored position (table f-R1-na-position-per-seed.tsv gives R's value for every seed).",
+     "note": "The profile-likelihood function of the scale-model interval alternates between two branches in R itself (a chaotic indicator): R's interval end is NA in some runs and moves by about 1 where it is a number, so R's NA position is not stable; nothing in this package is changed for it."
+    },
+    {
+     "case": "ls16NA_excl/confint/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "R 5.3-4 with a random relative 1e-12 on every non-integer input of the R call, 20 seeds (seed 0 reproduces the stored R value): R's value turns NA at every one of its 1 failing element(s) in up to 4 of 20 runs while this package returns NA at the stored position (table f-R1-na-position-per-seed.tsv gives R's value for every seed).",
+     "note": "The profile-likelihood function of the scale-model interval alternates between two branches in R itself (a chaotic indicator): R's interval end is NA in some runs and moves by about 1 where it is a number, so R's NA position is not stable; nothing in this package is changed for it."
+    }
+   ]
+  }
+ },
+ "as_data_frame_list_rma": {
+  "cases": {
+   "asdfse_as_data_frame_list_rma": [
+    {
+     "case": "sel_beta/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.data.frame",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_data_frame_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "as_matrix_list_rma": {
+  "cases": {
+   "asdfse_as_matrix_list_rma": [
+    {
+     "case": "sel_beta/predict/default/as.matrix",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_matrix_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/predict/default/as.matrix",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_matrix_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/predict/default/as.matrix",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/as_matrix_list_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "blup": {
+  "cases": {
+   "ri_blup_fresh": [
+    {
+     "case": "ueqv_FE/blup/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-blup.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "8 printed predictions, each one unit in the last digit (R 0.1712, this package 0.1713), on the tie 0.17125 (R 0.17124999999999996, this package 0.17125000000000001). The other 50 numbers pass; R prints this package's token in 9 of 20 seeds."
+    },
+    {
+     "case": "ls16_c/blup/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-blup.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "rma.ls fit with the scale component at its lower end (R alpha about -25.8). Under the jitter R stops with an nlminb non-convergence error in 3 of 20 seeds (7, 10, 15), and in the other 17 seeds R moves at least 3.3 times the gap at all 10 failing elements; R's values per seed are in out/analysis-ri-numeric.json of the same folder."
+    }
+   ]
+  }
+ },
+ "coef": {
+  "cases": {
+   "pc_coef_fresh": [
+    {
+     "case": "g_irr/coef",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R4-13dec/evidence-g_irr-coef.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package's beta 0.3114832 lies inside the range of R's own lme4 end points across the three optimiser settings that converge (default, bobyqa with a tight rhoend, Nelder_Mead tight): 0.31142784 to 0.31148498, R default 0.3114822. The gap to R's default, 1.0e-06, is smaller than that spread, 5.7e-05. The nloptwrap end point, which lme4 flags as not converged, is not used."
+    },
+    {
+     "case": "l_t/coef",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R4-13dec/evidence-l_t-coef-jitter.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "In the location-scale fit with a scale model, R's own scale coefficient alpha[1] moves by up to 1.4e-06 (5.6 times the gap of 2.5e-07) under a relative 1e-12 change of the inputs, in 20 of 20 seeds; this package's value lies inside that range. Seed 0 reproduces R's stored value exactly. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ]
+  }
+ },
+ "cumul": {
+  "cases": {
+   "biasall_cumul": [
+    {
+     "case": "u_DL/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (R 0.0171, this package 0.0170) on the tie 0.01705. Every other number of the call passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL/cumul/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_slab/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_slab/cumul/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_slab/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_wts/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_wts/cumul/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "u_DL_wts/cumul/order=cl,collapse=True/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "uNA_DL/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "uNA_DL_excl/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "uk2_DL/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "uk2_DL/cumul/order=year/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (0.0171 against 0.0170), tie at 0.01705. Every other number passes; R prints this package's token in at least 7 of 20 seeds."
+    },
+    {
+     "case": "uzh_DL/cumul/order=year/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of the estimate (R 0.2862, this package 0.2863); the value 0.28625 is a tie (R 0.28624999999999995, this package 0.28625). Every other number passes."
+    },
+    {
+     "case": "uzh_REML/cumul/order=year/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of the estimate (R 0.2862, this package 0.2863), tie at 0.28625. Every other number passes."
+    },
+    {
+     "case": "ueqv_DL/cumul/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of H2 (R 1.9832, this package 1.9833); the value 1.98325 is a tie (R 1.98325, this package 1.9832500000000004). Every other number passes."
+    },
+    {
+     "case": "ueqv_DL/cumul/order=year/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-cumul.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of Q (R 27.6262, this package 27.6263); the value 27.62625 is a tie (R 27.626249999999999, this package 27.626250000000002). Every other number passes."
+    }
+   ]
+  }
+ },
+ "dfbetas_mv": {
+  "cases": {
+   "ri_dfbetas_mv_fresh": [
+    {
+     "case": "mv_nest_REML/dfbetas/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-dfbetas_mv.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the 8th decimal (R 0.29504174, this package 0.29504175); the values are 4.1e-9 apart, inside the kind B tolerance, and R prints this package's token in 12 of 20 seeds. The other 12 numbers pass."
+    }
+   ]
+  }
+ },
+ "formula": {
+  "cases": {
+   "usa_formula_fresh": [
+    {
+     "case": "formula/scale/mvX1",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-formula.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's formula.rma(type='scale') tests TRUE && x$model != 'rma.ls' with x$model NULL for rma.mv, so the test is NA and R stops with 'missing value where TRUE/FALSE needed'. This package stops with its own message 'Can only use type='scale' for location-scale models.' (tier B)."
+    },
+    {
+     "case": "formula/scale/mh0",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-formula.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same NULL x$model fault in R for rma.mh (NA from logical(0)); this package gives its own intended message (tier B)."
+    }
+   ]
+  }
+ },
+ "formula_rma": {
+  "cases": {
+   "usa_formula_fresh": [
+    {
+     "case": "formula/scale/mvX1",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-formula_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same case as formula: R stops with the raw NA error from an unguarded NULL model field; this package stops with its own message (tier B)."
+    },
+    {
+     "case": "formula/scale/mh0",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-formula_rma.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same case as formula: rma.mh model field is NULL in R, raw NA error; this package gives its own message (tier B)."
+    }
+   ]
+  }
+ },
+ "hettest": {
+  "cases": {
+   "biasall_hettest": [
+    {
+     "case": "uk2_REML/hettest/boot=False",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/hettest.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2: R statistic about 1e-15, p 0.99999997; this package gives NA where R gives a number, and R itself is NA in 12 of 20 seeds. The record calls this package's NA a regression of this package (a residual-df rule); the R1 evidence holds regardless."
+    },
+    {
+     "case": "uk2_REML/hettest/boot=False,test=wald",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/hettest.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2: R is NA at seed 0 where this package gives a number (about -2e-48, p = 1); R returns a number in 10 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "influence": {
+  "cases": {
+   "ri_influence_fresh": [
+    {
+     "case": "uzy_FE/influence/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Only the sign of a rounding zero differs in 16 printed numbers (R 0.0000, this package -0.0000; values about 1e-15). The 144 other numbers pass; R prints either sign under the jitter (this package's sign in 7 to 15 of 20 seeds)."
+    },
+    {
+     "case": "uzy_DL/influence/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Only the sign of a rounding zero differs in 16 printed numbers (values about 1e-15). The other numbers pass; R prints either sign under the jitter."
+    },
+    {
+     "case": "uzy_REML/influence/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Only the sign of a rounding zero differs in 16 printed numbers (values about 1e-15). The other numbers pass; R prints either sign under the jitter."
+    }
+   ],
+   "infl_influence": [
+    {
+     "case": "REML_mods/na.omit/influence",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "rma.uni with uncentred ablat + year (badly conditioned X'WX): R moves at least the gap under the jitter at all 25 failing elements; smallest ratio 1.063 (dfbs.ablat[5], gap 2.9e-12, R moves 3.1e-12), a thin margin. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "REML_mods/na.omit/influence-btt2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same fit with btt = 2: R moves at least the gap under the jitter at all 15 failing elements; smallest ratio 1.063 (thin). Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ]
+  }
+ },
+ "leave1out": {
+  "cases": {
+   "biasall_leave1out": [
+    {
+     "case": "u_DL_wts/leave1out/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-leave1out.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of an estimate (R 0.4338, this package 0.4337) on the tie 0.43375. Every other number of the call passes."
+    },
+    {
+     "case": "uk3_REML/leave1out/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-leave1out.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "One unit in the last digit of tau2 (R 0.1114, this package 0.1115) on the tie 0.11145 (R 0.11144999999999997, this package 0.11145000000000004). Every other number passes."
+    },
+    {
+     "case": "uk3_REML/leave1out/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-leave1out.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same tau2 tie as the default case (0.1114 against 0.1115). Every other number passes."
+    },
+    {
+     "case": "ueqv_DL/leave1out/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-leave1out.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "4 printed numbers, each one unit in the last digit on a rounding tie: tau2 of rows -1, -6, -7 (R 0.0978, 0.0553, 0.0928; this package 0.0979, 0.0554, 0.0929; ties 0.09785, 0.05535, 0.09285) and H2 of row -1 (R 3.4462, this package 3.4463; tie 3.44625). Every other number of the call passes."
+    },
+    {
+     "case": "ueqv_DL/leave1out/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-leave1out.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same 4 ties as the default case (tau2 of rows -1, -6, -7 and H2 of row -1, each one unit in the last digit). Every other number passes."
+    }
+   ]
+  }
+ },
+ "llplot": {
+  "cases": {
+   "plotdat_llplot": [
+    {
+     "case": "llplot/OR/default",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn::dFNCHypergeo, asked for precision 1e-10, returns values up to 3.3e-10 off R's own exact routine; asking for 1e-14 changes nothing. This package matches the exact routine to 3e-13 with identical NA pattern. Judgment call flagged in the report: a precision shortfall, not an R error."
+    },
+    {
+     "case": "llplot/OR/xvals100",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 1.9e-10 off the exact routine; this package is within 2e-13 of it."
+    },
+    {
+     "case": "llplot/OR/noscale-xvals100",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Checked against 50-digit mpmath on 60 elements: R max relative error 1.9e-10, this package 1.6e-13; this package is closer on all 60."
+    },
+    {
+     "case": "llplot/OR/xlim",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 3.4e-10 off the exact routine; this package is within 3e-13 of it."
+    },
+    {
+     "case": "llplot/OR/xlim-ylim-refline",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same likelihood values as the xlim case: R off by up to 3.4e-10, this package within 3e-13 of the exact routine."
+    },
+    {
+     "case": "llplot/OR/level90",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 2.4e-10 off the exact routine; this package is within 1.2e-13."
+    },
+    {
+     "case": "llplot/OR/subset-logical",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "OR with a logical subset works in R; its BiasedUrn values are up to 3.0e-10 off the exact routine and this package is within 3.5e-13."
+    },
+    {
+     "case": "llplot/OR/n1i-n2i",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 2.9e-10 off the exact routine; this package is within 2.1e-13."
+    },
+    {
+     "case": "llplot/OR/lty-lwd-col",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same likelihood values as n1i-n2i: R off by up to 2.9e-10, this package within 2.1e-13 of the exact routine."
+    },
+    {
+     "case": "llplot/OR/zero-cells",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 1.6e-10 off the exact routine; this package is within 1.7e-13."
+    },
+    {
+     "case": "llplot/OR/double-zero-drop00",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 3.0e-10 off the exact routine; this package is within 1.4e-13."
+    },
+    {
+     "case": "llplot/OR/double-zero-keep",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 1.5e-10 off the exact routine; this package is within 1.8e-13."
+    },
+    {
+     "case": "llplot/OR/NA",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 2.9e-10 off the exact routine; this package is within 2.1e-13."
+    },
+    {
+     "case": "llplot/OR/k9-default",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R's BiasedUrn values are up to 3.3e-10 off the exact routine; this package is within 3.1e-13."
+    },
+    {
+     "case": "llplot/OR/k9-noscale",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Checked against 50-digit mpmath on 60 elements: R max relative error 3.4e-10, this package 2.4e-13; this package is closer on all 60."
+    },
+    {
+     "case": "llplot/GEN/subset-logical",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R stops with \"object 'id0' not found\": id0 is created only in the measure=='OR' branch but read by .getsubset for every measure. This package returns the full matrix, equal to R on the hand-subset data to 5e-15 (tier A)."
+    },
+    {
+     "case": "llplot/GEN/subset-logical-xlim-scale",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-llplot.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same id0 fault in R; this package returns the matrix, equal to R on the hand-subset data to 4e-16 (tier A)."
+    }
+   ]
+  }
+ },
+ "profile_rma_ls": {
+  "cases": {
+   "profmat_profile_rma_ls": [
+    {
+     "case": "pls/hom-scale-x/alpha=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "This package returns NA at 12 grid elements where R is NA in 13 of 20 seeds; the 11 numeric elements move at least 2.40 times the gap. Boundary or degenerate fit."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 50 failing elements over 20 seeds (smallest move/gap 2.42); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "pls/bcg-mods-scale/alpha=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 59 failing elements over 20 seeds (smallest move/gap 1.34); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "pls/bcg-mods-scale/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 73 failing elements over 20 seeds (smallest move/gap 1.34); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc-ML/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at the single failing element (move/gap 5.10); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/all-steps5",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 20 failing elements over 20 seeds (smallest move/gap 2.42); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "pls/bcg-scale-ablatc/direct-call",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 20 failing elements over 20 seeds (smallest move/gap 2.42); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "fits_ls_m_profile": [
+    {
+     "case": "lsprofile/bcg-alpha1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 14 failing elements over 20 seeds (smallest move/gap 1.80); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "profile_ls": [
+    {
+     "case": "profile|ls/bcg-scale-ablat/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 30 failing elements over 20 seeds (smallest move/gap 2.42); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 39 failing elements over 20 seeds (smallest move/gap 1.34, a thin margin); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 46 failing elements over 20 seeds (smallest move/gap 1.34, a thin margin); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    }
+   ]
+  }
+ },
+ "render_hc": {
+  "cases": {
+   "biasall_render_hc": [
+    {
+     "case": "uk2_DL/hc/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-render_hc.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R prints tau2 0.0171, this package 0.0170; the value 0.01705 is a binary tie (R 0.017050000000000006, this package 0.017049999999999999). The other 10 numbers of the call pass; R prints this package's token in 7 of 20 jitter seeds."
+    },
+    {
+     "case": "uk2_DL/hc/transf=exp/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-render_hc.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same tie as the default case: tau2 0.0171 against 0.0170. The other numbers of the call pass; R prints this package's token in 7 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "reporter_rmd": {
+  "cases": {
+   "optemm_reporter_rmd_fresh": [
+    {
+     "case": "rep/edge/const-yi/text",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-reporter_rmd.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "With constant yi, R's reporter() stops with 'missing value where TRUE/FALSE needed' (NA rank-test p-value in an unguarded if) and leaves a 0-byte .rmd. This package writes a 50-line report equal to R's own text once the NA tests are guarded in a scratch copy (tier A). R also writes the report in 20 of 20 jittered seeds, which supports instability but is not used as R1."
+    },
+    {
+     "case": "rep/edge/zero-vi/text",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-reporter_rmd.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "With zero variances, R's reporter() stops at an unguarded `if (x$QEp > 0.1)` with the raw NA error. With the NA tests guarded, R reaches ranktest() and stops 'not enough finite observations', which is this package's message (tier B)."
+    }
+   ]
+  }
+ },
+ "se": {
+  "cases": {
+   "asdfse_se": [
+    {
+     "case": "ls10_wp5/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.59). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_wp5/se/type=alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.59). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.59). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/se/type=alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.59). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.03). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "ls16_ML/se/type=alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.03). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "lsk3/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.18). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/se/type=alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.18). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.04). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "lszh/se/type=alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.04). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "sel_beta/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.49). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/se/type=beta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/se/type=delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.49). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/se/type=beta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.02). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/se/type=delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.03). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/se/default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.26). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/se/type=beta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.39). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/se/type=delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.26). Boundary or degenerate fit."
+    }
+   ],
+   "wp5_se_rma": [
+    {
+     "case": "se/rma/ls",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 13.24). Boundary or degenerate fit."
+    },
+    {
+     "case": "se/rma/ls-type-alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/se.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 13.24). Boundary or degenerate fit."
+    }
+   ]
+  }
+ },
+ "vcov_mat": {
+  "cases": {
+   "asdfse_vcov_mat": [
+    {
+     "case": "ls10_wp5/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.11). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_wp5/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.11). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.11). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls10_slab/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 3.11). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_ML/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.01). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "ls16_ML/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.01). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "lsk3/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.73). Boundary or degenerate fit."
+    },
+    {
+     "case": "lsk3/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.73). Boundary or degenerate fit."
+    },
+    {
+     "case": "lszh/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.02). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "lszh/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 1.02). Boundary or degenerate fit. Thin margin."
+    },
+    {
+     "case": "sel_beta/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.49). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/vcov/fitted",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.50). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_beta/vcov/delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 5.49). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/vcov/fitted",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "sel_power_m1/vcov/delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 6.01). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.60). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/vcov/fitted",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.60). Boundary or degenerate fit."
+    },
+    {
+     "case": "selNA_logistic/vcov/delta",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap on numeric elements (smallest move/gap 4.60). Boundary or degenerate fit."
+    },
+    {
+     "case": "ls16_b/vcov/fixed",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 5.81); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "ls16_b/vcov/alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/vcov_mat.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 5.81); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ]
+  }
+ },
+ "render_regtest": {
+  "cases": {
+   "biasall_render_regtest": [
+    {
+     "case": "uk2_FE/regtest/model=lm/print",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-infl-bias-14dec/evidence-render_regtest-R2.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2 (no residual df): regtest(model='lm') returns NaN statistics and print.regtest then stops in formatC (\"'flag' should contain only characters from [0+- #'I]\") because flag = ifelse(sign(NaN) != sign(est), ' ', '') is NA. R's result is valid; its print stops. This package prints it. Reproduced on a 2-study example in R 4.6.0 / metafor 5.3.4."
+    },
+    {
+     "case": "uk2_DL/regtest/model=lm/print",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-infl-bias-14dec/evidence-render_regtest-R2.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2 (no residual df): regtest(model='lm') returns NaN statistics and print.regtest then stops in formatC (\"'flag' should contain only characters from [0+- #'I]\") because flag = ifelse(sign(NaN) != sign(est), ' ', '') is NA. R's result is valid; its print stops. This package prints it. Reproduced on a 2-study example in R 4.6.0 / metafor 5.3.4."
+    },
+    {
+     "case": "uk2_REML/regtest/model=lm/print",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-infl-bias-14dec/evidence-render_regtest-R2.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2 (no residual df): regtest(model='lm') returns NaN statistics and print.regtest then stops in formatC (\"'flag' should contain only characters from [0+- #'I]\") because flag = ifelse(sign(NaN) != sign(est), ' ', '') is NA. R's result is valid; its print stops. This package prints it. Reproduced on a 2-study example in R 4.6.0 / metafor 5.3.4."
+    },
+    {
+     "case": "VK2/regtest/vi,model=lm/print",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-infl-bias-14dec/evidence-render_regtest-R2.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2 (no residual df): regtest(model='lm') returns NaN statistics and print.regtest then stops in formatC (\"'flag' should contain only characters from [0+- #'I]\") because flag = ifelse(sign(NaN) != sign(est), ' ', '') is NA. R's result is valid; its print stops. This package prints it. Reproduced on a 2-study example in R 4.6.0 / metafor 5.3.4."
+    },
+    {
+     "case": "VK2/regtest/vi,ni,model=lm,predictor=ninv/print",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-infl-bias-14dec/evidence-render_regtest-R2.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "k = 2 (no residual df): regtest(model='lm') returns NaN statistics and print.regtest then stops in formatC (\"'flag' should contain only characters from [0+- #'I]\") because flag = ifelse(sign(NaN) != sign(est), ' ', '') is NA. R's result is valid; its print stops. This package prints it. Reproduced on a 2-study example in R 4.6.0 / metafor 5.3.4."
+    }
+   ]
+  }
+ },
+ "format_vcovmat": {
+  "cases": {
+   "asdfse_format_vcovmat": [
+    {
+     "case": "uk1_FE/vprint/obs/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vprint/fitted/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vprint/fitted/digits=2",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vprint/obs/block12",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix; the out-of-range block12 case stops with R's own text \"subscript out of bounds\"."
+    },
+    {
+     "case": "uk1_DL/vprint/obs/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vprint/fitted/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vprint/fitted/digits=2",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vprint/obs/block12",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix; the out-of-range block12 case stops with R's own text \"subscript out of bounds\"."
+    },
+    {
+     "case": "uk2_REML/vprint/obs/default",
+     "rule": "R3",
+     "evidence": "R 5.3-4 with a random relative 1e-12 on every non-integer input, 20 seeds (seed 0 reproduces the stored text): R's own printed text of vcov(type = \"obs\") changes in 13 of 20 runs and equals this package's text in 10 of them. The numbers behind the text agree with R within kind A (table f-R3-printed-tie.tsv).",
+     "note": "A tie at a rounding boundary: the value 0.09995 prints as 0.100 in R and 0.0999 here; the underlying numbers equal R's. Nothing in this package is changed for it."
+    },
+    {
+     "case": "uk2_REML/vprint/obs/block12",
+     "rule": "R3",
+     "evidence": "R 5.3-4 with a random relative 1e-12 on every non-integer input, 20 seeds (seed 0 reproduces the stored text): R's own printed text of vcov(type = \"obs\") changes in 13 of 20 runs and equals this package's text in 10 of them. The numbers behind the text agree with R within kind A (table f-R3-printed-tie.tsv).",
+     "note": "A tie at a rounding boundary: the value 0.09995 prints as 0.100 in R and 0.0999 here; the underlying numbers equal R's. Nothing in this package is changed for it."
+    },
+    {
+     "case": "mhk1_OR/vprint/fitted/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "mhk1_OR/vprint/fitted/digits=2",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "ptk1/vprint/fitted/default",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "ptk1/vprint/fitted/digits=2",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"argument of length 0\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    }
+   ]
+  }
+ },
+ "subset_vcovmat": {
+  "cases": {
+   "asdfse_subset_vcovmat": [
+    {
+     "case": "uk1_FE/vsub/obs/block12",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix; the out-of-range block12 case stops with R's own text \"subscript out of bounds\"."
+    },
+    {
+     "case": "uk1_FE/vsub/obs/row1",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vsub/obs/col1-nodrop",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vsub/obs/cell11",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_FE/vsub/obs/minus1",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vsub/obs/block12",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix; the out-of-range block12 case stops with R's own text \"subscript out of bounds\"."
+    },
+    {
+     "case": "uk1_DL/vsub/obs/row1",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vsub/obs/col1-nodrop",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vsub/obs/cell11",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    },
+    {
+     "case": "uk1_DL/vsub/obs/minus1",
+     "rule": "R2",
+     "evidence": "R 5.3-4: vcov(type = \"obs\" or \"fitted\") of a model with k = 1 returns a bare number of class c(\"vcovmat\", \"numeric\") (out[not.na, not.na] drops the dimensions); R's own `[` or print.vcovmat then stops with its internal error \"incorrect number of dimensions\" (R stored result). The same call on the 1 x 1 vcovmat matrix, which is what the bare number should be, runs in R (live probe, table f-R2-k1-vcovmat.tsv) and gives what this package now gives.",
+     "note": "Not copied: this package treats the bare number as the 1 x 1 matrix (tr_list_rma_vcovmat.py, 5 lines; tests/test_r21_asdf_family.py), so the call works and equals R's result on the 1 x 1 matrix."
+    }
+   ]
+  }
+ },
+ "reporter": {
+  "cases": {
+   "optemm_reporter_fresh": [
+    {
+     "case": "rep/edge/zero-vi/file",
+     "rule": "R2",
+     "evidence": "files planning/w5/py-frames-escalc-14dec/oe/probes/r2_reporter_probe.R and planning/w5/py-frames-escalc-14dec/oe/probes/r2_reporter_probe.out in the 14 Dec lane folder (R 4.6.0, metafor 5.3-4, run 13 Dec 2026); older evidence: records/setaside-evidence-12dec/py-setaside-R2-13dec/evidence-reporter_rmd.tsv",
+     "note": "With zero sampling variances, R's reporter() stops at the unguarded `if (x$QEp > 0.1)` because QEp is NA (probe, zeroV; 0-byte .rmd). This package stops later, at the rank test, with 'not enough finite observations', the message R's own ranktest gives on the same data once the NA tests are guarded (see evidence-reporter_rmd.tsv, tier B). Same cause as rep/edge/zero-vi/text."
+    }
+   ]
+  }
+ },
+ "labbe": {
+  "cases": {
+   "plotdat_labbe": [
+    {
+     "case": "named/labbe/legend-pi-ci-lty3/u13_DL",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r2-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "With three line types (lty = c('solid','dashed','dotted')) R's labbe() builds its legend selection as c(lty != 'blank' & lty != 0, ci, pi), so the three-long lty adds a fifth legend entry with text NA, symbol NA and line NA (live R 5.3.4, legend() traced: 5 entries; with two line types, 4). This package draws the four documented entries. R's own fault in how it combines lty with the ci and pi flags, not copied."
+    },
+    {
+     "case": "grid/gl13/labbe",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (8123 of 8123 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/labbe-ci-pi",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40360 of 40360 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/labbe-flip-grid",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (8123 of 8123 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/glZZ/labbe",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (10000 of 10000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/labbe/legend-ci/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (23140 of 23140 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/labbe/legend-only/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (8123 of 8123 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/labbe/legend-pi-ci/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40360 of 40360 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/labbe/legend-pi/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (25343 of 25343 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    }
+   ]
+  }
+ },
+ "addpoly": {
+  "cases": {
+   "plotdat_addpoly": [
+    {
+     "case": "addpoly/u13_DL/default-NA-x-exclude",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r2-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "addpoly.default handles missing estimates only for na.omit and na.fail. Under na.exclude and na.pass R reaches seq(ci.lb[i], yi[i], length.out = polylen) with a missing value and stops with \"'from' must be a finite number\" (live R 5.3.4, three missing estimates, same call). This package draws the two polygons of the non-missing estimates. R's internal error, not copied."
+    },
+    {
+     "case": "addpoly/gl13/predict-addpred",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7803 of 7803 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/predict-default",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/predict-digits-mlab",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/predict-level90",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (5464 of 5464 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-addpred",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7803 of 7803 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-annotate-off",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-default",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-level90",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (5464 of 5464 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-mlab",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/gl13/rma-two",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (47800 of 47800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/u13_DL/predict-glmm",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7803 of 7803 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "addpoly/u13_DL/rma-glmm",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (7800 of 7800 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    }
+   ]
+  }
+ },
+ "forest": {
+  "cases": {
+   "plotdat_forest": [
+    {
+     "case": "grid/gl13/forest",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40000 of 40000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/forest-addpred",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40006 of 40006 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/forest-order-prec",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40000 of 40000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/forest-transf",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40000 of 40000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/glZZ/forest",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (39482 of 39482 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/forest/unknown-arg-chr/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40000 of 40000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "named/forest/unknown-arg/gl13",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (40000 of 40000 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    }
+   ]
+  }
+ },
+ "funnel": {
+  "cases": {
+   "plotdat_funnel": [
+    {
+     "case": "grid/gl13/funnel",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (4010 of 4010 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/funnel-seinv-level3",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (12010 of 12010 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/gl13/funnel-vi",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (4010 of 4010 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    },
+    {
+     "case": "grid/glZZ/funnel",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (4006 of 4006 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    }
+   ]
+  }
+ },
+ "radial": {
+  "cases": {
+   "plotdat_radial": [
+    {
+     "case": "grid/gl13/radial-center",
+     "rule": "R4",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-r4-glmm-plots.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "rma.glmm (lme4 fit). R's own result changes with the optimiser settings that converge (default, bobyqa_tight, NelderMead_tight): over those runs R's value at every failing element spans an interval wider than the gap to this package, and this package's value lies inside it (357 of 357 failing elements checked; at least two converged R settings). Oracle reproduced by a default rerun of R."
+    }
+   ]
+  }
+ },
+ "plot_profile": {
+  "cases": {
+   "profmat_plot_profile": [
+    {
+     "case": "pls/hom-scale-x/alpha=1/plot-default",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-profile-family-head.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "Same fit as the value case pls/hom-scale-x/alpha=1 (already R1): 12 grid elements where this package returns NA and R is NA in 14 of 20 seeds at each of them, the remaining numeric elements move at least the gap. Boundary fit."
+    },
+    {
+     "case": "pls/hom-scale-x/alpha=1/plot-cline",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-profile-family-head.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "Same fit and same elements as pls/hom-scale-x/alpha=1/plot-default."
+    }
+   ]
+  }
+ },
+ "profile": {
+  "cases": {
+   "profmat_profile": [
+    {
+     "case": "pls/hom-scale-x/alpha=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/py-plots-profile-14dec/evidence-profile-family-head.tsv in the repository's documentation folder (copied from planning/w5/py-plots-profile-14dec/deliver/)",
+     "note": "Same case as the profile_rma_ls entry already wired (NA grid elements where R is NA in 14 of 20 seeds, numeric elements moved at least the gap); the case is also counted under the generic name profile."
+    }
+   ]
+  }
+ },
+ "rma": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.13 (tightest element: gap 2.62e-11, R moves 2.96e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.14 (tightest element: gap 1.22e-11, R moves 2.6e-11). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.68 (tightest element: gap 7.11e-06, R moves 2.61e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.10 (tightest element: gap 7.04e-07, R moves 3.59e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.80 (tightest element: gap 0.000134, R moves 0.000241). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.38 (tightest element: gap 3.4e-05, R moves 8.1e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 2.12e-05, R moves 2.53e-05). R is NA at an element in 8 of 20 seeds."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.7e-07, R moves 4.56e-07). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "rma_uni": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.13 (tightest element: gap 2.62e-11, R moves 2.96e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.14 (tightest element: gap 1.22e-11, R moves 2.6e-11). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.68 (tightest element: gap 7.11e-06, R moves 2.61e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.10 (tightest element: gap 7.04e-07, R moves 3.59e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.80 (tightest element: gap 0.000134, R moves 0.000241). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.38 (tightest element: gap 3.4e-05, R moves 8.1e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 2.12e-05, R moves 2.53e-05). R is NA at an element in 8 of 20 seeds."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.7e-07, R moves 4.56e-07). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "confint": {
+  "cases": {
+   "fits_sel_m_confint": [
+    {
+     "case": "selconfint/bcg-delta1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ],
+   "profmat_confint": [
+    {
+     "case": "csel/bcg-beta/all",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "vcov": {
+  "cases": {
+   "meth_vcov": [
+    {
+     "case": "u-ML-ls|vcov",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.62e-08, R moves 4.35e-08). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls_m_vcov": [
+    {
+     "case": "lsvcov/bcg",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 7.39e-05, R moves 9.88e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "lsvcov/bcg-alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 7.39e-05, R moves 9.88e-05). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "selmodel": {
+  "cases": {
+   "fits_selmodel": [
+    {
+     "case": "sel/bcg/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.88 (tightest element: gap 4.08e-07, R moves 1.17e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/bcg/logistic/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.54 (tightest element: gap 1.56e-06, R moves 8.62e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.32 (tightest element: gap 4.35e-08, R moves 5.76e-08). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/halfnorm/alternative=less",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.34 (tightest element: gap 0.227, R moves 0.532). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/negexp/alternative=less",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 0.00336, R moves 0.00399). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/molloy/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.80 (tightest element: gap 6.49e-08, R moves 3.76e-07). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/molloy/logistic/alternative=two.sided",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.00211, R moves 0.00211); thin margin. R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "profile_selmodel": {
+  "cases": {
+   "profile_sel": [
+    {
+     "case": "profile|sel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 6.33 (tightest element: gap 8.37e-05, R moves 0.00053). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.73 (tightest element: gap 0.000171, R moves 0.000637). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/hack-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.45 (tightest element: gap 1.65e-07, R moves 2.39e-07). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-logistic/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.33 (tightest element: gap 0.00233, R moves 0.00544). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.57 (tightest element: gap 1.2e-06, R moves 6.68e-06). R is never NA at a failing element."
+    }
+   ],
+   "profmat_profile_selmodel": [
+    {
+     "case": "psel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.12 (tightest element: gap 0.00025, R moves 0.00053). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.28 (tightest element: gap 0.000279, R moves 0.000637). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-negexp/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.36 (tightest element: gap 0.0029, R moves 0.00685). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.88 (tightest element: gap 9.6e-07, R moves 2.76e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-logistic/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.51 (tightest element: gap 0.00461, R moves 0.00694). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.57 (tightest element: gap 1.2e-06, R moves 6.68e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-power/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.36 (tightest element: gap 0.00288, R moves 0.00969). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm/all-steps4",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 69.97 (tightest element: gap 9.27e-06, R moves 0.000649). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 69.97 (tightest element: gap 9.27e-06, R moves 0.000649). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/hack-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.45 (tightest element: gap 6.33e-08, R moves 9.19e-08). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "confint_selmodel": {
+  "cases": {
+   "profmat_confint_selmodel": [
+    {
+     "case": "csel/bcg-beta/all",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "rstandard": {
+  "cases": {
+   "infl_rstandard": [
+    {
+     "case": "REML_mods/na.omit/rstandard-marg",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rstandard.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.07 (tightest element: gap 7.22e-12, R moves 2.22e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "REML_mods/na.omit/rstandard-cond",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rstandard.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.09 (tightest element: gap 2.3e-11, R moves 7.13e-11). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "regplot": {
+  "cases": {
+   "plots_regplot": [
+    {
+     "case": "g.mod2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/regplot.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.40 (tightest element: gap 4.11e-11, R moves 5.74e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "g.mod.index",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/regplot.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.40 (tightest element: gap 3.96e-11, R moves 5.53e-11). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "permutest_ls": {
+  "cases": {
+   "fits_permutest_ls": [
+    {
+     "case": "lspermutest/bcg-mod/permci",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/permutest_ls.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.01e-05, R moves 8.03e-05). R is never NA at a failing element."
+    }
+   ]
+  }
+ }
+}

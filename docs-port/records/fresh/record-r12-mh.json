@@ -1,0 +1,1367 @@
+{
+ "group": "mh/peto and the S3 methods of rma.uni, rma.ls, rma.mv and rma.glmm, fresh comparison",
+ "oracle": {
+  "file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods-r12/out-r.json",
+  "spec": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods-r12/spec.json",
+  "datasets": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods-r12/datasets.json",
+  "producer": "R version 4.6.0 (2026-04-24), metafor 5.3.4 from /Users/z3437171/metafor-work/Rlib-5.3-4 (run_r.R asserts packageVersion == 5.3.4; R was run in this job)",
+  "cases_total": 2345,
+  "R_error_cases": 116,
+  "R_value_cases": 2229,
+  "models": 116,
+  "inputs": "bundled data sets of the R package metadat (dat.bcg, dat.nielweise2007, dat.hart1999, dat.konstantopoulos2011, dat.assink2016 (studies 1 to 12), dat.berkey1998), plus fixed small tables (zero cells, all double-zero, k = 1, k = 2) and copies of dat.bcg with missing values; exported once by export_datasets.R and read by both runners"
+ },
+ "python": {
+  "run": "metafor-py worktree /Users/z3437171/metafor-work/metafor-py-m2, PYTHONPATH=src, Python 3.13.2, NumPy 2.3.3; run_py.py then compare.py",
+  "by_record": {
+   "mhpeto": {
+    "r_cases": 744,
+    "compared": 744,
+    "passed": 744,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 31,
+    "r_error_reproduced_with_same_text": 31,
+    "r_value_cases": 713,
+    "r_value_cases_passed": 713,
+    "max_abs_gap_in_passing_value_cases": 4.831690603168681e-13,
+    "max_rel_gap_in_passing_value_cases": 4.842756244242042e-15,
+    "cases_with_unnamed_array_where_R_names": 92,
+    "failing_ids": []
+   },
+   "methods": {
+    "r_cases": 1144,
+    "compared": 1144,
+    "passed": 1140,
+    "failed": 4,
+    "skipped": 0,
+    "r_error_cases": 32,
+    "r_error_reproduced_with_same_text": 32,
+    "r_value_cases": 1112,
+    "r_value_cases_passed": 1108,
+    "max_abs_gap_in_passing_value_cases": 1.0620304635722277e-08,
+    "max_rel_gap_in_passing_value_cases": 3.100287494707761e-08,
+    "cases_with_unnamed_array_where_R_names": 205,
+    "failing_ids": [
+     "u-ML-ls|fit",
+     "u-ML-ls|vcov",
+     "u-REML-ls|fit",
+     "u-REML-ls|vcov"
+    ]
+   },
+   "methods_print": {
+    "r_cases": 64,
+    "compared": 64,
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 64,
+    "r_value_cases_passed": 64,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": []
+   },
+   "mv_methods": {
+    "r_cases": 229,
+    "compared": 229,
+    "passed": 227,
+    "failed": 2,
+    "skipped": 0,
+    "r_error_cases": 14,
+    "r_error_reproduced_with_same_text": 14,
+    "r_value_cases": 215,
+    "r_value_cases_passed": 213,
+    "max_abs_gap_in_passing_value_cases": 0.0002234083882513005,
+    "max_rel_gap_in_passing_value_cases": 7.0372132192217455e-06,
+    "cases_with_unnamed_array_where_R_names": 44,
+    "failing_ids": [
+     "m-konst-mods|predict",
+     "m-konst-mods|ranef"
+    ]
+   },
+   "mv_methods_print": {
+    "r_cases": 16,
+    "compared": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 16,
+    "r_value_cases_passed": 16,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": []
+   },
+   "glmm_methods": {
+    "r_cases": 136,
+    "compared": 136,
+    "passed": 135,
+    "failed": 1,
+    "skipped": 0,
+    "r_error_cases": 39,
+    "r_error_reproduced_with_same_text": 39,
+    "r_value_cases": 97,
+    "r_value_cases_passed": 96,
+    "max_abs_gap_in_passing_value_cases": 0.0003078573426922304,
+    "max_rel_gap_in_passing_value_cases": 5.5179917106091754e-05,
+    "cases_with_unnamed_array_where_R_names": 18,
+    "failing_ids": [
+     "g-bcg-CMEL-ML|fit"
+    ]
+   },
+   "glmm_methods_print": {
+    "r_cases": 12,
+    "compared": 12,
+    "passed": 9,
+    "failed": 3,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 12,
+    "r_value_cases_passed": 9,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": [
+     "g-bcg-UMFS-ML|summary",
+     "g-bcg-CMEL-ML|print",
+     "g-bcg-CMEL-ML|summary"
+    ]
+   }
+  },
+  "totals": {
+   "oracle_cases": 2345,
+   "case_runs": 2345,
+   "pass": 2335,
+   "fail": 10,
+   "skipped_or_not_implemented": 0,
+   "known_broken": 0
+  },
+  "by_tolerance_kind": {
+   "cf": {
+    "PASS": 1793,
+    "FAIL": 4
+   },
+   "root": {
+    "PASS": 155
+   },
+   "mv": {
+    "PASS": 227,
+    "FAIL": 2
+   },
+   "mvroot": {
+    "PASS": 16
+   },
+   "glmm": {
+    "PASS": 144,
+    "FAIL": 4
+   }
+  },
+  "by_operation": {
+   "AIC": {
+    "PASS": 133
+   },
+   "BIC": {
+    "PASS": 54
+   },
+   "anova": {
+    "PASS": 72
+   },
+   "blup": {
+    "PASS": 85
+   },
+   "coef": {
+    "PASS": 93
+   },
+   "confint": {
+    "PASS": 218
+   },
+   "deviance": {
+    "PASS": 53
+   },
+   "df.residual": {
+    "PASS": 53
+   },
+   "fit": {
+    "PASS": 113,
+    "FAIL": 3
+   },
+   "fitstats": {
+    "PASS": 92
+   },
+   "fitted": {
+    "PASS": 94
+   },
+   "logLik": {
+    "PASS": 91
+   },
+   "model.matrix": {
+    "PASS": 53
+   },
+   "nobs": {
+    "PASS": 123
+   },
+   "predict": {
+    "PASS": 219,
+    "FAIL": 1
+   },
+   "print": {
+    "PASS": 90,
+    "FAIL": 1
+   },
+   "ranef": {
+    "PASS": 84,
+    "FAIL": 1
+   },
+   "residuals": {
+    "PASS": 194
+   },
+   "sigma": {
+    "PASS": 32
+   },
+   "summary": {
+    "PASS": 89,
+    "FAIL": 2
+   },
+   "vcov": {
+    "PASS": 161,
+    "FAIL": 2
+   },
+   "weights": {
+    "PASS": 139
+   }
+  },
+  "gaps_in_passing_cases_by_kind": {
+   "cf": {
+    "n": 1588,
+    "max_abs": 1.0620304635722277e-08,
+    "max_rel": 3.1002874501603855e-08,
+    "max_fraction_of_allowed_gap_used": 0.5678849672028488
+   },
+   "root": {
+    "n": 143,
+    "max_abs": 8.033921972128155e-09,
+    "max_rel": 3.100287494707761e-08,
+    "max_fraction_of_allowed_gap_used": 0.001380924038048944
+   },
+   "mv": {
+    "n": 197,
+    "max_abs": 0.0002234083882513005,
+    "max_rel": 7.0372132192217455e-06,
+    "max_fraction_of_allowed_gap_used": 0.6146044130690304
+   },
+   "mvroot": {
+    "n": 16,
+    "max_abs": 7.293158108545583e-07,
+    "max_rel": 2.964218636920542e-06,
+    "max_fraction_of_allowed_gap_used": 0.028466571616357232
+   },
+   "glmm": {
+    "n": 96,
+    "max_abs": 0.0003078573426922304,
+    "max_rel": 5.5179917106091754e-05,
+    "max_fraction_of_allowed_gap_used": 0.4840366277463732
+   }
+  },
+  "tolerance": {
+   "cf": "rma_mh, rma_peto, rma_uni and rma_ls fits and their methods: |py - R| <= 1e-10 + 1e-8 * |R|",
+   "root": "confint() of tau^2 / random effects on rma_uni (root finding): 1e-7 + 1e-5 * |R|",
+   "mv": "rma_mv fits and methods (numerical optimisation): 1e-8 + 1e-5 * |R|",
+   "mvroot": "confint() random-effects part on rma_mv (profile likelihood): 1e-6 + 1e-4 * |R|",
+   "glmm": "rma_glmm fits and methods: 1e-6 + 1e-4 * |R| (R: lme4 / BiasedUrn optimisers stop by their own rules)",
+   "missing_values_inf_strings_counts_dims": "NA positions equal (NA and NaN not told apart); Inf sign equal; strings, counts and dimensions exact; a p x 1 column matrix and a length-p vector count as one shape; slab labels compared as text",
+   "names": "exact where the Python result carries names; R-named vectors and matrices that arrive as unnamed arrays are counted apart (cases_with_unnamed_array_where_R_names), not as failures",
+   "text": "print and summary: identical lines after trailing blanks and leading/trailing empty lines are removed (width 80)",
+   "errors": "both stop; message equal after whitespace normalisation",
+   "warnings": "not in the pass count",
+   "overrides": []
+  },
+  "warnings": {
+   "r_warned": 33,
+   "python_warned": 33,
+   "both": 31
+  },
+  "by_function": {
+   "methods": {
+    "fit": {
+     "export": [
+      "rma",
+      "rma_uni"
+     ],
+     "r_cases": 39,
+     "passed": 37,
+     "failed": 2,
+     "r_error_cases": 5,
+     "r_error_reproduced_with_same_text": 5,
+     "max_rel_gap_in_passing_value_cases": 3.085856630109537e-10,
+     "cases_with_unnamed_array_where_R_names": 34,
+     "tolerance_kinds": {
+      "cf": 39
+     },
+     "failing_ids": [
+      "u-ML-ls|fit",
+      "u-REML-ls|fit"
+     ],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "coef": {
+     "export": [
+      "coef"
+     ],
+     "r_cases": 34,
+     "passed": 34,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.1002874501603855e-08,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 34
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "vcov": {
+     "export": [
+      "vcov"
+     ],
+     "r_cases": 96,
+     "passed": 94,
+     "failed": 2,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 1.4973429478020753e-09,
+     "cases_with_unnamed_array_where_R_names": 95,
+     "tolerance_kinds": {
+      "cf": 96
+     },
+     "failing_ids": [
+      "u-ML-ls|vcov",
+      "u-REML-ls|vcov"
+     ],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "fitted": {
+     "export": [
+      "fitted"
+     ],
+     "r_cases": 33,
+     "passed": 33,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.5810552691956617e-10,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 33
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "residuals": {
+     "export": [
+      "residuals"
+     ],
+     "r_cases": 97,
+     "passed": 97,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 8.040585450737992e-10,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 97
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "weights": {
+     "export": [
+      "weights"
+     ],
+     "r_cases": 64,
+     "passed": 64,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 8.696733239774072e-10,
+     "cases_with_unnamed_array_where_R_names": 32,
+     "tolerance_kinds": {
+      "cf": 64
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "logLik": {
+     "export": [
+      "logLik"
+     ],
+     "r_cases": 32,
+     "passed": 32,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 6.231697880875702e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 32
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "deviance": {
+     "export": [
+      "deviance"
+     ],
+     "r_cases": 32,
+     "passed": 32,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 6.231697880875702e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 32
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "AIC": {
+     "export": [
+      "AIC"
+     ],
+     "r_cases": 67,
+     "passed": 67,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 1.638106423559258e-11,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 67
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "BIC": {
+     "export": [
+      "BIC"
+     ],
+     "r_cases": 33,
+     "passed": 33,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.979740999430595e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 33
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "fitstats": {
+     "export": [
+      "fitstats"
+     ],
+     "r_cases": 33,
+     "passed": 33,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 6.231697880875702e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 33
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "nobs": {
+     "export": [
+      "nobs"
+     ],
+     "r_cases": 64,
+     "passed": 64,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 64
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "df.residual": {
+     "export": [
+      "df_residual"
+     ],
+     "r_cases": 32,
+     "passed": 32,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 32
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "model.matrix": {
+     "export": [
+      "model_matrix"
+     ],
+     "r_cases": 32,
+     "passed": 32,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 32,
+     "tolerance_kinds": {
+      "cf": 32
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "predict": {
+     "export": [
+      "predict"
+     ],
+     "r_cases": 117,
+     "passed": 117,
+     "failed": 0,
+     "r_error_cases": 2,
+     "r_error_reproduced_with_same_text": 2,
+     "max_rel_gap_in_passing_value_cases": 1.577873687394433e-08,
+     "cases_with_unnamed_array_where_R_names": 12,
+     "tolerance_kinds": {
+      "cf": 117
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "confint": {
+     "export": [
+      "confint"
+     ],
+     "r_cases": 129,
+     "passed": 129,
+     "failed": 0,
+     "r_error_cases": 16,
+     "r_error_reproduced_with_same_text": 16,
+     "max_rel_gap_in_passing_value_cases": 3.100287494707761e-08,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "root": 96,
+      "cf": 33
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10; relative 1e-5, absolute 1e-7 for root-finding results (confint of tau^2)"
+    },
+    "anova": {
+     "export": [
+      "anova"
+     ],
+     "r_cases": 50,
+     "passed": 50,
+     "failed": 0,
+     "r_error_cases": 1,
+     "r_error_reproduced_with_same_text": 1,
+     "max_rel_gap_in_passing_value_cases": 3.1591501972626148e-09,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 50
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "ranef": {
+     "export": [
+      "ranef"
+     ],
+     "r_cases": 64,
+     "passed": 64,
+     "failed": 0,
+     "r_error_cases": 4,
+     "r_error_reproduced_with_same_text": 4,
+     "max_rel_gap_in_passing_value_cases": 2.8954245407645334e-08,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 64
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "blup": {
+     "export": [
+      "blup"
+     ],
+     "r_cases": 64,
+     "passed": 64,
+     "failed": 0,
+     "r_error_cases": 4,
+     "r_error_reproduced_with_same_text": 4,
+     "max_rel_gap_in_passing_value_cases": 9.930404638704994e-09,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 64
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    },
+    "sigma": {
+     "export": [
+      "sigma"
+     ],
+     "r_cases": 32,
+     "passed": 32,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.1371095425573467e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "cf": 32
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-8, absolute 1e-10"
+    }
+   },
+   "mv_methods": {
+    "fit": {
+     "export": [
+      "rma_mv"
+     ],
+     "r_cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "r_error_cases": 2,
+     "r_error_reproduced_with_same_text": 2,
+     "max_rel_gap_in_passing_value_cases": 8.052029149104171e-07,
+     "cases_with_unnamed_array_where_R_names": 9,
+     "tolerance_kinds": {
+      "mv": 11
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "coef": {
+     "export": [
+      "coef"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 1.2073617064615462e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "vcov": {
+     "export": [
+      "vcov"
+     ],
+     "r_cases": 16,
+     "passed": 16,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 8.052029149104171e-07,
+     "cases_with_unnamed_array_where_R_names": 16,
+     "tolerance_kinds": {
+      "mv": 16
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "fitted": {
+     "export": [
+      "fitted"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 5.121001986870814e-08,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "residuals": {
+     "export": [
+      "residuals"
+     ],
+     "r_cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 4.886852091173763e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 24
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "weights": {
+     "export": [
+      "weights"
+     ],
+     "r_cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "r_error_cases": 4,
+     "r_error_reproduced_with_same_text": 4,
+     "max_rel_gap_in_passing_value_cases": 8.566449817281971e-07,
+     "cases_with_unnamed_array_where_R_names": 8,
+     "tolerance_kinds": {
+      "mv": 24
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "logLik": {
+     "export": [
+      "logLik"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 7.567430167193748e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "deviance": {
+     "export": [
+      "deviance"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 7.567430167193748e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "AIC": {
+     "export": [
+      "AIC"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 4.875296514253064e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "BIC": {
+     "export": [
+      "BIC"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.599768661845992e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "fitstats": {
+     "export": [
+      "fitstats"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 7.567430167193748e-13,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "nobs": {
+     "export": [
+      "nobs"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "df.residual": {
+     "export": [
+      "df_residual"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "model.matrix": {
+     "export": [
+      "model_matrix"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 8,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "predict": {
+     "export": [
+      "predict"
+     ],
+     "r_cases": 25,
+     "passed": 24,
+     "failed": 1,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 7.0372132192217455e-06,
+     "cases_with_unnamed_array_where_R_names": 3,
+     "tolerance_kinds": {
+      "mv": 25
+     },
+     "failing_ids": [
+      "m-konst-mods|predict"
+     ],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "confint": {
+     "export": [
+      "confint"
+     ],
+     "r_cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 2.964218636920542e-06,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mvroot": 16,
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8; relative 1e-4, absolute 1e-6 for profile-likelihood bounds (confint of variance components)"
+    },
+    "anova": {
+     "export": [
+      "anova"
+     ],
+     "r_cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.9474739222301777e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 9
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "ranef": {
+     "export": [
+      "ranef"
+     ],
+     "r_cases": 8,
+     "passed": 7,
+     "failed": 1,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 7.537125814611423e-09,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [
+      "m-konst-mods|ranef"
+     ],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    },
+    "blup": {
+     "export": [
+      "blup"
+     ],
+     "r_cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "r_error_cases": 8,
+     "r_error_reproduced_with_same_text": 8,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "mv": 8
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-5, absolute 1e-8"
+    }
+   },
+   "glmm_methods": {
+    "fit": {
+     "export": [
+      "rma_glmm"
+     ],
+     "r_cases": 9,
+     "passed": 8,
+     "failed": 1,
+     "r_error_cases": 3,
+     "r_error_reproduced_with_same_text": 3,
+     "max_rel_gap_in_passing_value_cases": 5.5179917106091754e-05,
+     "cases_with_unnamed_array_where_R_names": 6,
+     "tolerance_kinds": {
+      "glmm": 9
+     },
+     "failing_ids": [
+      "g-bcg-CMEL-ML|fit"
+     ],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "coef": {
+     "export": [
+      "coef"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 1.3232355452546789e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "vcov": {
+     "export": [
+      "vcov"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.22977261196434e-05,
+     "cases_with_unnamed_array_where_R_names": 6,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "fitted": {
+     "export": [
+      "fitted"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 1.3232355452546789e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "residuals": {
+     "export": [
+      "residuals"
+     ],
+     "r_cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 5.0902937778382714e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 12
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "logLik": {
+     "export": [
+      "logLik"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 8.220605697148853e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "deviance": {
+     "export": [
+      "deviance"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.2470748538204984e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "AIC": {
+     "export": [
+      "AIC"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 6.786239215148902e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "BIC": {
+     "export": [
+      "BIC"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 6.115056523875157e-07,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "fitstats": {
+     "export": [
+      "fitstats"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 3.2470748538204984e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "nobs": {
+     "export": [
+      "nobs"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "df.residual": {
+     "export": [
+      "df_residual"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "model.matrix": {
+     "export": [
+      "model_matrix"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 6,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "predict": {
+     "export": [
+      "predict"
+     ],
+     "r_cases": 19,
+     "passed": 19,
+     "failed": 0,
+     "r_error_cases": 0,
+     "r_error_reproduced_with_same_text": 0,
+     "max_rel_gap_in_passing_value_cases": 2.694134974590374e-05,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 19
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "weights": {
+     "export": [
+      "weights"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "confint": {
+     "export": [
+      "confint"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "anova": {
+     "export": [
+      "anova"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "ranef": {
+     "export": [
+      "ranef"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    },
+    "blup": {
+     "export": [
+      "blup"
+     ],
+     "r_cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "r_error_cases": 6,
+     "r_error_reproduced_with_same_text": 6,
+     "max_rel_gap_in_passing_value_cases": 0.0,
+     "cases_with_unnamed_array_where_R_names": 0,
+     "tolerance_kinds": {
+      "glmm": 6
+     },
+     "failing_ids": [],
+     "tolerance": "relative 1e-4, absolute 1e-6"
+    }
+   }
+  },
+  "by_function_rule": "a case belongs to the function its R call ends in: the field op of the case in spec.json (planning/w5/ASSIGNMENT-RULE-python.md); the functions of a record add up to the record"
+ },
+ "struct_proposal_for_gen_py": {
+  "mhpeto": {
+   "cases": 744,
+   "passes": 744,
+   "tol": "1e-8",
+   "gaps": false,
+   "unrec": false
+  },
+  "methods": {
+   "cases": 1144,
+   "passes": 1140,
+   "tol": "1e-8",
+   "gaps": true,
+   "unrec": false
+  },
+  "methods_print": {
+   "cases": 64,
+   "passes": 64,
+   "tol": "exact text",
+   "gaps": false,
+   "unrec": false
+  },
+  "mv_methods": {
+   "cases": 229,
+   "passes": 227,
+   "tol": "1e-5",
+   "gaps": true,
+   "unrec": false
+  },
+  "mv_methods_print": {
+   "cases": 16,
+   "passes": 16,
+   "tol": "exact text",
+   "gaps": false,
+   "unrec": false
+  },
+  "glmm_methods": {
+   "cases": 136,
+   "passes": 135,
+   "tol": "1e-4",
+   "gaps": true,
+   "unrec": false
+  },
+  "glmm_methods_print": {
+   "cases": 12,
+   "passes": 9,
+   "tol": "exact text",
+   "gaps": true,
+   "unrec": false
+  }
+ },
+ "key_mapping_note": "mhpeto replaces the old 'mhpeto' key (fits, methods, text). methods and methods_print split the old 'methods' (and the uni part of 'print') into non-text and text cases. mv_methods, mv_methods_print, glmm_methods, glmm_methods_print have no old key.",
+ "conflicts_explained": [
+  "cases_total = passed + failed: 2345 = 2335 + 10 + 0 skipped. Every case of spec.json was run in R and in Python; none was dropped.",
+  "A case passes only if every compared quantity is inside its stated tolerance; one failing quantity fails the case. A model fit is itself a case (operation fit), compared on a fixed list of result fields.",
+  "A case = one fixed model x one operation; the same model appears in many cases, so these are not independent data sets.",
+  "Self-test: a 1e-7 relative change in one Python number (and 1e-4 for rma_mv) is flagged (PERTURB=1 python3 compare.py)."
+ ],
+ "not_covered": [
+  "influence family (hatvalues, rstandard, rstudent, cooks_distance, dfbetas, leave1out, cumul, influence) - own record",
+  "as_data_frame*, format_*, render_* helpers, update, simulate, formula, subset/head/tail of list.rma",
+  "rma_mv confint for a named single component (sigma2=, tau2=, rho=...), predict with tau2.levels/gamma2.levels, robust(), vif, profile, permutest, trimfill, selmodel",
+  "rma_glmm: only UM.FS, CM.AL, CM.EL (ML), UM.FS FE, UM.FS with a moderator, IRR UM.FS; no UM.RS, no CM with mods, no control options",
+  "rma_mv: no sparse, no R= (phylogeny), no user W, no spatial structures",
+  "rma_uni: methods GENQ, HSk, DLIT, SJIT; the weights argument for confint; transf with targs",
+  "print/summary at other digits or widths; plots"
+ ]
+}

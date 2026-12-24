@@ -1,0 +1,62 @@
+{
+  "stepcon": {
+    "status": "error",
+    "message": "Please install the 'Rsolnp' package to use this optimizer."
+  },
+  "optimizer_BFGS": {
+    "status": "ok",
+    "beta": 0.132799567404814,
+    "tau2": 0.0811283294238514,
+    "delta": [1, 0.548454059705426],
+    "ll": -44.4643592571478
+  },
+  "optimizer_Nelder-Mead": {
+    "status": "ok",
+    "beta": 0.132832525386675,
+    "tau2": 0.0811268996049089,
+    "delta": [1, 0.54850706241375],
+    "ll": -44.4643594444123
+  },
+  "optimizer_nlminb": {
+    "status": "ok",
+    "beta": 0.132799396441465,
+    "tau2": 0.0811282290386185,
+    "delta": [1, 0.548453389792169],
+    "ll": -44.4643592571394
+  },
+  "optimizer_nlm": {
+    "status": "ok",
+    "beta": 0.132796951774356,
+    "tau2": 0.0811276193116393,
+    "delta": [1, 0.548444052441258],
+    "ll": -44.4643592579262
+  },
+  "optimizer_bobyqa": {
+    "status": "ok",
+    "beta": 0.132799489435684,
+    "tau2": 0.0811282040848353,
+    "delta": [1, 0.548453835791494],
+    "ll": -44.4643592571437
+  },
+  "optimizer_ucminf": {
+    "status": "error",
+    "message": "Optimizer (ucminf::ucminf) did not achieve convergence (convergence = 4)."
+  },
+  "optimizer_nloptr": {
+    "status": "ok",
+    "beta": 0.132798288824013,
+    "tau2": 0.0811173372629984,
+    "delta": [1, 0.548430837653046],
+    "ll": -44.4643593588071
+  },
+  "plot_ci_wald": {
+    "status": "ok",
+    "ys_lb": [1, 0.0594208942706612, 0.0594208942706612],
+    "ys_ub": [1, 1.03748722514019, 1.03748722514019]
+  },
+  "plot_ci_boot": {
+    "status": "ok",
+    "ys_lb": [1, 0.0728356789285746, 0.0728356789285746],
+    "ys_ub": [1, 0.996872721867651, 0.996872721867651]
+  }
+}

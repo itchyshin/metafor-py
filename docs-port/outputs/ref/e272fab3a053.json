@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_rpbtorbis",
+   "out": ""
+  },
+  {
+   "src": "rpb = np.array([0.1, 0.3, 0.45])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_rpbtorbis(rpb))",
+   "out": "[0.12533141 0.37599424 0.56399136]\n"
+  },
+  {
+   "src": "print(transf_rpbtorbis(rpb, pi=0.2))",
+   "out": "[0.14287657 0.42862972 0.64294458]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

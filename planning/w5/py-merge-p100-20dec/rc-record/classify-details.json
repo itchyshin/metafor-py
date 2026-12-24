@@ -1,0 +1,72 @@
+[
+ {
+  "id": "RSparse/sp_blsplit_ties/blocks_names",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns [\"b\", \"a\"]"
+ },
+ {
+  "id": "RSparse/sp_blsplit_ties/blocks_shape",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns [[2, 2], [2, 2]]"
+ },
+ {
+  "id": "RSparse/sp_blsplit_ties/blocks_toarray",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns [{\"dim\": [2, 2], \"values\": [0.19999999999999998, 0.0, 0.0, 0.19999999999999993],"
+ },
+ {
+  "id": "RSparse/sp_blsplit_ties/blocks_cls",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns [\"dgCMatrix\", \"dgCMatrix\"]"
+ },
+ {
+  "id": "RSparse/sp_blsplit_ties/blocks_dimnames",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns [null, null]"
+ },
+ {
+  "id": "RSparse/sp_blsplit_ties/bldiag_back",
+  "name": "RSparse",
+  "kind": "A",
+  "klass": "R fault",
+  "group": "G18",
+  "by_construction": false,
+  "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+  "first_reason": "R stops (Argument 'x' must be a matrix.); port returns {\"dim\": [4, 4], \"values\": [0.19999999999999998, 0.0, 0.0, 0.0, 0.0, 0.1999999999"
+ },
+ {
+  "id": "NA/na/print:as_character",
+  "name": "NA",
+  "kind": "S",
+  "klass": "port bug",
+  "group": "G28",
+  "by_construction": false,
+  "cause": "the port's NA is the float NaN, and format_real prints NaN as 'NaN' since local commit b466f04c (owner ruling of 13 December 2026: NaN prints NaN, None prints NA); R prints NA_real_ as 'NA'",
+  "first_reason": "line 1: R 'NA' vs port 'NaN'"
+ }
+]

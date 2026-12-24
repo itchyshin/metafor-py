@@ -1,0 +1,224 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, transf_lnortod_norm, transf_lnortortet_pearson, transf_rtod",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import (escalc, rma, conv_delta, conv_wald, conv_2x2, transf_logit, transf_dtolnor_norm, transf_dtorpb,\n                     transf_lnortod_norm, transf_rtod, transf_lnortortet_pearson)",
+   "out": ""
+  },
+  {
+   "src": "from metafor._rhelp import R_NA",
+   "out": ""
+  },
+  {
+   "src": "def na(*v):\n    return np.array([R_NA if x is None else float(x) for x in v], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "def drop(d, *names):\n    # R: dat$name <- NULL\n    for nm in names:\n        try:\n            del d[nm]\n        except Exception:\n            d._cols.pop(nm, None)\n    return d",
+   "out": ""
+  },
+  {
+   "src": "print(escalc(measure=\"PLO\", xi=[5, 12], ni=[40, 80]))",
+   "out": "\n       yi     vi \n1 -1.9459 0.2286 \n2 -1.7346 0.0980 \n\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"PR\", xi=[5, 12], ni=[40, 80])",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n      yi     vi \n1 0.1250 0.0027 \n2 0.1500 0.0016 \n\n"
+  },
+  {
+   "src": "print(conv_delta(dat[\"yi\"], dat[\"vi\"], transf=transf_logit).to_pandas())",
+   "out": "         yi        vi\n0 -1.945910  0.228571\n1 -1.734601  0.098039\n"
+  },
+  {
+   "src": "print(conv_delta(\"yi\", \"vi\", data=dat, transf=transf_logit, var_names=(\"yi.t\", \"vi.t\")).to_pandas())",
+   "out": "      yi        vi      yi.t      vi.t\n0  0.125  0.002734 -1.945910  0.228571\n1  0.150  0.001594 -1.734601  0.098039\n"
+  },
+  {
+   "src": "print(conv_delta(\"yi\", \"vi\", data=dat, transf=transf_logit, replace=\"all\").to_pandas())",
+   "out": "         yi        vi\n0 -1.945910  0.228571\n1 -1.734601  0.098039\n"
+  },
+  {
+   "src": "dn = load_dataset(\"dat.normand1999\")",
+   "out": ""
+  },
+  {
+   "src": "print(escalc(measure=\"D2ORN\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\", data=dn))",
+   "out": "\n  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi \n1     1          Edinburgh 155  55   47 156  75   64 -0.5875 0.0356 \n2     2     Orpington-Mild  31  27    7  32  29    4 -0.5813 0.1756 \n3     3 Orpington-Moderate  75  64   17  71 119   29 -3.8441 0.1253 \n4     4   Orpington-Severe  18  66   20  18 137   48 -3.1861 0.4435 \n5     5      Montreal-Home   8  14    8  13  18   11 -0.6600 0.5601 \n6     6  Montreal-Transfer  57  19    7  52  18    4  0.2861 0.1005 \n7     7          Newcastle  34  52   45  33  41   34  0.4541 0.1641 \n8     8               Umea 110  21   16 183  31   27 -0.7024 0.0405 \n9     9            Uppsala  60  30   27  52  23   20  0.4811 0.0988 \n\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"SMD\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\", data=dn, correct=False)",
+   "out": ""
+  },
+  {
+   "src": "print(conv_delta(\"yi\", \"vi\", data=dat, transf=transf_dtolnor_norm, replace=\"all\").to_pandas())",
+   "out": "   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi\n0      1           Edinburgh  155   55  ...   75    64 -0.587457  0.035571\n1      2      Orpington-Mild   31   27  ...   29     4 -0.581282  0.175582\n2      3  Orpington-Moderate   75   64  ...  119    29 -3.844051  0.125250\n3      4    Orpington-Severe   18   66  ...  137    48 -3.186060  0.443486\n4      5       Montreal-Home    8   14  ...   18    11 -0.660000  0.560107\n5      6   Montreal-Transfer   57   19  ...   18     4  0.286056  0.100494\n6      7           Newcastle   34   52  ...   41    34  0.454150  0.164113\n7      8                Umea  110   21  ...   31    27 -0.702396  0.040469\n8      9             Uppsala   60   30  ...   23    20  0.481056  0.098764\n\n[9 rows x 10 columns]\n"
+  },
+  {
+   "src": "print(escalc(measure=\"RPB\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\", data=dn))",
+   "out": "\n  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi \n1     1          Edinburgh 155  55   47 156  75   64 -0.1758 0.0030 \n2     2     Orpington-Mild  31  27    7  32  29    4 -0.1762 0.0151 \n3     3 Orpington-Moderate  75  64   17  71 119   29 -0.7609 0.0009 \n4     4   Orpington-Severe  18  66   20  18 137   48 -0.7048 0.0055 \n5     5      Montreal-Home   8  14    8  13  18   11 -0.2001 0.0474 \n6     6  Montreal-Transfer  57  19    7  52  18    4  0.0871 0.0092 \n7     7          Newcastle  34  52   45  33  41   34  0.1384 0.0147 \n8     8               Umea 110  21   16 183  31   27 -0.2026 0.0031 \n9     9            Uppsala  60  30   27  52  23   20  0.1452 0.0086 \n\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"SMD\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\", data=dn, correct=False)",
+   "out": ""
+  },
+  {
+   "src": "print(conv_delta(\"yi\", \"vi\", data=dat, transf=transf_dtorpb, n1i=\"n1i\", n2i=\"n2i\", replace=\"all\").to_pandas())",
+   "out": "   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi\n0      1           Edinburgh  155   55  ...   75    64 -0.175810  0.002992\n1      2      Orpington-Mild   31   27  ...   29     4 -0.176188  0.015145\n2      3  Orpington-Moderate   75   64  ...  119    29 -0.760853  0.000870\n3      4    Orpington-Severe   18   66  ...  137    48 -0.704784  0.005497\n4      5       Montreal-Home    8   14  ...   18    11 -0.200087  0.047438\n5      6   Montreal-Transfer   57   19  ...   18     4  0.087066  0.009169\n6      7           Newcastle   34   52  ...   41    34  0.138363  0.014655\n7      8                Umea  110   21  ...   31    27 -0.202555  0.003095\n8      9             Uppsala   60   30  ...   23    20  0.145164  0.008618\n\n[9 rows x 10 columns]\n"
+  },
+  {
+   "src": "dat = dict(study=np.arange(1.0, 7),\n           m1i=na(2.03, None, None, None, None, None), sd1i=na(0.95, None, None, None, None, None),\n           n1i=na(32, 95, 145, None, None, None),\n           m2i=na(1.25, None, None, None, None, None), sd2i=na(1.04, None, None, None, None, None),\n           n2i=na(30, 99, 155, None, None, None),\n           tval=na(None, 2.12, None, None, None, None), dval=na(None, None, 0.37, None, None, None),\n           ai=na(None, None, None, 26, None, None), bi=na(None, None, None, 58, None, None),\n           ci=na(None, None, None, 11, None, None), di=na(None, None, None, 74, None, None),\n           **{\"or\": na(None, None, None, None, 2.56, None)}, lower=na(None, None, None, None, 1.23, None),\n           upper=na(None, None, None, None, 5.30, None),\n           corr=na(None, None, None, None, None, 0.32), ntot=na(None, None, None, None, None, 86))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'study': array([1., 2., 3., 4., 5., 6.]), 'm1i': array([2.03,  nan,  nan,  nan,  nan,  nan]), 'sd1i': array([0.95,  nan,  nan,  nan,  nan,  nan]), 'n1i': array([ 32.,  95., 145.,  nan,  nan,  nan]), 'm2i': array([1.25,  nan,  nan,  nan,  nan,  nan]), 'sd2i': array([1.04,  nan,  nan,  nan,  nan,  nan]), 'n2i': array([ 30.,  99., 155.,  nan,  nan,  nan]), 'tval': array([ nan, 2.12,  nan,  nan,  nan,  nan]), 'dval': array([ nan,  nan, 0.37,  nan,  nan,  nan]), 'ai': array([nan, nan, nan, 26., nan, nan]), 'bi': array([nan, nan, nan, 58., nan, nan]), 'ci': array([nan, nan, nan, 11., nan, nan]), 'di': array([nan, nan, nan, 74., nan, nan]), 'or': array([ nan,  nan,  nan,  nan, 2.56,  nan]), 'lower': array([ nan,  nan,  nan,  nan, 1.23,  nan]), 'upper': array([nan, nan, nan, nan, 5.3, nan]), 'corr': array([ nan,  nan,  nan,  nan,  nan, 0.32]), 'ntot': array([nan, nan, nan, nan, nan, 86.])}\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"SMD\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\",\n             ti=\"tval\", di=\"dval\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr \n1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA \n2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA \n3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA \n4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA \n5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA \n6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 \n  ntot     yi     vi \n1   NA 0.7744 0.0694 \n2   NA 0.3033 0.0209 \n3   NA 0.3691 0.0136 \n4   NA     NA     NA \n5   NA     NA     NA \n6   86     NA     NA \n\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"OR2DN\", ai=\"ai\", bi=\"bi\", ci=\"ci\", di=\"di\", data=dat, replace=False)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr \n1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA \n2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA \n3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA \n4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA \n5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA \n6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 \n  ntot     yi     vi \n1   NA 0.7744 0.0694 \n2   NA 0.3033 0.0209 \n3   NA 0.3691 0.0136 \n4   NA 0.6690 0.0588 \n5   NA     NA     NA \n6   86     NA     NA \n\n"
+  },
+  {
+   "src": "dat = conv_wald(out=\"or\", ci_lb=\"lower\", ci_ub=\"upper\", data=dat, transf=np.log, var_names=(\"lnor\", \"vlnor\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study   m1i  sd1i    n1i   m2i  ...  ntot        yi        vi      lnor     vlnor\n0    1.0  2.03  0.95   32.0  1.25  ...   NaN  0.774448  0.069420       NaN       NaN\n1    2.0   NaN   NaN   95.0   NaN  ...   NaN  0.303288  0.020864       NaN       NaN\n2    3.0   NaN   NaN  145.0   NaN  ...   NaN  0.369068  0.013575       NaN       NaN\n3    4.0   NaN   NaN    NaN   NaN  ...   NaN  0.668984  0.058816       NaN       NaN\n4    5.0   NaN   NaN    NaN   NaN  ...   NaN       NaN       NaN  0.940007  0.138855\n5    6.0   NaN   NaN    NaN   NaN  ...  86.0       NaN       NaN       NaN       NaN\n\n[6 rows x 22 columns]\n"
+  },
+  {
+   "src": "dat = conv_delta(\"lnor\", \"vlnor\", data=dat, transf=transf_lnortod_norm, var_names=(\"yi\", \"vi\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study   m1i  sd1i    n1i   m2i  ...  ntot        yi        vi      lnor     vlnor\n0    1.0  2.03  0.95   32.0  1.25  ...   NaN  0.774448  0.069420       NaN       NaN\n1    2.0   NaN   NaN   95.0   NaN  ...   NaN  0.303288  0.020864       NaN       NaN\n2    3.0   NaN   NaN  145.0   NaN  ...   NaN  0.369068  0.013575       NaN       NaN\n3    4.0   NaN   NaN    NaN   NaN  ...   NaN  0.668984  0.058816       NaN       NaN\n4    5.0   NaN   NaN    NaN   NaN  ...   NaN  0.569701  0.051003  0.940007  0.138855\n5    6.0   NaN   NaN    NaN   NaN  ...  86.0       NaN       NaN       NaN       NaN\n\n[6 rows x 22 columns]\n"
+  },
+  {
+   "src": "drop(dat, \"lnor\", \"vlnor\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"COR\", ri=\"corr\", ni=\"ntot\", data=dat, var_names=(\"ri\", \"vri\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr \n1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA \n2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA \n3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA \n4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA \n5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA \n6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 \n  ntot        yi         vi     ri    vri \n1   NA 0.7744483 0.06942019     NA     NA \n2   NA 0.3032878 0.02086440     NA     NA \n3   NA 0.3690679 0.01357518     NA     NA \n4   NA 0.6689838 0.05881562     NA     NA \n5   NA 0.5697014 0.05100275     NA     NA \n6   86        NA         NA 0.3200 0.0095 \n\n"
+  },
+  {
+   "src": "dat = conv_delta(\"ri\", \"vri\", data=dat, transf=transf_rtod, var_names=(\"yi\", \"vi\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study   m1i  sd1i    n1i   m2i  ...  ntot        yi        vi    ri       vri\n0    1.0  2.03  0.95   32.0  1.25  ...   NaN  0.774448  0.069420   NaN       NaN\n1    2.0   NaN   NaN   95.0   NaN  ...   NaN  0.303288  0.020864   NaN       NaN\n2    3.0   NaN   NaN  145.0   NaN  ...   NaN  0.369068  0.013575   NaN       NaN\n3    4.0   NaN   NaN    NaN   NaN  ...   NaN  0.668984  0.058816   NaN       NaN\n4    5.0   NaN   NaN    NaN   NaN  ...   NaN  0.569701  0.051003   NaN       NaN\n5    6.0   NaN   NaN    NaN   NaN  ...  86.0  0.528151  0.029547  0.32  0.009479\n\n[6 rows x 22 columns]\n"
+  },
+  {
+   "src": "drop(dat, \"ri\", \"vri\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study   m1i  sd1i    n1i   m2i  ...  upper  corr  ntot        yi        vi\n0    1.0  2.03  0.95   32.0  1.25  ...    NaN   NaN   NaN  0.774448  0.069420\n1    2.0   NaN   NaN   95.0   NaN  ...    NaN   NaN   NaN  0.303288  0.020864\n2    3.0   NaN   NaN  145.0   NaN  ...    NaN   NaN   NaN  0.369068  0.013575\n3    4.0   NaN   NaN    NaN   NaN  ...    NaN   NaN   NaN  0.668984  0.058816\n4    5.0   NaN   NaN    NaN   NaN  ...    5.3   NaN   NaN  0.569701  0.051003\n5    6.0   NaN   NaN    NaN   NaN  ...    NaN  0.32  86.0  0.528151  0.029547\n\n[6 rows x 20 columns]\n"
+  },
+  {
+   "src": "print(rma(\"yi\", \"vi\", data=dat, method=\"EE\"))",
+   "out": "\nEqual-Effects Model (k = 6)\n\nI^2 (total heterogeneity / total variability):   0.00%\nH^2 (total variability / sampling variability):  0.87\n\nTest for Heterogeneity:\nQ(df = 5) = 4.3327, p-val = 0.5026\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.4519  0.0696  6.4933  <.0001  0.3155  0.5883  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "dat = dict(study=np.arange(1.0, 7),\n           ri=na(0.42, None, None, None, None, None), tval=na(None, 2.85, None, None, None, None),\n           phi=na(None, None, None, 0.27, None, None), ni=na(93, 182, None, 112, None, None),\n           ai=na(None, None, None, None, 61, None), bi=na(None, None, None, None, 36, None),\n           ci=na(None, None, None, None, 39, None), di=na(None, None, None, None, 57, None),\n           **{\"or\": na(None, None, None, None, None, 1.86)}, lower=na(None, None, None, None, None, 1.12),\n           upper=na(None, None, None, None, None, 3.10),\n           m1i=na(None, None, 54.1, None, None, None), sd1i=na(None, None, 5.79, None, None, None),\n           n1i=na(None, None, 66, 75, None, None),\n           m2i=na(None, None, 51.7, None, None, None), sd2i=na(None, None, 6.23, None, None, None),\n           n2i=na(None, None, 65, 88, None, None))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'study': array([1., 2., 3., 4., 5., 6.]), 'ri': array([0.42,  nan,  nan,  nan,  nan,  nan]), 'tval': array([ nan, 2.85,  nan,  nan,  nan,  nan]), 'phi': array([ nan,  nan,  nan, 0.27,  nan,  nan]), 'ni': array([ 93., 182.,  nan, 112.,  nan,  nan]), 'ai': array([nan, nan, nan, nan, 61., nan]), 'bi': array([nan, nan, nan, nan, 36., nan]), 'ci': array([nan, nan, nan, nan, 39., nan]), 'di': array([nan, nan, nan, nan, 57., nan]), 'or': array([ nan,  nan,  nan,  nan,  nan, 1.86]), 'lower': array([ nan,  nan,  nan,  nan,  nan, 1.12]), 'upper': array([nan, nan, nan, nan, nan, 3.1]), 'm1i': array([ nan,  nan, 54.1,  nan,  nan,  nan]), 'sd1i': array([ nan,  nan, 5.79,  nan,  nan,  nan]), 'n1i': array([nan, nan, 66., 75., nan, nan]), 'm2i': array([ nan,  nan, 51.7,  nan,  nan,  nan]), 'sd2i': array([ nan,  nan, 6.23,  nan,  nan,  nan]), 'n2i': array([nan, nan, 65., 88., nan, nan])}\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"COR\", ri=\"ri\", ni=\"ni\", ti=\"tval\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i \n1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 \n4     4   NA   NA 0.27 112 NA NA NA NA   NA    NA    NA   NA   NA  75   NA   NA \n5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA \n6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA \n  n2i     yi     vi \n1  NA 0.4200 0.0074 \n2  NA 0.2078 0.0051 \n3  65     NA     NA \n4  88     NA     NA \n5  NA     NA     NA \n6  NA     NA     NA \n\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"RBIS\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\", data=dat,\n             replace=False)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i \n1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 \n4     4   NA   NA 0.27 112 NA NA NA NA   NA    NA    NA   NA   NA  75   NA   NA \n5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA \n6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA \n  n2i     yi     vi \n1  NA 0.4200 0.0074 \n2  NA 0.2078 0.0051 \n3  65 0.2471 0.0109 \n4  88     NA     NA \n5  NA     NA     NA \n6  NA     NA     NA \n\n"
+  },
+  {
+   "src": "dat = conv_2x2(ri=\"phi\", ni=\"ni\", n1i=\"n1i\", n2i=\"n2i\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi\n0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373\n1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058\n2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938\n3    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0       NaN       NaN\n4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN\n5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN\n\n[6 rows x 20 columns]\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"RTET\", ai=\"ai\", bi=\"bi\", ci=\"ci\", di=\"di\", data=dat, replace=False)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i \n1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA \n3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 \n4     4   NA   NA 0.27 112 65 10 23 14   NA    NA    NA   NA   NA  75   NA   NA \n5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA \n6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA \n  n2i     yi     vi \n1  NA 0.4200 0.0074 \n2  NA 0.2078 0.0051 \n3  65 0.2471 0.0109 \n4  88 0.4654 0.0203 \n5  NA 0.3429 0.0107 \n6  NA     NA     NA \n\n"
+  },
+  {
+   "src": "dat = conv_wald(out=\"or\", ci_lb=\"lower\", ci_ub=\"upper\", data=dat, transf=np.log, var_names=(\"lnor\", \"vlnor\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study    ri  tval   phi     ni  ...   n2i        yi        vi      lnor     vlnor\n0    1.0  0.42   NaN   NaN   93.0  ...   NaN  0.420000  0.007373       NaN       NaN\n1    2.0   NaN  2.85   NaN  182.0  ...   NaN  0.207790  0.005058       NaN       NaN\n2    3.0   NaN   NaN   NaN    NaN  ...  65.0  0.247129  0.010938       NaN       NaN\n3    4.0   NaN   NaN  0.27  112.0  ...  88.0  0.465375  0.020262       NaN       NaN\n4    5.0   NaN   NaN   NaN    NaN  ...   NaN  0.342922  0.010729       NaN       NaN\n5    6.0   NaN   NaN   NaN    NaN  ...   NaN       NaN       NaN  0.620576  0.067453\n\n[6 rows x 22 columns]\n"
+  },
+  {
+   "src": "dat = conv_delta(\"lnor\", \"vlnor\", data=dat, transf=transf_lnortortet_pearson, var_names=(\"yi\", \"vi\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study    ri  tval   phi     ni  ...   n2i        yi        vi      lnor     vlnor\n0    1.0  0.42   NaN   NaN   93.0  ...   NaN  0.420000  0.007373       NaN       NaN\n1    2.0   NaN  2.85   NaN  182.0  ...   NaN  0.207790  0.005058       NaN       NaN\n2    3.0   NaN   NaN   NaN    NaN  ...  65.0  0.247129  0.010938       NaN       NaN\n3    4.0   NaN   NaN  0.27  112.0  ...  88.0  0.465375  0.020262       NaN       NaN\n4    5.0   NaN   NaN   NaN    NaN  ...   NaN  0.342922  0.010729       NaN       NaN\n5    6.0   NaN   NaN   NaN    NaN  ...   NaN  0.239415  0.009347  0.620576  0.067453\n\n[6 rows x 22 columns]\n"
+  },
+  {
+   "src": "drop(dat, \"lnor\", \"vlnor\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi\n0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373\n1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058\n2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938\n3    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0  0.465375  0.020262\n4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.342922  0.010729\n5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.239415  0.009347\n\n[6 rows x 20 columns]\n"
+  },
+  {
+   "src": "print(rma(\"yi\", \"vi\", data=dat, method=\"EE\"))",
+   "out": "\nEqual-Effects Model (k = 6)\n\nI^2 (total heterogeneity / total variability):   13.82%\nH^2 (total variability / sampling variability):  1.16\n\nTest for Heterogeneity:\nQ(df = 5) = 5.8020, p-val = 0.3260\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.2984  0.0385  7.7476  <.0001  0.2229  0.3738  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

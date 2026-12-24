@@ -1,0 +1,128 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, plot",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, vif",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.bangertdrowns2004\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ length + wic + feedback + info + pers + imag + meta\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(vif(res))",
+   "out": "\nlength     wic  feedback    info    pers    imag    meta \n1.5371  1.3860    1.6490  1.8340  5.6780  1.1554  4.5333 \n\n"
+  },
+  {
+   "src": "print(vif(res, sim=True, seed=1234))",
+   "out": "\n             vif  prop \nlength    1.5371  0.95 \nwic       1.3860  0.86 \nfeedback  1.6490  0.98 \ninfo      1.8340  0.98 \npers      5.6780  1.00 \nimag      1.1554  0.47 \nmeta      4.5333  1.00 \n\n"
+  },
+  {
+   "src": "print(vif(res, reestimate=True))",
+   "out": "\nlength     wic  feedback    info    pers    imag    meta \n1.3877  1.2043    1.5060  1.4980  5.2195  1.4386  4.3244 \n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ scale(length) + scale(wic) + scale(feedback) + scale(info) + scale(pers) + scale(imag) + scale(meta)\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(vif(res, reestimate=True))",
+   "out": "\nscale(length)  scale(wic)  scale(feedback)  scale(info)  scale(pers)  scale(imag)  scale(meta) \n       1.3877      1.2043           1.5060       1.4980       5.2195       1.4386       4.3244 \n\n"
+  },
+  {
+   "src": "print(vif(res, reestimate=True, table=True))",
+   "out": "\n                estimate     se    zval   pval   ci.lb  ci.ub    vif    sif \nintrcpt           0.1825 0.0406  4.4898 <.0001  0.1028 0.2621     NA     NA \nscale(length)     0.0458 0.0496  0.9240 0.3555 -0.0514 0.1431 1.3877 1.1780 \nscale(wic)       -0.0210 0.0487 -0.4308 0.6666 -0.1164 0.0744 1.2043 1.0974 \nscale(feedback)   0.0329 0.0524  0.6265 0.5310 -0.0699 0.1357 1.5060 1.2272 \nscale(info)      -0.0460 0.0418 -1.1006 0.2711 -0.1280 0.0360 1.4980 1.2239 \nscale(pers)      -0.0573 0.0956 -0.5992 0.5490 -0.2446 0.1301 5.2195 2.2846 \nscale(imag)       0.1004 0.0452  2.2233 0.0262  0.0119 0.1890 1.4386 1.1994 \nscale(meta)       0.0981 0.0850  1.1537 0.2486 -0.0685 0.2647 4.3244 2.0795 \n\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.mcdaniel1994\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"ZCOR\", ri=\"ri\", ni=\"ni\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ factor(type) + factor(struct)\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 145; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.0302 (SE = 0.0054)\ntau (square root of estimated tau^2 value):             0.1737\nI^2 (residual heterogeneity / unaccounted variability): 80.11%\nH^2 (unaccounted variability / sampling variability):   5.03\nR^2 (amount of heterogeneity accounted for):            0.82%\n\nTest for Residual Heterogeneity:\nQE(df = 141) = 699.1018, p-val < .0001\n\nTest of Moderators (coefficients 2:4):\nQM(df = 3) = 4.8181, p-val = 0.1856\n\nModel Results:\n\n                 estimate      se     zval    pval    ci.lb   ci.ub      \nintrcpt            0.2652  0.0228  11.6339  <.0001   0.2206  0.3099  *** \nfactor(type)p     -0.0688  0.0916  -0.7506  0.4529  -0.2483  0.1108      \nfactor(type)s      0.0402  0.0622   0.6455  0.5186  -0.0818  0.1622      \nfactor(struct)u   -0.0653  0.0424  -1.5394  0.1237  -0.1485  0.0179      \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(vif(res))",
+   "out": "\nfactor(type)p  factor(type)s  factor(struct)u \n       1.0703         1.0431           1.1107 \n\n"
+  },
+  {
+   "src": "vifs = vif(res, sim=True, seed=1234)",
+   "out": ""
+  },
+  {
+   "src": "print(vifs)",
+   "out": "\n                    vif  prop \nfactor(type)p    1.0703  0.99 \nfactor(type)s    1.0431  0.97 \nfactor(struct)u  1.1107  1.00 \n\n"
+  },
+  {
+   "src": "plot(vifs, lwd=[2, 2], breaks=np.arange(1, 2 + 1e-9, 0.0015), xlim=[1, 1.08])",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ factor(type) + factor(struct)\", scale=\"~ factor(type) + factor(struct)\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nLocation-Scale Model (k = 145; tau^2 estimator: REML)\n\nTest for Residual Heterogeneity:\nQE(df = 141) = 699.1018, p-val < .0001\n\nTest of Location Coefficients (coefficients 2:4):\nQM(df = 3) = 8.7224, p-val = 0.0332\n\nModel Results (Location):\n\n                 estimate      se     zval    pval    ci.lb   ci.ub      \nintrcpt            0.2646  0.0260  10.1919  <.0001   0.2137  0.3154  *** \nfactor(type)p     -0.0707  0.0543  -1.3029  0.1926  -0.1770  0.0356      \nfactor(type)s      0.0287  0.0499   0.5756  0.5649  -0.0691  0.1266      \nfactor(struct)u   -0.0656  0.0357  -1.8385  0.0660  -0.1356  0.0043    . \n\nTest of Scale Coefficients (coefficients 2:4):\nQM(df = 3) = 10.0588, p-val = 0.0181\n\nModel Results (Scale):\n\n                 estimate      se      zval    pval     ci.lb    ci.ub      \nintrcpt           -3.1082  0.2150  -14.4600  <.0001   -3.5295  -2.6869  *** \nfactor(type)p     -3.1571  9.5671   -0.3300  0.7414  -21.9081  15.5940      \nfactor(type)s     -1.6582  1.0660   -1.5556  0.1198   -3.7474   0.4311      \nfactor(struct)u   -1.4484  0.5121   -2.8285  0.0047   -2.4520  -0.4447   ** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "v = vif(res)",
+   "out": ""
+  },
+  {
+   "src": "print(v)",
+   "out": "\nLocation Coefficients:\n\nfactor(type)p  factor(type)s  factor(struct)u \n       1.0585         1.1737           1.2137 \n\nScale Coefficients:\n\nfactor(type)p  factor(type)s  factor(struct)u \n       1.0069         1.0073           1.0142 \n\n"
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + alloc + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(vif(res, table=True))",
+   "out": "\n                estimate      se    zval   pval    ci.lb   ci.ub    vif    sif \nintrcpt         -14.4984 38.3943 -0.3776 0.7057 -89.7498 60.7531     NA     NA \nablat            -0.0236  0.0132 -1.7816 0.0748  -0.0495  0.0024 1.7697 1.3303 \nallocrandom      -0.3421  0.4180 -0.8183 0.4132  -1.1613  0.4772 2.0858 1.4442 \nallocsystematic   0.0101  0.4467  0.0226 0.9820  -0.8654  0.8856 2.0193 1.4210 \nyear              0.0075  0.0194  0.3849 0.7003  -0.0306  0.0456 1.9148 1.3838 \n\n"
+  },
+  {
+   "src": "print(vif(res, btt=[3, 4]))",
+   "out": "\nCollinearity Diagnostics (coefficients 3:4):\nGVIF = 1.2339, GSIF = 1.0540\n\n"
+  },
+  {
+   "src": "print(vif(res, btt=\"alloc\"))",
+   "out": "\nCollinearity Diagnostics (coefficients 3:4):\nGVIF = 1.2339, GSIF = 1.0540\n\n"
+  },
+  {
+   "src": "print(vif(res, btt=[2, [3, 4], 5], sim=True, seed=1234))",
+   "out": "\n  coefs m    vif    sif prop \n1     2 1 1.7697 1.3303 0.83 \n2   3:4 2 1.2339 1.0540 0.23 \n3     5 1 1.9148 1.3838 0.87 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 10.1,
+ "python": "3.13.2"
+}

@@ -1,0 +1,337 @@
+{
+  "topic": "fsn",
+  "title": "Fail-Safe N Analysis (File Drawer Analysis)",
+  "r_functions": [
+    "fsn"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "fsn",
+        "r_name": "fsn",
+        "signature": "fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, exact=False, verbose=False, digits=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to compute the fail-safe N (also called a file drawer analysis).",
+  "usage": [
+    "fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, exact=False, verbose=False, digits=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "a vector with the effect size estimates or a fitted model (from rma() or rma_uni()).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "vi",
+      "native_name": "vi",
+      "default": "None",
+      "description": "vector with the corresponding sampling variances. Ignored if x is a fitted model.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "sei",
+      "native_name": "sei",
+      "default": "None",
+      "description": "vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "subset",
+      "native_name": null,
+      "default": null,
+      "description": "optional (logical or numeric) vector to specify the subset of studies that should be used for the calculation. Ignored if x is a fitted model.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet; subset the vectors before passing them."
+    },
+    {
+      "r_name": "data",
+      "native_name": null,
+      "default": null,
+      "description": "optional data frame containing the variables given to the arguments above.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet; pass the columns themselves (for example fsn(dat[\"yi\"], dat[\"vi\"]))."
+    },
+    {
+      "r_name": "type",
+      "native_name": "type",
+      "default": "None",
+      "description": "optional string to specify the type of method to use for the calculation of the fail-safe N. Possible options are \"Rosenthal\" (the default when x is a vector with estimates), \"Orwin\", \"Rosenberg\", or \"General\" (the default when x is a fitted model). Can be abbreviated. See Details.",
+      "availability": "available",
+      "note": "\"Binomial\" is also accepted."
+    },
+    {
+      "r_name": "alpha",
+      "native_name": "alpha",
+      "default": "0.05",
+      "description": "target alpha level for the Rosenthal, Rosenberg, and General methods (the default is 0.05).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "target",
+      "native_name": "target",
+      "default": "None",
+      "description": "target pooled estimate for the Orwin and General methods.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "method",
+      "native_name": "method",
+      "default": "None",
+      "description": "optional string to specify the model fitting method for type=\"General\" (if unspecified, either \"REML\" by default or the method that was used in fitting the model). See rma_uni for options.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "exact",
+      "native_name": "exact",
+      "default": "False",
+      "description": "logical to specify whether the general method should be based on exact (but slower) or approximate (but faster) calculations.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "verbose",
+      "native_name": "verbose",
+      "default": "False",
+      "description": "logical to specify whether output should be generated on the progress of the calculations for type=\"General\" (the default is False).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "The recognised extra arguments are listed next."
+    },
+    {
+      "r_name": null,
+      "native_name": "pool",
+      "default": "\"stouffer\"",
+      "description": "how p-values are combined for the Rosenthal method: \"stouffer\" (default) or \"fisher\". Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "mumiss",
+      "default": "0",
+      "description": "average effect of the studies assumed to be in the file drawer (default 0, i.e. null results). Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "maxint",
+      "default": "10**7",
+      "description": "upper bound on the reported fail-safe N. Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "tol",
+      "default": "eps^0.25",
+      "description": "tolerance of the root search used by the iterative methods. Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "maxiter",
+      "default": "1000",
+      "description": "maximum number of iterations of the root search. Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "interval",
+      "default": "None",
+      "description": "search interval of the root search (default (0, 50k)). Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "tau2",
+      "default": "None",
+      "description": "fix the amount of heterogeneity for type=\"General\". Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "test",
+      "default": "None",
+      "description": "test used for type=\"General\" (for example \"z\" or \"t\"). Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    },
+    {
+      "r_name": null,
+      "native_name": "weighted",
+      "default": "None",
+      "description": "switch inverse-variance weighting on or off (Orwin and General methods). Passed through **ddd.",
+      "availability": "available",
+      "note": "Native argument (in R it is passed through ...)."
+    }
+  ],
+  "details": [
+    "The function can be used to calculate the 'fail-safe N', that is, the minimum number of studies averaging null results that would have to be added to a given set of $k$ studies to change the conclusion of a meta-analysis. If this number is small (in relation to the actual number of studies), then this indicates that the results based on the observed studies are not robust to publication bias (of the form assumed by the method, that is, where a set of studies averaging null results is missing). The method is also called a 'file drawer analysis' as it assumes that there is a set of studies averaging null results hiding in file drawers, which can overturn the findings from a meta-analysis. There are various types of methods that are all based on the same principle, which are described in more detail further below. Note that the fail-safe N is not an estimate of the number of missing studies, only how many studies must be hiding in file drawers for the findings to be overturned.",
+    "Via argument x, one can either pass a vector with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or a fitted model. When passing a model object to argument x, the model must be a model without moderators (i.e., either an equal- or a random-effects model).",
+    {
+      "heading": "Rosenthal Method",
+      "paragraphs": [
+        "The Rosenthal method (type=\"Rosenthal\") calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the (one-tailed) combined significance level (i.e., p-value) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The calculation is based on Stouffer's method for combining p-values and is described in Rosenthal (1979). Note that the method is primarily of interest for historical reasons, but the other methods described below are more closely aligned with the way meta-analyses are typically conducted in practice."
+      ]
+    },
+    {
+      "heading": "Orwin Method",
+      "paragraphs": [
+        "The Orwin method (type=\"Orwin\") calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the pooled estimate to a target value (as specified via the target argument). The method is described in Orwin (1983). When vi (or sei) is not specified, the method is based on the unweighted average of the estimates; otherwise, the method uses the inverse-variance weighted average. If the target argument is not specified, then the target value will be equal to the (unweighted) average of the estimates divided by 2 (which is entirely arbitrary and will always lead to a fail-safe N number that is equal to $k$). One should really set target to a value that reflects a pooled estimate that would be considered to be practically irrelevant. Note that if target has the opposite sign as the actually observed average, then its sign is automatically flipped."
+      ]
+    },
+    {
+      "heading": "Rosenberg Method",
+      "paragraphs": [
+        "The Rosenberg method (type=\"Rosenberg\") calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the significance level (i.e., p-value) of the pooled estimate (as estimated based on an equal-effects model) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The method is described in Rosenberg (2005). Note that the p-value is calculated based on a standard normal distribution (instead of a t-distribution, as suggested by Rosenberg, 2005), but the difference is typically negligible."
+      ]
+    },
+    {
+      "heading": "General Method",
+      "paragraphs": [
+        "This method is a generalization of the methods by Orwin and Rosenberg (see Viechtbauer, 2024). By default (i.e., when target is not specified), it calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the significance level (i.e., p-value) of the pooled estimate (as estimated based on a chosen model) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The type of model that is used in the calculation is chosen via the method argument. If this is unspecified, then a random-effects model is automatically used (using method=\"REML\") or the method that was used in fitting the model (see rma_uni for options). Therefore, when setting method=\"EE\", then an equal-effects model is used, which yields (essentially) identical results as Rosenberg's method.",
+        "If target is specified, then the method calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the pooled estimate (as estimated based on a chosen model) to a target value (as specified via the target argument). As described above, the type of model that is used in the calculation is chosen via the method argument. When setting method=\"EE\", then an equal-effects model is used, which yields (essentially) identical results as Orwin's method with inverse-variance weights.",
+        "The method uses an iterative algorithm for calculating the fail-safe N, which can be computationally expensive especially when N is large. By default, the method uses approximate (but faster) calculations, but when setting exact=True, the method uses exact (but slower) calculations. The difference between the two is typically negligible. If N is larger than $10^7$, then the calculated number is given as >1e+07."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "An object of class BiasResult (kind \"fsn\") with attribute access (for example res.fsnum). Some components may be nan if they are not applicable to the chosen method. The results are formatted with render_fsn() and printed with print().",
+    "fields": [
+      {
+        "r_name": "type",
+        "native_name": "type",
+        "description": "the type of method used."
+      },
+      {
+        "r_name": "fsnum",
+        "native_name": "fsnum",
+        "description": "the calculated fail-safe N."
+      },
+      {
+        "r_name": "est",
+        "native_name": "est",
+        "description": "the pooled estimate based on the observed studies (also available as meanes)."
+      },
+      {
+        "r_name": "tau2",
+        "native_name": "tau2",
+        "description": "the estimated amount of heterogeneity based on the observed studies."
+      },
+      {
+        "r_name": "pval",
+        "native_name": "pval",
+        "description": "the p-value of the observed results."
+      },
+      {
+        "r_name": "alpha",
+        "native_name": "alpha",
+        "description": "the specified target alpha level."
+      },
+      {
+        "r_name": "target",
+        "native_name": "target",
+        "description": "the target pooled estimate."
+      },
+      {
+        "r_name": "est.fsn",
+        "native_name": "est_fsn",
+        "description": "the pooled estimate when combining the observed studies with those in the file drawer."
+      },
+      {
+        "r_name": "tau2.fsn",
+        "native_name": "tau2_fsn",
+        "description": "the estimated amount of heterogeneity when combining the observed studies with those in the file drawer."
+      },
+      {
+        "r_name": "pval.fsn",
+        "native_name": "pval_fsn",
+        "description": "the p-value when combining the observed studies with those in the file drawer."
+      },
+      {
+        "r_name": "...",
+        "native_name": "method, ub_sign, digits",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": "If the significance level of the pooled estimate is already above the specified alpha level or if the pooled estimate is already below the target value for the given set of studies, then the fail-safe N value is zero.",
+  "references": [
+    "Rosenthal, R. (1979). The \"file drawer problem\" and tolerance for null results. Psychological Bulletin, 86(3), 638-641. https://doi.org/10.1037/0033-2909.86.3.638",
+    "Orwin, R. G. (1983). A fail-safe N for effect size in meta-analysis. Journal of Educational Statistics, 8(2), 157-159. https://doi.org/10.3102/10769986008002157",
+    "Rosenberg, M. S. (2005). The file-drawer problem revisited: A general weighted method for calculating fail-safe numbers in meta-analysis. Evolution, 59(2), 464-468. https://doi.org/10.1111/j.0014-3820.2005.tb01004.x",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+    "Viechtbauer, W. (2024). A fail-safe N computation based on the random-effects model. Annual Meeting of the Society for Research Synthesis Methodology, Amsterdam, The Netherlands. https://www.wvbauer.com/lib/exe/fetch.php/talks:2024_viechtbauer_srsm_fail_safe_n.pdf"
+  ],
+  "see_also": [
+    "regtest",
+    "ranktest",
+    "trimfill",
+    "tes",
+    "selmodel"
+  ],
+  "examples": {
+    "file": "examples/rd/fsn.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "vi",
+    "sei",
+    "subset",
+    "data",
+    "type",
+    "alpha",
+    "target",
+    "method",
+    "exact",
+    "verbose",
+    "digits",
+    "..."
+  ]
+}

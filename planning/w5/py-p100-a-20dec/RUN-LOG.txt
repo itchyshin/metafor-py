@@ -1,0 +1,154 @@
+2026-12-20 06:30:36 START pc
+  pc run_py.py exit 0 (49 s)
+  pc compare.py exit 0 (1 s)
+  pc classify.py exit 0 (0 s)
+  pc make_record.py exit 0 (0 s)
+2026-12-20 06:31:26 END pc
+2026-12-20 06:31:26 START gl
+  gl run_py.py exit 0 (23 s)
+  gl compare.py exit 0 (0 s)
+  gl classify.py exit 0 (0 s)
+  gl make_record.py exit 1 (0 s)
+2026-12-20 06:31:49 END gl
+2026-12-20 06:31:49 START wp5
+  wp5 run_py.py exit 0 (10 s)
+  wp5 compare.py exit 0 (0 s)
+  wp5 make_record.py exit 0 (0 s)
+2026-12-20 06:31:59 END wp5
+2026-12-20 06:31:59 START ri
+  ri run_py.py exit 0 (14 s)
+  ri compare.py exit 0 (0 s)
+  ri classify.py exit 0 (1 s)
+  ri make_record.py exit 0 (0 s)
+2026-12-20 06:32:14 END ri
+2026-12-20 06:32:14 START rt
+  rt run_py.py exit 0 (20 s)
+  rt compare.py exit 0 (0 s)
+  rt jitter_check.py exit 0 (0 s)
+  rt make_record.py exit 1 (0 s)
+2026-12-20 06:32:34 END rt
+2026-12-20 06:32:34 START us
+  us run_py.py exit 0 (34 s)
+  us compare.py exit 0 (0 s)
+  us make_record.py exit 0 (0 s)
+2026-12-20 06:33:08 END us
+2026-12-20 06:33:08 START qr
+  qr run_py.py exit 0 (10 s)
+  qr compare.py exit 0 (0 s)
+  qr make_record.py exit 0 (0 s)
+2026-12-20 06:33:18 END qr
+2026-12-20 06:33:18 START rj
+  rj run_py.py exit 0 (4 s)
+  rj compare.py exit 0 (0 s)
+  rj make_record.py exit 0 (0 s)
+2026-12-20 06:33:22 END rj
+2026-12-20 06:33:22 START dm
+  dm run_py.py exit 0 (1 s)
+  dm compare.py exit 0 (1 s)
+  dm make_record.py exit 0 (0 s)
+2026-12-20 06:33:25 END dm
+2026-12-20 06:33:25 START pb
+  pb run_py.py exit 0 (2 s)
+  pb compare.py exit 0 (0 s)
+  pb make_record.py exit 0 (0 s)
+2026-12-20 06:33:27 END pb
+2026-12-20 06:33:27 START ma
+  ma run_py.py exit 0 (8 s)
+  ma compare.py exit 0 (0 s)
+  ma make_record.py exit 0 (0 s)
+2026-12-20 06:33:35 END ma
+2026-12-20 06:33:35 START mh
+  mh run_py.py exit 0 (33 s)
+  mh compare.py exit 0 (0 s)
+  mh make_record.py exit 0 (0 s)
+2026-12-20 06:34:08 END mh
+2026-12-20 06:34:08 START pl
+  pl run_py.py exit 0 (74 s)
+  pl compare.py exit 0 (55 s)
+  pl classify.py exit 0 (19 s)
+  pl make_record.py exit 0 (14 s)
+2026-12-20 06:36:50 END pl
+2026-12-20 06:36:50 START fits
+  fits run_py.py exit 0 (1140 s)
+  fits compare.py exit 0 (1 s)
+  fits make_record.py exit 0 (0 s)
+2026-12-20 06:55:51 END fits
+2026-12-20 06:55:51 START aw
+  aw run_py.py exit 0 (976 s)
+  aw compare.py exit 1 (3 s)
+  aw classify.py exit 1 (0 s)
+  aw make_record.py exit 1 (0 s)
+2026-12-20 07:12:10 END aw
+2026-12-20 07:12:10 START bt
+  bt run_py.py exit 0 (153 s)
+  bt compare.py exit 0 (1 s)
+  bt classify.py exit 0 (0 s)
+  bt make_record.py exit 0 (0 s)
+2026-12-20 07:14:44 END bt
+2026-12-20 07:14:44 START pd
+  pd run_py.py exit 0 (108 s)
+  pd compare.py exit 0 (0 s)
+  pd make_record.py exit 0 (0 s)
+2026-12-20 07:16:32 END pd
+2026-12-20 07:16:32 START as
+  as run_py.py exit 0 (292 s)
+  as compare.py exit 0 (1 s)
+  as classify.py exit 0 (1 s)
+  as make_record.py exit 0 (0 s)
+2026-12-20 07:21:26 END as
+2026-12-20 07:21:26 START pf
+  pf run_py.py exit 0 (541 s)
+  pf compare.py exit 0 (0 s)
+  pf classify.py exit 0 (0 s)
+  pf make_record.py exit 0 (1 s)
+2026-12-20 07:30:28 END pf
+2026-12-20 07:30:28 START rp
+  rp run_py.py exit 0 (387 s)
+  rp compare.py exit 0 (2 s)
+  rp make_record.py exit 0 (0 s)
+2026-12-20 07:36:57 END rp
+2026-12-20 07:36:57 START ps
+  ps run_py.py exit 0 (500 s)
+  ps compare.py exit 0 (1 s)
+  ps make_record.py exit 0 (0 s)
+2026-12-20 07:45:18 END ps
+2026-12-20 07:45:18 START escalc
+  escalc run_py.py exit 0 (3 s)
+  escalc compare.py exit 0 (0 s)
+  escalc make_record.py exit 1 (1 s)
+2026-12-20 07:45:22 END escalc
+2026-12-20 07:45:22 START helpers
+  helpers run_a.py exit 0 (4 s)
+  helpers run_b_py.py exit 0 (3 s)
+  helpers compare_b.py exit 0 (1 s)
+  helpers make_record.py exit 0 (0 s)
+2026-12-20 07:45:30 END helpers
+2026-12-20 07:45:30 START plots
+  plots run_plots.py exit 0 (104 s)
+  plots make_record.py exit 0 (0 s)
+2026-12-20 07:47:14 END plots
+2026-12-20 07:47:14 START infl
+  infl run_influence.py exit 1 (1 s)
+  infl run_bias.py exit 0 (83 s)
+  infl run_print_py.py exit 0 (6 s)
+  infl make_record.py exit 1 (0 s)
+2026-12-20 07:48:44 END infl
+2026-12-20 07:48:44 START oe
+  oe run_py.py exit 0 (43 s)
+  oe compare.py exit 0 (0 s)
+  oe jitter_check.py exit 0 (1 s)
+  oe make_record.py exit 1 (0 s)
+2026-12-20 07:49:28 END oe
+2026-12-20 07:49:28 START rc
+  rc run_py.py exit 0 (1 s)
+  rc compare.py exit 0 (0 s)
+  rc classify.py exit 1 (0 s)
+  rc make_record.py exit 1 (0 s)
+2026-12-20 07:49:29 END rc
+2026-12-20 07:49:29 START ln
+  ln run_py.py exit 0 (4 s)
+  ln compare.py exit 0 (1 s)
+  ln jitter_check.py exit 0 (1 s)
+  ln make_record.py exit 1 (1 s)
+2026-12-20 07:49:36 END ln
+ALL-DONE

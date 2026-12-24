@@ -1,0 +1,564 @@
+[
+ {
+  "r_name": "rma.uni",
+  "native_name": "rma_uni",
+  "r_signature": "rma.uni(yi, vi, sei, weights, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni, mods, scale, measure=\"GEN\", data, slab, subset, add=1/2, to=\"only0\", drop00=FALSE, intercept=TRUE, method=\"REML\", weighted=TRUE, test=\"z\", level=95, btt, att, tau2, verbose=FALSE, digits, control, ...)",
+  "native_signature": "rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, measure='GEN', data=None, slab=None, subset=None, add=0.5, to='only0', drop00=False, intercept=True, method='REML', weighted=True, test='z', level=95, btt=None, att=None, tau2=None, verbose=False, digits=None, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Python class instance (RmaUni; RmaLs when a scale model is fitted) in place of an R list of class c(\"rma.uni\",\"rma\"). Entries are attributes named as in R with '.' replaced by '_' (for example res.QE, res.tau2; res['QE'] also works). Arrays are NumPy arrays with 0-based element access. R's NA appears as NaN (the package also exposes an NA constant carrying R's NA bit pattern). Printing the object gives R's print text.",
+  "behaviour_differences": [
+   "The same function is also available as rma (an alias), as in R. The R arguments for raw data (ai, bi, ci, di, n1i, ..., xi, mi, ri, ...) and extras such as knha, dfs, vtype are passed as keyword arguments rather than listed in the signature.",
+   "btt and att are 1-based indices, as in R, even though Python arrays elsewhere are 0-based.",
+   "tau2 = Inf, method='GENQM', link='identity' for location-scale models and optbeta/randhet were not available when this record was written; all of them run now. tau2 = Inf, link='identity', optbeta and randhet were checked on fresh R cases and equal R (28 cases, second check, 1 December, including R's own 'Error when trying to invert the Hessian.' and the missing standard errors that go with it). GENQ and GENQM are implemented but have no R reference (CompQuadForm is absent here).",
+   "measure='GEN' with a yi that carries extra attributes is not reproduced the way R reads it.",
+   "Arguments in R's signature but not in the Python signature: ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni. These may still be accepted as extra keyword arguments; that was not checked.",
+   "Missing values: R reads options(na.action = ...); Python reads a module option. Set it with metafor.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with metafor.get_na_action(); the default is 'na.omit'. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into '...', it is disregarded with the warning \"Extra argument ('na.action') disregarded.\" The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics."
+  ],
+  "match_with_R": "measured with gaps: ls-norm flat likelihood (alpha2 -37.2 vs R -24.2, rel 0.54); measure=GEN (R reads a yi attribute JSON cannot carry); ls link=identity, optbeta and randhet were not implemented when this was recorded; they are available now and equal R on 28 fresh cases (second check, 1 December). (recorded group 'rma.uni and rma.ls': 401 (re-run when the comparison was recorded); R cases 409)",
+  "where": "src/metafor/rma_uni.py:463",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.mh",
+  "native_name": "rma_mh",
+  "r_signature": "rma.mh(ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, measure=\"OR\", data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, correct=TRUE, level=95, verbose=FALSE, digits, ...)",
+  "native_signature": "rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, measure='OR', data=None, slab=None, subset=None, add=0.5, to='only0', drop00=True, correct=True, level=95, verbose=False, digits=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Python class instance (RmaMh) in place of an R list of class c(\"rma.mh\",\"rma\"). Entries are attributes named as in R with '.' replaced by '_' (for example res.QE, res.tau2; res['QE'] also works). Arrays are NumPy arrays with 0-based element access. R's NA appears as NaN (the package also exposes an NA constant carrying R's NA bit pattern). Printing the object gives R's print text.",
+  "behaviour_differences": [
+   "Defaults match R (measure='OR', drop00=True, correct=True, add=1/2, to='only0').",
+   "Counts for each study can be passed by keyword (ai, bi, ci, di, n1i, n2i, x1i, ...), as in R.",
+   "Missing values: R reads options(na.action = ...); Python reads a module option. Set it with metafor.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with metafor.get_na_action(); the default is 'na.omit'. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into '...', it is disregarded with the warning \"Extra argument ('na.action') disregarded.\" The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'rma.mh, rma.peto and their methods': 137 (re-run when the comparison was recorded); R cases 137)",
+  "where": "src/metafor/rma_mh_peto.py:317",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.peto",
+  "native_name": "rma_peto",
+  "r_signature": "rma.peto(ai, bi, ci, di, n1i, n2i, data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, level=95, verbose=FALSE, digits, ...)",
+  "native_signature": "rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, slab=None, subset=None, add=0.5, to='only0', drop00=True, level=95, verbose=False, digits=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Python class instance (RmaPeto, a subclass of RmaMh) in place of an R list of class c(\"rma.peto\",\"rma\"). Entries are attributes named as in R with '.' replaced by '_' (for example res.QE, res.tau2; res['QE'] also works). Arrays are NumPy arrays with 0-based element access. R's NA appears as NaN (the package also exposes an NA constant carrying R's NA bit pattern). Printing the object gives R's print text.",
+  "behaviour_differences": [
+   "Defaults match R (drop00=True, add=1/2, to='only0').",
+   "Because RmaPeto is built on RmaMh, a Peto fit is also an instance of the Mantel-Haenszel result class; R keeps them as separate classes.",
+   "Missing values: R reads options(na.action = ...); Python reads a module option. Set it with metafor.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with metafor.get_na_action(); the default is 'na.omit'. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into '...', it is disregarded with the warning \"Extra argument ('na.action') disregarded.\" The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'rma.mh, rma.peto and their methods': 137 (re-run when the comparison was recorded); R cases 137)",
+  "where": "src/metafor/rma_mh_peto.py:427",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.glmm",
+  "native_name": "rma_glmm",
+  "r_signature": "rma.glmm(ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi, mi, ti, ni, mods, measure, data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, intercept=TRUE, model=\"UM.FS\", method=\"ML\", coding=1/2, cor=FALSE, test=\"z\", level=95, btt, nAGQ=7, verbose=FALSE, digits, control, ...)",
+  "native_signature": "rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, xi=None, mi=None, ti=None, ni=None, mods=None, measure=None, data=None, slab=None, subset=None, add=0.5, to='only0', drop00=True, intercept=True, model=None, method='ML', coding=0.5, cor=False, test='z', level=95, btt=None, nAGQ=7, verbose=False, digits=None, control=None, na_action=None, **kwargs)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Python class instance (RmaGlmm) in place of an R list of class c(\"rma.glmm\",\"rma\"). Entries are attributes named as in R with '.' replaced by '_' (for example res.QE, res.tau2; res['QE'] also works). Arrays are NumPy arrays with 0-based element access. R's NA appears as NaN (the package also exposes an NA constant carrying R's NA bit pattern). Printing the object gives R's print text.",
+  "behaviour_differences": [
+   "Missing values: R reads options(na.action = ...); Python reads a module option. Set it with metafor.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with metafor.get_na_action(); the default is 'na.omit'. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into '...', it is disregarded with the warning \"Extra argument ('na.action') disregarded.\" The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics.",
+   "You must give measure; if you leave it out you get the error 'argument is of length zero' (the code comments that R's own message is masked there). model defaults to 'UM.FS', as in R.",
+   "Not available: the family, link, retfit and retdat arguments, running with more than one core (control ncpus > 1), and the optimizers that need R packages absent here (GLMMadaptive, Epi, calculus, clogit). Log/identity-link measures of the experimental interface are also not available.",
+   "Fits are by Python optimizers, not R's lme4/GLMMadaptive, so estimates can differ more than for the other model functions (see the comparison record)."
+  ],
+  "match_with_R": "measured with gaps: glmerCtrl maxfun UM.FS pval gap 0.73; CM.EL QE.Wld 0.39, and 1.6e14 on bobyqa and nlm FE; scaleX FALSE CM.AL vb 1.02; IRR hart cor pval 35 (relative); UM.RS se up to 0.10 relative. These are Python-only gaps (MORNING.md section 5). (recorded group 'rma_glmm fits': 136 of 336 within 1e-4 (group's own report). The other 198 are above 1e-4: they are recorded as measured gaps and guarded by a known-gaps file, not as matches. (from the group's own report only; not re-run when the comparison was recorded); R cases 336 (MORNING.md writes '336 / 339'; 2 not run in the provenance table))",
+  "where": "src/metafor/rma_glmm.py:114",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.mv",
+  "native_name": "rma_mv",
+  "r_signature": "rma.mv(yi, V, W, mods, data, slab, subset, random, struct=\"CS\", intercept=TRUE, method=\"REML\", test=\"z\", dfs=\"residual\", level=95, btt, R, Rscale=\"cor\", sigma2, tau2, rho, gamma2, phi, cvvc=FALSE, sparse=FALSE, verbose=FALSE, digits, control, ...)",
+  "native_signature": "rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None, random=None, struct=None, intercept=True, method='REML', test='z', dfs='residual', level=95, btt=None, R=None, Rscale='cor', sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, cvvc=False, sparse=False, verbose=False, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Python class instance (RmaMv) in place of an R list of class c(\"rma.mv\",\"rma\"). Entries are attributes named as in R with '.' replaced by '_' (for example res.QE, res.tau2; res['QE'] also works). Arrays are NumPy arrays with 0-based element access. R's NA appears as NaN (the package also exposes an NA constant carrying R's NA bit pattern). Printing the object gives R's print text.",
+  "behaviour_differences": [
+   "The random-effects structure is given by 'random' using plain column names or factor(<name>) only; other terms in a formula raise an error. struct defaults to 'CS' (the Python default is None, which is turned into 'CS').",
+   "Not available: optbeta, beta, vccon, lambda1, lambda2, great-circle distances (dist other than euclidean, maximum, manhattan), and character/factor inner variables with the spatial (SP*) structures.",
+   "Missing values: R reads options(na.action = ...); Python reads a module option. Set it with metafor.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with metafor.get_na_action(); the default is 'na.omit'. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into '...', it is disregarded with the warning \"Extra argument ('na.action') disregarded.\" The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics."
+  ],
+  "match_with_R": "measured with gaps: full fits 101 R cases, 99 matched, R's optimizer (nlminb) stops short on some, with 1e-6 to 1e-4 differences in p-values and tau2; sp-SPGAU, two-UN-HCS, sp-SPLIN, ucminf cases differ; likelihood evaluated at R's estimates 96 of 96 (1 override: two-UN-HCS QM 3.7e-7) (recorded in the overall summary of the R comparison)",
+  "where": "src/metafor/rma_mv.py:346",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "funnel",
+  "native_name": "funnel",
+  "r_signature": "funnel.rma(x, yaxis=\"sei\", xlim, ylim, xlab, ylab, slab, steps=5, at, atransf, targs, digits, level=x$level, addtau2=FALSE, type=\"rstandard\", back, shade, hlines, refline, lty=3, pch, pch.fill, col, bg, label=FALSE, offset=0.4, legend=FALSE, ...)",
+  "native_signature": "funnel(x, yaxis='sei', xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=None, addtau2=False, type='rstandard', back=None, shade=None, hlines=None, refline=None, lty=(3, 3), pch=19, col='black', bg=None, label=False, offset=0.4, legend=False, ax=None, draw=True, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "One Python function covers funnel.rma and funnel.default: a fitted model goes to the funnel.rma method, a vector of estimates (with vi or sei, and optionally ni and subset) to the funnel.default method, as in R.",
+   "Not available: funnel for rma.mv models with moderators (the call stops with an error that says so).",
+   "refline=None means the default. R's refline=NULL has no working Python equivalent yet (refline=float('nan') raises an error). lty is a pair, default (3, 3).",
+   "Extra arguments refline2, level2, lty2, ci_res are accepted; any other unknown keyword raises an error. The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.",
+   "The recorded plot comparison was run on the funnel.rma and funnel.default methods; funnel sends its input to those methods, and the comparison was not re-run on funnel itself.",
+   "Arguments in R's signature but not in the Python signature: pch.fill. These may still be accepted as extra keyword arguments; that was not checked.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. When digits is not given, R's integer defaults are used (zeros dropped). A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "measured with gaps: funnel.mv only matches with R's sigma2 (0.313243533, not the REML optimum) held fixed; free fit differs 2.5e-8. (recorded group 'funnel.rma / funnel.default': 28 (from the group's own report only; not re-run when the comparison was recorded); R cases 28)",
+  "where": "src/metafor/_funnel.py:31",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "forest",
+  "native_name": "forest",
+  "r_signature": "forest(x, ...)",
+  "native_signature": "forest(x, annotate=True, addfit=True, addpred=False, predstyle='line', showweights=False, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=2, width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, order=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=None, plim=(0.5, 1.5), colout='black', colci=None, col=None, border=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, ax=None, draw=True, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "One Python function, forest, covers R's forest generic and its three methods: a fitted model goes to forest.rma, the result of cumul() to forest.cumul.rma, and a vector of estimates (with vi or sei, or with ci_lb and ci_ub) to forest.default.",
+   "Fits from rma_uni, rma_mh, rma_peto, rma_mv and selection models work; an rma.ls fit raises R's error (\"Method not available for objects of class rma.ls\"). predstyle='line', 'shade' and 'dist' work; the preddist argument works (checked on fresh R cases, 1 December ledger).",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.",
+   "The recorded plot comparison describes the forest.rma, forest.default and forest.cumul.rma methods; forest sends its input to them, and the comparison was not re-run on forest itself.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. The default is an R-style integer 2 (zeros dropped), like R's digits=2L. A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "measured with gaps: forest.mods2: R's own fit error (cond ~5e5), Py 1.0e-10 abs, both closer to exact than R. (recorded group 'forest.rma, forest.default': 34 (from the group's own report only; not re-run when the comparison was recorded); R cases 35)",
+  "where": "src/metafor/_forest.py:60",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "forest.default",
+  "native_name": null,
+  "r_signature": "forest.default(x, vi, sei, ci.lb, ci.ub, annotate=TRUE, showweights=FALSE, header=TRUE, xlim, alim, olim, ylim, at, steps=5, level=95, refline=0, digits=2L, width, xlab, slab, ilab, ilab.lab, ilab.xpos, ilab.pos, order, subset, transf, atransf, targs, rows, efac=1, pch, psize, plim=c(0.5,1.5), col, colci, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Handled by forest: a vector of estimates with vi or sei (or ci_lb and ci_ub) goes to the forest.default method. Returns a dictionary of plot data in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "forest(yi, vi=vi), forest(yi, sei=sei) and forest(yi, ci_lb=lb, ci_ub=ub) each run (checked with live calls); there is no separate forest_default function to call.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. The default is an R-style integer 2 (zeros dropped), like R's digits=2L. A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "forest.rma",
+  "native_name": "forest",
+  "r_signature": "forest.rma(x, annotate=TRUE, addfit=TRUE, addpred=FALSE, predstyle=\"line\", preddist, showweights=FALSE, header=TRUE, xlim, alim, olim, ylim, predlim, at, steps=5, level=x$level, refline=0, digits=2L, width, xlab, slab, mlab, ilab, ilab.lab, ilab.xpos, ilab.pos, order, transf, atransf, targs, rows, efac=1, pch, psize, plim=c(0.5,1.5), colout, colci, col, border, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, ...)",
+  "native_signature": "forest(x, annotate=True, addfit=True, addpred=False, predstyle='line', showweights=False, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=2, width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, order=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=None, plim=(0.5, 1.5), colout='black', colci=None, col=None, border=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, ax=None, draw=True, **ddd)",
+  "argument_renames": [
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "R's forest.rma arguments ilab.lab, ilab.xpos, ilab.pos, cex.lab, cex.axis are written with underscores (listed under argument_renames).",
+   "Not available: preddist, and forest for rma.ls fits (R gives an error for these too).",
+   "Extra settings (textpos, top, rowadj, decreasing, at_lab, predtype, clim) are taken as keyword arguments.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.",
+   "The recorded plot comparison describes the code of the forest methods, which the exported forest calls in this build; it was not re-run on the exported function.",
+   "Arguments in R's signature but not in the Python signature: preddist, predlim, fonts. These may still be accepted as extra keyword arguments; that was not checked.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. The default is an R-style integer 2 (zeros dropped), like R's digits=2L. A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "measured with gaps: forest.mods2: R's own fit error (cond ~5e5), Py 1.0e-10 abs, both closer to exact than R. (recorded group 'forest.rma, forest.default': 34 (from the group's own report only; not re-run when the comparison was recorded); R cases 35)",
+  "where": "src/metafor/_forest.py:60",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "forest.cumul.rma",
+  "native_name": "forest_cumul",
+  "r_signature": "forest.cumul.rma(x, annotate=TRUE, header=TRUE, xlim, alim, olim, ylim, at, steps=5, refline=0, digits=2L, width, xlab, ilab, ilab.lab, ilab.xpos, ilab.pos, transf, atransf, targs, rows, efac=1, pch, psize, col, colci, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, ...)",
+  "native_signature": "forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, refline=0, digits=2, width=None, xlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=1, col=None, colci=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, par_cex=1.0, mfrow=(1, 1), trace=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "In this build, forest() sends the result of cumul() to the forest.cumul.rma method, as R does; the method has no exported name of its own.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.",
+   "Arguments in R's signature but not in the Python signature: fonts. These may still be accepted as extra keyword arguments; that was not checked.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. The default is an R-style integer 2 (zeros dropped), like R's digits=2L. A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'cumul data, plot.cumul, forest.cumul': 12 (from the group's own report only; not re-run when the comparison was recorded); R cases 12)",
+  "where": "src/metafor/forest_plot.py:1399",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly",
+  "native_name": "addpoly",
+  "r_signature": "addpoly(x, ...)",
+  "native_signature": "addpoly(x, *args, **kw)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object with no R-style entries (R returns nothing useful); it carries the drawing record (trace), and fig/ax when drawn.",
+  "behaviour_differences": [
+   "One Python function dispatches on the argument like R's generic: an rma fit goes to addpoly_rma, a predict() result to addpoly_predict_rma, anything else to addpoly_default.",
+   "addpoly_default needs the trace of an existing forest plot (argument 'trace'); without it a ValueError is raised.",
+   "Not available: predstyle='dist' and preddist, predtail, predstyle='shade' with a transformation.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: dist/preddist were not implemented when this was recorded; they are now, and were checked on fresh R cases (1 December ledger). (recorded group 'addpoly (default, rma, predict)': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/addpoly_plot.py:444",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.default",
+  "native_name": "addpoly_default",
+  "r_signature": "addpoly.default(x, vi, sei, ci.lb, ci.ub, pi.lb, pi.ub, rows=-1, level, annotate, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, constarea=FALSE, ...)",
+  "native_signature": "addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi_ub=None, rows=-1, level=None, annotate=None, predstyle='line', predlim=None, digits=None, width=None, mlab=None, transf=None, atransf=None, targs=None, efac=None, col=None, border=None, lty=None, fonts=None, cex=None, constarea=False, pi_se=None, pi_dist='norm', pi_ddf=inf, pi_level=None, trace=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [
+   [
+    "ci.lb",
+    "ci_lb"
+   ],
+   [
+    "ci.ub",
+    "ci_ub"
+   ],
+   [
+    "pi.lb",
+    "pi_lb"
+   ],
+   [
+    "pi.ub",
+    "pi_ub"
+   ]
+  ],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "R's pi.lb/pi.ub attributes are given as separate keyword arguments (pi_se, pi_dist, pi_ddf, pi_level). cr_lb and cr_ub are accepted as old names.",
+   "Requires trace= of an existing forest plot.",
+   "Not exported under a name of its own; call it through addpoly(), as in R.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: dist/preddist were not implemented when this was recorded; they are now, and were checked on fresh R cases (1 December ledger). (recorded group 'addpoly (default, rma, predict)': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/addpoly_plot.py:38",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.rma",
+  "native_name": "addpoly_rma",
+  "r_signature": "addpoly.rma(x, row=-2, level=x$level, annotate, addpred=FALSE, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, ...)",
+  "native_signature": "addpoly_rma(x, row=-2, level=None, annotate=None, addpred=False, predstyle=None, predlim=None, digits=None, width=None, mlab=None, transf=None, atransf=None, targs=None, efac=None, col=None, border=None, lty=None, fonts=None, cex=None, trace=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "Requires trace= of an existing forest plot. Not exported in __all__; call it through addpoly().",
+   "Not available: predstyle='dist' and preddist.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: dist/preddist were not implemented when this was recorded; they are now, and were checked on fresh R cases (1 December ledger). (recorded group 'addpoly (default, rma, predict)': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/addpoly_plot.py:386",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.predict.rma",
+  "native_name": "addpoly_predict_rma",
+  "r_signature": "addpoly.predict.rma(x, rows=-2, annotate, addpred=FALSE, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, constarea=FALSE, ...)",
+  "native_signature": "addpoly_predict_rma(x, rows=-2, annotate=None, addpred=False, predstyle=None, predlim=None, digits=None, width=None, mlab=None, transf=None, atransf=None, targs=None, efac=None, col=None, border=None, lty=None, fonts=None, cex=None, constarea=False, trace=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "Requires trace= of an existing forest plot. Not exported in __all__; call it through addpoly().",
+   "Not available: predstyle='dist' and preddist.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: dist/preddist were not implemented when this was recorded; they are now, and were checked on fresh R cases (1 December ledger). (recorded group 'addpoly (default, rma, predict)': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/addpoly_plot.py:420",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "regplot",
+  "native_name": "regplot",
+  "r_signature": "regplot.rma(x, mod, pred=TRUE, ci=TRUE, pi=FALSE, shade=TRUE, xlim, ylim, predlim, olim, xlab, ylab, at, digits=2L, transf, atransf, targs, level=x$level, pch, psize, plim=c(0.5,3), col, bg, slab, grid=FALSE, refline, label=FALSE, offset=c(1,1), labsize=1, lcol, lwd, lty, legend=FALSE, xvals, ...)",
+  "native_signature": "regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None, digits=2, transf=None, atransf=None, targs=None, level=None, pch=None, psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False, refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None, lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None, draw=True, ax=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "Only rma.uni fits work. pred= cannot be a predict() object (use True/False).",
+   "The Python signature adds grep, fixed, at_lab and draw/ax arguments.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'regplot': 8 (from the group's own report only; not re-run when the comparison was recorded); R cases 8)",
+  "where": "src/metafor/regression_plot.py:51",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "baujat",
+  "native_name": "baujat",
+  "r_signature": "baujat.rma(x, xlim, ylim, xlab, ylab, cex, symbol=\"ids\", grid=TRUE, progbar=FALSE, ...)",
+  "native_signature": "baujat(x, xlim=None, ylim=None, xlab=None, ylab=None, cex=None, symbol='ids', grid=True, draw=True, ax=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "The progbar argument is in the Python signature (default False); no progress bar is drawn.",
+   "baujat for rma_mh fits with person-time measures was recorded as not available; a test call with measure IRR now runs, and the 1 December ledger lists person-time measures as independently checked on fresh R cases.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'baujat': 8 (from the group's own report only; not re-run when the comparison was recorded); R cases 8)",
+  "where": "src/metafor/baujat_plot.py:50",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "labbe",
+  "native_name": "labbe",
+  "r_signature": "labbe.rma(x, xlim, ylim, lim, xlab, ylab, flip=FALSE, ci=FALSE, pi=FALSE, grid=FALSE, legend=FALSE, add=x$add, to=x$to, transf, targs, pch=21, psize, plim=c(0.5,3.5), col, bg, lty, ...)",
+  "native_signature": "labbe(x, xlim=None, ylim=None, lim=None, xlab=None, ylab=None, flip=False, ci=False, pi=False, grid=False, legend=False, add=None, to=None, transf=None, targs=None, pch=21, psize=None, plim=(0.5, 3.5), col=None, bg=None, lty=None, llim=None, addyi=True, addvi=True, draw=True, ax=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "labbe(ci=, pi=) works for rma.uni fits only.",
+   "The Python signature adds llim, addyi and addvi.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'labbe': 7 (from the group's own report only; not re-run when the comparison was recorded); R cases 7)",
+  "where": "src/metafor/labbe_plot.py:32",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "radial",
+  "native_name": "radial",
+  "r_signature": "radial.rma(x, center=FALSE, xlim, zlim, xlab, zlab, atz, aty, steps=7, level=x$level, digits=2, transf, targs, pch=21, col, bg, back, arc.res=100, cex, cex.lab, cex.axis, ...)",
+  "native_signature": "radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None, aty=None, steps=7, level=None, digits=2, transf=None, targs=None, pch=21, col=None, bg=None, back=None, arc_res=100, cex=None, cex_lab=None, cex_axis=None, draw=True, ax=None, _trace=None)",
+  "argument_renames": [
+   [
+    "arc.res",
+    "arc_res"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "Only rma.uni, rma.mh and rma.peto fits work. The recorded comparison notes that a fit with moderators is an error in R as well.",
+   "R's arc.res is written arc_res.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'radial (uni, mh, peto; mods = R error)': 9 (from the group's own report only; not re-run when the comparison was recorded); R cases 9)",
+  "where": "src/metafor/radial_plot.py:18",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "llplot",
+  "native_name": "llplot",
+  "r_signature": "llplot(measure, yi, vi, sei, ai, bi, ci, di, n1i, n2i, data, subset, drop00=TRUE, xvals=1000, xlim, ylim, xlab, ylab, scale=TRUE, lty, lwd, col, level=99.99, refline=0, ...)",
+  "native_signature": "llplot(measure=None, yi=None, vi=None, sei=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, subset=None, drop00=True, xvals=1000, xlim=None, ylim=None, xlab=None, ylab=None, scale=True, lty=None, lwd=None, col=None, level=99.99, refline=0, onlyo1=False, addyi=True, addvi=True, draw=True, ax=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "R arguments are the same except that the Python version adds onlyo1, addyi and addvi.",
+   "The Peto, RR and RD cases raise errors in R itself and are not part of the comparison.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: llplot.OR: Py 3.3e-10 rel; llplot.OR.scale: Py 1.9e-10. R's BiasedUrn dFNCHypergeo rounding; both implementations agree with 40-digit mpmath to 1e-15. (recorded group 'llplot (GEN, OR; PETO/RR/RD = R errors)': 5 (from the group's own report only; not re-run when the comparison was recorded); R cases 7)",
+  "where": "src/metafor/likelihood_plot.py:58",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "gosh",
+  "native_name": "gosh",
+  "r_signature": "gosh.rma(x, subsets, progbar=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "gosh(x, subsets=None, fast=True)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Gosh object (a dictionary) holding all subset fits, as R returns a list of class gosh.rma.",
+  "behaviour_differences": [
+   "R draws random subsets when there are more than 10^6; they depend on R's random number generator. This record said that case raised an error; random subsets are implemented now with a translation of R's generator and are identical to R's on fresh cases (arm64 and x86-64, second check, 1 December). parallel runs use worker processes; gosh(time=TRUE) and the progress bar are absent. A fast=True switch is added (closed forms for weighted intercept-only FE and DL models).",
+   "For the DL refit, Python's heterogeneity H2 differs from R for 36 of 511 subsets (R uses Q/(k-1)).",
+   "rma.mh and rma.peto fits need the stored data (x.outdat_f).",
+   "progbar, parallel, ncpus and cl are in the Python signature now. Not in the signature: time (gosh(time=TRUE) is absent)."
+  ],
+  "match_with_R": "measured with gaps: Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets and the mods pairs layout were not implemented when this was recorded; random subsets are now identical to R's (second check, 1 December). (recorded group 'gosh + plot.gosh': 7 (from the group's own report only; not re-run when the comparison was recorded); R cases 7)",
+  "where": "src/metafor/gosh_plot.py:81",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.gosh.rma",
+  "native_name": "plot_gosh",
+  "r_signature": "plot.gosh.rma(x, het=\"I2\", pch=16, cex, out, col, alpha, border, xlim, ylim, xhist=TRUE, yhist=TRUE, hh=0.3, breaks, adjust, lwd, labels, ...)",
+  "native_signature": "plot_gosh(x, het='I2', pch=16, cex=None, out=None, col=None, alpha=None, border=None, xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None, adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "plot with trim= and the pairs display for models with moderators were recorded as not available; both run now (4 fresh R cases equal R, 1 December ledger: trim, pairs display, extra arguments). main is not drawn on the pairs display.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets and the mods pairs layout were not implemented when this was recorded; they are now (second check, 1 December). (recorded group 'gosh + plot.gosh': 7 (from the group's own report only; not re-run when the comparison was recorded); R cases 7)",
+  "where": "src/metafor/gosh_plot.py:159",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.permutest.rma.uni",
+  "native_name": "plot_permutest",
+  "r_signature": "plot.permutest.rma.uni(x, beta, alpha, QM=FALSE, QS=FALSE, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.ref, col.density, trim=0, adjust=1, lwd=c(2,0,0,4), legend=FALSE, ...)",
+  "native_signature": "plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks='Scott', freq=False, col=None, border=None, col_out=None, col_ref=None, col_density=None, trim=0, adjust=1, lwd=(2, 0, 0, 4), legend=False, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "This row said that no plot method for the permutest result was found; plot_permutest exists and runs on a permutest result (a test call with draw=False returned plot data). The 1 December ledger lists it as Done: tested on R's own permutest objects, end to end only for exact DL fits.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own; tested on R's own permutest objects; end to end only for exact DL fits)",
+  "where": "src/metafor/tr_missing_plot_methods.py:387",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.rma",
+  "native_name": "plot_rma",
+  "r_signature": "plot.rma.uni(x, qqplot=FALSE, ...)",
+  "native_signature": "plot_rma(x, qqplot=False, draw=True, ax=None, **kw)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "A single plot_rma function covers R's plot.rma.uni, plot.rma.mh and plot.rma.peto; models with moderators work for rma.uni only.",
+   "The qqplot panel exists only in Python's record (the comparison notes it as Python only).",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: qqplot panel only in Python. (recorded group 'plot.rma.uni / mh / peto': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/rma_plot.py:53",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.cumul.rma",
+  "native_name": "plot_cumul",
+  "r_signature": "plot.cumul.rma(x, yaxis, xlim, ylim, xlab, ylab, at, transf, atransf, targs, digits, cols, grid=TRUE, pch=19, cex=1, lwd=2, ...)",
+  "native_signature": "plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=None, transf=None, atransf=None, targs=None, digits=None, cols=None, grid=True, pch=19, cex=1, lwd=2, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "The cumulative results can be computed for rma.uni, rma.mh and rma.peto fits only (for the latter two, the stored data x.outdat_f is needed).",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.",
+   "Digits of the axis labels: R drops trailing zeros from the axis labels only when digits is an R integer (2L gives -1, -0.5, 0) and keeps them when it is a double (digits=2 gives -1.00, -0.50, 0.00). Python follows the same rule. When digits is not given, R's integer defaults are used (zeros dropped). A plain Python int that you pass (digits=1, digits=2) is read as an R double, as when an R user types digits=1, so the zeros are kept (-1.0, -0.5, 0.0); to get R's 1L, pass a NumPy integer such as numpy.int32(1). The annotations are not affected, only the axis labels. This is a change of behaviour for calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction, so such a call can now show different axis labels."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'cumul data, plot.cumul, forest.cumul': 12 (from the group's own report only; not re-run when the comparison was recorded); R cases 12)",
+  "where": "src/metafor/cumul_plot.py:194",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.infl.rma.uni",
+  "native_name": "plot_infl",
+  "r_signature": "plot.infl.rma.uni(x, plotinf=TRUE, plotdfbs=FALSE, dfbsnew=FALSE, logcov=TRUE, slab.style=1, las=0, pch=21, bg, bg.infl, col.na, ...)",
+  "native_signature": "plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_style=1, las=0, pch=21, bg=None, bg_infl=None, col_na=None, draw=True, ax=None, **ddd)",
+  "argument_renames": [
+   [
+    "slab.style",
+    "slab_style"
+   ],
+   [
+    "bg.infl",
+    "bg_infl"
+   ],
+   [
+    "col.na",
+    "col_na"
+   ]
+  ],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "slab.style, bg.infl and col.na are written with underscores.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured within tolerance (recorded group 'plot.infl.rma.uni': 6 (from the group's own report only; not re-run when the comparison was recorded); R cases 6)",
+  "where": "src/metafor/influence_plot.py:46",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.profile.rma",
+  "native_name": "plot_profile",
+  "r_signature": "plot.profile.rma(x, xlim, ylim, pch=19, xlab, ylab, main, refline=TRUE, cline=FALSE, ...)",
+  "native_signature": "plot_profile(x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None, refline=True, cline=False, draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "Plotting a profile of several components is not available.",
+   "The recorded comparison covers the plot half only; the profile computation itself is recorded separately (profile.rma.uni and profile.rma.mv: 30 of 30 cases, with an override at rtol 1e-5 for rma.mv).",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: plot half only; profile computation NOT VERIFIED. (recorded group 'plot.profile': 2 (from the group's own report only; not re-run when the comparison was recorded); R cases 2)",
+  "where": "src/metafor/profile_plot.py:24",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.rma.uni.selmodel",
+  "native_name": "plot_selmodel",
+  "r_signature": "plot.rma.uni.selmodel(x, xlim, ylim, n=1000, prec=\"max\", scale=FALSE, ci=FALSE, reps=1000, shade=TRUE, rug=TRUE, add=FALSE, lty=c(\"solid\",\"dotted\"), lwd=c(2,1), ...)",
+  "native_signature": "plot_selmodel(x, xlim=None, ylim=None, n=1000, prec='max', scale=False, ci=False, reps=1000, shade=True, rug=True, add=False, lty=('solid', 'dotted'), lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "This row said that no plot method for selection-model fits was found; plot_selmodel exists. The 1 December ledger lists it as Done, independently checked on 4 fresh R cases from Python's own fit (8e-10 or better); ci='boot' was not checked afresh.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel."
+  ],
+  "match_with_R": "measured within tolerance (4 fresh R cases, 1 December ledger)",
+  "where": "src/metafor/tr_selmodel_confint_plot.py:370",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.vif.rma",
+  "native_name": "plot_vif",
+  "r_signature": "plot.vif.rma(x, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.density, trim=0, adjust=1, lwd=c(2,0), ...)",
+  "native_signature": "plot_vif(x, breaks='Scott', freq=False, col=None, border=None, col_out=None, col_density=None, trim=0, adjust=1, lwd=(2, 0), draw=True, ax=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "This row said that no plot method for vif results was found; plot_vif exists. The 1 December ledger lists it as Done, independently checked on 3 fresh R cases with Python's own vif(sim=).",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel."
+  ],
+  "match_with_R": "measured within tolerance (3 fresh R cases, 1 December ledger)",
+  "where": "src/metafor/tr_missing_plot_methods.py:625",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "qqnorm.rma",
+  "native_name": "qqnorm",
+  "r_signature": "qqnorm.rma.uni(y, type=\"rstandard\", pch=21, col, bg, grid=FALSE, envelope=TRUE, level=y$level, bonferroni=FALSE, reps=1000, smooth=TRUE, bass=0, label=FALSE, offset=0.3, pos=13, lty, ...)",
+  "native_signature": "qqnorm(y, type='rstandard', pch=21, col=None, bg=None, grid=False, envelope=None, level=None, bonferroni=False, reps=1000, smooth=True, bass=0, label=False, offset=0.3, pos=13, lty=None, draw=True, ax=None, _trace=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a PlotData object (a dictionary whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R's invisibly returned list.",
+  "behaviour_differences": [
+   "envelope=TRUE (the pseudo confidence envelope) was not available when this record was written because it relies on R's random number generator; it works now with a translation of R's generator and equals R on 7 fresh cases with a new seed (to 6e-14; 1 December ledger). The recorded comparison covers envelope=FALSE only. The Python default for envelope is None.",
+   "type='rstudent' was recorded as not available for rma_mh and rma_peto fits; a test call on an rma_mh fit now returns plot data (not compared with R here).",
+   "R's qqnorm methods for rma.glmm and rma.mv are 'not currently implemented' in R itself; Python's glmm result also reports the method as not available.",
+   "The plot is re-drawn with matplotlib, so it does not match R's picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy."
+  ],
+  "match_with_R": "measured with gaps: envelope=TRUE was not implemented when this was recorded; it is now (7 fresh R cases, 1 December ledger). (recorded group 'qqnorm (envelope=FALSE)': 8 (from the group's own report only; not re-run when the comparison was recorded); R cases 8)",
+  "where": "src/metafor/qqnorm_plot.py:31",
+  "status": "confirmed"
+ }
+]

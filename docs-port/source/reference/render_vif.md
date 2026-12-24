@@ -1,0 +1,339 @@
+```{raw} html
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+```
+
+# `render_vif`
+
+```{raw} html
+<p class="rd-title sig-summary">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_vif(x, digits=None, num=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L558-L653">Source on GitHub</a></p></div>
+```
+
+```{raw} html
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/vif.html"><code>vif</code></a> on the R <code>metafor</code> site.</p>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: print.vif.rma().</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>This simulation approach is not available in Python yet.</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>The simulation and the parallel processing are not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;vif.rma&quot; in R; here a result object whose attributes follow R&#x27;s element names. Print it with print(render_vif(v)). When x is a location-scale model and (G)VIFs can be computed for both the location and the scale coefficients, the result has the attributes beta and alpha, each a result as described here. To format the results as a data frame, use as_data_frame_vif.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Function to compute (generalized) variance inflation factors (VIFs) for fitted models.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+vif(
+    x, btt=None, att=None, table=False, reestimate=False, sim=False,
+    progbar=True, seed=None, parallel="no", ncpus=1, cl=None, digits=None,
+    **ddd
+)
+# S3 method for class 'rma'
+vif(
+    x, btt=None, att=None, table=False, reestimate=False, sim=False,
+    progbar=True, seed=None, parallel="no", ncpus=1, cl=None, digits=None,
+    **ddd
+)
+# S3 method for class 'vif.rma'
+render_vif(x, digits=None, num=False)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model (from rma / rma_uni, rma_glmm or rma_mv) for vif, or the result of vif for render_vif.</td></tr><tr data-args="" data-r="btt"><td><em>not an argument of render_vif</em></td><td><code>btt</code></td><td><code>n/a</code></td><td>Optional vector of indices (or a list of such vectors) to specify a set of coefficients for which a generalized variance inflation factor (GVIF) should be computed. Can also be a string to search for in the coefficient names (regular expression). Indices are 1-based, as in R.<br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>btt</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="att"><td><em>not an argument of render_vif</em></td><td><code>att</code></td><td><code>n/a</code></td><td>Optional vector of indices (or a list of such vectors) to specify a set of scale coefficients for which a GVIF should be computed. Can also be a string to search for. Only relevant for location-scale models (see rma_uni).<br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>att</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="table"><td><em>not an argument of render_vif</em></td><td><code>table</code></td><td><code>n/a</code></td><td>Whether the VIFs should be added to the model coefficient table. Only relevant when btt (or att) is not specified.<br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>table</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="reestimate"><td><em>not an argument of render_vif</em></td><td><code>reestimate</code></td><td><code>n/a</code></td><td>Whether the model should be re-estimated when removing moderator variables from the model for computing a (G)VIF.<br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>reestimate</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="sim"><td><em>not available</em></td><td><code>sim</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Whether the distribution of each (G)VIF under independence should be simulated. Can also be an integer to specify how many values to simulate (when True, the default is 1000).<br><span class="small">Python: Simulating the distribution of the (G)VIFs under independence (random reshuffling of the model matrix) is not available in Python yet: sim=True or an integer of 2 or more raises an error.</span></td></tr><tr data-args="" data-r="progbar"><td><em>not an argument of render_vif</em></td><td><code>progbar</code></td><td><code>n/a</code></td><td>Whether a progress bar should be shown when sim=True.<br><span class="small">Python: Accepted, but only used by sim, which is not available in Python yet.</span><br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>progbar</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="seed"><td><em>not an argument of render_vif</em></td><td><code>seed</code></td><td><code>n/a</code></td><td>Optional value to specify the seed of the random number generator when sim=True (for reproducibility).<br><span class="small">Python: Accepted, but only used by sim, which is not available in Python yet.</span><br><span class="small">Python: taken by <a href="vif.html"><code>vif</code></a> (<code>seed</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="parallel"><td><em>not available</em></td><td><code>parallel</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> String to specify whether parallel processing should be used (&quot;no&quot;, &quot;snow&quot; or &quot;multicore&quot;); only used with sim.<br><span class="small">Python: Parallel processing is not available in Python yet; it only matters for sim, which is not available either.</span></td></tr><tr data-args="" data-r="ncpus"><td><em>not available</em></td><td><code>ncpus</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Parallel processing is not available in Python yet; it only matters for sim, which is not available either.</span></td></tr><tr data-args="" data-r="cl"><td><em>not available</em></td><td><code>cl</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Parallel processing is not available in Python yet; it only matters for sim, which is not available either.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object (for render_vif, the value stored by vif is used).</td></tr><tr data-args="" data-r="..."><td><em>not an argument of render_vif</em></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments. The ones R accepts here, fixed and intercept, are accepted: fixed=True matches a string given to btt/att literally instead of as a regular expression; intercept=True treats the intercept like the other coefficients (by default the intercept is left out of the VIF computations).</td></tr><tr data-args="num" data-r="..."><td><code>num</code></td><td><code>...</code></td><td><code>False</code></td><td><strong>In R passed through <code>...</code> (as <code>num</code>).</strong> Printing only (render_vif): whether to number the rows of the printed table. (R accepts this through the dots of its print method.)</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The function computes (generalized) variance inflation factors (VIFs) for meta-regression models. Hence, the model given via x must include moderator variables (and more than one for this to be useful, as the VIF for a model with a single moderator variable is always equal to 1).</p><h3 class="rd-sub">VIFs for Individual Coefficients</h3><p>By default (if btt is not specified), VIFs are computed for the individual model coefficients.</p><p>Let $b_j$ denote the estimate of the $j$th model coefficient of a particular meta-regression model and $\text{Var}[b_j]$ its variance (the corresponding diagonal element of the matrix obtained with vcov). Moreover, let $b&#x27;_j$ denote the estimate of the same coefficient if the other moderator variables had not been included in the model and $\text{Var}[b&#x27;_j]$ the corresponding variance. Then the VIF for the coefficient is $\text{VIF}[b_j] = \text{Var}[b_j] / \text{Var}[b&#x27;_j]$, which indicates the inflation in the variance of the estimated coefficient due to potential collinearity of the $j$th moderator with the other moderators in the model. The square root of a VIF gives the corresponding standard error inflation factor (SIF).</p><h3 class="rd-sub">GVIFs for Sets of Coefficients</h3><p>If the model includes factors (coded as multiple dummy variables) or other sets of moderators that belong together (for example polynomials or cubic splines), one may want to examine how much the variance in all of the coefficients in the set is jointly affected by collinearity with the other moderators. For this, a generalized variance inflation factor (GVIF) (Fox &amp; Monette, 1992) can be computed by setting btt to the indices of those coefficients. The square root of a GVIF indicates the inflation in the confidence ellipse/(hyper)ellipsoid for the set of coefficients due to collinearity. To make this value more directly comparable to SIFs (based on single coefficients), the function computes the generalized standard error inflation factor (GSIF) by raising the GVIF to the power $1/(2m)$, where $m$ is the number of coefficients in the set. One can also give a list of indices/strings, in which case GVIFs/GSIFs of all list elements are computed. See Examples.</p><p>For location-scale models fitted with rma_uni, the att argument can be used in an analogous way to specify the indices of the scale coefficients for which a GVIF should be computed.</p><h3 class="rd-sub">Re-Estimating the Model</h3><p>The usual way of computing the VIF for a coefficient (or a GVIF for a set) uses some linear algebra to avoid re-estimating the model when removing the other moderators. This speeds up the computations considerably, but it assumes that the other moderators do not affect other aspects of the model, in particular the amount of residual heterogeneity (or, more generally, any variance/correlation components in a more complex model, such as those fitted with rma_mv).</p><p>For a more accurate (but slower) computation of each (G)VIF, set reestimate=True, in which case the model is refitted to account for the effect that removing the other moderators has on all aspects of the model. Refitting may fail, in which case the corresponding (G)VIF is missing.</p><h3 class="rd-sub">Interpreting the Size of (G)VIFs</h3><p>A large VIF suggests that the precision with which a coefficient (or a set of coefficients for a GVIF) can be estimated is negatively affected by multicollinearity among the moderators. There is no specific cutoff for deciding whether a (G)VIF is &#x27;large&#x27;. Values such as 5 or 10 have been suggested as rules of thumb, but such cutoffs are essentially arbitrary.</p><h3 class="rd-sub">Simulating the Distribution of (G)VIFs Under Independence</h3><p>A more principled approach is to simulate the distribution of a (G)VIF under independence and examine how extreme the observed value is under this distribution. The distribution is simulated by randomly reshuffling the columns of the model matrix (to break any dependence between the moderators) and recomputing the (G)VIF, 1000 times by default (sim can be set to an integer instead). When the model was specified with a formula via mods and the data via data, each column of the data is reshuffled and the formula is evaluated within the reshuffled data, so factor/character variables and derived terms (interactions, polynomials, splines) are handled correctly; this is the recommended approach. If the model matrix was given directly to mods, its columns are reshuffled directly, which cannot account for inherent relationships between variables (for example an interaction term should not be reshuffled by itself). The proportion of simulated values smaller than the observed (G)VIF is then computed; a proportion close to 1 indicates that the observed value is extreme. The principle is the same as that of Horn&#x27;s (1965) parallel analysis for choosing the number of components / factors in a principal component / factor analysis.</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>&quot;vif.rma&quot;</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>vif</code></td><td><code>vif</code></td><td>List of dicts (one per coefficient or set) with spec, coefs, coefname, m, vif and sif: the (G)VIFs, (G)SIFs and some additional information.</td></tr><tr><td><code>vifs</code></td><td><code>vifs</code></td><td>Array with the (G)VIFs.</td></tr><tr><td><code>table</code></td><td><code>table</code></td><td>The model coefficient table (only when table=True).</td></tr><tr><td><code>sim</code></td><td><code>sim</code></td><td>Matrix with the simulated (G)VIF values (only when sim=TRUE).<br><span class="small">Python: Not available in Python yet.</span></td></tr><tr><td><code>prop</code></td><td><code>prop</code></td><td>Proportions of simulated values smaller than the observed (G)VIFs (only when sim=TRUE).<br><span class="small">Python: Not available in Python yet.</span></td></tr><tr><td><code>names, bttspec, attspec, digits</code></td><td><code>...</code></td><td>Some additional elements.</td></tr></tbody></table><p>When <code>x</code> was a location-scale model object and (G)VIFs can be computed for both the location and the scale coefficients, then the object is a list with elements <code>beta</code> and <code>alpha</code>, where each element is a <code>&quot;vif.rma&quot;</code> object as described above.</p><p>The results are formatted and printed with the <code>print</code> function. To format the results as a data frame, one can use the <code>as.data.frame</code> function. When <code>sim=TRUE</code>, the distribution of each (G)VIF can be plotted with the <code>plot</code> function.</p>
+```
+
+## Note
+
+```{raw} html
+<p>If the fitted model involved redundant predictors that were dropped, sim cannot be used; remove the redundancies first. Sim refits the model (by default) 1000 times, and combined with reestimate this is multiplied by the number of (G)VIFs computed, which is computationally expensive. When refitting fails, the simulated value(s) are missing; coefficients that become inestimable after reshuffling give simulated values of Inf (the limit of a (G)VIF under perfect multicollinearity). On machines with multiple cores R can delegate the refits to worker processes (parallel=&quot;snow&quot; or &quot;multicore&quot; with ncpus &gt; 1).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.</li><li>Fox, J., &amp; Monette, G. (1992). Generalized collinearity diagnostics. Journal of the American Statistical Association, 87(417), 178-183. <a href="https://doi.org/10.2307/2290467">https://doi.org/10.2307/2290467</a></li><li>Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika, 30(2), 179-185. <a href="https://doi.org/10.1007/BF02289447">https://doi.org/10.1007/BF02289447</a></li><li>Stewart, G. W. (1987). Collinearity and least squares regression. Statistical Science, 2(1), 68-84. <a href="https://doi.org/10.1214/ss/1177013439">https://doi.org/10.1214/ss/1177013439</a></li><li>Wax, Y. (1992). Collinearity diagnosis for a relative risk regression-analysis: An application to assessment of diet cancer relationship in epidemiologic studies. Statistics in Medicine, 11(10), 1273-1287. <a href="https://doi.org/10.1002/sim.4780111003">https://doi.org/10.1002/sim.4780111003</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., &amp; López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. <a href="https://doi.org/10.1002/jrsm.1562">https://doi.org/10.1002/jrsm.1562</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="rma_glmm.html"><code>rma_glmm</code></a>: fit a generalized linear mixed model directly to counts</li><li><a href="rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li><li><a href="plot_vif.html"><code>plot_vif</code></a>: plot the simulated distribution of the variance inflation factors</li><li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a>: the table of variance inflation factors</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/vif.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python. 3 parts that R wraps in <code>\dontrun{}</code> are marked <em>not run by default (as in R)</em>.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset, plot
+import numpy as np
+from metafor import escalc, rma, vif
+
+### copy data from Bangert-Drowns et al. (2004) into 'dat'
+dat = load_dataset("dat.bangertdrowns2004")
+
+### fit mixed-effects meta-regression model
+res = rma("yi", "vi", mods="~ length + wic + feedback + info + pers + imag + meta", data=dat)
+
+### get variance inflation factors
+print(vif(res))
+
+### use the simulation approach to analyze the size of the VIFs
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+print(vif(res, sim=True, seed=1234))
+# ---- end of the part not run by default ----
+
+### get variance inflation factors using the re-estimation approach
+print(vif(res, reestimate=True))
+
+### show that VIFs are not influenced by scaling of the predictors
+### to standardize the predictors (R: u <- scale; here scale() is used directly in the formula)
+res = rma("yi", "vi", mods="~ scale(length) + scale(wic) + scale(feedback) + scale(info) + scale(pers) + scale(imag) + scale(meta)", data=dat)
+print(vif(res, reestimate=True))
+
+### get full table
+print(vif(res, reestimate=True, table=True))
+
+############################################################################
+### an example where the VIFs are close to 1, but actually reflect considerable
+### multicollinearity as can be seen based on the simulation approach
+dat = load_dataset("dat.mcdaniel1994")
+dat = escalc(measure="ZCOR", ri="ri", ni="ni", data=dat)
+res = rma("yi", "vi", mods="~ factor(type) + factor(struct)", data=dat)
+print(res)
+print(vif(res))
+
+### use the simulation approach to analyze the size of the VIFs
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+vifs = vif(res, sim=True, seed=1234)
+print(vifs)
+plot(vifs, lwd=[2, 2], breaks=np.arange(1, 2 + 1e-9, 0.0015), xlim=[1, 1.08])
+# ---- end of the part not run by default ----
+### an example for a location-scale model
+res = rma("yi", "vi", mods="~ factor(type) + factor(struct)", scale="~ factor(type) + factor(struct)", data=dat)
+print(res)
+v = vif(res)
+print(v)
+
+############################################################################
+### calculate log risk ratios and corresponding sampling variances
+dat_bcg = load_dataset("dat.bcg")
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=dat_bcg)
+
+### fit meta-regression model where one predictor (alloc) is a three-level factor
+res = rma("yi", "vi", mods="~ ablat + alloc + year", data=dat)
+
+### get variance inflation factors for all individual coefficients
+print(vif(res, table=True))
+
+### generalized variance inflation factor for the 'alloc' factor
+print(vif(res, btt=[3, 4]))
+
+### can also specify a string to grep for
+print(vif(res, btt="alloc"))
+
+### can also specify a list for the 'btt' argument (and use the simulation approach)
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+print(vif(res, btt=[2, [3, 4], 5], sim=True, seed=1234))
+# ---- end of the part not run by default ----
+```
+
+```{raw} html
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (132 lines, click to show)</summary><pre class="out">
+length     wic  feedback    info    pers    imag    meta 
+1.5371  1.3860    1.6490  1.8340  5.6780  1.1554  4.5333 
+
+
+             vif  prop 
+length    1.5371  0.95 
+wic       1.3860  0.86 
+feedback  1.6490  0.98 
+info      1.8340  0.98 
+pers      5.6780  1.00 
+imag      1.1554  0.47 
+meta      4.5333  1.00 
+
+
+length     wic  feedback    info    pers    imag    meta 
+1.3877  1.2043    1.5060  1.4980  5.2195  1.4386  4.3244 
+
+
+scale(length)  scale(wic)  scale(feedback)  scale(info)  scale(pers)  scale(imag)  scale(meta) 
+       1.3877      1.2043           1.5060       1.4980       5.2195       1.4386       4.3244 
+
+
+                estimate     se    zval   pval   ci.lb  ci.ub    vif    sif 
+intrcpt           0.1825 0.0406  4.4898 &lt;.0001  0.1028 0.2621     NA     NA 
+scale(length)     0.0458 0.0496  0.9240 0.3555 -0.0514 0.1431 1.3877 1.1780 
+scale(wic)       -0.0210 0.0487 -0.4308 0.6666 -0.1164 0.0744 1.2043 1.0974 
+scale(feedback)   0.0329 0.0524  0.6265 0.5310 -0.0699 0.1357 1.5060 1.2272 
+scale(info)      -0.0460 0.0418 -1.1006 0.2711 -0.1280 0.0360 1.4980 1.2239 
+scale(pers)      -0.0573 0.0956 -0.5992 0.5490 -0.2446 0.1301 5.2195 2.2846 
+scale(imag)       0.1004 0.0452  2.2233 0.0262  0.0119 0.1890 1.4386 1.1994 
+scale(meta)       0.0981 0.0850  1.1537 0.2486 -0.0685 0.2647 4.3244 2.0795 
+
+
+Mixed-Effects Model (k = 145; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0302 (SE = 0.0054)
+tau (square root of estimated tau^2 value):             0.1737
+I^2 (residual heterogeneity / unaccounted variability): 80.11%
+H^2 (unaccounted variability / sampling variability):   5.03
+R^2 (amount of heterogeneity accounted for):            0.82%
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 4.8181, p-val = 0.1856
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2652  0.0228  11.6339  &lt;.0001   0.2206  0.3099  *** 
+factor(type)p     -0.0688  0.0916  -0.7506  0.4529  -0.2483  0.1108      
+factor(type)s      0.0402  0.0622   0.6455  0.5186  -0.0818  0.1622      
+factor(struct)u   -0.0653  0.0424  -1.5394  0.1237  -0.1485  0.0179      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0703         1.0431           1.1107 
+
+
+                    vif  prop 
+factor(type)p    1.0703  0.99 
+factor(type)s    1.0431  0.97 
+factor(struct)u  1.1107  1.00 
+
+
+Location-Scale Model (k = 145; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Location Coefficients (coefficients 2:4):
+QM(df = 3) = 8.7224, p-val = 0.0332
+
+Model Results (Location):
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2646  0.0260  10.1919  &lt;.0001   0.2137  0.3154  *** 
+factor(type)p     -0.0707  0.0543  -1.3029  0.1926  -0.1770  0.0356      
+factor(type)s      0.0287  0.0499   0.5756  0.5649  -0.0691  0.1266      
+factor(struct)u   -0.0656  0.0357  -1.8385  0.0660  -0.1356  0.0043    . 
+
+Test of Scale Coefficients (coefficients 2:4):
+QM(df = 3) = 10.0588, p-val = 0.0181
+
+Model Results (Scale):
+
+                 estimate      se      zval    pval     ci.lb    ci.ub      
+intrcpt           -3.1082  0.2150  -14.4600  &lt;.0001   -3.5295  -2.6869  *** 
+factor(type)p     -3.1571  9.5670   -0.3300  0.7414  -21.9081  15.5940      
+factor(type)s     -1.6582  1.0660   -1.5556  0.1198   -3.7474   0.4311      
+factor(struct)u   -1.4484  0.5121   -2.8285  0.0047   -2.4520  -0.4447   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Location Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0585         1.1737           1.2137 
+
+Scale Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0069         1.0073           1.0142 
+
+
+                estimate      se    zval   pval    ci.lb   ci.ub    vif    sif 
+intrcpt         -14.4984 38.3943 -0.3776 0.7057 -89.7498 60.7531     NA     NA 
+ablat            -0.0236  0.0132 -1.7816 0.0748  -0.0495  0.0024 1.7697 1.3303 
+allocrandom      -0.3421  0.4180 -0.8183 0.4132  -1.1613  0.4772 2.0858 1.4442 
+allocsystematic   0.0101  0.4467  0.0226 0.9820  -0.8654  0.8856 2.0193 1.4210 
+year              0.0075  0.0194  0.3849 0.7003  -0.0306  0.0456 1.9148 1.3838 
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+  coefs m    vif    sif prop 
+1     2 1 1.7697 1.3303 0.83 
+2   3:4 2 1.2339 1.0540 0.23 
+3     5 1 1.9148 1.3838 0.87</pre></details>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>print.vif.rma (printed text)</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 1 of the 5 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-wp5-r14); post-fix rerun of 17 December 2026 on the committed source of the package (local commit 72925641, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind; comparison folder e2-rerun-17dec/suite/wp5); post-fix rerun of 20 December 2026 on the committed source of the package (local commit 4465222c, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder p100/rerun/wp5))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 547 of 549. So 547 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. On 8 December 2026 a rerun on the current source gave 540 of 549, because the script stopped while reading the result of cooks_distance_mv. The script was then repaired after the results were seen (not blind), and 7 cases of cooks_distance_mv are read again: 547 of 549, with the same stored R results and tolerances. Script repair of 8 December 2026, made after the results were seen (not blind): the adapter no longer stops on a result vector that gained a to_dict method; the package did not stop. On 17 December 2026 the Python side alone was run again on the committed source of local commit 72925641 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 2 cases changed to matched (se/rma/ls, se/rma/ls-type-alpha) and none to not matched; the comparison as a whole now matches 549 of its 549 compared cases (547 of 549 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of local commit 4465222c (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 0 cases changed to matched and none to not matched; the comparison as a whole now matches 549 of its 549 compared cases (549 of 549 before; skipped cases and rows not run are not counted). The field by_function[&#x27;summary.rma&#x27;].export is carried from the superseded record (record-e2-wp5.json): the suite&#x27;s make_record.py writes &#x27;summary&#x27;, the record read before this rerun names the export summary_rma (harness copy of 16 December 2026 in which these cases call summary_rma); counts and outcomes are the rerun&#x27;s. </p>
+<dl class="ev">
+<dt>Group</dt><dd>render_vif (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>129</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>129 of the 129 compared R cases matched, 0 did not; 0 of the 129 are R errors, which Python also raised with the same text in 0; first comparison 125 of 129 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4); post-fix rerun of 12 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-regtest-gosh-addpoly-r2-12dec/bias); post-fix rerun of 13 December 2026 on the committed source of the package (local commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder docs-wire-py-14dec/bt); post-fix rerun of 15 December 2026 on the committed source of the package (local commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder docs-wire-py-15dec-c/bt); post-fix rerun of 17 December 2026 on the committed source of the package (local commit 72925641, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with R&#x27;s arithmetic on by default for rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm (post-fix rerun, not blind; comparison folder e2-rerun-17dec/suite/bt); post-fix rerun of 20 December 2026 on the committed source of the package (local commit 4465222c, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the R-order defaults of that platform on (post-fix rerun, not blind; comparison folder p100/rerun/bt))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. On 13 December 2026 the Python side alone was run again on the committed source of local commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): 8 cases changed to matched and none to not matched; the comparison as a whole then matched 5204 of 7204 cases (5196 before). Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 125 of 129; the rerun of 13 December matched 125 of 129; the rerun of 16 December matched 128 of 129; the rerun of 17 December matched 129 of 129; the post-fix rerun matched 129 of 129. The counts of changes that follow are against the last earlier run named. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 68 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). State of the package at run time: the counts given here are from the rerun of 20 December 2026, on Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64), on the committed source of local commit 4465222c (not a released version); earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind. This site and its checks were built on Python 3.14.8 in a separate virtual environment, not on the stack of that run. Script repair of 10 December 2026, made after the results were seen (not blind): the rule that sorts printed-text failures into classes put three collapse = TRUE cases under a wrong row-label cause; they fail only on the last printed digit, at a rounding tie of tau2, and are now classed with the other last-digit cases. No case, R value or tolerance changed. The record published on 9 December predates a later rerun of the same comparison; this one is regenerated from it. On 15 December 2026 the Python side alone was run again on the committed source of local commit d85341f4 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 12 cases changed to matched and none to not matched; the comparison as a whole now matches 5216 of its 5317 compared cases (5204 of 5317 before; skipped cases and rows not run are not counted). Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison was run again, Python side only, on the committed source of local commit fad9e4f4 (the source of local commit d85341f4 plus one change, the print of vif(table = TRUE) for an rma.ls fit, which now prints the p-value column with one digit, as R does), against the same stored R results, tolerances and comparison scripts. Three cases changed to matched (ls_ML, ls_b and ls_c, vif, table = TRUE, printed text), none to not matched; the comparison as a whole then matched 5219 of its 5317 compared cases. On 17 December 2026 the Python side alone was run again on the committed source of local commit 72925641 (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); rma_uni, rma.ls, rma_mv, the glm.fit least squares and rma_glmm in R&#x27;s arithmetic, the default on that platform), against the same stored R results and tolerances (post-fix rerun, not blind): 93 cases changed to matched and none to not matched; the comparison as a whole now matches 5312 of its 5317 compared cases (5219 of 5317 before; skipped cases and rows not run are not counted). On 20 December 2026 the Python side alone was run again on the committed source of local commit 4465222c (Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, BLAS and LAPACK Accelerate (macOS arm64); the R-order defaults of macOS arm64 on), against the same stored R results and tolerances (post-fix rerun, not blind): 0 cases changed to matched and none to not matched; the comparison as a whole now matches 5312 of its 5317 compared cases (5312 of 5317 before; skipped cases and rows not run are not counted). </p>
+<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> The comparisons behind this label (biasall_render_vif) were run on macOS arm64, where rma_uni computes every fit (the heterogeneity estimators, moderators and rma.ls) and the methods that refit one (selmodel, profile, confint, influence, leave1out, permutest, vif, update) in the call order of R&#x27;s LINPACK and BLAS (the default on this platform since 17 December 2026; a fit runs about 2 to 5 times slower). With the Mac defaults switched off the same comparisons were run again and at least one case of these groups no longer matches R; the three switches METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 were set together in that one rerun (17 December 2026), so it does not show which of the switches a given case depends on. On other systems the earlier path is used, and the comparisons with R behind this label were not run there; METAFOR_MV_RLINALG=0 in the environment opts out on macOS arm64, and =1 opts in elsewhere (the same call order through SciPy&#x27;s BLAS, not R&#x27;s bits).</p></div>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_print_vif">this group on the Verification page</a>.</p>
+```
+
+## Same function elsewhere
+
+```{raw} html
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.render_vif(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/vif.html"><code>vif</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/vif.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/rtext_vif.html"><code>rtext_vif</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> print.vif.rma(): p-values of a location-scale model print with one digit when table=TRUE</p><p class="note-on-r"><strong>Note on R:</strong> print.vif.rma() shows the p-values of a location-scale model with one digit when table=TRUE</p></div>
+```
+
+```{raw} html
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/vif.html"><code>vif</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>print.vif.rma</code>.</p>
+<p>R help page: <a href="topics/vif.html"><code>vif</code></a> (translated for Python on this page).</p>
+<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>vif</code> under Model Diagnostics).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
+```

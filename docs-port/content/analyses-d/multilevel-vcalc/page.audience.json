@@ -1,0 +1,35 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "there is no equivalent package in Python or Julia here",
+   "span": true,
+   "python": "there is no equivalent package in Python here",
+   "julia": "there is no equivalent package in Julia here"
+  },
+  {
+   "match": "Python indexes from 0 and Julia from 1, so the first variance component is `sigma2[0]` in Python and `sigma2[1]` in Julia.",
+   "span": true,
+   "python": "Python indexes from 0, so the first variance component is `sigma2[0]`.",
+   "julia": "Julia indexes from 1, so the first variance component is `sigma2[1]`."
+  },
+  {
+   "match": "The control option works in all three languages (`control = {\"REMLf\": False}` in Python, `control = Dict(:REMLf => false)` in Julia).",
+   "span": true,
+   "python": "The control option works in Python too (`control = {\"REMLf\": False}`).",
+   "julia": "The control option works in Julia too (`control = Dict(:REMLf => false)`)."
+  },
+  {
+   "match": "is 1.3e-11 (Python and Julia against R)",
+   "span": true,
+   "python": "is 1.1e-11 (Python against R)",
+   "julia": "is 1.3e-11 (Julia against R)"
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  }
+ ]
+}

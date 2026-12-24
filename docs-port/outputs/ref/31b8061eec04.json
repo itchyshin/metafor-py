@@ -1,0 +1,40 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import getmfopt, setmfopt",
+   "out": ""
+  },
+  {
+   "src": "print(getmfopt())",
+   "out": "{'check': True, 'silent': False, 'space': True, 'theme': 'default'}\n"
+  },
+  {
+   "src": "print(getmfopt(\"space\"))",
+   "out": "True\n"
+  },
+  {
+   "src": "setmfopt(space=False)",
+   "out": ""
+  },
+  {
+   "src": "print(getmfopt())",
+   "out": "{'check': True, 'silent': False, 'space': False, 'theme': 'default'}\n"
+  },
+  {
+   "src": "setmfopt(space=True)",
+   "out": ""
+  },
+  {
+   "src": "print(getmfopt())",
+   "out": "{'check': True, 'silent': False, 'space': True, 'theme': 'default'}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

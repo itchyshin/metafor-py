@@ -1,0 +1,82 @@
+{
+ "vif": {
+  "cases": {
+   "bias_vif": [
+    {
+     "case": "vif-bcg2DL-table",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at the failing element over 20 seeds (smallest move/gap 3.0080; at the tightest element /table_est[0] the gap is 4.46e-10 and R's largest move is 1.342e-09); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls1-",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 8.8704; at the tightest element /beta/vif[0] the gap is 5.224e-08 and R's largest move is 4.634e-07); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls1-table=TRUE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 12 failing elements over 20 seeds (smallest move/gap 2.1730; at the tightest element /alpha/table_se the gap is 4.334e-08 and R's largest move is 9.418e-08); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls1-reestimate=TRUE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 8.9005; at the tightest element /beta/vif[0] the gap is 3.133e-07 and R's largest move is 2.788e-06); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls2-",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 1.3608; at the tightest element /alpha/sif[0] the gap is 4.997e-05 and R's largest move is 6.8e-05); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls2-table=TRUE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 11 failing elements over 20 seeds (smallest move/gap 1.3607; at the tightest element /alpha/table_se[1] the gap is 2.602e-08 and R's largest move is 3.541e-08); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls2-reestimate=TRUE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 1.3607; at the tightest element /alpha/sif[1] the gap is 4.972e-05 and R's largest move is 6.765e-05); R is never NA at those elements."
+    },
+    {
+     "case": "vif-ls2-att=L2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at both failing elements over 20 seeds (smallest move/gap 1.3608; at the tightest element /alpha/sif the gap is 4.997e-05 and R's largest move is 6.8e-05); R is never NA at those elements."
+    }
+   ],
+   "biasall_vif": [
+    {
+     "case": "ls_c/vif/reestimate=True",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at both failing elements over 20 seeds (smallest move/gap 1.2032; at the tightest element alpha.vif[0] the gap is 5.91e-06 and R's largest move is 7.111e-06); R is never NA at those elements."
+    },
+    {
+     "case": "ls_c/vif/sim=10,seed=42/dist",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 1.1513; at the tightest element alpha.sim[3] the gap is 2.201e+08 and R's largest move is 2.534e+08); R is also NA at an element in 12 of the 20 seeds, which is R1's own condition that R's result turns NA."
+    },
+    {
+     "case": "lsNA_c/vif/table=True",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): R moves at least the gap at all 4 failing elements over 20 seeds (smallest move/gap 3.8421; at the tightest element beta.table_est[0] the gap is 2.842e-07 and R's largest move is 1.092e-06); R is never NA at those elements."
+    },
+    {
+     "case": "lsNA_c/vif/sim=10,seed=42/dist",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): this package returns NA where R returns a number, at 2 elements (beta.sim[16]); R itself is NA in 3 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The NA clause was accepted for the anova cases on 14 December 2026; by the user's ruling of 16 December 2026 it is extended to this one vif case, and to no other."
+    }
+   ]
+  }
+ }
+}

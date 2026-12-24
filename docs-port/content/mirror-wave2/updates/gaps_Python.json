@@ -1,0 +1,4 @@
+{
+ "stepcon": "error: NotImplementedInPort: selmodel(type='stepcon') needs a constrained optimizer (Rsolnp/nloptr); not ported.",
+ "identity": "error: NotImplementedInPort: link='identity' for location-scale models is not implemented."
+}

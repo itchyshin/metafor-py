@@ -1,0 +1,16 @@
+metafor-estmeansd: optional add-on for the metafor Python package.
+
+This add-on is a translation of qe.mean.sd(), qe.fit(), set.qe.fit.control(), get.mean.sd(), bc.mean.sd(),
+mln.mean.sd() and their helpers from the R package estmeansd, version 1.0.1, by Sean McGrath and co-authors
+(estmeansd is licensed under GPL (>= 3)). References: McGrath, S., Zhao, X., Steele, R., Thombs, B. D., Benedetti, A.
+and the DEPRESsion Screening Data (DEPRESSD) Collaboration (2020), Statistical Methods in Medical Research 29(9),
+2520-2537; Cai, S., Zhou, J. and Pan, J. (2021), Statistical Methods in Medical Research 30(9), 2131-2140.
+
+The translation into Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (2026).
+
+Licence: GNU General Public License, version 3 or later (GPL-3.0-or-later). The full text is in LICENSE.
+
+This add-on is kept apart from the main metafor Python package on purpose. The main package is GPL-2.0-only
+(it contains translations of GPL-2.0-only R packages) and cannot be combined with GPL-3.0 code in one distributed
+work. The add-on calls the main package at run time (random number generator, optimizers, metaBLUE helpers);
+see the main package's NOTICE for those parts. Decision of the owners, 2026-12-02.

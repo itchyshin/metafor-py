@@ -1,0 +1,9 @@
+{
+ "language": "Julia",
+ "rows": [
+  {"measure": "RR", "status": "fits", "estimate": -1.1834300980273893, "note": ""},
+  {"measure": "RD", "status": "fit failed", "estimate": null, "note": "Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."},
+  {"measure": "PR", "status": "fit failed", "estimate": null, "note": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."},
+  {"measure": "PLN", "status": "fits", "estimate": -3.536777231236976, "note": ""}
+ ]
+}

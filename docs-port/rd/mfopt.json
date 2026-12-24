@@ -1,0 +1,94 @@
+{
+  "topic": "mfopt",
+  "title": "Getting and Setting Package Options",
+  "r_functions": [
+    "getmfopt",
+    "setmfopt"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "getmfopt",
+        "r_name": "getmfopt",
+        "signature": "getmfopt(x=<missing>, default=None)"
+      },
+      {
+        "native_name": "setmfopt",
+        "r_name": "setmfopt",
+        "signature": "setmfopt(*unnamed, **newopts)"
+      }
+    ]
+  },
+  "description": "Functions for getting and setting package options.",
+  "usage": [
+    "getmfopt(x, default=None)",
+    "setmfopt(**newopts)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(missing)",
+      "description": "The name of an option. If unspecified, all options are returned.",
+      "availability": "available",
+      "note": "a string, e.g. `getmfopt(\"space\")`."
+    },
+    {
+      "r_name": "default",
+      "native_name": "default",
+      "default": "None",
+      "description": "value to return if the option name does not exist.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**newopts",
+      "default": "",
+      "description": "one or more option names and the corresponding values to which they should be set.",
+      "availability": "available",
+      "note": "keyword arguments, e.g. `setmfopt(space=False)`. Setting an option to `None` removes it. Positional arguments are ignored, as in R."
+    }
+  ],
+  "details": [
+    "The R package stores some of its options as a list element called `\"metafor\"` in the system options. Hence, in R, `getmfopt()` is the same as `getOption(\"metafor\")`. In Python, the options are kept in a module-level dict for the session. One can also set `x` to the name of an option to return. With `setmfopt()`, one can set one or more options to their desired values.",
+    "`check`: logical to specify whether a version check should be carried out when loading the package (the default is `TRUE`). Not available in Python: the package does no version check when it is loaded.",
+    "`silent`: logical to specify whether a startup message should be issued when loading the package (the default is `FALSE`). Not available in Python: the package prints no startup message.",
+    "`space`: logical to specify whether an empty line should be added before and after the output (the default is `True`).",
+    "`digits`: a named vector to specify how various aspects of the output should be rounded (unset by default). In Python, a dict such as `{\"est\": 2, \"se\": 3}`. The names are `est`, `se`, `test`, `pval`, `ci`, `var`, `sevar`, `fit` and `het`.",
+    "`style`: a list whose elements specify the styles for various parts of the output when a terminal is used that supports ANSI color/highlight codes (unset by default). Can also be a logical and set to `False` to switch off output styling. In Python the value is checked and stored, but output is not styled yet.",
+    "`theme`: character string to specify how plots created by the package should be themed. The default is `\"default\"`, which means that the default foreground and background colors of plotting devices are used. Alternative options are `\"light\"` and `\"dark\"`, which forces plots to be drawn with a light or dark background, respectively. RStudio users can also set this to `\"auto\"`, in which case plotting colors are chosen depending on the RStudio theme used (for some themes, using `\"auto2\"` might be visually more appealing). One can also use `setmfopt(theme=\"custom\", fg=<color>, bg=<color>)` to set the foreground and background colors to custom choices (depending on the colors chosen, using `\"custom2\"` might be visually more appealing). In Python the value is checked and stored, but plots do not apply the theme yet.",
+    "In this version, only some of the printing functions read the `space` and `digits` options."
+  ],
+  "value": {
+    "summary": "Either the value for the chosen option or a dict with all options (`default` if nothing is set).",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/mfopt.py",
+    "note": "Each example of the R help page is run in Python, in the same order: all options, the `space` option, `setmfopt(space=False)`, all options again, `setmfopt(space=True)` and all options once more."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "default",
+    "..."
+  ]
+}

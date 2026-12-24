@@ -1,0 +1,6914 @@
+{
+ "lane": "py-w2-bias-tests-allclasses (trimfill, regtest, ranktest, fsn, tes, hc, hettest, robust, permutest, vif, cumul, leave1out, their printed text and plots, on every model class and on edge inputs)",
+ "port": "python",
+ "date": "2026-12-06",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-06 02:12, 127.5 s",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-06 06:32, 56.4 s",
+ "port_source_state": "src-state-before.txt / src-state-after.txt in the lane folder; another team was editing src during this session, so the comparison is not blind to fixes",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80)",
+ "tolerance_T": "R stops: the port must stop with the same text after whitespace normalisation; plot cases: outcome only",
+ "tolerance_kind_rule": "A or B per case, typed in spec.json before the first run",
+ "names_rule": "names compared when both sides carry them; R names with no port names are counted in `unnamed`; slab compared as strings, type-only difference counted in `slabtype`",
+ "skip_rule": "cases of a model whose R fit stops, and print / draw / plot cases whose R call stops, are skipped and not counted",
+ "jitter_rule": "R rerun with 1e-12 added to the first yi (first ai / x1i); max_r_jitter_gap is the largest movement of R's own numbers; cases_where_r_jitter_exceeds_tolerance counts numeric cases where that movement alone is larger than the case's tolerance",
+ "groups": {
+  "rma.uni": {
+   "cases": 3917,
+   "passed": 3211,
+   "failed": 69,
+   "skipped": 637,
+   "r_errors": 466,
+   "r_errors_same_text": 463,
+   "kindA": 881,
+   "kindB": 714,
+   "kindS": 1253,
+   "kindT": 432
+  },
+  "rma.ls": {
+   "cases": 406,
+   "passed": 211,
+   "failed": 56,
+   "skipped": 139,
+   "r_errors": 125,
+   "r_errors_same_text": 117,
+   "kindA": 16,
+   "kindB": 149,
+   "kindS": 50,
+   "kindT": 52
+  },
+  "rma.mh": {
+   "cases": 691,
+   "passed": 402,
+   "failed": 18,
+   "skipped": 271,
+   "r_errors": 126,
+   "r_errors_same_text": 113,
+   "kindA": 223,
+   "kindB": 38,
+   "kindS": 159,
+   "kindT": 0
+  },
+  "rma.peto": {
+   "cases": 400,
+   "passed": 221,
+   "failed": 11,
+   "skipped": 168,
+   "r_errors": 78,
+   "r_errors_same_text": 70,
+   "kindA": 126,
+   "kindB": 22,
+   "kindS": 84,
+   "kindT": 0
+  },
+  "rma.glmm": {
+   "cases": 312,
+   "passed": 113,
+   "failed": 0,
+   "skipped": 199,
+   "r_errors": 85,
+   "r_errors_same_text": 85,
+   "kindA": 14,
+   "kindB": 83,
+   "kindS": 14,
+   "kindT": 2
+  },
+  "rma.mv": {
+   "cases": 665,
+   "passed": 353,
+   "failed": 13,
+   "skipped": 299,
+   "r_errors": 168,
+   "r_errors_same_text": 155,
+   "kindA": 167,
+   "kindB": 87,
+   "kindS": 89,
+   "kindT": 23
+  },
+  "selmodel": {
+   "cases": 160,
+   "passed": 65,
+   "failed": 5,
+   "skipped": 90,
+   "r_errors": 54,
+   "r_errors_same_text": 49,
+   "kindA": 10,
+   "kindB": 50,
+   "kindS": 8,
+   "kindT": 2
+  },
+  "vec": {
+   "cases": 653,
+   "passed": 549,
+   "failed": 20,
+   "skipped": 84,
+   "r_errors": 61,
+   "r_errors_same_text": 49,
+   "kindA": 121,
+   "kindB": 172,
+   "kindS": 276,
+   "kindT": 0
+  }
+ },
+ "edges": {
+  "none": {
+   "cases": 3649,
+   "passed": 2649,
+   "failed": 86,
+   "skipped": 914,
+   "r_errors": 622,
+   "r_errors_same_text": 593,
+   "kindA": 723,
+   "kindB": 772,
+   "kindS": 938,
+   "kindT": 302
+  },
+  "NA": {
+   "cases": 917,
+   "passed": 645,
+   "failed": 21,
+   "skipped": 251,
+   "r_errors": 163,
+   "r_errors_same_text": 155,
+   "kindA": 184,
+   "kindB": 177,
+   "kindS": 247,
+   "kindT": 58
+  },
+  "k1": {
+   "cases": 259,
+   "passed": 137,
+   "failed": 2,
+   "skipped": 120,
+   "r_errors": 80,
+   "r_errors_same_text": 78,
+   "kindA": 63,
+   "kindB": 39,
+   "kindS": 25,
+   "kindT": 12
+  },
+  "k2": {
+   "cases": 473,
+   "passed": 345,
+   "failed": 28,
+   "skipped": 100,
+   "r_errors": 67,
+   "r_errors_same_text": 59,
+   "kindA": 131,
+   "kindB": 61,
+   "kindS": 145,
+   "kindT": 36
+  },
+  "k3": {
+   "cases": 343,
+   "passed": 287,
+   "failed": 7,
+   "skipped": 49,
+   "r_errors": 45,
+   "r_errors_same_text": 44,
+   "kindA": 78,
+   "kindB": 65,
+   "kindS": 111,
+   "kindT": 40
+  },
+  "ties": {
+   "cases": 503,
+   "passed": 422,
+   "failed": 4,
+   "skipped": 77,
+   "r_errors": 51,
+   "r_errors_same_text": 49,
+   "kindA": 148,
+   "kindB": 61,
+   "kindS": 183,
+   "kindT": 34
+  },
+  "zerovar": {
+   "cases": 770,
+   "passed": 483,
+   "failed": 39,
+   "skipped": 248,
+   "r_errors": 75,
+   "r_errors_same_text": 68,
+   "kindA": 153,
+   "kindB": 112,
+   "kindS": 228,
+   "kindT": 29
+  },
+  "zerocell": {
+   "cases": 290,
+   "passed": 157,
+   "failed": 5,
+   "skipped": 128,
+   "r_errors": 60,
+   "r_errors_same_text": 55,
+   "kindA": 78,
+   "kindB": 28,
+   "kindS": 56,
+   "kindT": 0
+  }
+ },
+ "case_types": {
+  "fit": {
+   "cases": 92,
+   "passed": 89,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 55,
+   "kindB": 37,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "val": {
+   "cases": 2699,
+   "passed": 2544,
+   "failed": 81,
+   "skipped": 74,
+   "r_errors": 1019,
+   "r_errors_same_text": 962,
+   "kindA": 1437,
+   "kindB": 1188,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "print": {
+   "cases": 2699,
+   "passed": 1522,
+   "failed": 84,
+   "skipped": 1093,
+   "r_errors": 5,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 1606,
+   "kindT": 0
+  },
+  "printd": {
+   "cases": 706,
+   "passed": 321,
+   "failed": 6,
+   "skipped": 379,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 327,
+   "kindT": 0
+  },
+  "dist": {
+   "cases": 204,
+   "passed": 138,
+   "failed": 18,
+   "skipped": 48,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 66,
+   "kindB": 90,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "plot": {
+   "cases": 722,
+   "passed": 429,
+   "failed": 0,
+   "skipped": 293,
+   "r_errors": 122,
+   "r_errors_same_text": 122,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 429
+  },
+  "plotinfl": {
+   "cases": 82,
+   "passed": 82,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 14,
+   "r_errors_same_text": 14,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 82
+  }
+ },
+ "by_r_function": {
+  "fit": {
+   "cases": 92,
+   "passed": 89,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 55,
+   "kindB": 37,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "trimfill": {
+   "cases": 494,
+   "passed": 351,
+   "failed": 13,
+   "skipped": 130,
+   "r_errors": 108,
+   "r_errors_same_text": 108,
+   "kindA": 146,
+   "kindB": 90,
+   "kindS": 128,
+   "kindT": 0
+  },
+  "regtest": {
+   "cases": 654,
+   "passed": 408,
+   "failed": 24,
+   "skipped": 222,
+   "r_errors": 143,
+   "r_errors_same_text": 136,
+   "kindA": 166,
+   "kindB": 98,
+   "kindS": 168,
+   "kindT": 0
+  },
+  "ranktest": {
+   "cases": 416,
+   "passed": 341,
+   "failed": 0,
+   "skipped": 75,
+   "r_errors": 36,
+   "r_errors_same_text": 36,
+   "kindA": 153,
+   "kindB": 0,
+   "kindS": 188,
+   "kindT": 0
+  },
+  "fsn": {
+   "cases": 702,
+   "passed": 492,
+   "failed": 6,
+   "skipped": 204,
+   "r_errors": 117,
+   "r_errors_same_text": 117,
+   "kindA": 213,
+   "kindB": 77,
+   "kindS": 208,
+   "kindT": 0
+  },
+  "tes": {
+   "cases": 530,
+   "passed": 443,
+   "failed": 4,
+   "skipped": 83,
+   "r_errors": 41,
+   "r_errors_same_text": 37,
+   "kindA": 0,
+   "kindB": 208,
+   "kindS": 239,
+   "kindT": 0
+  },
+  "hc": {
+   "cases": 405,
+   "passed": 249,
+   "failed": 3,
+   "skipped": 153,
+   "r_errors": 77,
+   "r_errors_same_text": 77,
+   "kindA": 92,
+   "kindB": 59,
+   "kindS": 101,
+   "kindT": 0
+  },
+  "hettest": {
+   "cases": 496,
+   "passed": 369,
+   "failed": 5,
+   "skipped": 122,
+   "r_errors": 63,
+   "r_errors_same_text": 63,
+   "kindA": 0,
+   "kindB": 195,
+   "kindS": 179,
+   "kindT": 0
+  },
+  "robust": {
+   "cases": 810,
+   "passed": 564,
+   "failed": 4,
+   "skipped": 242,
+   "r_errors": 224,
+   "r_errors_same_text": 223,
+   "kindA": 230,
+   "kindB": 166,
+   "kindS": 172,
+   "kindT": 0
+  },
+  "permutest": {
+   "cases": 1059,
+   "passed": 679,
+   "failed": 60,
+   "skipped": 320,
+   "r_errors": 114,
+   "r_errors_same_text": 92,
+   "kindA": 144,
+   "kindB": 153,
+   "kindS": 127,
+   "kindT": 315
+  },
+  "vif": {
+   "cases": 692,
+   "passed": 476,
+   "failed": 7,
+   "skipped": 209,
+   "r_errors": 116,
+   "r_errors_same_text": 116,
+   "kindA": 107,
+   "kindB": 108,
+   "kindS": 154,
+   "kindT": 114
+  },
+  "cumul": {
+   "cases": 410,
+   "passed": 297,
+   "failed": 57,
+   "skipped": 56,
+   "r_errors": 46,
+   "r_errors_same_text": 19,
+   "kindA": 136,
+   "kindB": 64,
+   "kindS": 154,
+   "kindT": 0
+  },
+  "leave1out": {
+   "cases": 362,
+   "passed": 285,
+   "failed": 6,
+   "skipped": 71,
+   "r_errors": 61,
+   "r_errors_same_text": 60,
+   "kindA": 116,
+   "kindB": 60,
+   "kindS": 115,
+   "kindT": 0
+  },
+  "plotinfl": {
+   "cases": 82,
+   "passed": 82,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 14,
+   "r_errors_same_text": 14,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 82
+  }
+ },
+ "total": {
+  "cases": 7204,
+  "passed": 5125,
+  "failed": 192,
+  "skipped": 1887,
+  "r_errors": 1163,
+  "r_errors_same_text": 1101,
+  "kindA": 1558,
+  "kindB": 1315,
+  "kindS": 1933,
+  "kindT": 511
+ },
+ "failure_classes": {
+  "port bug": 108,
+  "R numerical noise": 69,
+  "R fault": 15
+ },
+ "failure_subclasses": {
+  "port bug / cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'": 14,
+  "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 32,
+  "port bug / not implemented: print of regtest(model='lm', ret.fit=TRUE)": 3,
+  "R fault / print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints": 5,
+  "port bug / hettest with k = 2: R returns NA, the port a number": 5,
+  "port bug / all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result": 2,
+  "port bug / follows the call case: all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result": 2,
+  "R numerical noise / all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)": 8,
+  "R numerical noise / all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)": 4,
+  "port bug / all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result": 2,
+  "port bug / follows the call case: all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result": 2,
+  "port bug / unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73": 4,
+  "R numerical noise / rma.ls permutation refits on a flat boundary: jitter moves R more than the gap": 14,
+  "R numerical noise / rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)": 7,
+  "port bug / cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result": 7,
+  "port bug / cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text": 6,
+  "port bug / unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)": 9,
+  "R fault / print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni": 4,
+  "port bug / unresolved: rma.ls permutation p-values (R's own p-values move by 0.025 under jitter and its draw sequence shifts; the gap is larger)": 2,
+  "R numerical noise / vif(sim) draw of a degenerate refit (VIF 2.6e8): R's own value becomes NA under jitter": 1,
+  "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 9,
+  "port bug / unresolved: vif(sim) on the flat-likelihood rma.ls fit with NA: one simulated refit is NA in the port (R's own NA positions move under jitter, not this one)": 1,
+  "R numerical noise / rma.ls fit on a flat boundary (k = 3): jitter moves R more than the gap": 1,
+  "port bug / error text: class without an R method (R's dispatch message is not reproduced)": 38,
+  "port bug / rma.peto cumul with tied 2x2 tables: the port returns an NA row at step 2": 2,
+  "R numerical noise / all yi equal, regtest lm: ratio of rounding errors (R warns 'essentially perfect fit'); jitter moves R more than the gap": 2,
+  "R fault / vi = 0: R stops with an internal error (NA/NaN/Inf in 'x'); the port returns NaN": 2,
+  "R fault / vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port returns NaN": 3,
+  "R fault / vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port stops with another text": 1
+ },
+ "root_failures": 188,
+ "derived_failures": 4,
+ "by_name": {
+  "fit (set-up)": {
+   "cases": 92,
+   "passed": 89,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 55,
+   "kindB": 37,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "lsNA_c/fit",
+    "lsNA_c_excl/fit",
+    "ls3_a/fit"
+   ],
+   "causes": {
+    "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 2,
+    "R numerical noise / rma.ls fit on a flat boundary (k = 3): jitter moves R more than the gap": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 43,
+     "passed": 43,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 26,
+     "kindB": 17,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 7,
+     "passed": 4,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "fit": {
+     "cases": 92,
+     "passed": 89,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 3,
+     "kindA": 55,
+     "kindB": 37,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 3.0334098344362985,
+   "cases_where_r_jitter_exceeds_tolerance": 3,
+   "unnamed": 89,
+   "slabtype": 0,
+   "r_cases": 92,
+   "matched": 89
+  },
+  "trimfill": {
+   "cases": 494,
+   "passed": 351,
+   "failed": 13,
+   "skipped": 130,
+   "r_errors": 108,
+   "r_errors_same_text": 108,
+   "kindA": 146,
+   "kindB": 90,
+   "kindS": 128,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_DL/trimfill/side=right,estimator=R0/print",
+    "uzy_FE/trimfill/default",
+    "uzy_FE/trimfill/default/print",
+    "uzy_FE/trimfill/side=left",
+    "uzy_FE/trimfill/side=left/print",
+    "uzy_FE/trimfill/side=right,estimator=R0",
+    "uzy_FE/trimfill/side=right,estimator=R0/print",
+    "uzy_REML/trimfill/default",
+    "uzy_REML/trimfill/default/print",
+    "uzy_REML/trimfill/side=left",
+    "uzy_REML/trimfill/side=left/print",
+    "uzy_REML/trimfill/side=right,estimator=R0",
+    "uzy_REML/trimfill/side=right,estimator=R0/print"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 1,
+    "port bug / all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result": 2,
+    "port bug / follows the call case: all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result": 2,
+    "R numerical noise / all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)": 4,
+    "port bug / all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result": 2,
+    "port bug / follows the call case: all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 315,
+     "passed": 302,
+     "failed": 13,
+     "skipped": 0,
+     "r_errors": 59,
+     "r_errors_same_text": 59,
+     "kindA": 116,
+     "kindB": 71,
+     "kindS": 128,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 8,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 3,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 236,
+     "passed": 230,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 108,
+     "r_errors_same_text": 108,
+     "kindA": 146,
+     "kindB": 90,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "print": {
+     "cases": 128,
+     "passed": 121,
+     "failed": 7,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 128,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 6.0,
+   "cases_where_r_jitter_exceeds_tolerance": 4,
+   "unnamed": 124,
+   "slabtype": 0,
+   "r_cases": 364,
+   "matched": 351
+  },
+  "regtest": {
+   "cases": 275,
+   "passed": 259,
+   "failed": 5,
+   "skipped": 11,
+   "r_errors": 138,
+   "r_errors_same_text": 136,
+   "kindA": 166,
+   "kindB": 98,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "uzy_FE/regtest/model=lm",
+    "VZY/regtest/vi,model=lm",
+    "VZY/regtest/vi,ni,model=lm,predictor=ninv",
+    "VVI0/regtest/vi,model=lm",
+    "VVI0/regtest/vi,ni,model=lm,predictor=ninv"
+   ],
+   "causes": {
+    "port bug / unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73": 2,
+    "R numerical noise / all yi equal, regtest lm: ratio of rounding errors (R warns 'essentially perfect fit'); jitter moves R more than the gap": 1,
+    "R fault / vi = 0: R stops with an internal error (NA/NaN/Inf in 'x'); the port returns NaN": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 157,
+     "passed": 156,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 74,
+     "r_errors_same_text": 74,
+     "kindA": 110,
+     "kindB": 47,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 8,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 3,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 59,
+     "passed": 55,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 16,
+     "r_errors_same_text": 14,
+     "kindA": 27,
+     "kindB": 32,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 264,
+     "passed": 259,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 138,
+     "r_errors_same_text": 136,
+     "kindA": 166,
+     "kindB": 98,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 2.385390669642299,
+   "cases_where_r_jitter_exceeds_tolerance": 6,
+   "unnamed": 80,
+   "slabtype": 0,
+   "r_cases": 264,
+   "matched": 259
+  },
+  "render_regtest": {
+   "cases": 275,
+   "passed": 110,
+   "failed": 16,
+   "skipped": 149,
+   "r_errors": 5,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 126,
+   "kindT": 0,
+   "failing_ids": [
+    "u_DL/regtest/model=lm,ret.fit=True/print",
+    "u_REML/regtest/model=lm,ret.fit=True/print",
+    "u_REML_m12/regtest/model=lm,ret.fit=True/print",
+    "uk2_FE/regtest/model=lm/print",
+    "uk2_DL/regtest/model=lm/print",
+    "uk2_REML/regtest/model=lm/print",
+    "uzy_FE/regtest/default/print",
+    "uzy_FE/regtest/model=lm/print",
+    "uzy_FE/regtest/predictor=vi/print",
+    "uzy_REML/regtest/default/print",
+    "VK2/regtest/vi,model=lm/print",
+    "VK2/regtest/vi,ni,model=lm,predictor=ninv/print",
+    "VZY/regtest/vi/print",
+    "VZY/regtest/vi,model=lm/print",
+    "VZY/regtest/vi,ni,predictor=ni/print",
+    "VZY/regtest/vi,ni,model=lm,predictor=ninv/print"
+   ],
+   "causes": {
+    "port bug / not implemented: print of regtest(model='lm', ret.fit=TRUE)": 3,
+    "R fault / print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints": 5,
+    "R numerical noise / all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)": 5,
+    "port bug / unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73": 2,
+    "R numerical noise / all yi equal, regtest lm: ratio of rounding errors (R warns 'essentially perfect fit'); jitter moves R more than the gap": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 83,
+     "passed": 73,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 83,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 43,
+     "passed": 37,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 43,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 126,
+     "passed": 110,
+     "failed": 16,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 126,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 126,
+   "matched": 110
+  },
+  "render_bias_result": {
+   "cases": 706,
+   "passed": 321,
+   "failed": 6,
+   "skipped": 379,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 327,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_DL/fsn/default/printd",
+    "uk2_DL/hc/default/printd",
+    "uk2_REML/hettest/boot=False/printd",
+    "uzy_FE/regtest/default/printd",
+    "uzy_REML/regtest/default/printd",
+    "VZY/regtest/vi/printd"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 2,
+    "port bug / hettest with k = 2: R returns NA, the port a number": 1,
+    "R numerical noise / all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)": 3
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 195,
+     "passed": 190,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 195,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 9,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 37,
+     "passed": 37,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 37,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 22,
+     "passed": 22,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 22,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 6,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 11,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 3,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 44,
+     "passed": 43,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 44,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "printd": {
+     "cases": 327,
+     "passed": 321,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 327,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 327,
+   "matched": 321
+  },
+  "ranktest": {
+   "cases": 156,
+   "passed": 153,
+   "failed": 0,
+   "skipped": 3,
+   "r_errors": 36,
+   "r_errors_same_text": 36,
+   "kindA": 153,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 59,
+     "passed": 59,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 14,
+     "r_errors_same_text": 14,
+     "kindA": 59,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 7,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 6,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 11,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 3,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 46,
+     "passed": 46,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 9,
+     "r_errors_same_text": 9,
+     "kindA": 46,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 153,
+     "passed": 153,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 36,
+     "r_errors_same_text": 36,
+     "kindA": 153,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.48108079805996407,
+   "cases_where_r_jitter_exceeds_tolerance": 21,
+   "unnamed": 117,
+   "slabtype": 0,
+   "r_cases": 153,
+   "matched": 153
+  },
+  "render_ranktest": {
+   "cases": 156,
+   "passed": 117,
+   "failed": 0,
+   "skipped": 39,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 117,
+   "kindT": 0,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 45,
+     "passed": 45,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 45,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 2,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 12,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 7,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 5,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 7,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 2,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 37,
+     "passed": 37,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 37,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 117,
+     "passed": 117,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 117,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 117,
+   "matched": 117
+  },
+  "fsn": {
+   "cases": 299,
+   "passed": 290,
+   "failed": 0,
+   "skipped": 9,
+   "r_errors": 117,
+   "r_errors_same_text": 117,
+   "kindA": 213,
+   "kindB": 77,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 128,
+     "passed": 128,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 21,
+     "r_errors_same_text": 21,
+     "kindA": 100,
+     "kindB": 28,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 10,
+     "r_errors_same_text": 10,
+     "kindA": 9,
+     "kindB": 1,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 25,
+     "r_errors_same_text": 25,
+     "kindA": 21,
+     "kindB": 4,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 14,
+     "r_errors_same_text": 14,
+     "kindA": 12,
+     "kindB": 2,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 9,
+     "r_errors_same_text": 9,
+     "kindA": 8,
+     "kindB": 1,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 17,
+     "r_errors_same_text": 17,
+     "kindA": 15,
+     "kindB": 2,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 9,
+     "r_errors_same_text": 9,
+     "kindA": 7,
+     "kindB": 2,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 78,
+     "passed": 78,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 12,
+     "kindA": 41,
+     "kindB": 37,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 290,
+     "passed": 290,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 117,
+     "r_errors_same_text": 117,
+     "kindA": 213,
+     "kindB": 77,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 6.969980148596733e-13,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 290,
+   "matched": 290
+  },
+  "render_fsn": {
+   "cases": 299,
+   "passed": 168,
+   "failed": 5,
+   "skipped": 126,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 173,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_DL/fsn/default/print",
+    "uk2_DL/fsn/type=Orwin/print",
+    "uk2_DL/fsn/type=Rosenberg/print",
+    "uk2_DL/fsn/type=General/print",
+    "VK2/fsn/vi,type=General,method=DL/print"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 5
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 107,
+     "passed": 103,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 107,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 66,
+     "passed": 65,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 66,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 173,
+     "passed": 168,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 173,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 173,
+   "matched": 168
+  },
+  "tes": {
+   "cases": 213,
+   "passed": 204,
+   "failed": 4,
+   "skipped": 5,
+   "r_errors": 41,
+   "r_errors_same_text": 37,
+   "kindA": 0,
+   "kindB": 208,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "VVI0/tes/vi",
+    "VVI0/tes/vi,test=chi2",
+    "VVI0/tes/vi,test=exact",
+    "VVI0/tes/vi,alternative=greater"
+   ],
+   "causes": {
+    "R fault / vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port returns NaN": 3,
+    "R fault / vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port stops with another text": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 90,
+     "passed": 90,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 90,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 17,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 0,
+     "kindB": 13,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 58,
+     "passed": 54,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 58,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 208,
+     "passed": 204,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 41,
+     "r_errors_same_text": 37,
+     "kindA": 0,
+     "kindB": 208,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 1.2181166910870913,
+   "cases_where_r_jitter_exceeds_tolerance": 7,
+   "unnamed": 39,
+   "slabtype": 0,
+   "r_cases": 208,
+   "matched": 204
+  },
+  "render_tes": {
+   "cases": 213,
+   "passed": 167,
+   "failed": 0,
+   "skipped": 46,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 167,
+   "kindT": 0,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 88,
+     "passed": 88,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 88,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 17,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 10,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 52,
+     "passed": 52,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 52,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 167,
+     "passed": 167,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 167,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 167,
+   "matched": 167
+  },
+  "hc": {
+   "cases": 156,
+   "passed": 151,
+   "failed": 0,
+   "skipped": 5,
+   "r_errors": 77,
+   "r_errors_same_text": 77,
+   "kindA": 92,
+   "kindB": 59,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 90,
+     "passed": 90,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 16,
+     "r_errors_same_text": 16,
+     "kindA": 55,
+     "kindB": 35,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 17,
+     "r_errors_same_text": 17,
+     "kindA": 17,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 10,
+     "r_errors_same_text": 10,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 9,
+     "kindB": 4,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 151,
+     "passed": 151,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 77,
+     "r_errors_same_text": 77,
+     "kindA": 92,
+     "kindB": 59,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 6.02984329134415e-12,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 39,
+   "slabtype": 0,
+   "r_cases": 151,
+   "matched": 151
+  },
+  "render_hc": {
+   "cases": 156,
+   "passed": 72,
+   "failed": 2,
+   "skipped": 82,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 74,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_DL/hc/default/print",
+    "uk2_DL/hc/transf=exp/print"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 74,
+     "passed": 72,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 74,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 74,
+     "passed": 72,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 74,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 74,
+   "matched": 72
+  },
+  "hettest": {
+   "cases": 200,
+   "passed": 193,
+   "failed": 2,
+   "skipped": 5,
+   "r_errors": 63,
+   "r_errors_same_text": 63,
+   "kindA": 0,
+   "kindB": 195,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_REML/hettest/boot=False",
+    "uk2_REML/hettest/boot=False,test=wald"
+   ],
+   "causes": {
+    "port bug / hettest with k = 2: R returns NA, the port a number": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 90,
+     "passed": 88,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 19,
+     "r_errors_same_text": 19,
+     "kindA": 0,
+     "kindB": 90,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 17,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 0,
+     "kindB": 13,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 45,
+     "passed": 45,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 9,
+     "r_errors_same_text": 9,
+     "kindA": 0,
+     "kindB": 45,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 187,
+     "passed": 185,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 63,
+     "r_errors_same_text": 63,
+     "kindA": 0,
+     "kindB": 187,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "dist": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 4.63100223730431,
+   "cases_where_r_jitter_exceeds_tolerance": 8,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 195,
+   "matched": 193
+  },
+  "render_hettest": {
+   "cases": 192,
+   "passed": 122,
+   "failed": 2,
+   "skipped": 68,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 124,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_REML/hettest/boot=False/print",
+    "uk2_REML/hettest/boot=False,test=wald/print"
+   ],
+   "causes": {
+    "port bug / hettest with k = 2: R returns NA, the port a number": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 65,
+     "passed": 63,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 65,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 16,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 9,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 34,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 124,
+     "passed": 122,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 124,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 124,
+   "matched": 122
+  },
+  "robust": {
+   "cases": 810,
+   "passed": 564,
+   "failed": 4,
+   "skipped": 242,
+   "r_errors": 224,
+   "r_errors_same_text": 223,
+   "kindA": 230,
+   "kindB": 166,
+   "kindS": 172,
+   "kindT": 0,
+   "failing_ids": [
+    "uk2_DL/robust/cluster=cl/print",
+    "uk2_DL/robust/cluster=cl,adjust=False/print",
+    "uk2_DL/robust/cluster=cl1/print",
+    "V10/robust/default"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 3,
+    "port bug / error text: class without an R method (R's dispatch message is not reproduced)": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 341,
+     "passed": 338,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 93,
+     "r_errors_same_text": 93,
+     "kindA": 119,
+     "kindB": 98,
+     "kindS": 124,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 30,
+     "r_errors_same_text": 30,
+     "kindA": 0,
+     "kindB": 30,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 28,
+     "passed": 28,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 28,
+     "r_errors_same_text": 28,
+     "kindA": 28,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 18,
+     "r_errors_same_text": 18,
+     "kindA": 18,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 14,
+     "r_errors_same_text": 14,
+     "kindA": 0,
+     "kindB": 14,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 130,
+     "passed": 130,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 34,
+     "r_errors_same_text": 34,
+     "kindA": 64,
+     "kindB": 18,
+     "kindS": 48,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 0,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 396,
+     "passed": 395,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 224,
+     "r_errors_same_text": 223,
+     "kindA": 230,
+     "kindB": 166,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "print": {
+     "cases": 172,
+     "passed": 169,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 172,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 2.3833035811549053e-07,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 172,
+   "slabtype": 0,
+   "r_cases": 568,
+   "matched": 564
+  },
+  "permutest": {
+   "cases": 314,
+   "passed": 243,
+   "failed": 22,
+   "skipped": 49,
+   "r_errors": 43,
+   "r_errors_same_text": 21,
+   "kindA": 144,
+   "kindB": 121,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "mh_OR/permutest/iter=100,seed=1234",
+    "mh_RR/permutest/iter=100,seed=1234",
+    "mh_RD/permutest/iter=100,seed=1234",
+    "mh_IRR/permutest/iter=100,seed=1234",
+    "mh_OR_nocorr/permutest/iter=100,seed=1234",
+    "mhZ_OR/permutest/iter=100,seed=1234",
+    "mhZ_RD/permutest/iter=100,seed=1234",
+    "mhZ_OR_nodrop/permutest/iter=100,seed=1234",
+    "mhNA_OR/permutest/iter=100,seed=1234",
+    "mhNA_OR_excl/permutest/iter=100,seed=1234",
+    "mhT_OR/permutest/iter=100,seed=1234",
+    "mhk1_OR/permutest/iter=100,seed=1234",
+    "mhk2_OR/permutest/iter=100,seed=1234",
+    "pt/permutest/iter=100,seed=1234",
+    "ptZ/permutest/iter=100,seed=1234",
+    "ptZ_nodrop/permutest/iter=100,seed=1234",
+    "ptNA/permutest/iter=100,seed=1234",
+    "ptNA_excl/permutest/iter=100,seed=1234",
+    "ptT/permutest/iter=100,seed=1234",
+    "ptk1/permutest/iter=100,seed=1234",
+    "ptk2/permutest/iter=100,seed=1234",
+    "V10/permutest/default"
+   ],
+   "causes": {
+    "port bug / error text: class without an R method (R's dispatch message is not reproduced)": 22
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 223,
+     "passed": 223,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 114,
+     "kindB": 109,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 0,
+     "failed": 13,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 0,
+     "failed": 8,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 8,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 3,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 0,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 154,
+     "passed": 132,
+     "failed": 22,
+     "skipped": 0,
+     "r_errors": 43,
+     "r_errors_same_text": 21,
+     "kindA": 87,
+     "kindB": 67,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "dist": {
+     "cases": 111,
+     "passed": 111,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 57,
+     "kindB": 54,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 5.157012594736443e-10,
+   "cases_where_r_jitter_exceeds_tolerance": 23,
+   "unnamed": 111,
+   "slabtype": 0,
+   "r_cases": 265,
+   "matched": 243
+  },
+  "render_permutest": {
+   "cases": 173,
+   "passed": 116,
+   "failed": 11,
+   "skipped": 46,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 127,
+   "kindT": 0,
+   "failing_ids": [
+    "ls_a/permutest/iter=40,seed=1234/print",
+    "ls_a/permutest/iter=40,seed=42,att=2/print",
+    "ls_a/permutest/iter=40,seed=42,btt=1/print",
+    "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/print",
+    "ls_c/permutest/iter=40,seed=1234/print",
+    "ls_c/permutest/iter=40,seed=42,att=2/print",
+    "ls_c/permutest/iter=40,seed=42,btt=1/print",
+    "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/print",
+    "lsNA_c/permutest/iter=40,seed=1234/print",
+    "lsNA_c_excl/permutest/iter=40,seed=1234/print",
+    "ls3_a/permutest/iter=40,seed=1234/print"
+   ],
+   "causes": {
+    "R numerical noise / rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)": 7,
+    "port bug / unresolved: rma.ls permutation p-values (R's own p-values move by 0.025 under jitter and its draw sequence shifts; the gap is larger)": 2,
+    "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 111,
+     "passed": 111,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 111,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 16,
+     "passed": 5,
+     "failed": 11,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 16,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 127,
+     "passed": 116,
+     "failed": 11,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 127,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 127,
+   "matched": 116
+  },
+  "plot_permutest": {
+   "cases": 540,
+   "passed": 315,
+   "failed": 0,
+   "skipped": 225,
+   "r_errors": 71,
+   "r_errors_same_text": 71,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 315,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 280,
+     "passed": 280,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 56,
+     "r_errors_same_text": 56,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 280
+    },
+    "rma.ls": {
+     "cases": 35,
+     "passed": 35,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 15,
+     "r_errors_same_text": 15,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 35
+    }
+   },
+   "by_type": {
+    "plot": {
+     "cases": 315,
+     "passed": 315,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 71,
+     "r_errors_same_text": 71,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 315
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 315,
+   "matched": 315
+  },
+  "vif": {
+   "cases": 220,
+   "passed": 212,
+   "failed": 3,
+   "skipped": 5,
+   "r_errors": 65,
+   "r_errors_same_text": 65,
+   "kindA": 107,
+   "kindB": 108,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "ls_c/vif/sim=10,seed=42/dist",
+    "lsNA_c/vif/table=True",
+    "lsNA_c/vif/sim=10,seed=42/dist"
+   ],
+   "causes": {
+    "R numerical noise / vif(sim) draw of a degenerate refit (VIF 2.6e8): R's own value becomes NA under jitter": 1,
+    "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 1,
+    "port bug / unresolved: vif(sim) on the flat-likelihood rma.ls fit with NA: one simulated refit is NA in the port (R's own NA positions move under jitter, not this one)": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 120,
+     "passed": 120,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 29,
+     "r_errors_same_text": 29,
+     "kindA": 67,
+     "kindB": 53,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 25,
+     "passed": 22,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 25,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 8,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 35,
+     "passed": 35,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 18,
+     "kindB": 17,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 194,
+     "passed": 193,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 65,
+     "r_errors_same_text": 65,
+     "kindA": 98,
+     "kindB": 96,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "dist": {
+     "cases": 21,
+     "passed": 19,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 12,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 2.7947795744800032,
+   "cases_where_r_jitter_exceeds_tolerance": 4,
+   "unnamed": 2,
+   "slabtype": 0,
+   "r_cases": 215,
+   "matched": 212
+  },
+  "render_vif": {
+   "cases": 197,
+   "passed": 125,
+   "failed": 4,
+   "skipped": 68,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 129,
+   "kindT": 0,
+   "failing_ids": [
+    "ls_b/vif/table=True/print",
+    "ls_c/vif/table=True/print",
+    "ls_ML/vif/table=True/print",
+    "lsNA_c/vif/table=True/print"
+   ],
+   "causes": {
+    "R fault / print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni": 4
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 77,
+     "passed": 77,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 77,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 23,
+     "passed": 19,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 23,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 3,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 23,
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 23,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 3,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "print": {
+     "cases": 129,
+     "passed": 125,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 129,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 129,
+   "matched": 125
+  },
+  "plot_vif": {
+   "cases": 182,
+   "passed": 114,
+   "failed": 0,
+   "skipped": 68,
+   "r_errors": 51,
+   "r_errors_same_text": 51,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 114,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 70,
+     "passed": 70,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 28,
+     "r_errors_same_text": 28,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 70
+    },
+    "rma.ls": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 17
+    },
+    "rma.glmm": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 2
+    },
+    "rma.mv": {
+     "cases": 23,
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 23
+    },
+    "selmodel": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 2
+    }
+   },
+   "by_type": {
+    "plot": {
+     "cases": 114,
+     "passed": 114,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 51,
+     "r_errors_same_text": 51,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 114
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 114,
+   "matched": 114
+  },
+  "cumul": {
+   "cases": 410,
+   "passed": 297,
+   "failed": 57,
+   "skipped": 56,
+   "r_errors": 46,
+   "r_errors_same_text": 19,
+   "kindA": 136,
+   "kindB": 64,
+   "kindS": 154,
+   "kindT": 0,
+   "failing_ids": [
+    "u_FE/cumul/order=cl,collapse=True/print",
+    "u_EE/cumul/order=cl,collapse=True/print",
+    "u_DL/cumul/default/print",
+    "u_DL/cumul/transf=exp/print",
+    "u_DL/cumul/order=cl,collapse=True/print",
+    "u_REML/cumul/order=cl,collapse=True/print",
+    "u_ML/cumul/order=cl,collapse=True/print",
+    "u_REML_knha/cumul/order=cl,collapse=True/print",
+    "u_DL_slab/cumul/default/print",
+    "u_DL_slab/cumul/transf=exp/print",
+    "u_DL_slab/cumul/order=cl,collapse=True/print",
+    "u_DL_wts/cumul/default/print",
+    "u_DL_wts/cumul/transf=exp/print",
+    "u_DL_wts/cumul/order=cl,collapse=True/print",
+    "uNA_DL/cumul/default/print",
+    "uNA_DL_excl/cumul/default/print",
+    "uk2_DL/cumul/default/print",
+    "uk2_DL/cumul/order=year/print",
+    "uzh_DL/cumul/order=year/print",
+    "uzh_REML/cumul/order=year/print",
+    "ueqv_DL/cumul/default/print",
+    "ueqv_DL/cumul/order=year/print",
+    "ls_a/cumul/default",
+    "ls_a/cumul/order=year",
+    "ls_b/cumul/default",
+    "ls_c/cumul/default",
+    "ls_ML/cumul/default",
+    "lsNA_c/cumul/default",
+    "lsNA_c_excl/cumul/default",
+    "ls3_a/cumul/default",
+    "mh_OR/cumul/order=cl,collapse=True/print",
+    "mh_RR/cumul/order=cl,collapse=True/print",
+    "mh_RD/cumul/order=cl,collapse=True/print",
+    "mh_IRR/cumul/order=cl,collapse=True/print",
+    "mh_OR_nocorr/cumul/order=cl,collapse=True/print",
+    "pt/cumul/order=cl,collapse=True/print",
+    "ptT/cumul/default",
+    "ptT/cumul/default/print",
+    "mv_nest_REML/cumul/default",
+    "mv_nest_REML/cumul/order=year",
+    "mv_g_Vblock_REML_m12/cumul/default",
+    "mv_nest_ML_m123/cumul/default",
+    "mv_g_fixed/cumul/default",
+    "mv_g_fixed/cumul/order=year",
+    "mv_fixed_m12/cumul/default",
+    "mv_fixed_m12_t/cumul/default",
+    "mv_noRandom/cumul/default",
+    "mv_fixed_NA/cumul/default",
+    "mv_fixed_NA_excl/cumul/default",
+    "mv_fixed_k4/cumul/default",
+    "mv_fixed_zerosig/cumul/default",
+    "sel_beta/cumul/default",
+    "sel_beta/cumul/order=year",
+    "sel_step/cumul/default",
+    "sel_step/cumul/order=year",
+    "sel_logistic_m1/cumul/default",
+    "V10/cumul/default"
+   ],
+   "causes": {
+    "port bug / cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'": 14,
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 14,
+    "port bug / cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result": 7,
+    "port bug / cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text": 6,
+    "port bug / rma.peto cumul with tied 2x2 tables: the port returns an NA row at step 2": 2,
+    "port bug / error text: class without an R method (R's dispatch message is not reproduced)": 14
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 188,
+     "passed": 166,
+     "failed": 22,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 12,
+     "kindA": 60,
+     "kindB": 40,
+     "kindS": 88,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 0,
+     "failed": 8,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 92,
+     "passed": 87,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 46,
+     "kindB": 0,
+     "kindS": 46,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 40,
+     "passed": 37,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 0,
+     "kindS": 20,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 13,
+     "passed": 0,
+     "failed": 13,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 4,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 0,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 0,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 200,
+     "passed": 172,
+     "failed": 28,
+     "skipped": 0,
+     "r_errors": 46,
+     "r_errors_same_text": 19,
+     "kindA": 136,
+     "kindB": 64,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "print": {
+     "cases": 154,
+     "passed": 125,
+     "failed": 29,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 154,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 38.1971819518724,
+   "cases_where_r_jitter_exceeds_tolerance": 6,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 354,
+   "matched": 297
+  },
+  "leave1out": {
+   "cases": 362,
+   "passed": 285,
+   "failed": 6,
+   "skipped": 71,
+   "r_errors": 61,
+   "r_errors_same_text": 60,
+   "kindA": 116,
+   "kindB": 60,
+   "kindS": 115,
+   "kindT": 0,
+   "failing_ids": [
+    "u_DL_wts/leave1out/default/print",
+    "uk3_REML/leave1out/default/print",
+    "uk3_REML/leave1out/transf=exp/print",
+    "ueqv_DL/leave1out/default/print",
+    "ueqv_DL/leave1out/transf=exp/print",
+    "V10/leave1out/default"
+   ],
+   "causes": {
+    "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 5,
+    "port bug / error text: class without an R method (R's dispatch message is not reproduced)": 1
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 159,
+     "passed": 154,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 23,
+     "r_errors_same_text": 23,
+     "kindA": 55,
+     "kindB": 36,
+     "kindS": 68,
+     "kindT": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mh": {
+     "cases": 64,
+     "passed": 64,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 33,
+     "kindB": 0,
+     "kindS": 31,
+     "kindT": 0
+    },
+    "rma.peto": {
+     "cases": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 18,
+     "kindB": 0,
+     "kindS": 16,
+     "kindT": 0
+    },
+    "rma.glmm": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 7,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "rma.mv": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 13,
+     "r_errors_same_text": 13,
+     "kindA": 9,
+     "kindB": 4,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "vec": {
+     "cases": 1,
+     "passed": 0,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 176,
+     "passed": 175,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 61,
+     "r_errors_same_text": 60,
+     "kindA": 116,
+     "kindB": 60,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "print": {
+     "cases": 115,
+     "passed": 110,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 115,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 22.9231855967367,
+   "cases_where_r_jitter_exceeds_tolerance": 6,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 291,
+   "matched": 285
+  },
+  "plot_infl": {
+   "cases": 82,
+   "passed": 82,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 14,
+   "r_errors_same_text": 14,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 82,
+   "failing_ids": [],
+   "causes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 82,
+     "passed": 82,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 14,
+     "r_errors_same_text": 14,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 82
+    }
+   },
+   "by_type": {
+    "plotinfl": {
+     "cases": 82,
+     "passed": 82,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 14,
+     "r_errors_same_text": 14,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 0,
+     "kindT": 82
+    }
+   },
+   "max_r_jitter_gap": 0.0,
+   "cases_where_r_jitter_exceeds_tolerance": 0,
+   "unnamed": 0,
+   "slabtype": 0,
+   "r_cases": 82,
+   "matched": 82
+  },
+  "permutest_ls": {
+   "cases": 32,
+   "passed": 5,
+   "failed": 27,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 32,
+   "kindS": 0,
+   "kindT": 0,
+   "failing_ids": [
+    "ls_a/permutest/iter=40,seed=1234",
+    "ls_a/permutest/iter=40,seed=1234/dist",
+    "ls_a/permutest/iter=40,seed=42,att=2",
+    "ls_a/permutest/iter=40,seed=42,att=2/dist",
+    "ls_a/permutest/iter=40,seed=42,btt=1",
+    "ls_a/permutest/iter=40,seed=42,btt=1/dist",
+    "ls_a/permutest/iter=40,seed=42,control=(stat=coef)",
+    "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+    "ls_b/permutest/iter=40,seed=1234/dist",
+    "ls_b/permutest/iter=40,seed=42,att=2/dist",
+    "ls_b/permutest/iter=40,seed=42,btt=1/dist",
+    "ls_b/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+    "ls_c/permutest/iter=40,seed=1234",
+    "ls_c/permutest/iter=40,seed=1234/dist",
+    "ls_c/permutest/iter=40,seed=42,att=2",
+    "ls_c/permutest/iter=40,seed=42,att=2/dist",
+    "ls_c/permutest/iter=40,seed=42,btt=1",
+    "ls_c/permutest/iter=40,seed=42,btt=1/dist",
+    "ls_c/permutest/iter=40,seed=42,control=(stat=coef)",
+    "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+    "ls_ML/permutest/iter=40,seed=1234/dist",
+    "lsNA_c/permutest/iter=40,seed=1234",
+    "lsNA_c/permutest/iter=40,seed=1234/dist",
+    "lsNA_c_excl/permutest/iter=40,seed=1234",
+    "lsNA_c_excl/permutest/iter=40,seed=1234/dist",
+    "ls3_a/permutest/iter=40,seed=1234",
+    "ls3_a/permutest/iter=40,seed=1234/dist"
+   ],
+   "causes": {
+    "R numerical noise / rma.ls permutation refits on a flat boundary: jitter moves R more than the gap": 14,
+    "port bug / unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)": 9,
+    "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 4
+   },
+   "by_class": {
+    "rma.ls": {
+     "cases": 32,
+     "passed": 5,
+     "failed": 27,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 32,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "by_type": {
+    "val": {
+     "cases": 16,
+     "passed": 5,
+     "failed": 11,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 16,
+     "kindS": 0,
+     "kindT": 0
+    },
+    "dist": {
+     "cases": 16,
+     "passed": 0,
+     "failed": 16,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 16,
+     "kindS": 0,
+     "kindT": 0
+    }
+   },
+   "max_r_jitter_gap": 478190.74617654906,
+   "cases_where_r_jitter_exceeds_tolerance": 28,
+   "unnamed": 16,
+   "slabtype": 0,
+   "r_cases": 32,
+   "matched": 5
+  }
+ },
+ "method_matrix": {
+  "rma.uni": {
+   "trimfill": {
+    "models": 41,
+    "r_result": 24,
+    "py_result": 22,
+    "same_text_error": 17,
+    "passed": 39
+   },
+   "regtest": {
+    "models": 41,
+    "r_result": 35,
+    "py_result": 35,
+    "same_text_error": 6,
+    "passed": 41
+   },
+   "ranktest": {
+    "models": 41,
+    "r_result": 27,
+    "py_result": 27,
+    "same_text_error": 14,
+    "passed": 41
+   },
+   "fsn": {
+    "models": 41,
+    "r_result": 26,
+    "py_result": 26,
+    "same_text_error": 15,
+    "passed": 41
+   },
+   "tes": {
+    "models": 41,
+    "r_result": 41,
+    "py_result": 41,
+    "same_text_error": 0,
+    "passed": 41
+   },
+   "hc": {
+    "models": 41,
+    "r_result": 27,
+    "py_result": 27,
+    "same_text_error": 14,
+    "passed": 41
+   },
+   "robust": {
+    "models": 41,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 41,
+    "passed": 41
+   },
+   "vif": {
+    "models": 41,
+    "r_result": 12,
+    "py_result": 12,
+    "same_text_error": 29,
+    "passed": 41
+   },
+   "cumul": {
+    "models": 41,
+    "r_result": 29,
+    "py_result": 29,
+    "same_text_error": 12,
+    "passed": 41
+   },
+   "leave1out": {
+    "models": 41,
+    "r_result": 27,
+    "py_result": 27,
+    "same_text_error": 14,
+    "passed": 41
+   }
+  },
+  "rma.ls": {
+   "trimfill": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "regtest": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "ranktest": {
+    "models": 7,
+    "r_result": 2,
+    "py_result": 2,
+    "same_text_error": 5,
+    "passed": 7
+   },
+   "fsn": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "tes": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "hc": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "robust": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   },
+   "vif": {
+    "models": 7,
+    "r_result": 7,
+    "py_result": 7,
+    "same_text_error": 0,
+    "passed": 7
+   },
+   "cumul": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 2,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "leave1out": {
+    "models": 7,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 7,
+    "passed": 7
+   }
+  },
+  "rma.mh": {
+   "trimfill": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "regtest": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "ranktest": {
+    "models": 13,
+    "r_result": 12,
+    "py_result": 12,
+    "same_text_error": 1,
+    "passed": 13
+   },
+   "fsn": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "tes": {
+    "models": 13,
+    "r_result": 13,
+    "py_result": 13,
+    "same_text_error": 0,
+    "passed": 13
+   },
+   "hc": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "robust": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "vif": {
+    "models": 13,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 13,
+    "passed": 13
+   },
+   "cumul": {
+    "models": 13,
+    "r_result": 13,
+    "py_result": 13,
+    "same_text_error": 0,
+    "passed": 13
+   },
+   "leave1out": {
+    "models": 13,
+    "r_result": 12,
+    "py_result": 12,
+    "same_text_error": 1,
+    "passed": 13
+   }
+  },
+  "rma.peto": {
+   "trimfill": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "regtest": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "ranktest": {
+    "models": 8,
+    "r_result": 7,
+    "py_result": 7,
+    "same_text_error": 1,
+    "passed": 8
+   },
+   "fsn": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "tes": {
+    "models": 8,
+    "r_result": 8,
+    "py_result": 8,
+    "same_text_error": 0,
+    "passed": 8
+   },
+   "hc": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "robust": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "vif": {
+    "models": 8,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 8,
+    "passed": 8
+   },
+   "cumul": {
+    "models": 8,
+    "r_result": 8,
+    "py_result": 8,
+    "same_text_error": 0,
+    "passed": 7
+   },
+   "leave1out": {
+    "models": 8,
+    "r_result": 7,
+    "py_result": 7,
+    "same_text_error": 1,
+    "passed": 8
+   }
+  },
+  "rma.glmm": {
+   "trimfill": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "regtest": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "ranktest": {
+    "models": 6,
+    "r_result": 5,
+    "py_result": 5,
+    "same_text_error": 1,
+    "passed": 6
+   },
+   "fsn": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "tes": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "hc": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "robust": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "vif": {
+    "models": 6,
+    "r_result": 1,
+    "py_result": 1,
+    "same_text_error": 5,
+    "passed": 6
+   },
+   "cumul": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   },
+   "leave1out": {
+    "models": 6,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 6,
+    "passed": 6
+   }
+  },
+  "rma.mv": {
+   "trimfill": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "regtest": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "ranktest": {
+    "models": 11,
+    "r_result": 7,
+    "py_result": 7,
+    "same_text_error": 4,
+    "passed": 11
+   },
+   "fsn": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "tes": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "hc": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "robust": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   },
+   "vif": {
+    "models": 11,
+    "r_result": 4,
+    "py_result": 4,
+    "same_text_error": 7,
+    "passed": 11
+   },
+   "cumul": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "leave1out": {
+    "models": 11,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 11,
+    "passed": 11
+   }
+  },
+  "selmodel": {
+   "trimfill": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "regtest": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "ranktest": {
+    "models": 3,
+    "r_result": 2,
+    "py_result": 2,
+    "same_text_error": 1,
+    "passed": 3
+   },
+   "fsn": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "tes": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "hc": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "robust": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   },
+   "vif": {
+    "models": 3,
+    "r_result": 1,
+    "py_result": 1,
+    "same_text_error": 2,
+    "passed": 3
+   },
+   "cumul": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 2,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "leave1out": {
+    "models": 3,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 3,
+    "passed": 3
+   }
+  },
+  "vec": {
+   "regtest": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "ranktest": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "fsn": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "tes": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "trimfill": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "hc": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "robust": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "permutest": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "vif": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 1,
+    "passed": 1
+   },
+   "cumul": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 0,
+    "passed": 0
+   },
+   "leave1out": {
+    "models": 1,
+    "r_result": 0,
+    "py_result": 0,
+    "same_text_error": 0,
+    "passed": 0
+   }
+  }
+ },
+ "failures": [
+  {
+   "id": "u_FE/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp      I2     H2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp      I2'"
+   ]
+  },
+  {
+   "id": "u_EE/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp      I2     H2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp      I2'"
+   ]
+  },
+  {
+   "id": "u_DL/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R '2   2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0171' | Python '2   2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0170'"
+   ]
+  },
+  {
+   "id": "u_DL/regtest/model=lm,ret.fit=True/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "not implemented: print of regtest(model='lm', ret.fit=TRUE)",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: print(summary(<lm>)) is not implemented; use ret_fit=False for model='lm'."
+   ]
+  },
+  {
+   "id": "u_DL/cumul/transf=exp/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 12 lines differ (R 12 lines, Python 12); first at line 4: R '2   2   1.2259 1.4309 0.1525 0.9274 1.6205  1.5500 0.2131 0.0171 35.4839 1.5500' | Python '2   2   1.2259 1.4309 0.1525 0.9274 1.6205  1.5500 0.2131 0.0170 35.4839 1.5500'"
+   ]
+  },
+  {
+   "id": "u_DL/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_REML/regtest/model=lm,ret.fit=True/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "not implemented: print of regtest(model='lm', ret.fit=TRUE)",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: print(summary(<lm>)) is not implemented; use ret_fit=False for model='lm'."
+   ]
+  },
+  {
+   "id": "u_REML/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_ML/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_REML_knha/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   tval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   tval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_DL_slab/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R 's2   2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0171' | Python 's2   2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0170'"
+   ]
+  },
+  {
+   "id": "u_DL_slab/cumul/transf=exp/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R 's2   2   1.2259 1.4309 0.1525 0.9274 1.6205  1.5500 0.2131 0.0171 35.4839' | Python 's2   2   1.2259 1.4309 0.1525 0.9274 1.6205  1.5500 0.2131 0.0170 35.4839'"
+   ]
+  },
+  {
+   "id": "u_DL_slab/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_DL_wts/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R '2   2   0.3167 0.1817 1.7425 0.0814 -0.0395 0.6729  1.5500 0.2131 0.0171' | Python '2   2   0.3167 0.1817 1.7425 0.0814 -0.0395 0.6729  1.5500 0.2131 0.0170'"
+   ]
+  },
+  {
+   "id": "u_DL_wts/leave1out/default/print",
+   "type": "print",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 8: R '-6    0.4338 0.1200 3.6152 0.0003 0.1986 0.6689 20.4236 0.0088 0.0368 60.8296' | Python '-6    0.4337 0.1200 3.6152 0.0003 0.1986 0.6689 20.4236 0.0088 0.0368 60.8296'"
+   ]
+  },
+  {
+   "id": "u_DL_wts/cumul/transf=exp/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 12 lines differ (R 12 lines, Python 12); first at line 4: R '2   2   1.3725 1.7425 0.0814 0.9612 1.9598  1.5500 0.2131 0.0171 35.4839 1.5500' | Python '2   2   1.3725 1.7425 0.0814 0.9612 1.9598  1.5500 0.2131 0.0170 35.4839 1.5500'"
+   ]
+  },
+  {
+   "id": "u_DL_wts/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 13 lines, Python 13); first at line 2: R '   k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2      I2' | Python '     k estimate     se   zval   pval   ci.lb  ci.ub       Q     Qp   tau2'"
+   ]
+  },
+  {
+   "id": "u_REML_m12/regtest/model=lm,ret.fit=True/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "not implemented: print of regtest(model='lm', ret.fit=TRUE)",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: print(summary(<lm>)) is not implemented; use ret_fit=False for model='lm'."
+   ]
+  },
+  {
+   "id": "uNA_DL/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "NA",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 4: R '2  2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0171 35.4839' | Python '2  2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0170 35.4839'"
+   ]
+  },
+  {
+   "id": "uNA_DL_excl/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "NA",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 4: R '2  2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0171 35.4839' | Python '2  2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827  1.5500 0.2131 0.0170 35.4839'"
+   ]
+  },
+  {
+   "id": "uk2_FE/regtest/model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R fault",
+   "sub": "print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: 'flag' should contain only characters from [0+- #'I]"
+   ]
+  },
+  {
+   "id": "uk2_DL/fsn/default/print",
+   "type": "print",
+   "fn": "fsn",
+   "port_name": "render_fsn",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "uk2_DL/fsn/default/printd",
+   "type": "printd",
+   "fn": "fsn",
+   "port_name": "render_bias_result",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "uk2_DL/hc/default/print",
+   "type": "print",
+   "fn": "hc",
+   "port_name": "render_hc",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 4 lines differ (R 4 lines, Python 4); first at line 3: R 'rma     DL 0.0171   0.2037 0.1424 -0.0753 0.4827' | Python 'rma     DL 0.0170   0.2037 0.1424 -0.0753 0.4827'"
+   ]
+  },
+  {
+   "id": "uk2_DL/hc/default/printd",
+   "type": "printd",
+   "fn": "hc",
+   "port_name": "render_bias_result",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 4 lines differ (R 4 lines, Python 4); first at line 3: R 'rma     DL 0.0171   0.2037 0.1424 -0.0753 0.4827' | Python 'rma     DL 0.0170   0.2037 0.1424 -0.0753 0.4827'"
+   ]
+  },
+  {
+   "id": "uk2_DL/robust/cluster=cl/print",
+   "type": "print",
+   "fn": "robust",
+   "port_name": "robust",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 25 lines differ (R 25 lines, Python 25); first at line 4: R 'tau^2 (estimated amount of total heterogeneity): 0.0171 (SE = 0.0680)' | Python 'tau^2 (estimated amount of total heterogeneity): 0.0170 (SE = 0.0680)'"
+   ]
+  },
+  {
+   "id": "uk2_DL/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 7 lines differ (R 7 lines, Python 7); first at line 4: R '2 2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827 1.5500 0.2131 0.0171 35.4839' | Python '2 2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827 1.5500 0.2131 0.0170 35.4839'"
+   ]
+  },
+  {
+   "id": "uk2_DL/trimfill/side=right,estimator=R0/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 21 lines differ (R 21 lines, Python 21); first at line 7: R 'tau^2 (estimated amount of total heterogeneity): 0.0171 (SE = 0.0680)' | Python 'tau^2 (estimated amount of total heterogeneity): 0.0170 (SE = 0.0680)'"
+   ]
+  },
+  {
+   "id": "uk2_DL/regtest/model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R fault",
+   "sub": "print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: 'flag' should contain only characters from [0+- #'I]"
+   ]
+  },
+  {
+   "id": "uk2_DL/cumul/order=year/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 7 lines differ (R 7 lines, Python 7); first at line 4: R '2 2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827 1.5500 0.2131 0.0171 35.4839' | Python '2 2   0.2037 0.1424 1.4309 0.1525 -0.0753 0.4827 1.5500 0.2131 0.0170 35.4839'"
+   ]
+  },
+  {
+   "id": "uk2_DL/fsn/type=Orwin/print",
+   "type": "print",
+   "fn": "fsn",
+   "port_name": "render_fsn",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "uk2_DL/fsn/type=Rosenberg/print",
+   "type": "print",
+   "fn": "fsn",
+   "port_name": "render_fsn",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "uk2_DL/fsn/type=General/print",
+   "type": "print",
+   "fn": "fsn",
+   "port_name": "render_fsn",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "uk2_DL/hc/transf=exp/print",
+   "type": "print",
+   "fn": "hc",
+   "port_name": "render_hc",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 4 lines differ (R 4 lines, Python 4); first at line 3: R 'rma     DL 0.0171   1.2259 0.9274 1.6205' | Python 'rma     DL 0.0170   1.2259 0.9274 1.6205'"
+   ]
+  },
+  {
+   "id": "uk2_DL/robust/cluster=cl,adjust=False/print",
+   "type": "print",
+   "fn": "robust",
+   "port_name": "robust",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 25 lines differ (R 25 lines, Python 25); first at line 4: R 'tau^2 (estimated amount of total heterogeneity): 0.0171 (SE = 0.0680)' | Python 'tau^2 (estimated amount of total heterogeneity): 0.0170 (SE = 0.0680)'"
+   ]
+  },
+  {
+   "id": "uk2_DL/robust/cluster=cl1/print",
+   "type": "print",
+   "fn": "robust",
+   "port_name": "robust",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 25 lines differ (R 25 lines, Python 25); first at line 4: R 'tau^2 (estimated amount of total heterogeneity): 0.0171 (SE = 0.0680)' | Python 'tau^2 (estimated amount of total heterogeneity): 0.0170 (SE = 0.0680)'"
+   ]
+  },
+  {
+   "id": "uk2_REML/hettest/boot=False",
+   "type": "val",
+   "fn": "hettest",
+   "port_name": "hettest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "hettest with k = 2: R returns NA, the port a number",
+   "derived": false,
+   "reason": [
+    "statistic[0]: R 1.0019762797242e-15 vs Python None",
+    "pval[0]: R 0.999999974743755 vs Python None"
+   ]
+  },
+  {
+   "id": "uk2_REML/hettest/boot=False/print",
+   "type": "print",
+   "fn": "hettest",
+   "port_name": "render_hettest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "hettest with k = 2: R returns NA, the port a number",
+   "derived": false,
+   "reason": [
+    "text: 1 of 8 lines differ (R 8 lines, Python 8); first at line 8: R 'X^2(df = 1) = 0.0000, p = 1.0000' | Python 'X^2(df = 1) = NA, p = NA'"
+   ]
+  },
+  {
+   "id": "uk2_REML/hettest/boot=False/printd",
+   "type": "printd",
+   "fn": "hettest",
+   "port_name": "render_bias_result",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "hettest with k = 2: R returns NA, the port a number",
+   "derived": false,
+   "reason": [
+    "text: 1 of 8 lines differ (R 8 lines, Python 8); first at line 8: R 'X^2(df = 1) = 0.0000, p = 1.0000' | Python 'X^2(df = 1) = NA, p = NA'"
+   ]
+  },
+  {
+   "id": "uk2_REML/regtest/model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "R fault",
+   "sub": "print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: 'flag' should contain only characters from [0+- #'I]"
+   ]
+  },
+  {
+   "id": "uk2_REML/hettest/boot=False,test=wald",
+   "type": "val",
+   "fn": "hettest",
+   "port_name": "hettest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "hettest with k = 2: R returns NA, the port a number",
+   "derived": false,
+   "reason": [
+    "statistic[0]: R None vs Python -2.11682965039302e-48",
+    "pval[0]: R None vs Python 1.0"
+   ]
+  },
+  {
+   "id": "uk2_REML/hettest/boot=False,test=wald/print",
+   "type": "print",
+   "fn": "hettest",
+   "port_name": "render_hettest",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "hettest with k = 2: R returns NA, the port a number",
+   "derived": false,
+   "reason": [
+    "text: 1 of 8 lines differ (R 8 lines, Python 8); first at line 8: R 'X^2(df = 1) = NA, p = NA' | Python 'X^2(df = 1) = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uk3_REML/leave1out/default/print",
+   "type": "print",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "rma.uni",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 3: R '-1   0.3266 0.2767 1.1804 0.2378 -0.2157 0.8688 3.1853 0.0743 0.1114 68.6057' | Python '-1   0.3266 0.2767 1.1804 0.2378 -0.2157 0.8688 3.1853 0.0743 0.1115 68.6057'"
+   ]
+  },
+  {
+   "id": "uk3_REML/leave1out/transf=exp/print",
+   "type": "print",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "rma.uni",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 5 lines differ (R 5 lines, Python 5); first at line 3: R '-1   1.3862 1.1804 0.2378 0.8060 2.3841 3.1853 0.0743 0.1114 68.6057 3.1853' | Python '-1   1.3862 1.1804 0.2378 0.8060 2.3841 3.1853 0.0743 0.1115 68.6057 3.1853'"
+   ]
+  },
+  {
+   "id": "uzh_DL/cumul/order=year/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R '3   2   0.2862 0.2372 1.2069 0.2275 -0.1786 0.7511 0.0004 0.9837 0.0000 0.0000' | Python '3   2   0.2863 0.2372 1.2069 0.2275 -0.1786 0.7511 0.0004 0.9837 0.0000 0.0000'"
+   ]
+  },
+  {
+   "id": "uzh_REML/cumul/order=year/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 4: R '3   2   0.2862 0.2372 1.2069 0.2275 -0.1786 0.7511 0.0004 0.9837 0.0000 0.0000' | Python '3   2   0.2863 0.2372 1.2069 0.2275 -0.1786 0.7511 0.0004 0.9837 0.0000 0.0000'"
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/default",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: Trim and fill algorithm did not converge."
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/default/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "follows the call case: all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result",
+   "derived": true,
+   "reason": [
+    "port: py call error (R ran this case)"
+   ]
+  },
+  {
+   "id": "uzy_FE/regtest/default/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uzy_FE/regtest/default/printd",
+   "type": "printd",
+   "fn": "regtest",
+   "port_name": "render_bias_result",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/side=left",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)",
+   "derived": false,
+   "reason": [
+    "k0[0]: R 6.0 vs Python 0.0 (abs 6, rel 1)",
+    "se.k0[0]: R 1.746787719284 vs Python None"
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/side=left/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)",
+   "derived": false,
+   "reason": [
+    "text: 4 of 18 lines differ (R 18 lines, Python 18); first at line 2: R 'Estimated number of missing studies on the left side: 6 (SE = 1.7468)' | Python 'Estimated number of missing studies on the left side: 0 (SE = NA)'"
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/side=right,estimator=R0",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: argument must be coercible to non-negative integer"
+   ]
+  },
+  {
+   "id": "uzy_FE/trimfill/side=right,estimator=R0/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "follows the call case: all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result",
+   "derived": true,
+   "reason": [
+    "port: py call error (R ran this case)"
+   ]
+  },
+  {
+   "id": "uzy_FE/regtest/model=lm",
+   "type": "val",
+   "fn": "regtest",
+   "port_name": "regtest",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73",
+   "derived": false,
+   "reason": [
+    "zval[0]: R -1.54239157974366 vs Python 1.1871568570368731 (abs 2.73, rel 1.77)",
+    "pval[0]: R 0.161551271604779 vs Python 0.26921818073174597 (abs 0.108, rel 0.666)"
+   ]
+  },
+  {
+   "id": "uzy_FE/regtest/model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: t = -1.5424, df = 8, p = 0.1616' | Python 'Test for Funnel Plot Asymmetry: t = 1.1872, df = 8, p = 0.2692'"
+   ]
+  },
+  {
+   "id": "uzy_FE/regtest/predictor=vi/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/default",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: Trim and fill algorithm did not converge."
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/default/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "follows the call case: all yi equal: the port stops (Trim and fill algorithm did not converge.) where R returns a result",
+   "derived": true,
+   "reason": [
+    "port: py call error (R ran this case)"
+   ]
+  },
+  {
+   "id": "uzy_REML/regtest/default/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uzy_REML/regtest/default/printd",
+   "type": "printd",
+   "fn": "regtest",
+   "port_name": "render_bias_result",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/side=left",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)",
+   "derived": false,
+   "reason": [
+    "k0[0]: R 6.0 vs Python 0.0 (abs 6, rel 1)",
+    "se.k0[0]: R 1.746787719284 vs Python None"
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/side=left/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives the port's k0 = 0)",
+   "derived": false,
+   "reason": [
+    "text: 5 of 20 lines differ (R 20 lines, Python 20); first at line 2: R 'Estimated number of missing studies on the left side: 6 (SE = 1.7468)' | Python 'Estimated number of missing studies on the left side: 0 (SE = NA)'"
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/side=right,estimator=R0",
+   "type": "val",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result",
+   "derived": false,
+   "reason": [
+    "Python stopped, R did not: argument must be coercible to non-negative integer"
+   ]
+  },
+  {
+   "id": "uzy_REML/trimfill/side=right,estimator=R0/print",
+   "type": "print",
+   "fn": "trimfill",
+   "port_name": "trimfill",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "follows the call case: all yi equal: the port stops (argument must be coercible to non-negative integer) where R returns a result",
+   "derived": true,
+   "reason": [
+    "port: py call error (R ran this case)"
+   ]
+  },
+  {
+   "id": "ueqv_DL/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 18: R '5  49.5777 1.9832' | Python '5  49.5777 1.9833'"
+   ]
+  },
+  {
+   "id": "ueqv_DL/leave1out/default/print",
+   "type": "print",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 4 of 23 lines differ (R 23 lines, Python 23); first at line 3: R '-1    0.3700 0.1238 2.9896 0.0028 0.1274 0.6126 27.5700 0.0006 0.0978 70.9830' | Python '-1    0.3700 0.1238 2.9896 0.0028 0.1274 0.6126 27.5700 0.0006 0.0979 70.9830'"
+   ]
+  },
+  {
+   "id": "ueqv_DL/cumul/order=year/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 23 lines differ (R 23 lines, Python 23); first at line 12: R '9  10   0.3750 0.1108 3.3842 0.0007 0.1578 0.5922 27.6262 0.0011 0.0828 67.4223' | Python '9  10   0.3750 0.1108 3.3842 0.0007 0.1578 0.5922 27.6263 0.0011 0.0828 67.4223'"
+   ]
+  },
+  {
+   "id": "ueqv_DL/leave1out/transf=exp/print",
+   "type": "print",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "rma.uni",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 3 of 12 lines differ (R 12 lines, Python 12); first at line 3: R '-1    1.4477 2.9896 0.0028 1.1359 1.8452 27.5700 0.0006 0.0978 70.9830 3.4462' | Python '-1    1.4477 2.9896 0.0028 1.1359 1.8452 27.5700 0.0006 0.0979 70.9830 3.4463'"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "se.alpha[0]: R 1.22521481984737 vs Python 1.2252188531533312 (abs 4.03e-06, rel 3.29e-06)",
+    "se.alpha[1]: R 0.753697206673236 vs Python 0.7537002007253525 (abs 2.99e-06, rel 3.97e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=1234/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 13: R 'intrcpt   -2.4614  1.2252  -2.0090  0.1750   -4.8628  -0.0600' | Python 'intrcpt   -2.4614  1.2252  -2.0089  0.1750   -4.8628  -0.0600'"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "zval.alpha.perm[0]: R -2.00895005456984 vs Python -2.0089434413739284 (abs 6.61e-06, rel 3.29e-06)",
+    "zval.alpha.perm[9]: R -1.59190474268684 vs Python -1.5919004383422604 (abs 4.3e-06, rel 2.7e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.ls\"."
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,att=2",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "se.alpha[0]: R 1.22521481984737 vs Python 1.2252188531533312 (abs 4.03e-06, rel 3.29e-06)",
+    "se.alpha[1]: R 0.753697206673236 vs Python 0.7537002007253525 (abs 2.99e-06, rel 3.97e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,att=2/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 13: R 'intrcpt   -2.4614  1.2252  -2.0090  0.3250   -4.8628  -0.0600' | Python 'intrcpt   -2.4614  1.2252  -2.0089  0.3250   -4.8628  -0.0600'"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,att=2/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "zval.alpha.perm[0]: R -2.00895005456984 vs Python -2.0089434413739284 (abs 6.61e-06, rel 3.29e-06)",
+    "zval.alpha.perm[40]: R -0.0215502027383301 vs Python -0.021550117071191418 (abs 8.57e-08, rel 3.98e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,btt=1",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "se.alpha[0]: R 1.22521481984737 vs Python 1.2252188531533312 (abs 4.03e-06, rel 3.29e-06)",
+    "se.alpha[1]: R 0.753697206673236 vs Python 0.7537002007253525 (abs 2.99e-06, rel 3.97e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,btt=1/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 13: R 'intrcpt   -2.4614  1.2252  -2.0090  0.3250   -4.8628  -0.0600' | Python 'intrcpt   -2.4614  1.2252  -2.0089  0.3250   -4.8628  -0.0600'"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,btt=1/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "zval.alpha.perm[0]: R -2.00895005456984 vs Python -2.0089434413739284 (abs 6.61e-06, rel 3.29e-06)",
+    "zval.alpha.perm[40]: R -0.0215502027383301 vs Python -0.021550117071191418 (abs 8.57e-08, rel 3.98e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "se.alpha[0]: R 1.22521481984737 vs Python 1.2252188531533312 (abs 4.03e-06, rel 3.29e-06)",
+    "se.alpha[1]: R 0.753697206673236 vs Python 0.7537002007253525 (abs 2.99e-06, rel 3.97e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 19 lines differ (R 19 lines, Python 19); first at line 13: R 'intrcpt   -2.4614  1.2252  -2.0090  0.4500   -4.8628  -0.0600' | Python 'intrcpt   -2.4614  1.2252  -2.0089  0.4500   -4.8628  -0.0600'"
+   ]
+  },
+  {
+   "id": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "zval.alpha.perm[0]: R -2.00895005456984 vs Python -2.0089434413739284 (abs 6.61e-06, rel 3.29e-06)",
+    "zval.alpha.perm[40]: R -0.0215502027383301 vs Python -0.021550117071191418 (abs 8.57e-08, rel 3.98e-06)"
+   ]
+  },
+  {
+   "id": "ls_a/cumul/order=year",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.ls\"."
+   ]
+  },
+  {
+   "id": "ls_b/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "QS.perm[2]: R 1.72860671029106e-07 vs Python 2.407158593804764e-07 (abs 6.79e-08, rel 0.393)",
+    "QS.perm[3]: R 1.47011638669823e-07 vs Python 1.2498527028595192e-07 (abs 2.2e-08, rel 0.15)"
+   ]
+  },
+  {
+   "id": "ls_b/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.ls\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "ls_b/permutest/iter=40,seed=42,att=2/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QS.perm[5]: R 1.72530068884365e-07 vs Python 2.0321257204715019e-07 (abs 3.07e-08, rel 0.178)",
+    "QS.perm[6]: R 1.37640314834388e-07 vs Python 2.3765520940732632e-07 (abs 1e-07, rel 0.727)"
+   ]
+  },
+  {
+   "id": "ls_b/permutest/iter=40,seed=42,btt=1/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QS.perm[5]: R 1.72530068884365e-07 vs Python 2.0321257204715019e-07 (abs 3.07e-08, rel 0.178)",
+    "QS.perm[6]: R 1.37640314834388e-07 vs Python 2.3765520940732632e-07 (abs 1e-07, rel 0.727)"
+   ]
+  },
+  {
+   "id": "ls_b/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QS.perm[5]: R 1.72530068884365e-07 vs Python 2.0321257204715019e-07 (abs 3.07e-08, rel 0.178)",
+    "QS.perm[6]: R 1.37640314834388e-07 vs Python 2.3765520940732632e-07 (abs 1e-07, rel 0.727)"
+   ]
+  },
+  {
+   "id": "ls_b/vif/table=True/print",
+   "type": "print",
+   "fn": "vif",
+   "port_name": "render_vif",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R fault",
+   "sub": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "derived": false,
+   "reason": [
+    "text: 6 of 12 lines differ (R 12 lines, Python 12); first at line 4: R '        estimate     se   zval pval   ci.lb  ci.ub    vif    sif' | Python '        estimate     se   zval   pval   ci.lb  ci.ub    vif    sif'"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "pval[0]: R 0.775 vs Python 0.825 (abs 0.05, rel 0.0645)",
+    "pval[1]: R 0.875 vs Python 0.825 (abs 0.05, rel 0.0571)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=1234/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation p-values (R's own p-values move by 0.025 under jitter and its draw sequence shifts; the gap is larger)",
+   "derived": false,
+   "reason": [
+    "text: 4 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 2) = 0.7851, p-val = 0.8750' | Python 'QM(df = 2) = 0.7851, p-val = 0.8500'"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "QM.perm[2]: R 1.83389155023585 vs Python 6.139219427690598 (abs 4.31, rel 2.35)",
+    "QM.perm[3]: R 8.02649550653237 vs Python 1.8338915505989406 (abs 6.19, rel 0.772)"
+   ]
+  },
+  {
+   "id": "ls_c/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.ls\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,att=2",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "pval[0]: R 0.775 vs Python 0.8 (abs 0.025, rel 0.0323)",
+    "pval[1]: R 0.75 vs Python 0.725 (abs 0.025, rel 0.0333)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,att=2/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 3 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 2) = 0.7851, p-val = 0.8250' | Python 'QM(df = 2) = 0.7851, p-val = 0.8000'"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,att=2/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QM.perm[5]: R 6.42540518929574 vs Python 0.36458949041044486 (abs 6.06, rel 0.943)",
+    "QM.perm[6]: R 0.364589490383962 vs Python 6.039810112865895 (abs 5.68, rel 15.6)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,btt=1",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "pval[0]: R 0.775 vs Python 0.8 (abs 0.025, rel 0.0323)",
+    "pval[1]: R 0.75 vs Python 0.725 (abs 0.025, rel 0.0333)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,btt=1/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 3 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 1) = 2.3610, p-val = 0.7750' | Python 'QM(df = 1) = 2.3610, p-val = 0.8000'"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,btt=1/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QM.perm[5]: R 0.454803727843579 vs Python 4.56185995530128 (abs 4.11, rel 9.03)",
+    "QM.perm[6]: R 4.56185995489569 vs Python 10.376022467738688 (abs 5.81, rel 1.27)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "pval[0]: R 0.725 vs Python 0.8 (abs 0.075, rel 0.103)",
+    "pval[1]: R 0.75 vs Python 0.7 (abs 0.05, rel 0.0667)"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation p-values (R's own p-values move by 0.025 under jitter and its draw sequence shifts; the gap is larger)",
+   "derived": false,
+   "reason": [
+    "text: 7 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 2) = 0.7851, p-val = 0.8250' | Python 'QM(df = 2) = 0.7851, p-val = 0.8000'"
+   ]
+  },
+  {
+   "id": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QM.perm[5]: R 6.42540518929574 vs Python 0.36458949041044486 (abs 6.06, rel 0.943)",
+    "QM.perm[6]: R 0.364589490383962 vs Python 6.039810112865895 (abs 5.68, rel 15.6)"
+   ]
+  },
+  {
+   "id": "ls_c/vif/table=True/print",
+   "type": "print",
+   "fn": "vif",
+   "port_name": "render_vif",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R fault",
+   "sub": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "derived": false,
+   "reason": [
+    "text: 8 of 14 lines differ (R 14 lines, Python 14); first at line 4: R '        estimate     se   zval pval   ci.lb  ci.ub    vif    sif' | Python '        estimate     se   zval   pval   ci.lb  ci.ub    vif    sif'"
+   ]
+  },
+  {
+   "id": "ls_c/vif/sim=10,seed=42/dist",
+   "type": "dist",
+   "fn": "vif",
+   "port_name": "vif",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "vif(sim) draw of a degenerate refit (VIF 2.6e8): R's own value becomes NA under jitter",
+   "derived": false,
+   "reason": [
+    "alpha.sim[3]: R 262722532.021601 vs Python 18573477.05309025 (abs 2.44e+08, rel 0.929)",
+    "alpha.sim[13]: R 262722532.021601 vs Python 18573477.05309025 (abs 2.44e+08, rel 0.929)"
+   ]
+  },
+  {
+   "id": "ls_ML/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls permutation refits (R's own draws move under jitter in the same way, by less than the gap)",
+   "derived": false,
+   "reason": [
+    "QS.perm[2]: R 3.42524314058981e-08 vs Python 1.7799643941938198e-07 (abs 1.44e-07, rel 4.2)",
+    "QS.perm[4]: R 1.75591450742767e-07 vs Python 1.3804804353364973e-07 (abs 3.75e-08, rel 0.214)"
+   ]
+  },
+  {
+   "id": "ls_ML/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.ls\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "ls_ML/vif/table=True/print",
+   "type": "print",
+   "fn": "vif",
+   "port_name": "render_vif",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "R fault",
+   "sub": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "derived": false,
+   "reason": [
+    "text: 7 of 13 lines differ (R 13 lines, Python 13); first at line 4: R '        estimate     se    zval pval   ci.lb  ci.ub    vif    sif' | Python '        estimate     se    zval   pval   ci.lb  ci.ub    vif    sif'"
+   ]
+  },
+  {
+   "id": "lsNA_c/fit",
+   "type": "fit",
+   "fn": "fit",
+   "port_name": "fit (set-up)",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "beta[0]: R 0.154684904792968 vs Python 0.15468443402022822 (abs 4.71e-07, rel 3.04e-06)",
+    "beta[1]: R 0.142759930277022 vs Python 0.14276009613943036 (abs 1.66e-07, rel 1.16e-06)"
+   ]
+  },
+  {
+   "id": "lsNA_c/permutest/iter=40,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "pval[1]: R 0.25 vs Python 0.275 (abs 0.025, rel 0.1)",
+    "pval[2]: R 0.55 vs Python 0.5 (abs 0.05, rel 0.0909)"
+   ]
+  },
+  {
+   "id": "lsNA_c/permutest/iter=40,seed=1234/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "text: 6 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 2) = 3.3599, p-val = 0.3000' | Python 'QM(df = 2) = 3.3599, p-val = 0.3250'"
+   ]
+  },
+  {
+   "id": "lsNA_c/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "QM.perm[0]: R 3.35990241724885 vs Python 3.359908698067914 (abs 6.28e-06, rel 1.87e-06)",
+    "QM.perm[2]: R 2.06788053021495 vs Python 4.6030107943663054 (abs 2.54, rel 1.23)"
+   ]
+  },
+  {
+   "id": "lsNA_c/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.ls\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "lsNA_c/vif/table=True",
+   "type": "val",
+   "fn": "vif",
+   "port_name": "vif",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "beta.table_est[0]: R 0.154684904792968 vs Python 0.15468443402022822 (abs 4.71e-07, rel 3.04e-06)",
+    "beta.table_est[1]: R 0.142759930277022 vs Python 0.14276009613943036 (abs 1.66e-07, rel 1.16e-06)"
+   ]
+  },
+  {
+   "id": "lsNA_c/vif/table=True/print",
+   "type": "print",
+   "fn": "vif",
+   "port_name": "render_vif",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "R fault",
+   "sub": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "derived": false,
+   "reason": [
+    "text: 7 of 14 lines differ (R 14 lines, Python 14); first at line 4: R '        estimate     se   zval pval   ci.lb  ci.ub    vif    sif' | Python '        estimate     se   zval   pval   ci.lb  ci.ub    vif    sif'"
+   ]
+  },
+  {
+   "id": "lsNA_c/vif/sim=10,seed=42/dist",
+   "type": "dist",
+   "fn": "vif",
+   "port_name": "vif",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: vif(sim) on the flat-likelihood rma.ls fit with NA: one simulated refit is NA in the port (R's own NA positions move under jitter, not this one)",
+   "derived": false,
+   "reason": [
+    "beta.sim[7]: R 1.39667538815553 vs Python None",
+    "beta.sim[17]: R 1.39667538815553 vs Python None"
+   ]
+  },
+  {
+   "id": "lsNA_c_excl/fit",
+   "type": "fit",
+   "fn": "fit",
+   "port_name": "fit (set-up)",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "beta[0]: R 0.154684904792968 vs Python 0.15468443402022822 (abs 4.71e-07, rel 3.04e-06)",
+    "beta[1]: R 0.142759930277022 vs Python 0.14276009613943036 (abs 1.66e-07, rel 1.16e-06)"
+   ]
+  },
+  {
+   "id": "lsNA_c_excl/permutest/iter=40,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "pval[1]: R 0.25 vs Python 0.275 (abs 0.025, rel 0.1)",
+    "pval[2]: R 0.55 vs Python 0.5 (abs 0.05, rel 0.0909)"
+   ]
+  },
+  {
+   "id": "lsNA_c_excl/permutest/iter=40,seed=1234/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "text: 6 of 25 lines differ (R 25 lines, Python 25); first at line 3: R 'QM(df = 2) = 3.3599, p-val = 0.3000' | Python 'QM(df = 2) = 3.3599, p-val = 0.3250'"
+   ]
+  },
+  {
+   "id": "lsNA_c_excl/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)",
+   "derived": false,
+   "reason": [
+    "QM.perm[0]: R 3.35990241724885 vs Python 3.359908698067914 (abs 6.28e-06, rel 1.87e-06)",
+    "QM.perm[2]: R 2.06788053021495 vs Python 4.6030107943663054 (abs 2.54, rel 1.23)"
+   ]
+  },
+  {
+   "id": "lsNA_c_excl/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.ls\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "ls3_a/fit",
+   "type": "fit",
+   "fn": "fit",
+   "port_name": "fit (set-up)",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "rma.ls fit on a flat boundary (k = 3): jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "alpha[0]: R -34.7000480182279 vs Python -35.40484075080549 (abs 0.705, rel 0.0203)",
+    "alpha[1]: R 18.0912533762003 vs Python 18.48280516406217 (abs 0.392, rel 0.0216)"
+   ]
+  },
+  {
+   "id": "ls3_a/permutest/iter=40,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "pval.alpha[0]: R 0.666666666666667 vs Python 0.8 (abs 0.133, rel 0.2)",
+    "pval.alpha[1]: R 0.666666666666667 vs Python 0.8 (abs 0.133, rel 0.2)"
+   ]
+  },
+  {
+   "id": "ls3_a/permutest/iter=40,seed=1234/print",
+   "type": "print",
+   "fn": "permutest",
+   "port_name": "render_permutest",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation / boundary fit: printed text follows the value case (jitter moves R more than the gap)",
+   "derived": false,
+   "reason": [
+    "text: 3 of 19 lines differ (R 19 lines, Python 19); first at line 8: R 'QS(df = 1) = 0.0000, p-val = 0.8333' | Python 'QS(df = 1) = 0.0000, p-val = 1.0000'"
+   ]
+  },
+  {
+   "id": "ls3_a/permutest/iter=40,seed=1234/dist",
+   "type": "dist",
+   "fn": "permutest",
+   "port_name": "permutest_ls",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "R numerical noise",
+   "sub": "rma.ls permutation refits on a flat boundary: jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "QS.perm[1]: R 9.34227406447936e-10 vs Python None",
+    "QS.perm[3]: R 2.17245842242118e-08 vs Python 1.1072411984489368e-08 (abs 1.07e-08, rel 0.49)"
+   ]
+  },
+  {
+   "id": "ls3_a/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.ls\"."
+   ]
+  },
+  {
+   "id": "mh_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mh_OR/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "mh_RR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mh_RR/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "mh_RD/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mh_RD/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "mh_IRR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mh_IRR/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "mh_OR_nocorr/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mh_OR_nocorr/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mh",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "mhZ_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "zerocell",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhZ_RD/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "zerocell",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhZ_OR_nodrop/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "zerocell",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhNA_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhNA_OR_excl/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhT_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhk1_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "k1",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mhk2_OR/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.mh",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.mh', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "pt/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "pt/cumul/order=cl,collapse=True/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.peto",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul(collapse = TRUE): printed row labels are '1.0' where R prints '1'",
+   "derived": false,
+   "reason": [
+    "text: 12 of 13 lines differ (R 7 lines, Python 13); first at line 2: R '   k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2     H2' | Python '     k estimate     se    zval   pval   ci.lb   ci.ub      Q     Qp     I2'"
+   ]
+  },
+  {
+   "id": "ptZ/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "zerocell",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptZ_nodrop/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "zerocell",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptNA/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptNA_excl/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptT/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptT/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.peto",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "rma.peto cumul with tied 2x2 tables: the port returns an NA row at step 2",
+   "derived": false,
+   "reason": [
+    "k[1]: R 2 vs Python None",
+    "estimate[1]: R -0.61136712749616 vs Python None"
+   ]
+  },
+  {
+   "id": "ptT/cumul/default/print",
+   "type": "print",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.peto",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "rma.peto cumul with tied 2x2 tables: the port returns an NA row at step 2",
+   "derived": false,
+   "reason": [
+    "text: 2 of 23 lines differ (R 23 lines, Python 23); first at line 4: R '2   2  -0.6114 0.3909 -1.5638 0.1179 -1.3776  0.1549 0.0000 1.0000 0.0000' | Python '2  NA       NA     NA      NA     NA      NA      NA     NA     NA     NA'"
+   ]
+  },
+  {
+   "id": "ptk1/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "k1",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "ptk2/permutest/iter=100,seed=1234",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "rma.peto",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('rma.peto', 'rma')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "mv_nest_REML/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_nest_REML/cumul/order=year",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_g_Vblock_REML_m12/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_nest_ML_m123/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_g_fixed/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_g_fixed/cumul/order=year",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_m12/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_m12_t/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_noRandom/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_NA/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_NA_excl/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_k4/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "k2",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_fixed_zerosig/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "rma.mv",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "sel_beta/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.uni.selmodel\"."
+   ]
+  },
+  {
+   "id": "sel_beta/cumul/order=year",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.uni.selmodel\"."
+   ]
+  },
+  {
+   "id": "sel_step/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.uni.selmodel\"."
+   ]
+  },
+  {
+   "id": "sel_step/cumul/order=year",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port returns a result",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: Method not available for objects of class \"rma.uni.selmodel\"."
+   ]
+  },
+  {
+   "id": "sel_logistic_m1/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "cumul on an rma.ls or selmodel fit: R refuses the class; the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: Method not available for objects of class \"rma.uni.selmodel\". | Python: Method only applicable to models without moderators."
+   ]
+  },
+  {
+   "id": "V10/robust/default",
+   "type": "val",
+   "fn": "robust",
+   "port_name": "robust",
+   "group": "vec",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'robust' applied to an object of class \"c('double', 'numeric')\" | Python: Information needed for the method is not available in the model object."
+   ]
+  },
+  {
+   "id": "V10/permutest/default",
+   "type": "val",
+   "fn": "permutest",
+   "port_name": "permutest",
+   "group": "vec",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'permutest' applied to an object of class \"c('double', 'numeric')\" | Python: permutest() is only available for rma.uni objects without location-scale, selection-model or robust extensions."
+   ]
+  },
+  {
+   "id": "V10/cumul/default",
+   "type": "val",
+   "fn": "cumul",
+   "port_name": "cumul",
+   "group": "vec",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('double', 'numeric')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "V10/leave1out/default",
+   "type": "val",
+   "fn": "leave1out",
+   "port_name": "leave1out",
+   "group": "vec",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "error text: class without an R method (R's dispatch message is not reproduced)",
+   "derived": false,
+   "reason": [
+    "error text differs. R: no applicable method for 'leave1out' applied to an object of class \"c('double', 'numeric')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "VK2/regtest/vi,model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "k2",
+   "klass": "R fault",
+   "sub": "print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: 'flag' should contain only characters from [0+- #'I]"
+   ]
+  },
+  {
+   "id": "VK2/regtest/vi,ni,model=lm,predictor=ninv/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "k2",
+   "klass": "R fault",
+   "sub": "print.regtest stops on the NaN statistic (formatC: 'flag' should contain only characters ...); the port prints",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: 'flag' should contain only characters from [0+- #'I]"
+   ]
+  },
+  {
+   "id": "VK2/fsn/vi,type=General,method=DL/print",
+   "type": "print",
+   "fn": "fsn",
+   "port_name": "render_fsn",
+   "group": "vec",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 9 lines differ (R 9 lines, Python 9); first at line 5: R 'Amount of Heterogeneity:     0.0171' | Python 'Amount of Heterogeneity:     0.0170'"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi/printd",
+   "type": "printd",
+   "fn": "regtest",
+   "port_name": "render_bias_result",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi,model=lm",
+   "type": "val",
+   "fn": "regtest",
+   "port_name": "regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73",
+   "derived": false,
+   "reason": [
+    "zval[0]: R -1.54239157974366 vs Python 1.1871568570368731 (abs 2.73, rel 1.77)",
+    "pval[0]: R 0.161551271604779 vs Python 0.26921818073174597 (abs 0.108, rel 0.666)"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi,model=lm/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "port bug",
+   "sub": "unresolved: all yi equal, regtest lm: a ratio of rounding errors (R warns 'essentially perfect fit'); R moves 2.39 under jitter, the gap is 2.73",
+   "derived": false,
+   "reason": [
+    "text: 2 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: t = -1.5424, df = 8, p = 0.1616' | Python 'Test for Funnel Plot Asymmetry: t = 1.1872, df = 8, p = 0.2692'"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi,ni,predictor=ni/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal: printed sign of a statistic that is a rounding error (R 4.9e-15, port -4.5e-16; the value case passes; jitter moves R by 1.3e-12)",
+   "derived": false,
+   "reason": [
+    "text: 1 of 7 lines differ (R 7 lines, Python 7); first at line 7: R 'Test for Funnel Plot Asymmetry: z = 0.0000, p = 1.0000' | Python 'Test for Funnel Plot Asymmetry: z = -0.0000, p = 1.0000'"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi,ni,model=lm,predictor=ninv",
+   "type": "val",
+   "fn": "regtest",
+   "port_name": "regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal, regtest lm: ratio of rounding errors (R warns 'essentially perfect fit'); jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "zval[0]: R -1.66183267334085 vs Python -0.9143671450986635 (abs 0.747, rel 0.45)",
+    "pval[0]: R 0.135121696588727 vs Python 0.3872525031141558 (abs 0.252, rel 1.87)"
+   ]
+  },
+  {
+   "id": "VZY/regtest/vi,ni,model=lm,predictor=ninv/print",
+   "type": "print",
+   "fn": "regtest",
+   "port_name": "render_regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R numerical noise",
+   "sub": "all yi equal, regtest lm: ratio of rounding errors (R warns 'essentially perfect fit'); jitter moves R more than the gap",
+   "derived": false,
+   "reason": [
+    "text: 1 of 8 lines differ (R 8 lines, Python 8); first at line 7: R 'Test for Funnel Plot Asymmetry: t = -1.6618, df = 8, p = 0.1351' | Python 'Test for Funnel Plot Asymmetry: t = -0.9144, df = 8, p = 0.3873'"
+   ]
+  },
+  {
+   "id": "VVI0/regtest/vi,model=lm",
+   "type": "val",
+   "fn": "regtest",
+   "port_name": "regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (NA/NaN/Inf in 'x'); the port returns NaN",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: NA/NaN/Inf in 'x'"
+   ]
+  },
+  {
+   "id": "VVI0/regtest/vi,ni,model=lm,predictor=ninv",
+   "type": "val",
+   "fn": "regtest",
+   "port_name": "regtest",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (NA/NaN/Inf in 'x'); the port returns NaN",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: NA/NaN/Inf in 'x'"
+   ]
+  },
+  {
+   "id": "VVI0/tes/vi",
+   "type": "val",
+   "fn": "tes",
+   "port_name": "tes",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port returns NaN",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: missing value where TRUE/FALSE needed"
+   ]
+  },
+  {
+   "id": "VVI0/tes/vi,test=chi2",
+   "type": "val",
+   "fn": "tes",
+   "port_name": "tes",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port stops with another text",
+   "derived": false,
+   "reason": [
+    "error text differs. R: missing value where TRUE/FALSE needed | Python: elements of 'p' must be in (0,1)"
+   ]
+  },
+  {
+   "id": "VVI0/tes/vi,test=exact",
+   "type": "val",
+   "fn": "tes",
+   "port_name": "tes",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port returns NaN",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: missing value where TRUE/FALSE needed"
+   ]
+  },
+  {
+   "id": "VVI0/tes/vi,alternative=greater",
+   "type": "val",
+   "fn": "tes",
+   "port_name": "tes",
+   "group": "vec",
+   "edge": "zerovar",
+   "klass": "R fault",
+   "sub": "vi = 0: R stops with an internal error (missing value where TRUE/FALSE needed); the port returns NaN",
+   "derived": false,
+   "reason": [
+    "R stopped, Python did not. R: missing value where TRUE/FALSE needed"
+   ]
+  }
+ ]
+}

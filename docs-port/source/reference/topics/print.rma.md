@@ -1,0 +1,94 @@
+---
+orphan: true
+---
+
+```{raw} html
+<p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p>
+```
+
+# `print.rma`
+
+```{raw} html
+<p class="rd-title">Print and Summary Methods for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="print.rma.html"><code>print.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>print.rma.uni</code>, <code>print.rma.mh</code>, <code>print.rma.peto</code>, <code>print.rma.glmm</code>, <code>print.rma.mv</code>, <code>summary.rma</code>, <code>print.summary.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_selmodel.html"><code>render_selmodel</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../summary_rma.html"><code>summary_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Examples</h4><p>The R help page has no examples.</p><h4 class="py-notes-h">Description: the Python version</h4><ul><li>Printing and summarising rma_glmm fits is not available from the top-level functions in Python yet.</li></ul><h4 class="py-notes-h">Details: the Python version</h4><ul><li>R can create styled/coloured output with the crayon package; the output here is plain text.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>The print functions write the text and return None. summary returns the fitted model wrapped in an object (SummaryRma) that prints with the fit statistics; its fields are those of the model.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Functions to print fitted models from rma_uni, rma_mh, rma_peto, rma_glmm and rma_mv, and to summarise them.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'rma.uni'
+res.print(
+    digits=None, showfit=False, signif_stars=True, signif_legend=None,
+    num=False, file=None
+)
+# S3 method for class 'rma.mh'
+res.print(digits=None, showfit=False, file=None, **kw)
+# S3 method for class 'rma.peto'
+res.print(digits=None, showfit=False, file=None, **kw)
+# S3 method for class 'rma.glmm'
+# not available in Python: print.rma.glmm()
+# S3 method for class 'rma.mv'
+render_rma_mv(
+    x, digits=None, showfit=False, signif_stars=True, signif_legend=None,
+    num=False, legend=None
+)
+# S3 method for class 'rma'
+summary(object, *args, **kw)
+# S3 method for class 'summary.rma'
+render_summary_rma_mv(
+    x, digits=None, signif_stars=True, signif_legend=None, **ddd
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model from rma_uni, rma_mh, rma_peto, rma_glmm or rma_mv, or the result of summary (for print).</td></tr><tr data-args="object" data-r="object"><td><code>object</code></td><td><code>object</code></td><td><code>required</code></td><td>A fitted model (for summary).</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.</td></tr><tr data-args="showfit" data-r="showfit"><td><code>showfit</code></td><td><code>showfit</code></td><td><code>False</code></td><td>Whether the fit statistics and information criteria should be printed (the default is False for print and True for summary).</td></tr><tr data-args="signif_stars" data-r="signif.stars"><td><code>signif_stars</code></td><td><code>signif.stars</code></td><td><code>True</code></td><td>Whether p-values should be encoded visually with significance stars. In R the default comes from the show.signif.stars option (TRUE unless changed); here the default is True.<br><span class="small">Python: Not accepted for rma_mh and rma_peto fits, as in R.</span></td></tr><tr data-args="signif_legend" data-r="signif.legend"><td><code>signif_legend</code></td><td><code>signif.legend</code></td><td><code>None</code></td><td>Whether the legend for the significance stars should be printed. Defaults to the value of signif_stars.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments.<br><span class="small">Python: Only file (an open text stream; default sys.stdout) is used.</span><br><span class="small">Python: also accepted here: <code>file</code> (Text stream to write to (default sys.stdout). For the text itself, use res.format(...) or str(res).)</span></td></tr><tr data-args="num" data-r="..."><td><code>num</code></td><td><code>...</code></td><td><code>False</code></td><td><strong>In R passed through <code>...</code> (as <code>num</code>).</strong> Whether to number the rows of the coefficient table. (R accepts this through its dots.)</td></tr><tr data-args="legend" data-r=""><td><code>legend</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The output includes:</p><p>the log-likelihood, deviance, AIC, BIC and AICc value (when showfit=True or by default for summary).</p><p>for rma_uni and rma_glmm fits, the amount of (residual) heterogeneity in the random/mixed-effects model (the estimate of $\tau^2$ and its square root). Suppressed for equal-effects models. The (asymptotic) standard error of the estimate of $\tau^2$ is also given (where possible).</p><p>for rma_mv fits, a table with information about the variance components and correlations in the model. For $\sigma^2$ components, the estimate and its square root are given, together with the number of values/levels, whether the component was fixed or estimated, and the name of the grouping variable/factor. If the R argument was used to give a known correlation matrix for a random effect, this is also shown. For models with a &#x27;~ inner | outer&#x27; formula term, the names of the inner and outer grouping variables/factors and their numbers of values/levels are given. In addition, for each $\tau^2$ component, the estimate and its square root are given, the number of effect size estimates observed at each level of the inner grouping variable/factor (only for struct=&quot;HCS&quot;, &quot;DIAG&quot;, &quot;HAR&quot; and &quot;UN&quot;) and whether the component was fixed or estimated. Finally, either the estimate of $\rho$ (for struct=&quot;CS&quot;, &quot;AR&quot;, &quot;CAR&quot;, &quot;HAR&quot; or &quot;HCS&quot;) or the whole estimated correlation matrix (for struct=&quot;UN&quot;) between the levels of the inner grouping variable/factor is given, again showing whether each correlation was fixed or estimated and how often each combination of levels of the inner grouping variable/factor was observed across the levels of the outer grouping variable/factor. If there is a second &#x27;~ inner | outer&#x27; term, the same information is given for the $\gamma^2$ and $\phi$ components.</p><p>for rma_uni fits: the $I^2$ statistic, which estimates (in percent) how much of the total variability in the effect size estimates (heterogeneity plus sampling variability) can be attributed to heterogeneity among the true effects (for a meta-regression model, how much of the unaccounted variability can be attributed to residual heterogeneity); the $H^2$ statistic, which estimates the ratio of the total amount of variability in the effect size estimates to the amount of sampling variability (for a meta-regression model, the ratio of the unaccounted variability to the sampling variability); and the $R^2$ statistic, which estimates the amount of heterogeneity accounted for by the moderators and can be regarded as a pseudo $R^2$ statistic (Raudenbush, 2009), only given for models with moderators. See Note for how these are computed.</p><p>for rma_glmm fits, the amount of study level variability (only for models that treat study level differences as a random effect).</p><p>the results of the test for (residual) heterogeneity: the usual $Q$-test for heterogeneity without moderators and the $Q_E$-test for residual heterogeneity with moderators. For rma_glmm fits, the results of a Wald-type test and a likelihood ratio test are given (see rma_glmm).</p><p>the results of the omnibus (Wald-type) test of the coefficients in the model (the indices of the tested coefficients are also shown). Suppressed if the model has only one coefficient (for example only an intercept, as in equal- and random-effects models).</p><p>a table with the estimated coefficients, standard errors, test statistics, p-values and confidence interval bounds.</p><p>the Cochran-Mantel-Haenszel test and Tarone&#x27;s test for heterogeneity (only when analysing odds ratios with the Mantel-Haenszel method, that is, for rma_mh fits).</p>
+```
+
+## Value
+
+```{raw} html
+<p>The <code>print</code> functions do not return an object. The <code>summary</code> function returns the object passed to it (with additional class <code>&quot;summary.rma&quot;</code>).</p>
+```
+
+## Note
+
+```{raw} html
+<p>For random-effects models, the $I^2$ statistic is computed with $I^2 = 100\% \times \hat{\tau}^2 / (\hat{\tau}^2 + \tilde{v})$, where $\hat{\tau}^2$ is the estimated value of $\tau^2$ and $\tilde{v} = (k-1) \sum w_i / ((\sum w_i)^2 - \sum w_i^2)$, where $w_i = 1/v_i$ is the inverse of the sampling variance of the $i$th study ($\tilde{v}$ is equation 9 in Higgins &amp; Thompson, 2002, and can be regarded as the &#x27;typical&#x27; within-study variance of the effect size estimates). The $H^2$ statistic is computed with $H^2 = (\hat{\tau}^2 + \tilde{v}) / \tilde{v}$. Analogous equations are used for mixed-effects models. Therefore, the values of $I^2$ and $H^2$ change with the estimator of $\tau^2$. For random-effects models, $I^2$ and $H^2$ are often computed as $I^2 = (Q-(k-1))/Q$ and $H^2 = Q/(k-1)$, where $Q$ is the statistic of the test for heterogeneity and $k$ the number of studies. The equations used here are more general and keep $I^2$ and $H^2$ consistent with the estimated value of $\tau^2$ (if $\hat{\tau}^2 = 0$, then $I^2 = 0$ and $H^2 = 1$; if $\hat{\tau}^2 &gt; 0$, then $I^2 &gt; 0$ and $H^2 &gt; 1$). The two definitions coincide when using the DerSimonian-Laird estimator of $\tau^2$ (the common equations are special cases of the more general ones). For the conventional definitions, use method=&quot;DL&quot; when fitting the model with rma_uni. The conventional definitions are also used automatically for equal-effects models. For mixed-effects models, the pseudo $R^2$ statistic (Raudenbush, 2009) is computed with $R^2 = (\hat{\tau}_{RE}^2 - \hat{\tau}_{ME}^2) / \hat{\tau}_{RE}^2$, where $\hat{\tau}_{RE}^2$ is the estimate of $\tau^2$ from the random-effects model (total heterogeneity) and $\hat{\tau}_{ME}^2$ the estimate from the mixed-effects model (residual heterogeneity). If $\hat{\tau}_{RE}^2 &lt; \hat{\tau}_{ME}^2$, $R^2$ is set to zero (and also if $\hat{\tau}_{RE}^2 = 0$). Again, $R^2$ changes with the estimator of $\tau^2$. It is only computed when the random-effects model is nested within the mixed-effects model. The anova function can also compute $R^2$ for any two nested models. The pseudo $R^2$ may not be very accurate unless $k$ is large (López-López et al., 2014). For fixed-effects with moderators models, $R^2$ is the standard $R^2$ (coefficient of determination) based on weighted least squares; to be precise, the adjusted $R^2$ is given, since $k$ is often small in meta-analyses.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Higgins, J. P. T., &amp; Thompson, S. G. (2002). Quantifying heterogeneity in a meta-analysis. Statistics in Medicine, 21(11), 1539-1558. <a href="https://doi.org/10.1002/sim.1186">https://doi.org/10.1002/sim.1186</a></li><li>López-López, J. A., Marín-Martínez, F., Sánchez-Meca, J., Van den Noortgate, W., &amp; Viechtbauer, W. (2014). Estimation of the predictive power of the model in mixed-effects meta-regression: A simulation study. British Journal of Mathematical and Statistical Psychology, 67(1), 30-48. <a href="https://doi.org/10.1111/bmsp.12002">https://doi.org/10.1111/bmsp.12002</a></li><li>Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, &amp; J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295-315). New York: Russell Sage Foundation.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="../rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="../rma_mh.html"><code>rma_mh</code></a>: pool 2x2 tables or person-time data with the Mantel-Haenszel method</li><li><a href="../rma_peto.html"><code>rma_peto</code></a>: pool 2x2 tables with Peto&#x27;s one-step method for odds ratios</li><li><a href="../rma_glmm.html"><code>rma_glmm</code></a>: fit a generalized linear mixed model directly to counts</li><li><a href="../rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li></ul>
+```

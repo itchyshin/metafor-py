@@ -1,0 +1,32 @@
+{
+ "gcd": {
+  "ok": false,
+  "error": "dist='gcd' (great circle distances need the 'sp' package) is not implemented."
+ },
+ "euclid_coords": {
+  "ok": true,
+  "beta": [
+   187.58087021649882
+  ],
+  "rho": [
+   0.016148085624879138
+  ]
+ },
+ "splin": {
+  "ok": false,
+  "error": "Optimizer (nlminb) did not achieve convergence (convergence = 1)."
+ },
+ "confint": {
+  "ok": true,
+  "tau2": [
+   9899.54762394023,
+   4659.4544036567395,
+   40317.467353046566
+  ],
+  "rho": [
+   38.37245704186936,
+   9.367185746049929,
+   383.7245704186936
+  ]
+ }
+}

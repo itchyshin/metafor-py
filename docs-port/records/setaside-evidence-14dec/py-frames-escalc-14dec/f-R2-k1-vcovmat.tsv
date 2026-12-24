@@ -1,0 +1,23 @@
+case id	R (stored, the bare number)	R on the 1 x 1 matrix (probe)	port now	agree
+uk1_FE/vsub/obs/block12	ERR incorrect number of dimensions	ERR subscript out of bounds	ERR subscript out of bounds	True
+uk1_FE/vsub/obs/row1	ERR incorrect number of dimensions	ok	ok	True
+uk1_FE/vsub/obs/col1-nodrop	ERR incorrect number of dimensions	ok	ok	True
+uk1_FE/vsub/obs/cell11	ERR incorrect number of dimensions	ok	ok	True
+uk1_FE/vsub/obs/minus1	ERR incorrect number of dimensions	ok	ok	True
+uk1_FE/vprint/obs/default	ERR argument of length 0	ok	ok	True
+uk1_FE/vprint/fitted/default	ERR argument of length 0	ok	ok	True
+uk1_FE/vprint/fitted/digits=2	ERR argument of length 0	ok	ok	True
+uk1_FE/vprint/obs/block12	ERR incorrect number of dimensions	ERR subscript out of bounds	ERR subscript out of bounds	True
+uk1_DL/vsub/obs/block12	ERR incorrect number of dimensions	ERR subscript out of bounds	ERR subscript out of bounds	True
+uk1_DL/vsub/obs/row1	ERR incorrect number of dimensions	ok	ok	True
+uk1_DL/vsub/obs/col1-nodrop	ERR incorrect number of dimensions	ok	ok	True
+uk1_DL/vsub/obs/cell11	ERR incorrect number of dimensions	ok	ok	True
+uk1_DL/vsub/obs/minus1	ERR incorrect number of dimensions	ok	ok	True
+uk1_DL/vprint/obs/default	ERR argument of length 0	ok	ok	True
+uk1_DL/vprint/fitted/default	ERR argument of length 0	ok	ok	True
+uk1_DL/vprint/fitted/digits=2	ERR argument of length 0	ok	ok	True
+uk1_DL/vprint/obs/block12	ERR incorrect number of dimensions	ERR subscript out of bounds	ERR subscript out of bounds	True
+mhk1_OR/vprint/fitted/default	ERR argument of length 0	ok	ok	True
+mhk1_OR/vprint/fitted/digits=2	ERR argument of length 0	ok	ok	True
+ptk1/vprint/fitted/default	ERR argument of length 0	ok	ok	True
+ptk1/vprint/fitted/digits=2	ERR argument of length 0	ok	ok	True

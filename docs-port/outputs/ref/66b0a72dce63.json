@@ -1,0 +1,68 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res1 = rma(\"yi\", \"vi\", data=dat, method=\"ML\")",
+   "out": ""
+  },
+  {
+   "src": "res2 = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat, method=\"ML\")",
+   "out": ""
+  },
+  {
+   "src": "print(fitstats(res1, res2, names=[\"res1\", \"res2\"]))",
+   "out": "              res1      res2\nlogLik   -12.66508 -7.646115\ndeviance  37.11602 27.078099\nAIC       29.33015 23.292231\nBIC       30.46005 25.552028\nAICc      30.53015 28.292231\n"
+  },
+  {
+   "src": "print(logLik(res1))",
+   "out": "-12.665076348276836\n"
+  },
+  {
+   "src": "print(logLik(res2))",
+   "out": "-7.646115373297084\n"
+  },
+  {
+   "src": "print(deviance(res1))",
+   "out": "37.11602097006506\n"
+  },
+  {
+   "src": "print(deviance(res2))",
+   "out": "27.078099020105554\n"
+  },
+  {
+   "src": "print(AIC(res1, res2, names=[\"res1\", \"res2\"]))",
+   "out": "{'df': array([2., 4.]), 'AIC': array([29.3301527 , 23.29223075]), '.rownames': ['res1', 'res2']}\n"
+  },
+  {
+   "src": "print(AIC(res1, res2, correct=True, names=[\"res1\", \"res2\"]))",
+   "out": "{'df': array([2., 4.]), 'AICc': array([30.5301527 , 28.29223075]), '.rownames': ['res1', 'res2']}\n"
+  },
+  {
+   "src": "print(BIC(res1, res2, names=[\"res1\", \"res2\"]))",
+   "out": "{'df': array([2., 4.]), 'BIC': array([30.46005141, 25.55202818]), '.rownames': ['res1', 'res2']}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

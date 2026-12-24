@@ -1,0 +1,60 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, tes",
+   "out": ""
+  },
+  {
+   "src": "dat_dorn = load_dataset(\"dat.dorn2007\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"x.a\", n1i=\"n.a\", ci=\"x.p\", n2i=\"n.p\", data=dat_dorn)",
+   "out": ""
+  },
+  {
+   "src": "print(tes(dat[\"yi\"], vi=dat[\"vi\"], test=\"chi2\", progbar=False))",
+   "out": "\nTest of Excess Significance\n\nObserved Number of Significant Findings: 10 (out of 19)\nExpected Number of Significant Findings: 4.9233\nObserved Number / Expected Number:       2.0311\n\nEstimated Power of Tests (based on theta = 0.3123)\n\n   min      q1  median      q3     max \n0.0894  0.1270  0.2118  0.3537  0.5397 \n\nTest of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)\nLimit Estimate (theta_lim):  0.4062 (where p = 0.1)\n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "print(tes(res, test=\"chi2\", progbar=False))",
+   "out": "\nTest of Excess Significance\n\nObserved Number of Significant Findings: 10 (out of 19)\nExpected Number of Significant Findings: 4.9233\nObserved Number / Expected Number:       2.0311\n\nEstimated Power of Tests (based on theta = 0.3123)\n\n   min      q1  median      q3     max \n0.0894  0.1270  0.2118  0.3537  0.5397 \n\nTest of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)\nLimit Estimate (theta_lim):  0.4062 (where p = 0.1)\n\n"
+  },
+  {
+   "src": "thetas = np.linspace(0, 1, 101)",
+   "out": ""
+  },
+  {
+   "src": "pvals = [tes(dat[\"yi\"], vi=dat[\"vi\"], test=\"chi2\", theta=th, progbar=False).pval for th in thetas]",
+   "out": ""
+  },
+  {
+   "src": "sav = tes(dat[\"yi\"], vi=dat[\"vi\"], test=\"chi2\", progbar=False)",
+   "out": ""
+  },
+  {
+   "src": "alphas = np.linspace(0.01, 0.99, 101)",
+   "out": ""
+  },
+  {
+   "src": "pvals = [tes(dat[\"yi\"], vi=dat[\"vi\"], test=\"chi2\", alpha=a, progbar=False).pval for a in alphas]",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.4,
+ "python": "3.13.2"
+}

@@ -1,0 +1,110 @@
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3025 (SE = 0.1549)
+tau (square root of estimated tau^2 value):      0.5500
+I^2 (total heterogeneity / total variability):   91.23%
+H^2 (total variability / sampling variability):  11.40
+
+Test for Heterogeneity:
+Q(df = 12) = 163.1649, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7420  0.1780  -4.1694  <.0001  -1.0907  -0.3932  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Unconditional Model with Fixed Study Effects
+
+tau^2 (estimated amount of total heterogeneity): 0.2949
+tau (square root of estimated tau^2 value):      0.5430
+I^2 (total heterogeneity / total variability):   91.02%
+H^2 (total variability / sampling variability):  11.14
+
+Tests for Heterogeneity:
+Wld(df = 12) = 163.1649, p-val < .0001
+LRT(df = 12) = 176.9544, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Unconditional Model with Random Study Effects
+
+tau^2 (estimated amount of total heterogeneity): 0.3198
+tau (square root of estimated tau^2 value):      0.5655
+I^2 (total heterogeneity / total variability):   91.67%
+H^2 (total variability / sampling variability):  12.00
+
+sigma^2 (estimated amount of study level variability): 1.8616
+sigma (square root of estimated sigma^2 value):        1.3644
+
+Tests for Heterogeneity:
+Wld(df = 12) = 161.1955, p-val < .0001
+LRT(df = 12) = 174.1317, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7616  0.1815  -4.1969  <.0001  -1.1172  -0.4059  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.2887
+tau (square root of estimated tau^2 value):      0.5373
+I^2 (total heterogeneity / total variability):   90.85%
+H^2 (total variability / sampling variability):  10.93
+
+Tests for Heterogeneity:
+Wld(df = 12) = 147.9061, p-val < .0001
+LRT(df = 12) = 161.8210, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7221  0.1744  -4.1405  <.0001  -1.0639  -0.3803  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Exact Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)
+tau (square root of estimated tau^2 value):      0.5582
+I^2 (total heterogeneity / total variability):   91.46%
+H^2 (total variability / sampling variability):  11.72
+
+Tests for Heterogeneity:
+Wld(df = 12) = 163.0895, p-val < .0001
+LRT(df = 12) = 176.8738, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4721 0.3822 0.5638 0.2021 0.7594 
+

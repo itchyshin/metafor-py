@@ -1,0 +1,177 @@
+tau2, I2 by hand, H2 by hand, I2 from Q (DL): 0.3132433259808948 92.22138607496557 12.855760803112137 92.11734685456204
+
+Random-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
+tau (square root of estimated tau^2 value):      0.5597
+I^2 (total heterogeneity / total variability):   92.22%
+H^2 (total variability / sampling variability):  12.86
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+mods      -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 
+
+
+    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7145 0.1808 -1.1084 -0.3206 -1.9960 0.5670 
+
+
+      yi     vi 
+1 0.2958 0.0062 
+2 0.4000 0.0045 
+3 0.0903 0.0082 
+4 0.4697 0.0041 
+5 0.3527 0.0055 
+6 0.4945 0.0028 
+
+
+      yi     vi 
+1 0.1703 0.0021 
+2 0.2061 0.0013 
+3 0.0513 0.0026 
+4 0.2008 0.0008 
+5 0.1913 0.0017 
+6 0.2209 0.0006 
+
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):  0.00%
+H^2 (total variability / sampling variability): 0.14
+
+Test for Heterogeneity: 
+Q(df = 4) = 0.5722, p-val = 0.9661
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -0.9273  0.3541  -2.6185  0.0088  -1.6214  -0.2332 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.3956  0.1976  0.7920 
+
+Cochran-Mantel-Haenszel Test:    CMH = 6.2118, df = 1, p-val = 0.0127
+Tarone's Test for Heterogeneity: X^2 = 1.1901, df = 4, p-val = 0.8797
+
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):  0.00%
+H^2 (total variability / sampling variability): 0.11
+
+Test for Heterogeneity: 
+Q(df = 3) = 0.3261, p-val = 0.9550
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -0.9273  0.3541  -2.6185  0.0088  -1.6214  -0.2332 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.3956  0.1976  0.7920 
+
+Cochran-Mantel-Haenszel Test:    CMH = 6.2118, df = 1, p-val = 0.0127
+Tarone's Test for Heterogeneity: X^2 = 1.1901, df = 4, p-val = 0.8797
+
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):  0.00%
+H^2 (total variability / sampling variability): 0.17
+
+Test for Heterogeneity: 
+Q(df = 5) = 0.8648, p-val = 0.9727
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -0.9273  0.3541  -2.6185  0.0088  -1.6214  -0.2332 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.3956  0.1976  0.7920 
+
+Cochran-Mantel-Haenszel Test:    CMH = 6.2118, df = 1, p-val = 0.0127
+Tarone's Test for Heterogeneity: X^2 = 1.1901, df = 4, p-val = 0.8797
+
+WLS coefficients, standard error taking the variances as known, standard error as lm() reports it:
+[ 0.34356458 -0.02923693] [0.08104878 0.00265243] [0.13547316 0.00443354]
+
+Fixed-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  <.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Fixed-Effects with Moderators Model (k = 13)
+
+I^2 (residual heterogeneity / unaccounted variability): 64.21%
+H^2 (unaccounted variability / sampling variability):   2.79
+R^2 (amount of heterogeneity accounted for):            77.98%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 121.4999, p-val < .0001
+
+Model Results:
+
+         estimate      se      zval    pval    ci.lb    ci.ub      
+intrcpt    0.3436  0.0810    4.2390  <.0001   0.1847   0.5024  *** 
+mods      -0.0292  0.0027  -11.0227  <.0001  -0.0344  -0.0240  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

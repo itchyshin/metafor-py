@@ -1,0 +1,275 @@
+{
+ "group": "plots, fresh comparison of recorded graphics calls (coordinates, limits, labels, colours, usr) and return values: forest, funnel, radial, labbe, baujat, qqnorm, plot.infl, cumulative forest and plot, regplot, plot.rma",
+ "oracle": {
+  "file": "oracle-plots-fresh.json.gz (make_plots.R, trace harness planning/w3/trace-lib.R)",
+  "producer": "R 4.6.0, metafor 5.3.4 from ~/metafor-work/Rlib-5.3-4 (script asserts packageVersion == 5.3.4)",
+  "inputs": "dat.bcg (k = 13, RR/OR/RD, with ablat and year moderators) plus simulated edge cases: NA in yi and vi, NA cell, zero cells, zero variance, ties, k = 1, k = 2, invalid arguments, na.action exclude/pass/fail"
+ },
+ "python": {
+  "run": "metafor-py worktree <export of 4465222c>, PYTHONPATH=src, MPLBACKEND=Agg, OPENBLAS_NUM_THREADS=1; run_plots.py (draws every figure, draw=True)"
+ },
+ "tolerance": {
+  "numeric": "|py - R| <= 1e-12 + 1e-10 |R| for every recorded argument, usr and return field; no per-case override; the port's own fits (no R estimates handed over)",
+  "strings, labels, flags": "exact",
+  "NA": "positions exact",
+  "errors": "both stop; text equal after whitespace normalisation and unification of quote characters",
+  "pixels": "never compared",
+  "expression() labels": "62 R labels given as expression(...) not compared (recorded when the port gives the same deparsed text)",
+  "warnings": "recorded, not counted"
+ },
+ "families": {
+  "forest": {
+   "r_cases": 53,
+   "passed": 52,
+   "failed": 1,
+   "r_errors": 11,
+   "r_errors_same_text": 11,
+   "failing_ids": [
+    "f.mods2"
+   ]
+  },
+  "funnel": {
+   "r_cases": 45,
+   "passed": 45,
+   "failed": 0,
+   "r_errors": 8,
+   "r_errors_same_text": 8,
+   "failing_ids": []
+  },
+  "radial": {
+   "r_cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  },
+  "labbe": {
+   "r_cases": 18,
+   "passed": 17,
+   "failed": 1,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": [
+    "l.legend.lty3"
+   ]
+  },
+  "baujat": {
+   "r_cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "qqnorm": {
+   "r_cases": 30,
+   "passed": 30,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  },
+  "plot.infl": {
+   "r_cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  },
+  "cumulative (forest.cumul, plot.cumul, cumul list)": {
+   "r_cases": 35,
+   "passed": 35,
+   "failed": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "failing_ids": []
+  },
+  "regplot": {
+   "r_cases": 27,
+   "passed": 25,
+   "failed": 2,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": [
+    "g.mod2",
+    "g.mod.index"
+   ]
+  },
+  "plot.rma (4-panel and qq)": {
+   "r_cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "na.action paths": {
+   "r_cases": 22,
+   "passed": 22,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "failing_ids": []
+  },
+  "addpoly": {
+   "r_cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": []
+  }
+ },
+ "totals": {
+  "r_cases": 291,
+  "passed": 287,
+  "failed": 4,
+  "r_errors": 45,
+  "r_errors_same_text": 45
+ },
+ "values_compared": 13184162,
+ "largest_abs_gap_in_passing_comparisons": 6.317035783354186e-11,
+ "largest_rel_gap_in_passing_comparisons_R_gt_1e-6": 9.867002343223373e-11,
+ "struct_proposal_for_gen_py": {
+  "plots": {
+   "cases": 291,
+   "passes": 287,
+   "tol": "1e-10",
+   "gaps": true,
+   "unrec": false
+  },
+  "note": "after fix lane 6 and WP4: 4 failures. Three are the ablat + year polygons (R's own rounding in an ill-conditioned model, see FIXES-python-6.md); the fourth, l.legend.lty3, is a fault in R that the port does not copy (see r_fault_not_copied and DAY2-python-wp4.md). The qqnorm envelope is compared with a shared seed"
+ },
+ "wp4_added_case_ids": [
+  "r.pch3",
+  "u.err.legend",
+  "u.legend.abbr",
+  "l.err.legend",
+  "l.pi.ci.legend",
+  "l.legend.lty3",
+  "c.forest.tabfig1",
+  "c.forest.tabfig2",
+  "c.forest.tabfig3",
+  "c.err.annosym",
+  "g.at.digits1",
+  "g.at.default",
+  "g.at.digits0",
+  "i.slabstyle7",
+  "i.slabstyle3",
+  "i.slabstyle.chr",
+  "i.err.slabstyle",
+  "c.plot.tau.cols",
+  "c.plot.cols.gray50",
+  "a.basic",
+  "a.unknown",
+  "a.xpd"
+ ],
+ "wp4_added_passed": 21,
+ "r_fault_not_copied": {
+  "l.legend.lty3": "labbe(pi=TRUE, ci=TRUE, legend=TRUE, lty=c('solid','dashed','dotted')): R builds the legend selection as c(lty != 'blank' & lty != 0, ci, pi), five elements for four entries, so its legend gets a fifth entry that is NA; the port draws R's first four entries. Counted as failed under the rule 'every recorded case matched'."
+ },
+ "na_action_by_function": {
+  "forest": {
+   "export": "forest",
+   "r_cases": 8,
+   "passed": 8,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "case_ids": [
+    "n.exclude.forest",
+    "n.exclude.forest.mods",
+    "n.exclude.cumul",
+    "n.pass.forest",
+    "n.pass.forest.mods",
+    "n.pass.cumul",
+    "n.fail.fit",
+    "n.bad.option"
+   ],
+   "failing_ids": []
+  },
+  "funnel": {
+   "export": "funnel",
+   "r_cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.funnel",
+    "n.pass.funnel"
+   ],
+   "failing_ids": []
+  },
+  "radial": {
+   "export": "radial",
+   "r_cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.radial",
+    "n.pass.radial"
+   ],
+   "failing_ids": []
+  },
+  "baujat": {
+   "export": "baujat",
+   "r_cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.baujat",
+    "n.pass.baujat"
+   ],
+   "failing_ids": []
+  },
+  "qqnorm": {
+   "export": "qqnorm",
+   "r_cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.qqnorm",
+    "n.pass.qqnorm"
+   ],
+   "failing_ids": []
+  },
+  "regplot": {
+   "export": "regplot",
+   "r_cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.regplot",
+    "n.pass.regplot"
+   ],
+   "failing_ids": []
+  },
+  "plot.rma": {
+   "export": "plot_rma",
+   "r_cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "case_ids": [
+    "n.exclude.plot",
+    "n.exclude.plot.mods",
+    "n.pass.plot",
+    "n.pass.plot.mods"
+   ],
+   "failing_ids": []
+  }
+ },
+ "na_action_by_function_rule": "a case belongs to the plot function of its add() line in make_plots.R, read from the case id (planning/w5/ASSIGNMENT-RULE-python.md); the functions add up to the family"
+}

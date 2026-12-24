@@ -1,0 +1,44 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, vif, plot",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.bangertdrowns2004\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ length + wic + feedback + info + pers + imag + meta\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "vifs = vif(res, sim=True, seed=1234)",
+   "out": ""
+  },
+  {
+   "src": "print(vifs)",
+   "out": "\n             vif  prop \nlength    1.5371  0.95 \nwic       1.3860  0.86 \nfeedback  1.6490  0.98 \ninfo      1.8340  0.98 \npers      5.6780  1.00 \nimag      1.1554  0.47 \nmeta      4.5333  1.00 \n\n"
+  },
+  {
+   "src": "plot(vifs)",
+   "out": ""
+  },
+  {
+   "src": "plot(vifs, lwd=[2, 2], trim=0.01, breaks=np.arange(1, 2.2 + 1e-9, 0.05), adjust=1.5)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 4.8,
+ "python": "3.13.2"
+}

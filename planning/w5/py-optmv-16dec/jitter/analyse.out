@@ -1,0 +1,24 @@
+jitter-nloptr.json : errors 0 
+   beta    seed0 0.1847224439  max rel move over 20 seeds 5.39e-11
+   se      seed0 0.08451445159  max rel move over 20 seeds 4.61e-10
+   pval    seed0 0.02883824775  max rel move over 20 seeds 2.86e-09
+   ci.lb   seed0 0.01907716264  max rel move over 20 seeds 4.53e-09
+   sigma2  seed0 0.0649964422  max rel move over 20 seeds 1.55e-09
+dfoptim/jitter-hjk.json : errors 0 
+   beta    seed0 0.1847131603  max rel move over 20 seeds 5.41e-13
+   se      seed0 0.0845558981  max rel move over 20 seeds 4.07e-13
+   pval    seed0 0.02892483203  max rel move over 20 seeds 2e-12
+   ci.lb   seed0 0.01898664536  max rel move over 20 seeds 3.54e-12
+   sigma2  seed0 0.06506190407  max rel move over 20 seeds 8.81e-13
+dfoptim/jitter-nmk.json : errors 0 
+   beta    seed0 0.1847119582  max rel move over 20 seeds 5.41e-13
+   se      seed0 0.08456114183  max rel move over 20 seeds 3.09e-13
+   pval    seed0 0.02893582029  max rel move over 20 seeds 2.03e-12
+   ci.lb   seed0 0.01897516575  max rel move over 20 seeds 3.59e-12
+   sigma2  seed0 0.06507016148  max rel move over 20 seeds 8.19e-13
+dfoptim/jitter-mads.json : errors 0 
+   beta    seed0 0.1847131655  max rel move over 20 seeds 3.55e-11
+   se      seed0 0.08455595891  max rel move over 20 seeds 1.66e-09
+   pval    seed0 0.02892494288  max rel move over 20 seeds 8.98e-09
+   ci.lb   seed0 0.01898653132  max rel move over 20 seeds 1.41e-08
+   sigma2  seed0 0.06506201799  max rel move over 20 seeds 3.95e-09

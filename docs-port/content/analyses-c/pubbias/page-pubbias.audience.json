@@ -1,0 +1,100 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor 5.3.4.dev0, Julia Metafor 0.1.0 (development versions of both translations).",
+   "span": true,
+   "python": "Versions: R metafor 5.3-4, Python metafor 5.3.4.dev0 (a development version).",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor 0.1.0 (a development version)."
+  },
+  {
+   "match": "(in all three languages)",
+   "span": true,
+   "python": "(in R and Python)",
+   "julia": "(in R and Julia)"
+  },
+  {
+   "match": "`plot_selmodel` (Python and Julia)",
+   "span": true,
+   "python": "`plot_selmodel` (Python)",
+   "julia": "`plot_selmodel` (Julia)"
+  },
+  {
+   "match": "run in each language (the scripts `figures-r.R`, `figures-py.py` and `figures-jl.jl` also save",
+   "span": true,
+   "python": "run in R and Python (the scripts `figures-r.R` and `figures-py.py` also save",
+   "julia": "run in R and Julia (the scripts `figures-r.R` and `figures-jl.jl` also save"
+  },
+  {
+   "match": "In Python the calls are made with `draw=False`",
+   "python": "In Python the calls are made with `draw=False` and the recorded drawing is rendered to an image with `metafor.plot_render.render`. The scripts hold the exact code, including the image sizes.",
+   "julia": "In Julia the plain `funnel(res)` was not used for the figures, because the drawing is made by recording the call with `funnel_trace` and rendering it, as shown. The scripts hold the exact code, including the image sizes."
+  },
+  {
+   "match": "(R, Python, Julia):",
+   "span": true,
+   "python": "(Python, R):",
+   "julia": "(Julia, R):"
+  },
+  {
+   "match": "After trim and fill (R and Python draw the added studies as light grey circles with a black outline; Julia draws them as solid black circles, the same as the observed studies, so in the Julia figure they cannot be told apart; see \"What Python and Julia cannot do yet\" below):",
+   "span": true,
+   "python": "After trim and fill (R and Python draw the added studies as light grey circles with a black outline):",
+   "julia": "After trim and fill (R draws the added studies as light grey circles with a black outline; Julia draws them as solid black circles, the same as the observed studies, so in the Julia figure they cannot be told apart; see \"What Julia cannot do yet\" below):"
+  },
+  {
+   "match": "agree across languages.",
+   "span": true,
+   "python": "agree between R and Python.",
+   "julia": "agree between R and Julia."
+  },
+  {
+   "match": "lighter grey in Python and Julia than in R",
+   "span": true,
+   "python": "lighter grey in Python than in R",
+   "julia": "lighter grey in Julia than in R"
+  },
+  {
+   "match": "The three curves agree. R and Python mark",
+   "python": "The two curves agree. R and Python mark the observed p-values as a rug along the bottom axis.",
+   "julia": "The two curves agree. R marks the observed p-values as a rug along the bottom axis; the Julia figure has no rug (see below)."
+  },
+  {
+   "match": "(values that do not exist in any of the three languages, such as",
+   "span": true,
+   "python": "(values that do not exist in R or Python, such as",
+   "julia": "(values that do not exist in R or Julia, such as"
+  },
+  {
+   "match": "These differ by more than 1e-6: standard error of delta, negative exponential model (Python, 1.3e-06), standard error of delta, negative exponential model (Julia, 1.3e-06).",
+   "span": true,
+   "python": "One value differs by more than 1e-6: standard error of delta, negative exponential model (1.3e-06).",
+   "julia": "One value differs by more than 1e-6: standard error of delta, negative exponential model (1.3e-06)."
+  },
+  {
+   "match": "### What Python and Julia cannot do yet",
+   "python": "drop",
+   "julia": "### What Julia cannot do yet"
+  },
+  {
+   "match": "**Julia, trim-and-fill funnel plot.**",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "**Julia, selection function plot.**",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "**Julia, fail-safe N.**",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "| Step | Numbers compared | Largest absolute difference, Python",
+   "python": "| Step | Numbers compared | Largest absolute difference from R, Python | Quantity where it occurs |\n|---|---:|---|---|\n| Pooled model | 15 | 3.6e-14 | Q of the random-effects model |\n| Regression tests | 16 | 4.9e-15 | test statistic of the regression on the standard error |\n| Rank test | 2 | 2.3e-15 | p-value of the rank correlation test |\n| Trim and fill | 62 | 3.9e-14 | Q after trim and fill (L0) |\n| Fail-safe N | 7 | 1.2e-20 | p-value of the general fail-safe N |\n| Excess significance | 6 | 9.8e-15 | expected number of significant studies |\n| Selection models | 33 | 1.3e-06 | standard error of delta, negative exponential model |",
+   "julia": "| Step | Numbers compared | Largest absolute difference from R, Julia | Quantity where it occurs |\n|---|---:|---|---|\n| Pooled model | 15 | 4.3e-14 | Q of the random-effects model |\n| Regression tests | 16 | 4.0e-15 | test statistic of the regression on the standard error |\n| Rank test | 2 | 7.5e-16 | p-value of the rank correlation test |\n| Trim and fill | 62 | 5.0e-14 | Q after trim and fill (L0) |\n| Fail-safe N | 7 | 2.9e-20 | p-value of the general fail-safe N |\n| Excess significance | 6 | 4.0e-14 | expected number of significant studies |\n| Selection models | 33 | 1.3e-06 | standard error of delta, negative exponential model |"
+  }
+ ]
+}

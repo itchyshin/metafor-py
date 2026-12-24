@@ -1,0 +1,98 @@
+[
+ {
+  "id": "confint.rma.uni.selmodel/sel/(defaults)",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/parm",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/fixed",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/transf",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/targs",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/verbose",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/control",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ },
+ {
+  "id": "confint.rma.uni.selmodel/sel/...",
+  "outcome": "differs",
+  "nfails": 1,
+  "fail_keys": [
+   "random"
+  ],
+  "fails": [
+   "random[2]: R 3.76946757330024 vs Python 3.769381526583444 (abs 8.6e-05, rel 2.28e-05)"
+  ],
+  "maxgap_fail": 8.604671679579567e-05
+ }
+]

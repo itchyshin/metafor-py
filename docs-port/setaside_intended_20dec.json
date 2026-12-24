@@ -1,0 +1,14 @@
+{
+ "NA": {
+  "cases": {
+   "rcont_na_fresh": [
+    {
+     "case": "NA/na/print:as_character",
+     "rule": "intended",
+     "evidence": "records/setaside-evidence-na: R 4.6.0 with metafor 5.3-4 prints NA; this package prints NaN for NA and NA for None; record-p100-rc.json",
+     "note": "R prints NA_real_ as NA. This package prints NaN. The reason: the package's NA is the float NaN, and by the owner's ruling of 13 December 2026 a float NaN prints as NaN while None prints as NA (local commit b466f04c). This is an intended difference from R."
+    }
+   ]
+  }
+ }
+}

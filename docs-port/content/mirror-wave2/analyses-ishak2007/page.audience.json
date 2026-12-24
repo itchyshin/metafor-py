@@ -1,0 +1,54 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(the companion data packages for Python and Julia carry the same data)",
+   "python": "(the companion data package for Python carries the same data)",
+   "julia": "(the companion data package for Julia carries the same data)",
+   "span": true
+  },
+  {
+   "match": "Each language reshapes in its own way:",
+   "python": "Each language reshapes in its own way: R stacks four data frames with `rbind`, and Python concatenates four pandas frames built with `assign` and then chains `dropna`, `sort_values` and `reset_index`.\nCommon keyword arguments are kept in a dict in Python (`**fit`).\nFor the CAR structure the long-term follow-up was placed at 24 months. That number is a stand-in chosen for this page, because the data set only says \"long term\"; the AR and HAR models do not use it.\nThe scripts that produced the saved results (`ishak2007.R`, `ishak2007.py`) run these snippets and additionally write the numbers to `results_*.json`.",
+   "julia": "Each language reshapes in its own way: R stacks four data frames with `rbind`, and Julia stacks four `DataFrame`s with `reduce(vcat, ...)` followed by `dropmissing` and `sort`. Common keyword arguments are kept in a named tuple in Julia (`fit...`).\nFor the CAR structure the long-term follow-up was placed at 24 months. That number is a stand-in chosen for this page, because the data set only says \"long term\"; the AR and HAR models do not use it.\nThe scripts that produced the saved results (`ishak2007.R`, `ishak2007.jl`) run these snippets and additionally write the numbers to `results_*.json`."
+  },
+  {
+   "match": "(base graphics in R, matplotlib in Python, CairoMakie in Julia)",
+   "python": "(base graphics in R, matplotlib in Python)",
+   "julia": "(base graphics in R, CairoMakie in Julia)",
+   "span": true
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 128 quantities.",
+   "python": "The tables above set the R value beside the Python value for 128 quantities. The largest absolute difference from R in any of them is 8.3e-05;\n16 quantities differ by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Python.json`.",
+   "julia": "The tables above set the R value beside the Julia value for 128 quantities. The largest absolute difference from R in any of them is 8.3e-05;\n17 quantities differ by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Julia.json`."
+  },
+  {
+   "match": "16 of the 17 flagged rows belong to the HAR model;",
+   "python": "All 16 flagged rows belong to the HAR model. The differences show up in the sixth significant digit at most. The between-study variances of the HAR model are numbers between 22 and 34, and they differ from R by at most 8.3e-05 in absolute terms,\nwhich is 2.5e-06 in relative terms. The differences in the z values, the interval limits and QM of that model follow from these. In the data table, the AR table, the CAR table and the prediction table the largest difference is 7.9e-07.",
+   "julia": "16 of the 17 flagged rows belong to the HAR model; the remaining one is the QM statistic of the AR model, which differs by 1.2e-06 on a value of 848. The differences show up in the sixth significant digit at most. The between-study variances of the HAR model are numbers between 22 and 34, and they differ from R by at most 8.3e-05 in absolute terms,\nwhich is 2.5e-06 in relative terms. The differences in the z values, the interval limits and QM of that model follow from these. In the data table, the AR table, the CAR table and the prediction table the largest difference is 1.2e-06."
+  },
+  {
+   "match": "| HAR fit | tau2, 3 months | tau2, 6 months |",
+   "python": "| HAR fit | tau2, 3 months | tau2, 6 months | tau2, 12 months | tau2, long term | rho | Restricted log-likelihood |\n|---|---|---|---|---|---|---|\n| R, default optimiser (nlminb) | 22.72579 | 33.72937 | 26.14254 | 31.18040 | 0.8831529 | -231.36235921116 |\n| R, nlminb with rel.tol = 1e-12 | did not converge | | | | | |\n| R, optimizer = \"BFGS\" | 22.72575 | 33.72945 | 26.14257 | 31.18032 | 0.8831531 | -231.36235921103 |\n| R, optimizer = \"Nelder-Mead\" | 22.72576 | 33.72946 | 26.14257 | 31.18033 | 0.8831532 | -231.36235921103 |\n| Python, default | 22.72575 | 33.72945 | 26.14257 | 31.18033 | 0.8831531 | -231.36235921103 |",
+   "julia": "| HAR fit | tau2, 3 months | tau2, 6 months | tau2, 12 months | tau2, long term | rho | Restricted log-likelihood |\n|---|---|---|---|---|---|---|\n| R, default optimiser (nlminb) | 22.72579 | 33.72937 | 26.14254 | 31.18040 | 0.8831529 | -231.36235921116 |\n| R, nlminb with rel.tol = 1e-12 | did not converge | | | | | |\n| R, optimizer = \"BFGS\" | 22.72575 | 33.72945 | 26.14257 | 31.18032 | 0.8831531 | -231.36235921103 |\n| R, optimizer = \"Nelder-Mead\" | 22.72576 | 33.72946 | 26.14257 | 31.18033 | 0.8831532 | -231.36235921103 |\n| Julia, default | 22.72575 | 33.72945 | 26.14257 | 31.18033 | 0.8831531 | -231.36235921103 |"
+  },
+  {
+   "match": "The restricted log-likelihood reached by Python and Julia is higher",
+   "python": "The restricted log-likelihood reached by Python is higher than the one reached by R's default by about 1.3e-10, and it equals the value R itself reaches with `optimizer = \"BFGS\"` or `\"Nelder-Mead\"`.\nSo the Python value sits a hair closer to the maximum. Asking R's default optimiser for a tighter tolerance (`rel.tol = 1e-12`) ends with a convergence error. None of this matters for interpretation: every version of the fit gives the same estimates to five significant digits.",
+   "julia": "The restricted log-likelihood reached by Julia is higher than the one reached by R's default by about 1.3e-10, and it equals the value R itself reaches with `optimizer = \"BFGS\"` or `\"Nelder-Mead\"`.\nSo the Julia value sits a hair closer to the maximum. Asking R's default optimiser for a tighter tolerance (`rel.tol = 1e-12`) ends with a convergence error. None of this matters for interpretation: every version of the fit gives the same estimates to five significant digits."
+  },
+  {
+   "match": "(`tau2_levels` in Python and Julia) were each run in R, Python and Julia.",
+   "python": "(`tau2_levels` in Python) were each run in R and Python.",
+   "julia": "(`tau2_levels` in Julia) were each run in R and Julia.",
+   "span": true
+  },
+  {
+   "match": "earlier than the other two. This was measured",
+   "python": "earlier than Python's optimiser (and than R's other optimisers). This was measured",
+   "julia": "earlier than Julia's optimiser (and than R's other optimisers). This was measured",
+   "span": true
+  }
+ ]
+}

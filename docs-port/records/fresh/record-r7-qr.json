@@ -1,0 +1,105 @@
+{
+ "lane": "py-qqnorm-radial-r15: qqnorm and radial plot data (returned values and recorded graphics primitives), re-run on the current source against fresh R 5.3-4",
+ "date": "2026-12-15",
+ "tolerance": "kinds A 1e-12+1e-10 rel, B 1e-8+1e-6 rel, S text, T error text, as py-w2-plot-data-legacy-r14/TOLERANCE.md",
+ "functions": {
+  "radial.rma": {
+   "cases": 99,
+   "passed": 99,
+   "failed": 0,
+   "r_errors": 24,
+   "r_errors_same_text": 24,
+   "failing_ids": []
+  },
+  "qqnorm.rma.uni": {
+   "cases": 56,
+   "passed": 56,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "qqnorm.rma.mh": {
+   "cases": 18,
+   "passed": 18,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "qqnorm.rma.peto": {
+   "cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "qqnorm.rma.glmm": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "failing_ids": []
+  },
+  "qqnorm.rma.mv": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "failing_ids": []
+  }
+ },
+ "total": {
+  "cases": 215,
+  "passed": 215
+ },
+ "qqnorm_all": {
+  "cases": 116,
+  "passed": 116
+ },
+ "radial_non_glmm": {
+  "cases": 83,
+  "passed": 83
+ },
+ "superseded_record": "record-qqnorm-radial-r15.json",
+ "port_commit": "d85341f4183daf0d0e6ce51cba5c86e8ea918153",
+ "run_stack": {
+  "python": "3.13.2",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2",
+  "numpy_blas_lapack": "accelerate / accelerate",
+  "scipy_blas": "Accelerate",
+  "platform": "macOS 27.2.1 arm64",
+  "rma_mv_r_order_path": true,
+  "METAFOR_MV_RLINALG": null,
+  "rma_glmm": "lme4-exact arithmetic (default)",
+  "threads": "OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1",
+  "interpreter": "miniconda Python",
+  "stated": "Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2; NumPy and SciPy BLAS and LAPACK: Apple Accelerate (numpy.show_config / scipy.show_config); macOS arm64; rma_mv R-order path on"
+ },
+ "rerun_15dec": "Post-fix rerun, not blind, Python side only, of the comparison whose record is superseded (record-qqnorm-radial-r15.json), on the COMMITTED source of git commit d85341f4 (branch combined-15dec-e; git archive export, no uncommitted edit used), 15 December 2026, macOS arm64 (the platform of the stored R results), one job at a time, one thread. The rma_mv R-order path was on (the default on macOS arm64; METAFOR_MV_RLINALG unset) and rma_glmm used the lme4-exact arithmetic (the default). The R results, specification, inputs, tolerances, runner and comparison scripts are the old lane's files (SOURCE-LANE.txt); the only script edits are listed in planning/w5/docs-wire-py-15dec-c/SCRIPT-EDITS.txt.",
+ "rerun_15dec_flips": {
+  "cases": 215,
+  "compared_new": 215,
+  "compared_prev": 215,
+  "passed_new": 215,
+  "passed_prev": 205,
+  "to_matched": [
+   "grid/gl13/radial",
+   "grid/gl13/radial-center",
+   "grid/gl13/radial-transf",
+   "grid/glNA/radial",
+   "grid/glZ/radial",
+   "grid/glZZ/radial",
+   "na/glNA/exclude/radial",
+   "na/glNA/pass/radial",
+   "named/radial/level99-digits2-arcres50/gl13",
+   "named/radial/level99-digits2L-arcres50L/gl13"
+  ],
+  "to_not_matched": [],
+  "rule": "outcome of every case in this run (15 December 2026, commit d85341f4) against the run whose record is superseded (its compare file, kept in planning/w5/docs-wire-py-15dec-c/<key>/prev/)"
+ }
+}

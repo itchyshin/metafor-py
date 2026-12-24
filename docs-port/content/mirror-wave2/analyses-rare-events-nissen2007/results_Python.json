@@ -1,0 +1,740 @@
+{
+ "language": "Python",
+ "rows": [
+  {
+   "s": "Data",
+   "l": "Trials",
+   "v": 42.0
+  },
+  {
+   "s": "Data",
+   "l": "Patients, rosiglitazone",
+   "v": 15556.0
+  },
+  {
+   "s": "Data",
+   "l": "Patients, comparator",
+   "v": 12277.0
+  },
+  {
+   "s": "Data",
+   "l": "Infarctions, rosiglitazone",
+   "v": 86.0
+  },
+  {
+   "s": "Data",
+   "l": "Infarctions, comparator",
+   "v": 72.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials without an infarction in either arm",
+   "v": 4.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials with a zero in one arm only",
+   "v": 26.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials with a finite log odds ratio, no correction",
+   "v": 12.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials with a finite log odds ratio, default correction",
+   "v": 42.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials with a finite log odds ratio, drop00",
+   "v": 38.0
+  },
+  {
+   "s": "Data",
+   "l": "Cardiovascular deaths, rosiglitazone",
+   "v": 39.0
+  },
+  {
+   "s": "Data",
+   "l": "Cardiovascular deaths, comparator",
+   "v": 22.0
+  },
+  {
+   "s": "Data",
+   "l": "Trials without a cardiovascular death in either arm",
+   "v": 19.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: trials used",
+   "v": 12.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: log odds ratio",
+   "v": 0.25173316528030665
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: standard error",
+   "v": 0.18499524471092094
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: odds ratio",
+   "v": 1.286252774591112
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: CI lower",
+   "v": 0.8950722375085642
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: CI upper",
+   "v": 1.8483940522482178
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "No correction: p value",
+   "v": 0.17359119363804154
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: log odds ratio",
+   "v": 0.23170524615076502
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: standard error",
+   "v": 0.1578754717838876
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: odds ratio",
+   "v": 1.2607480637114639
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: CI lower",
+   "v": 0.9252188335970545
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: CI upper",
+   "v": 1.717956468711972
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero: p value",
+   "v": 0.14220050670349801
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: log odds ratio",
+   "v": 0.2512151400899457
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: standard error",
+   "v": 0.15987326086484663
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: odds ratio",
+   "v": 1.2855866358059345
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: CI lower",
+   "v": 0.9397600584252342
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: CI upper",
+   "v": 1.7586755080145906
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 where a cell is zero, no-event trials dropped: p value",
+   "v": 0.11610385389687071
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: log odds ratio",
+   "v": 0.20087604728320874
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: standard error",
+   "v": 0.15201544883878743
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: odds ratio",
+   "v": 1.2224732335532276
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: CI lower",
+   "v": 0.907493606965096
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: CI upper",
+   "v": 1.646778330209838
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "1/2 in every trial: p value",
+   "v": 0.1863618150498193
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: log odds ratio",
+   "v": 0.2512151400899457
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: standard error",
+   "v": 0.15987326086484663
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: odds ratio",
+   "v": 1.2855866358059345
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: CI lower",
+   "v": 0.9397600584252342
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: CI upper",
+   "v": 1.7586755080145906
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: p value",
+   "v": 0.11610385389687071
+  },
+  {
+   "s": "Inverse-variance pooling",
+   "l": "Random-effects, no-event trials dropped: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: log odds ratio",
+   "v": 0.3555165443619553
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: standard error",
+   "v": 0.1666206870372803
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: odds ratio",
+   "v": 1.4269175301557337
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: CI lower",
+   "v": 1.029369005698983
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: CI upper",
+   "v": 1.9780016948180303
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: p value",
+   "v": 0.032868336940624646
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: log odds ratio",
+   "v": 0.3564888269235404
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: standard error",
+   "v": 0.16633959220054428
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: odds ratio",
+   "v": 1.4283055718621502
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: CI lower",
+   "v": 1.030938154198743
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: CI upper",
+   "v": 1.978835295118183
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: p value",
+   "v": 0.03210195814863794
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: Cochran-Mantel-Haenszel statistic",
+   "v": 4.243472121232036
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: its p value",
+   "v": 0.039401508193616916
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: Tarone heterogeneity statistic",
+   "v": 32.25882323389552
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Mantel-Haenszel: its p value (Tarone)",
+   "v": 0.6908185556353432
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: heterogeneity statistic",
+   "v": 29.36070954604078
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Peto: heterogeneity p value",
+   "v": 0.8102366508015331
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): estimate",
+   "v": 0.002044221378635725
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): standard error",
+   "v": 0.0009518283699502838
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): CI lower",
+   "v": 0.00017867205406970157
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): CI upper",
+   "v": 0.0039097707032017485
+  },
+  {
+   "s": "Mantel-Haenszel and Peto",
+   "l": "Risk difference (Mantel-Haenszel): p value",
+   "v": 0.031739300084458376
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: log odds ratio",
+   "v": 0.355350010552769
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: standard error",
+   "v": 0.16637187317137284
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: odds ratio",
+   "v": 1.4266799199296594
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: CI lower",
+   "v": 1.0296996225283641
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: CI upper",
+   "v": 1.9767081092373924
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: p value",
+   "v": 0.032689365692746226
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.FS: log-likelihood",
+   "v": -80.40347373385767
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: log odds ratio",
+   "v": 0.2962029724067966
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: standard error",
+   "v": 0.16836184173365107
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: odds ratio",
+   "v": 1.3447430748721299
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: CI lower",
+   "v": 0.9667840057709434
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: CI upper",
+   "v": 1.870463233382238
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: p value",
+   "v": 0.07852254932380816
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "UM.RS: log-likelihood",
+   "v": -109.66219665873271
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: log odds ratio",
+   "v": 0.351047168601862
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: standard error",
+   "v": 0.1653153488967328
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: odds ratio",
+   "v": 1.4205543298935508
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: CI lower",
+   "v": 1.0274038009982238
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: CI upper",
+   "v": 1.9641494436935647
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: p value",
+   "v": 0.033711962726097236
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.AL: log-likelihood",
+   "v": -32.113717881868865
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: trials used",
+   "v": 38.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: log odds ratio",
+   "v": 0.3548399830675923
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: standard error",
+   "v": 0.1662610526874794
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: odds ratio",
+   "v": 1.4259524594861253
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: CI lower",
+   "v": 1.0293981465998054
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: CI upper",
+   "v": 1.975271107132683
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: p value",
+   "v": 0.0328236349905661
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Exact likelihood models",
+   "l": "CM.EL, no heterogeneity: log-likelihood",
+   "v": -32.077818084404356
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: trials used",
+   "v": 23.0
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: log odds ratio",
+   "v": 0.26864758365419006
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: standard error",
+   "v": 0.2477959997277363
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: odds ratio",
+   "v": 1.308194030839893
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: CI lower",
+   "v": 0.8049109318696088
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: CI upper",
+   "v": 2.1261627275331376
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: p value",
+   "v": 0.27829910074276787
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: log odds ratio",
+   "v": 0.5294036593772027
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: standard error",
+   "v": 0.2783576943546331
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: odds ratio",
+   "v": 1.6979194682964684
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: CI lower",
+   "v": 0.9839625944945379
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: CI upper",
+   "v": 2.9299188169862544
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Mantel-Haenszel: p value",
+   "v": 0.05718650260298968
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: trials used",
+   "v": 42.0
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: log odds ratio",
+   "v": 0.49470461144579014
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: standard error",
+   "v": 0.2626666421243212
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: odds ratio",
+   "v": 1.6400137262173218
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: CI lower",
+   "v": 0.9800883610376443
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: CI upper",
+   "v": 2.7442883000198357
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "Peto: p value",
+   "v": 0.05964707862725017
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: trials used",
+   "v": 23.0
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: log odds ratio",
+   "v": 0.5084670604422354
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: standard error",
+   "v": 0.27254729038680997
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: odds ratio",
+   "v": 1.6627403598354977
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: CI lower",
+   "v": 0.9746120225183627
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: CI upper",
+   "v": 2.8367241941895815
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: p value",
+   "v": 0.06209589300048382
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: tau^2",
+   "v": 0.0
+  },
+  {
+   "s": "Cardiovascular death",
+   "l": "CM.EL, no heterogeneity: log-likelihood",
+   "v": -14.73480979941516
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "Default optimizer stops with an error (1 = yes)",
+   "v": 0.0
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "Nelder-Mead stops with an error (1 = yes)",
+   "v": 0.0
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "First fit that runs: log odds ratio",
+   "v": 0.3548399830675923
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "First fit that runs: standard error",
+   "v": 0.1662610526874794
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "First fit that runs: tau^2",
+   "v": 1.0554996643408693e-06
+  },
+  {
+   "s": "CM.EL with heterogeneity",
+   "l": "First fit that runs: log-likelihood",
+   "v": -18.877960173577318
+  }
+ ]
+}

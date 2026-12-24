@@ -1,0 +1,2589 @@
+{
+ "lane": "py-w2-options-emm-reporter-r6: post-fix rerun, not blind; py-w2-options-emm-reporter (getmfopt/setmfopt, option effects on printed output, emmprep, reporter); r5: post-fix rerun, not blind",
+ "port": "python",
+ "date": "2026-12-07",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), emmeans 2.0.3, rmarkdown 2.31, metadat 1.6.0, run 2026-12-06 02:13:41",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-07 19:10:18 to 2026-12-07 19:10:52",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_S": "printed or generated text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80, crayon not attached); leading empty lines count",
+ "tolerance_T": "an error case where Python's message may be its own (reporter on rma.mh, rma.peto, rma.glmm, rma.mv, a list): passes iff both stop; text_equal recorded, not counted",
+ "tolerance_N": "not used in this lane",
+ "error_rule": "an R error in a case of kind A, B or S: Python must stop with the same text after whitespace normalisation",
+ "groups": {
+  "opt": {
+   "cases": 143,
+   "passed": 140,
+   "failed": 3,
+   "r_errors": 25,
+   "r_errors_same_text": 22,
+   "kindA": 143,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 487
+  },
+  "direct": {
+   "cases": 28,
+   "passed": 28,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 28,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 177
+  },
+  "eff": {
+   "cases": 166,
+   "passed": 166,
+   "failed": 0,
+   "r_errors": 9,
+   "r_errors_same_text": 9,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 166,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 2108
+  },
+  "emm": {
+   "cases": 168,
+   "passed": 53,
+   "failed": 115,
+   "r_errors": 6,
+   "r_errors_same_text": 4,
+   "kindA": 30,
+   "kindB": 124,
+   "kindS": 14,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 1.3842229019829366e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 2.9203464840810156e-08,
+   "values": 1733
+  },
+  "rep": {
+   "cases": 225,
+   "passed": 219,
+   "failed": 6,
+   "r_errors": 56,
+   "r_errors_same_text": 43,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 215,
+   "kindT": 10,
+   "kindN": 0,
+   "text_equal": 1,
+   "text_different": 9,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 8195
+  }
+ },
+ "total": {
+  "cases": 730,
+  "passed": 606,
+  "failed": 124,
+  "r_errors": 96,
+  "r_errors_same_text": 78,
+  "first_compare_failed": 185,
+  "by_class": {
+   "port bug": 43,
+   "harness fault": 2,
+   "port gap": 73,
+   "R fault": 6
+  }
+ },
+ "failures": [
+  {
+   "id": "opt/wrongtype/space/list",
+   "group": "opt",
+   "fn": "setmfopt",
+   "key": "space-list",
+   "cls": "port bug",
+   "cause": "REGRESSION from the post-fix port (passed in the first compare): setmfopt(space=<empty list>) is now accepted because the new _is_logical_vector uses all() over an empty sequence (True); R's is.logical(list()) is FALSE and R stops",
+   "reason": [
+    "R stops ('space' must be a logical.), Python returns a value"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "opt/wrongtype/digits/list",
+   "group": "opt",
+   "fn": "setmfopt",
+   "key": "no-twin",
+   "cls": "harness fault",
+   "cause": "the case has no faithful Python twin: the adapter writes an R list and an R named vector both as a dict, and R's logical NA as a float NaN (a number), so the port cannot see what R rejects",
+   "reason": [
+    "R stops ('digits' must be a numeric vector.), Python returns a value"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "opt/wrongtype/digits/NA",
+   "group": "opt",
+   "fn": "setmfopt",
+   "key": "no-twin",
+   "cls": "harness fault",
+   "cause": "the case has no faithful Python twin: the adapter writes an R list and an R named vector both as a dict, and R's logical NA as a float NaN (a number), so the port cannot see what R rejects",
+   "reason": [
+    "R stops ('digits' must be a numeric vector.), Python returns a value"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_x",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_gx",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_gix",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_gh",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_xx",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_int",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_t",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_fe",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_fac",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_na",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_sub",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_rr",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_plo",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_mv",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_mvt",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_ls",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_glmm",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_glmmi",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/slots/e_mh",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "mh-grid",
+   "cls": "R fault",
+   "cause": "R's emmprep() does not refuse rma.mh/rma.peto fits and returns a grid with bhat NA and a 0 x 0 V (coef(x, type='beta') is not defined for these classes); the port returns a working grid with the pooled estimate",
+   "reason": [
+    "bhat[1]: R nan, Python -0.08411626406919114 (NA position)",
+    "bhat.names: R [], Python [\"(Intercept)\"]"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/grid/e_mh",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/slots/e_peto",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "mh-grid",
+   "cls": "R fault",
+   "cause": "R's emmprep() does not refuse rma.mh/rma.peto fits and returns a grid with bhat NA and a 0 x 0 V (coef(x, type='beta') is not defined for these classes); the port returns a working grid with the pooled estimate",
+   "reason": [
+    "bhat[1]: R nan, Python -0.0852489979564213 (NA position)",
+    "bhat.names: R [], Python [\"(Intercept)\"]"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/grid/e_peto",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_gx/df5",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/grid/e_gx/dfInf",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/dfInf",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/grid/e_gx/sigma03",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/sigma03",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/grid/e_gx/tranlog",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/tranlog",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/grid/e_gx/dataD2",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/dataD2",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/grid/e_gx/at012",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/at012",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "at-cov",
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "reason": [
+    "col:emmean[1]: R 0.080172145107305082, Python 0.18592177046683622, gap 0.106",
+    "col:emmean[2]: R 0.050916195529155994, Python 0.1566658208886873, gap 0.106"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/grid/e_gx/covmedian",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/covmedian",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "at-cov",
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "reason": [
+    "col:emmean[1]: R 0.13455766672077812, Python 0.18592177046683622, gap 0.0514",
+    "col:emmean[2]: R 0.10530171714262904, Python 0.1566658208886873, gap 0.0514"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/grid/e_gx/covrange",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "grid",
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "reason": [
+    "R returns a value, Python stops (AttributeError: 'EmmGrid' object has no attribute 'levels')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_gx/g/covrange",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "at-cov",
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "reason": [
+    "col:emmean[1]: R 0.20707169553874227, Python 0.18592177046683622, gap 0.0211",
+    "col:emmean[2]: R 0.17781574596059319, Python 0.1566658208886873, gap 0.0211"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/emmeans/e_gx/g-x1/at012",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "at-cov",
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "reason": [
+    "nrow[1]: R 9, Python 3, gap 6",
+    "col:g: R [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"], Python [\"a\", \"b\", \"c\"]"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/emmeans/e_gix/g/at012",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "at-cov",
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "reason": [
+    "col:emmean[1]: R 0.079964789285882576, Python 0.18668167837737293, gap 0.107",
+    "col:emmean[2]: R 0.034735703336437482, Python 0.16562984531659153, gap 0.131"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/emmeans/e_g/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_g/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_x/x1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_x/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gx/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gx/x1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gx/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gix/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gix/x1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gh/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gh/h",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_gh/g*h",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "row-order",
+   "cls": "port bug",
+   "cause": "two-factor grids come out in the wrong row order (R varies the first factor fastest: a u, b u, c u, a v, ...; the port a u, a v, b u, ...); the df column is also NaN",
+   "reason": [
+    "col:g: R [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\"], Python [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"]",
+    "col:h: R [\"u\", \"u\", \"u\", \"v\", \"v\", \"v\"], Python [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\"]"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/emmeans/e_gh/g|h",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "row-order",
+   "cls": "port bug",
+   "cause": "two-factor grids come out in the wrong row order (R varies the first factor fastest: a u, b u, c u, a v, ...; the port a u, a v, b u, ...); the df column is also NaN",
+   "reason": [
+    "col:g: R [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\"], Python [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"]",
+    "col:h: R [\"u\", \"u\", \"u\", \"v\", \"v\", \"v\"], Python [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\"]"
+   ],
+   "pass_without_df": false
+  },
+  {
+   "id": "emm/emmeans/e_xx/x1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_xx/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_int/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_fe/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_fac/hn",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "factor-term",
+   "cls": "port bug",
+   "cause": "emmeans on a fit with factor(hn) in the formula stops with a matmul shape error (ValueError)",
+   "reason": [
+    "R returns a value, Python stops (ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 1))"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emmeans/e_na/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_sub/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_rr/grp",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_rr/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_plo/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_mv/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_mv/x1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_ls/g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_glmm/grp",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_glmmi/1",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_rr/grp/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_rr/1/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_plo/1/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_glmm/grp/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_glmmi/1/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_g/g/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_g/g/level0.9",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/emmeans/e_mv/g/level0.8",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "df-nan",
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "reason": [
+    "col:df[1]: R inf, Python nan (NA position)",
+    "col:df[2]: R inf, Python nan (NA position)"
+   ],
+   "pass_without_df": true
+  },
+  {
+   "id": "emm/pairs/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_gx",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_t",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_fe",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_mv",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_ls",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_gh",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_fac",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_g/adjust-none",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_g/reverse",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/pairs/e_rr/response",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'pairs')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_g/eff",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_g/trt.vs.ctrl",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_g/poly",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_mv/eff",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_knha/trt.vs.ctrl",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_g/custom",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_knha/custom",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/contrast/e_mv/custom",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'contrast')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_gx",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_gix",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_gh",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_xx",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl-r-stops",
+   "cls": "port gap",
+   "cause": "R itself stops here (its own message); the port stops because the method does not exist, with another text, so the error-text rule fails",
+   "reason": [
+    "both stop, text differs: R 'numbers of columns of arguments do not match' | Python \"EmmGrid has no method 'joint_tests'\""
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_mv",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/joint_tests/e_ls",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'joint_tests')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/emmeans/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/pairs/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/emmeans/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/pairs/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/emmeans/e_mv",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test-joint/pairs/e_mv",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test/emmeans/e_g",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/test/emmeans/e_knha",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'test')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/regrid/e_rr",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl",
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "reason": [
+    "R returns a value, Python stops (NotImplementedError: EmmGrid has no method 'regrid')"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "emm/emtrends/e_gix",
+   "group": "emm",
+   "fn": "emmprep",
+   "key": "not-impl-r-stops",
+   "cls": "port gap",
+   "cause": "R itself stops here (its own message); the port stops because the method does not exist, with another text, so the error-text rule fails",
+   "reason": [
+    "both stop, text differs: R 'Can\\'t handle an object of class “emmGrid” Use help(\"models\", package = \"emmeans\") for information on supported models.' | Python \"EmmGrid has no method 'emtrends'\""
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/verbose/html/file",
+   "group": "rep",
+   "fn": "reporter",
+   "key": "rdata-msg",
+   "cls": "port bug",
+   "cause": "design difference: without render=True the port does not save the model (.rdata) and so does not write the line 'Saving model object to rep.rdata ...' that R's verbose reporter() writes; the other message lines agree",
+   "reason": [
+    "messages: 2 of 6 lines differ (R 6 lines, Python 5); first at line 5: R 'Saving model object to rep.rdata ...' | Python 'Creating rep.rmd file ...'"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/verbose/pdf/file",
+   "group": "rep",
+   "fn": "reporter",
+   "key": "rdata-msg",
+   "cls": "port bug",
+   "cause": "design difference: without render=True the port does not save the model (.rdata) and so does not write the line 'Saving model object to rep.rdata ...' that R's verbose reporter() writes; the other message lines agree",
+   "reason": [
+    "messages: 2 of 6 lines differ (R 6 lines, Python 5); first at line 5: R 'Saving model object to rep.rdata ...' | Python 'Creating rep.rmd file ...'"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/edge/const-yi/file",
+   "group": "rep",
+   "fn": "reporter",
+   "key": "const-yi",
+   "cls": "R fault",
+   "cause": "R's reporter() stops with a base-R internal error ('missing value where TRUE/FALSE needed') on constant yi and leaves a 0-byte .rmd; the port writes a report. Not stable under the 1e-12 jitter (the jitter removes the degeneracy and R then writes the report)",
+   "reason": [
+    "R stops (missing value where TRUE/FALSE needed), Python returns a value"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/edge/const-yi/text",
+   "group": "rep",
+   "fn": "reporter_rmd",
+   "key": "const-yi",
+   "cls": "R fault",
+   "cause": "R's reporter() stops with a base-R internal error ('missing value where TRUE/FALSE needed') on constant yi and leaves a 0-byte .rmd; the port writes a report. Not stable under the 1e-12 jitter (the jitter removes the degeneracy and R then writes the report)",
+   "reason": [
+    "R stops (missing value where TRUE/FALSE needed), Python returns a value"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/edge/zero-vi/file",
+   "group": "rep",
+   "fn": "reporter",
+   "key": "zero-vi",
+   "cls": "R fault",
+   "cause": "both stop; R with a base-R internal error ('missing value where TRUE/FALSE needed') inside reporter(), the port with 'not enough finite observations'; the texts differ",
+   "reason": [
+    "both stop, text differs: R 'missing value where TRUE/FALSE needed' | Python 'not enough finite observations'"
+   ],
+   "pass_without_df": null
+  },
+  {
+   "id": "rep/edge/zero-vi/text",
+   "group": "rep",
+   "fn": "reporter_rmd",
+   "key": "zero-vi",
+   "cls": "R fault",
+   "cause": "both stop; R with a base-R internal error ('missing value where TRUE/FALSE needed') inside reporter(), the port with 'not enough finite observations'; the texts differ",
+   "reason": [
+    "both stop, text differs: R 'missing value where TRUE/FALSE needed' | Python 'not enough finite observations'"
+   ],
+   "pass_without_df": null
+  }
+ ],
+ "by_cause": {
+  "space-list": {
+   "cls": "port bug",
+   "cause": "REGRESSION from the post-fix port (passed in the first compare): setmfopt(space=<empty list>) is now accepted because the new _is_logical_vector uses all() over an empty sequence (True); R's is.logical(list()) is FALSE and R stops",
+   "n": 1,
+   "ids": [
+    "opt/wrongtype/space/list"
+   ]
+  },
+  "no-twin": {
+   "cls": "harness fault",
+   "cause": "the case has no faithful Python twin: the adapter writes an R list and an R named vector both as a dict, and R's logical NA as a float NaN (a number), so the port cannot see what R rejects",
+   "n": 2,
+   "ids": [
+    "opt/wrongtype/digits/list",
+    "opt/wrongtype/digits/NA"
+   ]
+  },
+  "grid": {
+   "cls": "port gap",
+   "cause": "EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R's emmGrid has @levels, @linfct, @grid",
+   "n": 30,
+   "ids": [
+    "emm/grid/e_g",
+    "emm/grid/e_x",
+    "emm/grid/e_gx",
+    "emm/grid/e_gix",
+    "emm/grid/e_gh",
+    "emm/grid/e_xx",
+    "emm/grid/e_int",
+    "emm/grid/e_knha",
+    "emm/grid/e_t",
+    "emm/grid/e_fe",
+    "emm/grid/e_fac",
+    "emm/grid/e_na",
+    "emm/grid/e_sub",
+    "emm/grid/e_rr",
+    "emm/grid/e_plo",
+    "emm/grid/e_mv",
+    "emm/grid/e_mvt",
+    "emm/grid/e_ls",
+    "emm/grid/e_glmm",
+    "emm/grid/e_glmmi",
+    "emm/grid/e_mh",
+    "emm/grid/e_peto",
+    "emm/grid/e_gx/df5",
+    "emm/grid/e_gx/dfInf",
+    "emm/grid/e_gx/sigma03",
+    "emm/grid/e_gx/tranlog",
+    "emm/grid/e_gx/dataD2",
+    "emm/grid/e_gx/at012",
+    "emm/grid/e_gx/covmedian",
+    "emm/grid/e_gx/covrange"
+   ]
+  },
+  "mh-grid": {
+   "cls": "R fault",
+   "cause": "R's emmprep() does not refuse rma.mh/rma.peto fits and returns a grid with bhat NA and a 0 x 0 V (coef(x, type='beta') is not defined for these classes); the port returns a working grid with the pooled estimate",
+   "n": 2,
+   "ids": [
+    "emm/slots/e_mh",
+    "emm/slots/e_peto"
+   ]
+  },
+  "df-nan": {
+   "cls": "port bug",
+   "cause": "the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true)",
+   "n": 37,
+   "ids": [
+    "emm/emmeans/e_gx/g/dfInf",
+    "emm/emmeans/e_gx/g/sigma03",
+    "emm/emmeans/e_gx/g/tranlog",
+    "emm/emmeans/e_gx/g/dataD2",
+    "emm/emmeans/e_g/g",
+    "emm/emmeans/e_g/1",
+    "emm/emmeans/e_x/x1",
+    "emm/emmeans/e_x/1",
+    "emm/emmeans/e_gx/g",
+    "emm/emmeans/e_gx/x1",
+    "emm/emmeans/e_gx/1",
+    "emm/emmeans/e_gix/g",
+    "emm/emmeans/e_gix/x1",
+    "emm/emmeans/e_gh/g",
+    "emm/emmeans/e_gh/h",
+    "emm/emmeans/e_xx/x1",
+    "emm/emmeans/e_xx/1",
+    "emm/emmeans/e_int/1",
+    "emm/emmeans/e_fe/g",
+    "emm/emmeans/e_na/g",
+    "emm/emmeans/e_sub/g",
+    "emm/emmeans/e_rr/grp",
+    "emm/emmeans/e_rr/1",
+    "emm/emmeans/e_plo/1",
+    "emm/emmeans/e_mv/g",
+    "emm/emmeans/e_mv/x1",
+    "emm/emmeans/e_ls/g",
+    "emm/emmeans/e_glmm/grp",
+    "emm/emmeans/e_glmmi/1",
+    "emm/emmeans/e_rr/grp/response",
+    "emm/emmeans/e_rr/1/response",
+    "emm/emmeans/e_plo/1/response",
+    "emm/emmeans/e_glmm/grp/response",
+    "emm/emmeans/e_glmmi/1/response",
+    "emm/emmeans/e_g/g/response",
+    "emm/emmeans/e_g/g/level0.9",
+    "emm/emmeans/e_mv/g/level0.8"
+   ]
+  },
+  "at-cov": {
+   "cls": "port gap",
+   "cause": "emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean",
+   "n": 5,
+   "ids": [
+    "emm/emmeans/e_gx/g/at012",
+    "emm/emmeans/e_gx/g/covmedian",
+    "emm/emmeans/e_gx/g/covrange",
+    "emm/emmeans/e_gx/g-x1/at012",
+    "emm/emmeans/e_gix/g/at012"
+   ]
+  },
+  "row-order": {
+   "cls": "port bug",
+   "cause": "two-factor grids come out in the wrong row order (R varies the first factor fastest: a u, b u, c u, a v, ...; the port a u, a v, b u, ...); the df column is also NaN",
+   "n": 2,
+   "ids": [
+    "emm/emmeans/e_gh/g*h",
+    "emm/emmeans/e_gh/g|h"
+   ]
+  },
+  "factor-term": {
+   "cls": "port bug",
+   "cause": "emmeans on a fit with factor(hn) in the formula stops with a matmul shape error (ValueError)",
+   "n": 1,
+   "ids": [
+    "emm/emmeans/e_fac/hn"
+   ]
+  },
+  "not-impl": {
+   "cls": "port gap",
+   "cause": "not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid",
+   "n": 36,
+   "ids": [
+    "emm/pairs/e_g",
+    "emm/pairs/e_gx",
+    "emm/pairs/e_knha",
+    "emm/pairs/e_t",
+    "emm/pairs/e_fe",
+    "emm/pairs/e_mv",
+    "emm/pairs/e_ls",
+    "emm/pairs/e_gh",
+    "emm/pairs/e_fac",
+    "emm/pairs/e_g/adjust-none",
+    "emm/pairs/e_g/reverse",
+    "emm/pairs/e_rr/response",
+    "emm/contrast/e_g/eff",
+    "emm/contrast/e_g/trt.vs.ctrl",
+    "emm/contrast/e_g/poly",
+    "emm/contrast/e_mv/eff",
+    "emm/contrast/e_knha/trt.vs.ctrl",
+    "emm/contrast/e_g/custom",
+    "emm/contrast/e_knha/custom",
+    "emm/contrast/e_mv/custom",
+    "emm/joint_tests/e_g",
+    "emm/joint_tests/e_gx",
+    "emm/joint_tests/e_gix",
+    "emm/joint_tests/e_gh",
+    "emm/joint_tests/e_knha",
+    "emm/joint_tests/e_mv",
+    "emm/joint_tests/e_ls",
+    "emm/test-joint/emmeans/e_g",
+    "emm/test-joint/pairs/e_g",
+    "emm/test-joint/emmeans/e_knha",
+    "emm/test-joint/pairs/e_knha",
+    "emm/test-joint/emmeans/e_mv",
+    "emm/test-joint/pairs/e_mv",
+    "emm/test/emmeans/e_g",
+    "emm/test/emmeans/e_knha",
+    "emm/regrid/e_rr"
+   ]
+  },
+  "not-impl-r-stops": {
+   "cls": "port gap",
+   "cause": "R itself stops here (its own message); the port stops because the method does not exist, with another text, so the error-text rule fails",
+   "n": 2,
+   "ids": [
+    "emm/joint_tests/e_xx",
+    "emm/emtrends/e_gix"
+   ]
+  },
+  "rdata-msg": {
+   "cls": "port bug",
+   "cause": "design difference: without render=True the port does not save the model (.rdata) and so does not write the line 'Saving model object to rep.rdata ...' that R's verbose reporter() writes; the other message lines agree",
+   "n": 2,
+   "ids": [
+    "rep/verbose/html/file",
+    "rep/verbose/pdf/file"
+   ]
+  },
+  "const-yi": {
+   "cls": "R fault",
+   "cause": "R's reporter() stops with a base-R internal error ('missing value where TRUE/FALSE needed') on constant yi and leaves a 0-byte .rmd; the port writes a report. Not stable under the 1e-12 jitter (the jitter removes the degeneracy and R then writes the report)",
+   "n": 2,
+   "ids": [
+    "rep/edge/const-yi/file",
+    "rep/edge/const-yi/text"
+   ]
+  },
+  "zero-vi": {
+   "cls": "R fault",
+   "cause": "both stop; R with a base-R internal error ('missing value where TRUE/FALSE needed') inside reporter(), the port with 'not enough finite observations'; the texts differ",
+   "n": 2,
+   "ids": [
+    "rep/edge/zero-vi/file",
+    "rep/edge/zero-vi/text"
+   ]
+  }
+ },
+ "by_function": {
+  "getmfopt": {
+   "cases": 33,
+   "passed": 33,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 33,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 26,
+   "key": "w2_getmfopt_fresh",
+   "label": "getmfopt() (fresh session, default =, after set, after options(metafor = NULL / number / empty list))",
+   "r_function": "getmfopt",
+   "export": [
+    "getmfopt"
+   ],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  "setmfopt": {
+   "cases": 113,
+   "passed": 110,
+   "failed": 3,
+   "r_errors": 26,
+   "r_errors_same_text": 23,
+   "kindA": 110,
+   "kindB": 0,
+   "kindS": 3,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 479,
+   "key": "w2_setmfopt_fresh",
+   "label": "setmfopt() (every documented option: valid values, reset with NULL, unknown names, wrong types, several at once; the three old 'not run' cases)",
+   "r_function": "setmfopt",
+   "export": [
+    "setmfopt"
+   ],
+   "failing_ids": [
+    "opt/wrongtype/space/list",
+    "opt/wrongtype/digits/list",
+    "opt/wrongtype/digits/NA"
+   ],
+   "causes": {
+    "space-list": 1,
+    "no-twin": 2
+   },
+   "r_noise_sensitive_ids": []
+  },
+  ".get.digits": {
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 9,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 81,
+   "key": "w2_get_digits_fresh",
+   "label": "metafor:::.get.digits with setmfopt(digits = )",
+   "r_function": ".get.digits",
+   "export": [
+    "get_digits"
+   ],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  ".space": {
+   "cases": 6,
+   "passed": 6,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 6,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 6,
+   "key": "w2_space_fresh",
+   "label": "metafor:::.space() with setmfopt(space = )",
+   "r_function": ".space",
+   "export": [
+    "space_on"
+   ],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  "escalc.digits": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 4,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 36,
+   "key": "w2_default_digits_fresh",
+   "label": "attr(escalc(digits = v)$yi, 'digits')",
+   "r_function": "escalc.digits",
+   "export": [
+    "default_digits"
+   ],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  "fmtx": {
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 9,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 54,
+   "key": "w2_fmtx_fresh",
+   "label": "fmtx(x, digits, flag, quote) with and without the digits option",
+   "r_function": "fmtx",
+   "export": [
+    "fmtx"
+   ],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  "print": {
+   "cases": 163,
+   "passed": 163,
+   "failed": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 163,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 2090,
+   "key": "w2_option_effect_print_fresh",
+   "label": "print() of rma.uni, summary, rma.mv, rma.mh, rma.peto, rma.glmm, anova, predict, confint and escalc objects under 14 option settings (text)",
+   "r_function": "print",
+   "export": [],
+   "failing_ids": [],
+   "causes": {},
+   "r_noise_sensitive_ids": []
+  },
+  "emmprep": {
+   "cases": 168,
+   "passed": 53,
+   "failed": 115,
+   "r_errors": 6,
+   "r_errors_same_text": 4,
+   "kindA": 30,
+   "kindB": 124,
+   "kindS": 14,
+   "kindT": 0,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 1.3842229019829366e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 2.9203464840810156e-08,
+   "values": 1733,
+   "key": "w2_emmprep_fresh",
+   "label": "emmprep() and emmeans(), pairs(), contrast(), joint_tests(), test(), regrid(), emtrends() on its grid",
+   "r_function": "emmprep",
+   "export": [
+    "emmprep"
+   ],
+   "failing_ids": [
+    "emm/grid/e_g",
+    "emm/grid/e_x",
+    "emm/grid/e_gx",
+    "emm/grid/e_gix",
+    "emm/grid/e_gh",
+    "emm/grid/e_xx",
+    "emm/grid/e_int",
+    "emm/grid/e_knha",
+    "emm/grid/e_t",
+    "emm/grid/e_fe",
+    "emm/grid/e_fac",
+    "emm/grid/e_na",
+    "emm/grid/e_sub",
+    "emm/grid/e_rr",
+    "emm/grid/e_plo",
+    "emm/grid/e_mv",
+    "emm/grid/e_mvt",
+    "emm/grid/e_ls",
+    "emm/grid/e_glmm",
+    "emm/grid/e_glmmi",
+    "emm/slots/e_mh",
+    "emm/grid/e_mh",
+    "emm/slots/e_peto",
+    "emm/grid/e_peto",
+    "emm/grid/e_gx/df5",
+    "emm/grid/e_gx/dfInf",
+    "emm/emmeans/e_gx/g/dfInf",
+    "emm/grid/e_gx/sigma03",
+    "emm/emmeans/e_gx/g/sigma03",
+    "emm/grid/e_gx/tranlog",
+    "emm/emmeans/e_gx/g/tranlog",
+    "emm/grid/e_gx/dataD2",
+    "emm/emmeans/e_gx/g/dataD2",
+    "emm/grid/e_gx/at012",
+    "emm/emmeans/e_gx/g/at012",
+    "emm/grid/e_gx/covmedian",
+    "emm/emmeans/e_gx/g/covmedian",
+    "emm/grid/e_gx/covrange",
+    "emm/emmeans/e_gx/g/covrange",
+    "emm/emmeans/e_gx/g-x1/at012",
+    "emm/emmeans/e_gix/g/at012",
+    "emm/emmeans/e_g/g",
+    "emm/emmeans/e_g/1",
+    "emm/emmeans/e_x/x1",
+    "emm/emmeans/e_x/1",
+    "emm/emmeans/e_gx/g",
+    "emm/emmeans/e_gx/x1",
+    "emm/emmeans/e_gx/1",
+    "emm/emmeans/e_gix/g",
+    "emm/emmeans/e_gix/x1",
+    "emm/emmeans/e_gh/g",
+    "emm/emmeans/e_gh/h",
+    "emm/emmeans/e_gh/g*h",
+    "emm/emmeans/e_gh/g|h",
+    "emm/emmeans/e_xx/x1",
+    "emm/emmeans/e_xx/1",
+    "emm/emmeans/e_int/1",
+    "emm/emmeans/e_fe/g",
+    "emm/emmeans/e_fac/hn",
+    "emm/emmeans/e_na/g",
+    "emm/emmeans/e_sub/g",
+    "emm/emmeans/e_rr/grp",
+    "emm/emmeans/e_rr/1",
+    "emm/emmeans/e_plo/1",
+    "emm/emmeans/e_mv/g",
+    "emm/emmeans/e_mv/x1",
+    "emm/emmeans/e_ls/g",
+    "emm/emmeans/e_glmm/grp",
+    "emm/emmeans/e_glmmi/1",
+    "emm/emmeans/e_rr/grp/response",
+    "emm/emmeans/e_rr/1/response",
+    "emm/emmeans/e_plo/1/response",
+    "emm/emmeans/e_glmm/grp/response",
+    "emm/emmeans/e_glmmi/1/response",
+    "emm/emmeans/e_g/g/response",
+    "emm/emmeans/e_g/g/level0.9",
+    "emm/emmeans/e_mv/g/level0.8",
+    "emm/pairs/e_g",
+    "emm/pairs/e_gx",
+    "emm/pairs/e_knha",
+    "emm/pairs/e_t",
+    "emm/pairs/e_fe",
+    "emm/pairs/e_mv",
+    "emm/pairs/e_ls",
+    "emm/pairs/e_gh",
+    "emm/pairs/e_fac",
+    "emm/pairs/e_g/adjust-none",
+    "emm/pairs/e_g/reverse",
+    "emm/pairs/e_rr/response",
+    "emm/contrast/e_g/eff",
+    "emm/contrast/e_g/trt.vs.ctrl",
+    "emm/contrast/e_g/poly",
+    "emm/contrast/e_mv/eff",
+    "emm/contrast/e_knha/trt.vs.ctrl",
+    "emm/contrast/e_g/custom",
+    "emm/contrast/e_knha/custom",
+    "emm/contrast/e_mv/custom",
+    "emm/joint_tests/e_g",
+    "emm/joint_tests/e_gx",
+    "emm/joint_tests/e_gix",
+    "emm/joint_tests/e_gh",
+    "emm/joint_tests/e_xx",
+    "emm/joint_tests/e_knha",
+    "emm/joint_tests/e_mv",
+    "emm/joint_tests/e_ls",
+    "emm/test-joint/emmeans/e_g",
+    "emm/test-joint/pairs/e_g",
+    "emm/test-joint/emmeans/e_knha",
+    "emm/test-joint/pairs/e_knha",
+    "emm/test-joint/emmeans/e_mv",
+    "emm/test-joint/pairs/e_mv",
+    "emm/test/emmeans/e_g",
+    "emm/test/emmeans/e_knha",
+    "emm/regrid/e_rr",
+    "emm/emtrends/e_gix"
+   ],
+   "causes": {
+    "grid": 30,
+    "mh-grid": 2,
+    "df-nan": 37,
+    "at-cov": 5,
+    "row-order": 2,
+    "factor-term": 1,
+    "not-impl": 36,
+    "not-impl-r-stops": 2
+   },
+   "r_noise_sensitive_ids": []
+  },
+  "reporter": {
+   "cases": 116,
+   "passed": 112,
+   "failed": 4,
+   "r_errors": 29,
+   "r_errors_same_text": 23,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 111,
+   "kindT": 5,
+   "kindN": 0,
+   "text_equal": 1,
+   "text_different": 4,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 4226,
+   "key": "w2_reporter_fresh",
+   "label": "reporter(): the .rmd file it writes (no rendering), file names, verbose messages, refusals",
+   "r_function": "reporter",
+   "export": [
+    "reporter"
+   ],
+   "failing_ids": [
+    "rep/verbose/html/file",
+    "rep/verbose/pdf/file",
+    "rep/edge/const-yi/file",
+    "rep/edge/zero-vi/file"
+   ],
+   "causes": {
+    "rdata-msg": 2,
+    "const-yi": 1,
+    "zero-vi": 1
+   },
+   "r_noise_sensitive_ids": [
+    "rep/edge/const-yi/file"
+   ]
+  },
+  "reporter_rmd": {
+   "cases": 109,
+   "passed": 107,
+   "failed": 2,
+   "r_errors": 27,
+   "r_errors_same_text": 20,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 104,
+   "kindT": 5,
+   "kindN": 0,
+   "text_equal": 0,
+   "text_different": 5,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 3969,
+   "key": "w2_reporter_rmd_fresh",
+   "label": "reporter(): the .rmd text, against the lines reporter_rmd() returns",
+   "r_function": "reporter_rmd",
+   "export": [
+    "reporter_rmd"
+   ],
+   "failing_ids": [
+    "rep/edge/const-yi/text",
+    "rep/edge/zero-vi/text"
+   ],
+   "causes": {
+    "const-yi": 1,
+    "zero-vi": 1
+   },
+   "r_noise_sensitive_ids": [
+    "rep/edge/const-yi/text"
+   ]
+  }
+ },
+ "by_name": {
+  "getmfopt": {
+   "record_id": "w2_getmfopt_fresh",
+   "r_function": "getmfopt",
+   "cases": 33,
+   "passed": 33,
+   "failed": 0,
+   "failing_ids": [],
+   "causes": {},
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "setmfopt": {
+   "record_id": "w2_setmfopt_fresh",
+   "r_function": "setmfopt",
+   "cases": 113,
+   "passed": 110,
+   "failed": 3,
+   "failing_ids": [
+    "opt/wrongtype/space/list",
+    "opt/wrongtype/digits/list",
+    "opt/wrongtype/digits/NA"
+   ],
+   "causes": {
+    "space-list": 1,
+    "no-twin": 2
+   },
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "get_digits": {
+   "record_id": "w2_get_digits_fresh",
+   "r_function": ".get.digits",
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "failing_ids": [],
+   "causes": {},
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "space_on": {
+   "record_id": "w2_space_fresh",
+   "r_function": ".space",
+   "cases": 6,
+   "passed": 6,
+   "failed": 0,
+   "failing_ids": [],
+   "causes": {},
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "default_digits": {
+   "record_id": "w2_default_digits_fresh",
+   "r_function": "escalc.digits",
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "failing_ids": [],
+   "causes": {},
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "fmtx": {
+   "record_id": "w2_fmtx_fresh",
+   "r_function": "fmtx",
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "failing_ids": [],
+   "causes": {},
+   "option_effect_on_print": {
+    "record_id": "w2_option_effect_print_fresh",
+    "cases": 163,
+    "passed": 163,
+    "failed": 0,
+    "causes": {},
+    "note": "printed output of fitted and derived objects under option settings; these cases exercise the name through the printers and are not added to its own count"
+   }
+  },
+  "emmprep": {
+   "record_id": "w2_emmprep_fresh",
+   "r_function": "emmprep",
+   "cases": 168,
+   "passed": 53,
+   "failed": 115,
+   "failing_ids": [
+    "emm/grid/e_g",
+    "emm/grid/e_x",
+    "emm/grid/e_gx",
+    "emm/grid/e_gix",
+    "emm/grid/e_gh",
+    "emm/grid/e_xx",
+    "emm/grid/e_int",
+    "emm/grid/e_knha",
+    "emm/grid/e_t",
+    "emm/grid/e_fe",
+    "emm/grid/e_fac",
+    "emm/grid/e_na",
+    "emm/grid/e_sub",
+    "emm/grid/e_rr",
+    "emm/grid/e_plo",
+    "emm/grid/e_mv",
+    "emm/grid/e_mvt",
+    "emm/grid/e_ls",
+    "emm/grid/e_glmm",
+    "emm/grid/e_glmmi",
+    "emm/slots/e_mh",
+    "emm/grid/e_mh",
+    "emm/slots/e_peto",
+    "emm/grid/e_peto",
+    "emm/grid/e_gx/df5",
+    "emm/grid/e_gx/dfInf",
+    "emm/emmeans/e_gx/g/dfInf",
+    "emm/grid/e_gx/sigma03",
+    "emm/emmeans/e_gx/g/sigma03",
+    "emm/grid/e_gx/tranlog",
+    "emm/emmeans/e_gx/g/tranlog",
+    "emm/grid/e_gx/dataD2",
+    "emm/emmeans/e_gx/g/dataD2",
+    "emm/grid/e_gx/at012",
+    "emm/emmeans/e_gx/g/at012",
+    "emm/grid/e_gx/covmedian",
+    "emm/emmeans/e_gx/g/covmedian",
+    "emm/grid/e_gx/covrange",
+    "emm/emmeans/e_gx/g/covrange",
+    "emm/emmeans/e_gx/g-x1/at012",
+    "emm/emmeans/e_gix/g/at012",
+    "emm/emmeans/e_g/g",
+    "emm/emmeans/e_g/1",
+    "emm/emmeans/e_x/x1",
+    "emm/emmeans/e_x/1",
+    "emm/emmeans/e_gx/g",
+    "emm/emmeans/e_gx/x1",
+    "emm/emmeans/e_gx/1",
+    "emm/emmeans/e_gix/g",
+    "emm/emmeans/e_gix/x1",
+    "emm/emmeans/e_gh/g",
+    "emm/emmeans/e_gh/h",
+    "emm/emmeans/e_gh/g*h",
+    "emm/emmeans/e_gh/g|h",
+    "emm/emmeans/e_xx/x1",
+    "emm/emmeans/e_xx/1",
+    "emm/emmeans/e_int/1",
+    "emm/emmeans/e_fe/g",
+    "emm/emmeans/e_fac/hn",
+    "emm/emmeans/e_na/g",
+    "emm/emmeans/e_sub/g",
+    "emm/emmeans/e_rr/grp",
+    "emm/emmeans/e_rr/1",
+    "emm/emmeans/e_plo/1",
+    "emm/emmeans/e_mv/g",
+    "emm/emmeans/e_mv/x1",
+    "emm/emmeans/e_ls/g",
+    "emm/emmeans/e_glmm/grp",
+    "emm/emmeans/e_glmmi/1",
+    "emm/emmeans/e_rr/grp/response",
+    "emm/emmeans/e_rr/1/response",
+    "emm/emmeans/e_plo/1/response",
+    "emm/emmeans/e_glmm/grp/response",
+    "emm/emmeans/e_glmmi/1/response",
+    "emm/emmeans/e_g/g/response",
+    "emm/emmeans/e_g/g/level0.9",
+    "emm/emmeans/e_mv/g/level0.8",
+    "emm/pairs/e_g",
+    "emm/pairs/e_gx",
+    "emm/pairs/e_knha",
+    "emm/pairs/e_t",
+    "emm/pairs/e_fe",
+    "emm/pairs/e_mv",
+    "emm/pairs/e_ls",
+    "emm/pairs/e_gh",
+    "emm/pairs/e_fac",
+    "emm/pairs/e_g/adjust-none",
+    "emm/pairs/e_g/reverse",
+    "emm/pairs/e_rr/response",
+    "emm/contrast/e_g/eff",
+    "emm/contrast/e_g/trt.vs.ctrl",
+    "emm/contrast/e_g/poly",
+    "emm/contrast/e_mv/eff",
+    "emm/contrast/e_knha/trt.vs.ctrl",
+    "emm/contrast/e_g/custom",
+    "emm/contrast/e_knha/custom",
+    "emm/contrast/e_mv/custom",
+    "emm/joint_tests/e_g",
+    "emm/joint_tests/e_gx",
+    "emm/joint_tests/e_gix",
+    "emm/joint_tests/e_gh",
+    "emm/joint_tests/e_xx",
+    "emm/joint_tests/e_knha",
+    "emm/joint_tests/e_mv",
+    "emm/joint_tests/e_ls",
+    "emm/test-joint/emmeans/e_g",
+    "emm/test-joint/pairs/e_g",
+    "emm/test-joint/emmeans/e_knha",
+    "emm/test-joint/pairs/e_knha",
+    "emm/test-joint/emmeans/e_mv",
+    "emm/test-joint/pairs/e_mv",
+    "emm/test/emmeans/e_g",
+    "emm/test/emmeans/e_knha",
+    "emm/regrid/e_rr",
+    "emm/emtrends/e_gix"
+   ],
+   "causes": {
+    "grid": 30,
+    "mh-grid": 2,
+    "df-nan": 37,
+    "at-cov": 5,
+    "row-order": 2,
+    "factor-term": 1,
+    "not-impl": 36,
+    "not-impl-r-stops": 2
+   }
+  },
+  "reporter": {
+   "record_id": "w2_reporter_fresh",
+   "r_function": "reporter",
+   "cases": 116,
+   "passed": 112,
+   "failed": 4,
+   "failing_ids": [
+    "rep/verbose/html/file",
+    "rep/verbose/pdf/file",
+    "rep/edge/const-yi/file",
+    "rep/edge/zero-vi/file"
+   ],
+   "causes": {
+    "rdata-msg": 2,
+    "const-yi": 1,
+    "zero-vi": 1
+   }
+  },
+  "reporter_rmd": {
+   "record_id": "w2_reporter_rmd_fresh",
+   "r_function": "reporter_rmd",
+   "cases": 109,
+   "passed": 107,
+   "failed": 2,
+   "failing_ids": [
+    "rep/edge/const-yi/text",
+    "rep/edge/zero-vi/text"
+   ],
+   "causes": {
+    "const-yi": 1,
+    "zero-vi": 1
+   }
+  }
+ },
+ "by_function_rule": "a case belongs to the R function typed for it in spec.json (opt cases: getmfopt when the sequence has no set step that is under test, else setmfopt; route file of group rep: reporter, route text: reporter_rmd); the functions add up to the groups",
+ "first_compare": "first-compare/ holds the frozen first compare: 185 of 730 failed; nothing was changed after it; the final count is 124",
+ "jitter": "out-r-jitter.json (1e-12 on the first value of yi and x1; groups opt and direct have no data input): R-sensitive ids per function under r_noise_sensitive_ids",
+ "stub_check": {
+  "real_render_done": true,
+  "real_lines": 50,
+  "html_written": true,
+  "stub_lines": 50,
+  "rmd_identical": true
+ },
+ "python_run": "post-fix rerun, not blind: same cases, R outputs and tolerances; port state in port-state.txt"
+}

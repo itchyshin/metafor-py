@@ -1,0 +1,12 @@
+quantity	setting	required_setting	lme4_warning	R_value	port_value	port_minus_R	abs_gap_to_R_default
+coef (beta, intrcpt)	default	yes	none	0.311482167825602	0.31148321060767	1.043e-06	1.043e-06
+coef (beta, intrcpt)	bobyqa_tight	yes	none	0.311484976047268	0.31148321060767	-1.765e-06	1.043e-06
+coef (beta, intrcpt)	NelderMead_tight	yes	none	0.311427841701986	0.31148321060767	5.537e-05	1.043e-06
+coef (beta, intrcpt)	nloptwrap	yes	WARNING: M o d e l   f a i l e d   t o   c o n v e r g e   w i t h   m a x | g r a d |   =   0 . 0 1 0 2 5 6 3   ( t o l   =   0 . 0 0 2 ,   c o m p o n e n t   1 ) 	0.311612192901988	0.31148321060767	-1.290e-04	1.043e-06
+coef (beta, intrcpt)	nloptwrap_tight	no	none	0.31148502269921	0.31148321060767	-1.812e-06	1.043e-06
+coef (beta, intrcpt)	nloptwrap_NM_tight	no	none	0.311484963826281	0.31148321060767	-1.753e-06	1.043e-06
+coef (beta, intrcpt)	bobyqa_default	no	none	0.31148476897308	0.31148321060767	-1.558e-06	1.043e-06
+coef (beta, intrcpt)	NelderMead_default	no	none	0.311427841701986	0.31148321060767	5.537e-05	1.043e-06
+coef (beta, intrcpt)	bobyqa_tight_pwrss	no	none	0.311484960978438	0.31148321060767	-1.750e-06	1.043e-06
+coef (beta, intrcpt)	NelderMead_tight_pwrss	no	none	0.311427841701986	0.31148321060767	5.537e-05	1.043e-06
+coef (beta, intrcpt)	bobyqa_tight_noinit	no	none	0.311484963348507	0.31148321060767	-1.753e-06	1.043e-06

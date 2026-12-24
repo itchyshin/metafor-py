@@ -1,0 +1,268 @@
+{
+  "topic": "qqnorm.rma",
+  "title": "Normal QQ Plots for 'rma' Objects",
+  "r_functions": [
+    "qqnorm.rma.uni",
+    "qqnorm.rma.mh",
+    "qqnorm.rma.peto",
+    "qqnorm.rma.glmm",
+    "qqnorm.rma.mv"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "qqnorm",
+        "r_name": "qqnorm.rma.uni, qqnorm.rma.mh, qqnorm.rma.peto",
+        "signature": "qqnorm(y, type=\"rstandard\", pch=21, col=None, bg=None, grid=False, envelope=None, level=None, bonferroni=False, reps=1000, smooth=True, bass=0, label=False, offset=0.3, pos=13, lty=None, draw=True, ax=None)"
+      },
+      {
+        "native_name": "qqnorm_rma_mv",
+        "r_name": "qqnorm.rma.mv",
+        "signature": "qqnorm_rma_mv(y, **kw)"
+      },
+      {
+        "native_name": "qqnorm_rma_glmm",
+        "r_name": "qqnorm.rma.glmm",
+        "signature": "qqnorm_rma_glmm(y, **kw)"
+      }
+    ]
+  },
+  "description": "Function to create normal QQ plots for models fitted with rma_uni, rma_mh, and rma_peto.",
+  "usage": [
+    "qqnorm(res, grid=True, envelope=False)",
+    "qqnorm(res, envelope=False, label=3)"
+  ],
+  "arguments": [
+    {
+      "r_name": "y",
+      "native_name": "y",
+      "default": null,
+      "description": "a fitted model from rma_uni, rma_mh, or rma_peto. The method is not (yet) implemented for models fitted with rma_glmm or rma_mv.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "type",
+      "native_name": "type",
+      "default": "\"rstandard\"",
+      "description": "character string (either \"rstandard\" (default) or \"rstudent\") to specify whether standardized residuals or studentized deleted residuals should be used in creating the plot. See 'Details'.",
+      "availability": "available",
+      "note": "For rma_mh and rma_peto fits only the standardized residuals are available yet."
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "21",
+      "description": "plotting symbol to use for the points. By default, an open circle is used (symbol 21).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": "None",
+      "description": "optional character string to specify the (border) color of the points.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "bg",
+      "native_name": "bg",
+      "default": "None",
+      "description": "optional character string to specify the background color of open plot symbols.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "grid",
+      "native_name": "grid",
+      "default": "False",
+      "description": "logical to specify whether a grid should be added to the plot (the default is False). Can also be a color name.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "envelope",
+      "native_name": "envelope",
+      "default": "None",
+      "description": "logical to specify whether a pseudo confidence envelope should be simulated and added to the plot. Can also be a color name. Only for rma_uni fits. See 'Details'.",
+      "availability": "not available yet",
+      "note": "The pseudo confidence envelope is not available in Python yet. Because R's default is envelope=TRUE, leaving envelope unset for an rma_uni fit raises an error; pass envelope=False."
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "None",
+      "description": "numeric value between 0 and 100 to specify the level of the pseudo confidence envelope (see misc-options for details). The default is to take the value from the object.",
+      "availability": "not available yet",
+      "note": "Accepted but has no effect, because the envelope is not available yet."
+    },
+    {
+      "r_name": "bonferroni",
+      "native_name": "bonferroni",
+      "default": "False",
+      "description": "logical to specify whether the bounds of the envelope should be Bonferroni corrected.",
+      "availability": "not available yet",
+      "note": "Accepted but has no effect, because the envelope is not available yet."
+    },
+    {
+      "r_name": "reps",
+      "native_name": "reps",
+      "default": "1000",
+      "description": "numeric value to specify the number of iterations for simulating the pseudo confidence envelope (the default is 1000).",
+      "availability": "not available yet",
+      "note": "Accepted but has no effect, because the envelope is not available yet."
+    },
+    {
+      "r_name": "smooth",
+      "native_name": "smooth",
+      "default": "True",
+      "description": "logical to specify whether the results from the simulation should be smoothed (the default is True).",
+      "availability": "not available yet",
+      "note": "Accepted but has no effect, because the envelope is not available yet."
+    },
+    {
+      "r_name": "bass",
+      "native_name": "bass",
+      "default": "0",
+      "description": "numeric value that controls the degree of smoothing (the default is 0).",
+      "availability": "not available yet",
+      "note": "Accepted but has no effect, because the envelope is not available yet."
+    },
+    {
+      "r_name": "label",
+      "native_name": "label",
+      "default": "False",
+      "description": "argument to control the labeling of the points (the default is False). See 'Details'.",
+      "availability": "available",
+      "note": "label=\"out\" needs the envelope and therefore raises an error."
+    },
+    {
+      "r_name": "offset",
+      "native_name": "offset",
+      "default": "0.3",
+      "description": "argument to control the distance between the points and the corresponding labels.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pos",
+      "native_name": "pos",
+      "default": "13",
+      "description": "argument to control the position of the labels.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lty",
+      "native_name": "lty",
+      "default": "None",
+      "description": "optional argument to specify the line type for the diagonal line and the pseudo confidence envelope. If unspecified, the function sets this to [\"solid\", \"dotted\"] by default.",
+      "availability": "available",
+      "note": "Only for rma_uni fits."
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "",
+      "availability": "not available yet",
+      "note": "The Python function has no catch-all argument; unknown keywords raise an error."
+    },
+    {
+      "r_name": null,
+      "native_name": "draw",
+      "default": "True",
+      "description": "if False, the plot is not drawn and only the coordinates are returned.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "ax",
+      "default": "None",
+      "description": "a matplotlib Axes to draw into.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The plot shows the theoretical quantiles of a normal distribution on the horizontal axis against the observed quantiles for either the standardized residuals (type=\"rstandard\", the default) or the externally standardized residuals (type=\"rstudent\") on the vertical axis (see residuals for details on the definition of these residual types).",
+    "For reference, a line is added to the plot with a slope of 1, going through the (0,0) point.",
+    "For rma_uni fits, R can also add a pseudo confidence envelope to the plot. The envelope is created based on the quantiles of sets of pseudo residuals simulated from the given model (for details, see Cook & Weisberg, 1982). The number of sets simulated can be controlled with the reps argument. When smooth=TRUE, the simulated bounds are smoothed with Friedman's SuperSmoother. The bass argument can be set to a number between 0 and 10, with higher numbers indicating increasing smoothness. If bonferroni=TRUE, the envelope bounds are Bonferroni corrected, so that the envelope can be regarded as a confidence region for all k residuals simultaneously. The default however is bonferroni=FALSE, which makes the plot more sensitive to deviations from normality. The envelope is not available in Python yet; use envelope=False.",
+    "With the label argument, one can control whether points in the plot will be labeled (e.g., to identify outliers). If label=\"all\" (or label=True), all points in the plot will be labeled. If label=\"out\", points falling outside of the confidence envelope will be labeled (only for rma_uni fits in R; not available yet here). Finally, one can also set this argument to a numeric value (between 1 and k), to specify how many of the most extreme points should be labeled (for example, with label=1 only the most extreme point is labeled, while with label=3, the most extreme, and the second and third most extreme points are labeled). With the offset argument, one can adjust the distance between the labels and the corresponding points. The pos argument is the position specifier for the labels (1, 2, 3, and 4, respectively indicate positions below, to the left of, above, and to the right of the points; 13 places the labels below the points for points that fall below the reference line and above otherwise; 24 places the labels to the left of the points for points that fall above the reference line and to the right otherwise)."
+  ],
+  "value": {
+    "summary": "A PlotData object (a dict) with the coordinates, plus the figure and axes when drawn.",
+    "fields": [
+      {
+        "r_name": "x",
+        "native_name": "x",
+        "description": "the x-axis coordinates of the points that were plotted."
+      },
+      {
+        "r_name": "y",
+        "native_name": "y",
+        "description": "the y-axis coordinates of the points that were plotted."
+      }
+    ]
+  },
+  "note": "",
+  "references": [
+    "Cook, R. D., & Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+    "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219-254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+    "Wang, M. C., & Bushman, B. J. (1998). Using the normal quantile plot to explore meta-analytic data sets. Psychological Methods, 3(1), 46-54. https://doi.org/10.1037/1082-989X.3.1.46"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_mh",
+    "rma_peto",
+    "rstandard",
+    "rstudent"
+  ],
+  "examples": {
+    "file": "examples/rd/qqnorm.rma.py",
+    "note": "The R examples call qqnorm(res, grid=TRUE), which draws the envelope by default; those steps raise an error in Python, and each is followed by the same call with envelope=False."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "The list is returned invisibly in R; here it is the return value."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "y",
+    "type",
+    "pch",
+    "col",
+    "bg",
+    "grid",
+    "envelope",
+    "level",
+    "bonferroni",
+    "reps",
+    "smooth",
+    "bass",
+    "label",
+    "offset",
+    "pos",
+    "lty",
+    "..."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+ "notes": {
+  "NA": "This name reads Partly matches R because one printed case of the R-containers comparison, NA/na/print:as_character, no longer matches in the rerun of 20 December 2026: R prints NA_real_ as 'NA', this package prints 'NaN'. The package's NA is the float NaN, and format_real prints NaN as 'NaN' since local commit b466f04c (owner ruling of 13 December 2026: NaN prints NaN, None prints NA); the comparison read before this merge was run on 12 December 2026, before that change, and matched 43 of 43. No rule sets this case aside; whether it should is a question for the owner."
+ }
+}

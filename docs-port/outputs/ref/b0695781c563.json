@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_rpbtod",
+   "out": ""
+  },
+  {
+   "src": "rpb = np.array([0.1, 0.3, 0.45])",
+   "out": ""
+  },
+  {
+   "src": "n1 = np.array([10, 20, 30])",
+   "out": ""
+  },
+  {
+   "src": "n2 = np.array([40, 20, 30])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_rpbtod(rpb))",
+   "out": "[0.20100756 0.6289709  1.00780652]\n"
+  },
+  {
+   "src": "print(transf_rpbtod(rpb, n1i=n1, n2i=n2))",
+   "out": "[0.24618298 0.613045   0.99086739]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

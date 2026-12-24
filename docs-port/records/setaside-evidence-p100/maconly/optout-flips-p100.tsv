@@ -1,0 +1,62 @@
+name	group	optout_run	passed_default	passed_optout	failed_optout_only	failed_default_only	ids_optout_only	ids_default_only	failures_read_from
+addpoly	plotdat_addpoly	run	211	198	13	0	addpoly/gl13/predict-addpred;addpoly/gl13/predict-default;addpoly/gl13/predict-digits-mlab;addpoly/gl13/predict-level90;addpoly/gl13/rma-addpred;addpoly/gl13/rma-annotate-off;...		failure list of the group
+permutest	fits_permutest	run	29	29	0	0			failure list of the group
+permutest	biasall_permutest	run	265	265	0	0			failure list of the group
+permutest	argsweep_permutest_fresh	run	18	9	13	0	permutest.rma.ls/ls/(defaults);permutest.rma.ls/ls/...;permutest.rma.ls/ls/control;permutest.rma.ls/ls/iter;permutest.rma.ls/ls/progbar;permutest.rma.ls/ls/x;...		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+predict	pc_predict_fresh	run	495	479	16	0	g_irr/predict/level90;g_irr/predict/plain;g_irr/predict/transf;g_umfs/predict/level90;g_umfs/predict/plain;g_umfs_l90/predict/level90;...		failure list of the group
+predict	meth_predict	run	117	117	0	0			failure list of the group
+predict	meth_mv_predict	run	25	24	1	0	m-konst-mods|predict		failure list of the group
+predict	meth_glmm_predict	run	19	19	0	0			failure list of the group
+predict	fits_uni_m_predict	run	22	21	0	0			failure list of the group
+predict	fits_ls_m_predict	run	3	3	0	0			failure list of the group
+predict	fits_sel_m_predict	run	2	2	0	0			failure list of the group
+predict	fits_mv_m_predict	run	7	7	0	0			failure list of the group
+predict	fits_glmm_m_predict	run	2	2	0	0			failure list of the group
+predict	argsweep_predict_fresh	run	29	27	2	0	predict.rma.ls/ls/addz;predict.rma.ls/ls/newscale		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+profile	profmat_profile	run	159	141	18	0	pls/bcg-mods-scale/alpha=1;pls/bcg-mods-scale/alpha=2;pls/bcg-scale-ablatc-ML/alpha=2;pls/bcg-scale-ablatc/all-steps5;pls/bcg-scale-ablatc/alpha=2;pls/bcg-scale-ablatc/direct-call;...		failure list of the group
+profile	profile	run	57	56	1	0	profile|mv/berkeyUN/tau2=2		failure list of the group
+profile	fits_uni_m_profile	run	3	3	0	0			failure list of the group
+profile	fits_mv_m_profile	run	2	2	0	0			failure list of the group
+profile	fits_glmm_m_profile	run	2	2	0	0			failure list of the group
+profile	argsweep_profile_fresh	run	52	38	11	0	profile.rma.ls/ls/(defaults);profile.rma.ls/ls/...;profile.rma.ls/ls/alpha;profile.rma.ls/ls/fitted;profile.rma.ls/ls/lltol;profile.rma.ls/ls/ncpus;...		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+rma	fits_ls	run	47	28	19	0	ls/bcg/alpha-half-fixed;ls/bcg/level90;ls/bcg/link=log-explicit;ls/bcg/mods+scale/REML;ls/bcg/mods+scale/test=knha;ls/bcg/mods+scale/test=t;...		failure list of the group
+rma	fits_uni	run	359	354	5	0	uni/bcg/mods=yearablat/DL;uni/bcg/mods=yearablat/FE;uni/bcg/mods=yearablat/ML;uni/bcg/mods=yearablat/REML;uni/hack/mods		failure list of the group
+rma	fits_uni_print	run	132	132	0	0			failure list of the group
+rma	fits_ls_print	run	5	2	3	0	lsprint/bcg;lsprint/bcg-t;lsprint/scale-only		failure list of the group
+rma	methods_print	run	64	62	2	0	u-REML-ls|print;u-REML-ls|summary		failure list of the group
+rma	meth_fit	run	39	37	2	0	u-ML-ls|fit;u-REML-ls|fit		failure list of the group
+rma	mattr_rma_measure_fresh_r14	not run	90		0	0			
+rma	argsweep_rma_uni_fresh	run	50	48	1	0	rma.uni/dl/btt		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+rma_glmm	fits_glmm	run	52	38	14	0	glmm/OR/UM.FS/ML;glmm/OR/UM.FS/coding=1;glmm/OR/UM.FS/cor;glmm/OR/UM.FS/level90;glmm/OR/UM.FS/slab;glmm/OR/UM.FS/subset;...		failure list of the group
+rma_glmm	fits_glmm_print	run	7	5	2	0	glmmprint/UM.RS;glmmprint/UM.RS-nomod		failure list of the group
+rma_glmm	glmm_methods_print	run	10	9	1	0	g-bcg-UMFS-ML|summary		failure list of the group
+rma_glmm	meth_glmm_fit	run	9	9	0	0			failure list of the group
+rma_glmm	glmmlink_RR_fresh_r2	run	21	16	5	0	RR_FS_bcg_ML;RR_FS_bcg_ML_mods;RR_FS_bcg_ML_t;RR_FS_li_ML;RR_RS_bcg_EE		failure list of the group
+rma_glmm	glmmlink_RD_fresh_r2	run	17	14	3	0	RD_RS_bcg_ML;RD_RS_bcg_ML_mods;RD_RS_bcg_ML_t		failure list of the group
+rma_glmm	glmmlink_PR_fresh_r2	run	11	10	1	0	PR_li_EE		failure list of the group
+rma_glmm	glmmlink_PLN_fresh_r2	run	13	9	4	0	PLN_bcg_ML;PLN_bcg_ML_mods;PLN_bcg_ML_t;PLN_li_ML		failure list of the group
+rma_glmm	argsweep_rma_glmm_fresh	run	32	12	24	0	rma.glmm/cnt/(defaults);rma.glmm/cnt/...;rma.glmm/cnt/ai;rma.glmm/cnt/bi;rma.glmm/cnt/ci;rma.glmm/cnt/coding;...		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+rma_uni	fits_ls	run	47	28	19	0	ls/bcg/alpha-half-fixed;ls/bcg/level90;ls/bcg/link=log-explicit;ls/bcg/mods+scale/REML;ls/bcg/mods+scale/test=knha;ls/bcg/mods+scale/test=t;...		failure list of the group
+rma_uni	fits_uni	run	359	354	5	0	uni/bcg/mods=yearablat/DL;uni/bcg/mods=yearablat/FE;uni/bcg/mods=yearablat/ML;uni/bcg/mods=yearablat/REML;uni/hack/mods		failure list of the group
+rma_uni	fits_uni_print	run	132	132	0	0			failure list of the group
+rma_uni	fits_ls_print	run	5	2	3	0	lsprint/bcg;lsprint/bcg-t;lsprint/scale-only		failure list of the group
+rma_uni	methods_print	run	64	62	2	0	u-REML-ls|print;u-REML-ls|summary		failure list of the group
+rma_uni	meth_fit	run	39	37	2	0	u-ML-ls|fit;u-REML-ls|fit		failure list of the group
+rma_uni	mattr_rma_measure_fresh_r14	not run	90		0	0			
+rma_uni	argsweep_rma_uni_fresh	run	50	48	1	0	rma.uni/dl/btt		rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+robust	fits_club	run	113	113	0	0			failure list of the group
+robust	robust	run	180	180	0	0			failure list of the group
+robust	biasall_robust	run	568	565	3	0	uk2_DL/robust/cluster=cl,adjust=False/print;uk2_DL/robust/cluster=cl/print;uk2_DL/robust/cluster=cl1/print		failure list of the group
+robust	argsweep_robust_fresh	run	12	10	0	0			rows of compare-details of the argument sweep (every row of the name's R functions, wider than the group count)
+summary	pc_summary_fresh	run	95	88	7	0	g_irr/summary;g_umfs/summary;g_umfs_l90/summary;l_1/summary;l_3/summary;l_t/summary;...		failure list of the group
+summary	wp5_summary_generic_matreg	run	3	3	0	0			failure list of the group
+summary	wp5_summary_generic_escalc	run	4	4	0	0			failure list of the group
+vcov	pc_vcov_fresh	run	111	107	4	0	g_irr/vcov;l_1/vcov;l_1/vcov/alpha;l_3/vcov		failure list of the group
+vcov	meth_vcov	run	96	94	2	0	u-ML-ls|vcov;u-REML-ls|vcov		failure list of the group
+vcov	meth_mv_vcov	run	16	16	0	0			failure list of the group
+vcov	meth_glmm_vcov	run	6	6	0	0			failure list of the group
+vcov	fits_uni_m_vcov	run	3	3	0	0			failure list of the group
+vcov	fits_ls_m_vcov	run	2	0	2	0	lsvcov/bcg;lsvcov/bcg-alpha		failure list of the group
+vcov	fits_sel_m_vcov	run	1	1	0	0			failure list of the group
+vcov	fits_mv_m_vcov	run	8	8	0	0			failure list of the group
+vcov	fits_glmm_m_vcov	run	2	2	0	0			failure list of the group

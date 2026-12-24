@@ -1,0 +1,33 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(`transf_ztor` in Python and Julia)",
+   "python": "(`transf_ztor` in Python)",
+   "julia": "(`transf_ztor` in Julia)",
+   "span": true
+  },
+  {
+   "match": "In Python the data are a pandas `DataFrame` (`query`",
+   "python": "In Python the data are a pandas `DataFrame` (`query`, `groupby`, `assign`). The figure is drawn with base R graphics and matplotlib.",
+   "julia": "In Julia the data are a `DataFrame` from DataFrames.jl (`subset`, `groupby`, `combine`). The figure is drawn with base R graphics and Makie."
+  },
+  {
+   "match": "Nothing needed for this page is missing in either package.",
+   "python": "Nothing needed for this page is missing in Python. One difference in handling, tested while writing the page: the result of `escalc` converts to a pandas table with `.to_pandas()`.",
+   "julia": "Nothing needed for this page is missing in Julia. One difference in handling, tested while writing the page: the result of `escalc` is not a Tables.jl table, so `DataFrame(escalc(...))` raises an error and the page assigns its `yi` and `vi` columns to the `DataFrame` instead.\nIn Julia, Metafor and DataFrames both export `nrow`, so the page imports the DataFrames one explicitly."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 71 quantities. The largest absolute difference from R in any of them is 2.4e-08;",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 71 quantities. The largest absolute difference from R in any of them is 1.6e-08;",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 71 quantities. The largest absolute difference from R in any of them is 2.4e-08;",
+   "span": true
+  },
+  {
+   "match": "by a numerical optimiser in each language, so they agree",
+   "python": "by a numerical optimiser in both R and Python, so they agree",
+   "julia": "by a numerical optimiser in both R and Julia, so they agree",
+   "span": true
+  }
+ ]
+}

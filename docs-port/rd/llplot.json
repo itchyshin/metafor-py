@@ -1,0 +1,328 @@
+{
+  "topic": "llplot",
+  "title": "Plot of Likelihood Functions for Individual Studies",
+  "r_functions": [
+    "llplot"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "llplot",
+        "r_name": "llplot",
+        "signature": "llplot(measure=None, yi=None, vi=None, sei=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, subset=None, drop00=True, xvals=1000, xlim=None, ylim=None, xlab=None, ylab=None, scale=True, lty=None, lwd=None, col=None, level=99.99, refline=0, onlyo1=False, addyi=True, addvi=True, draw=True, ax=None)"
+      }
+    ]
+  },
+  "description": "Function to plot the likelihood functions of the true effects given the study data.",
+  "usage": [
+    "llplot(measure=\"GEN\", yi=\"yi\", vi=\"vi\", data=dat, lwd=1, refline=float(\"nan\"), xlim=(-3, 2))",
+    "llplot(measure=\"OR\", ai=ai, n1i=n1i, ci=ci, n2i=n2i, drop00=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "measure",
+      "native_name": "measure",
+      "default": "None",
+      "description": "a character string to specify for which effect size or outcome measure the likelihood functions should be drawn. See 'Details' for possible options and how the data should then be specified.",
+      "availability": "available",
+      "note": "Must be given."
+    },
+    {
+      "r_name": "yi",
+      "native_name": "yi",
+      "default": "None",
+      "description": "vector with the effect size estimates.",
+      "availability": "available",
+      "note": "A column name when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "vi",
+      "native_name": "vi",
+      "default": "None",
+      "description": "vector with the corresponding sampling variances.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sei",
+      "native_name": "sei",
+      "default": "None",
+      "description": "vector with the corresponding standard errors.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ai",
+      "native_name": "ai",
+      "default": "None",
+      "description": "vector to specify the 2x2 table frequencies (upper left cell).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "bi",
+      "native_name": "bi",
+      "default": "None",
+      "description": "vector to specify the 2x2 table frequencies (upper right cell).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ci",
+      "native_name": "ci",
+      "default": "None",
+      "description": "vector to specify the 2x2 table frequencies (lower left cell).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "di",
+      "native_name": "di",
+      "default": "None",
+      "description": "vector to specify the 2x2 table frequencies (lower right cell).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n1i",
+      "native_name": "n1i",
+      "default": "None",
+      "description": "vector to specify the group sizes or row totals (first group/row).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n2i",
+      "native_name": "n2i",
+      "default": "None",
+      "description": "vector to specify the group sizes or row totals (second group/row).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "optional data frame containing the variables given to the arguments above.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "optional (logical or numeric) vector to specify the subset of studies that should be included in the plot.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "drop00",
+      "native_name": "drop00",
+      "default": "True",
+      "description": "logical to specify whether studies with no cases (or only cases) in both groups should be dropped. See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xvals",
+      "native_name": "xvals",
+      "default": "1000",
+      "description": "integer to specify for how many distinct values the likelihood should be evaluated.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlab",
+      "native_name": "xlab",
+      "default": "None",
+      "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylab",
+      "native_name": "ylab",
+      "default": "None",
+      "description": "title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "scale",
+      "native_name": "scale",
+      "default": "True",
+      "description": "logical to specify whether the likelihood values should be scaled, so that the total area under each curve is (approximately) equal to 1.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lty",
+      "native_name": "lty",
+      "default": "None",
+      "description": "the line types (either a single value or a vector of length k). If unspecified, the function sets the line types according to some characteristics of the likelihood function. See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lwd",
+      "native_name": "lwd",
+      "default": "None",
+      "description": "the line widths (either a single value or a vector of length k). If unspecified, the function sets the widths according to the sampling variances (so that the line is thicker for more precise studies and vice-versa).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": "None",
+      "description": "the line colors (either a single value or a vector of length k). If unspecified, the function uses various shades of gray according to the sampling variances (so that darker shades are used for more precise studies and vice-versa).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "99.99",
+      "description": "numeric value between 0 and 100 to specify the plotting limits for each likelihood function in terms of the confidence interval (the default is 99.99).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "refline",
+      "native_name": "refline",
+      "default": "0",
+      "description": "numeric value to specify the location of the vertical 'reference' line (the default is 0). The line can be suppressed by setting this argument to float(\"nan\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "(keywords)",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "All options are explicit keyword arguments."
+    },
+    {
+      "r_name": "(native) onlyo1, addyi, addvi",
+      "native_name": "onlyo1, addyi, addvi",
+      "default": "False, True, True",
+      "description": "options passed to the computation of the observed log odds ratios when measure=\"OR\" (as in escalc).",
+      "availability": "available",
+      "note": "Native-only arguments."
+    },
+    {
+      "r_name": "(native) draw",
+      "native_name": "draw",
+      "default": "True",
+      "description": "logical: whether to render the figure; with draw=False only the likelihood matrix and the drawing record are computed.",
+      "availability": "available",
+      "note": "Native-only argument."
+    },
+    {
+      "r_name": "(native) ax / file",
+      "native_name": "ax",
+      "default": "None",
+      "description": "where to draw.",
+      "availability": "available",
+      "note": "Native-only argument: a matplotlib Axes."
+    }
+  ],
+  "details": [
+    "At the moment, the function only accepts measure=\"GEN\" or measure=\"OR\".",
+    "For measure=\"GEN\", one must specify arguments yi for the effect size estimates and vi for the corresponding sampling variances (instead of specifying vi, one can specify the standard errors via the sei argument). The function then plots the likelihood function of the true effect based on a normal sampling distribution with the observed estimate as given by yi and variance as given by vi for each study.",
+    "For measure=\"OR\", one must specify arguments ai, bi, ci, and di, which denote the cell frequencies of the 2x2 tables. Alternatively, one can specify ai, ci, n1i, and n2i. See the escalc function for more details. The function then plots the likelihood function of the true log odds ratio based on the non-central hypergeometric distribution for each 2x2 table. Since studies with no cases (or only cases) in both groups have a flat likelihood and are not informative about the odds ratio, they are dropped by default (i.e., drop00=True) and are hence not drawn (if drop00=False, these likelihoods are indicated by dotted lines). For studies that have a single zero count, the MLE of the odds ratio is infinite and these likelihoods are indicated by dashed lines."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "van Houwelingen, H. C., Zwinderman, K. H., & Stijnen, T. (1993). A bivariate approach to meta-analysis. Statistics in Medicine, 12(24), 2273-2284. https://doi.org/10.1002/sim.4780122405",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_glmm"
+  ],
+  "examples": {
+    "file": "examples/rd/llplot.py",
+    "note": "The second R example (measure=\"OR\" on dat.collins1985a) is left out because it fails in R itself without the BiasedUrn package."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "A PlotData object (a dict) with the likelihood matrix lls (k x xvals, which R returns invisibly), the drawing record trace and, when drawn, the matplotlib figure and axes.",
+        "fields": [
+          {
+            "r_name": "(value)",
+            "native_name": "lls",
+            "description": "matrix of likelihood values, one row per study, evaluated at xvals points."
+          },
+          {
+            "r_name": "",
+            "native_name": "trace",
+            "description": "the recorded drawing primitives (native-only)."
+          }
+        ]
+      }
+    }
+  ],
+  "rd_arguments": [
+    "measure",
+    "yi",
+    "vi",
+    "sei",
+    "ai",
+    "bi",
+    "ci",
+    "di",
+    "n1i",
+    "n2i",
+    "data",
+    "subset",
+    "drop00",
+    "xvals",
+    "xlim",
+    "ylim",
+    "xlab",
+    "ylab",
+    "scale",
+    "lty",
+    "lwd",
+    "col",
+    "level",
+    "refline",
+    "..."
+  ]
+}

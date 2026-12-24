@@ -1,0 +1,124 @@
+{
+ "emmprep": {
+  "cases": {
+   "optemm_emmprep_fresh": [
+    {
+     "case": "emm/slots/e_mh",
+     "rule": "R2",
+     "evidence": "e2:emm:emm/slots/e_mh; live R 5.3-4, run 17 December 2026 (records/setaside-evidence-17dec/r2-emm-reporter/e2-r2-live-R.tsv) and this package (e2-r2-port.tsv); guard: R's rows show the fault (emmprep: bhat NA with a 0 x 0 covariance matrix while coef(fit) exists; reporter: an error from an `if (NA)` test) and this package's rows show the working behaviour",
+     "note": "Live R 5.3-4 (run of 17 December 2026): emmprep() of this rma.mh fit gives an emmGrid with no estimate. Its bhat has length 1 and is NA, and its covariance matrix V has dimension 0 x 0, although coef(fit) is -0.08411626. This package returns the estimate: bhat -0.08411626 (equal to its coef(fit) -0.08411626, which agrees with R's coef(fit)) with a 1 x 1 covariance matrix. R2 (R fault, not copied) as read by the owner rulings of 12, 16 and 17 December 2026: R itself misbehaves here, shown with R's own output from live R 5.3-4 (rows listed above), and this package keeps the working behaviour instead of copying R's."
+    },
+    {
+     "case": "emm/slots/e_peto",
+     "rule": "R2",
+     "evidence": "e2:emm:emm/slots/e_peto; live R 5.3-4, run 17 December 2026 (records/setaside-evidence-17dec/r2-emm-reporter/e2-r2-live-R.tsv) and this package (e2-r2-port.tsv); guard: R's rows show the fault (emmprep: bhat NA with a 0 x 0 covariance matrix while coef(fit) exists; reporter: an error from an `if (NA)` test) and this package's rows show the working behaviour",
+     "note": "Live R 5.3-4 (run of 17 December 2026): emmprep() of this rma.peto fit gives an emmGrid with no estimate. Its bhat has length 1 and is NA, and its covariance matrix V has dimension 0 x 0, although coef(fit) is -0.085249. This package returns the estimate: bhat -0.085249 (equal to its coef(fit) -0.085249, which agrees with R's coef(fit)) with a 1 x 1 covariance matrix. R2 (R fault, not copied) as read by the owner rulings of 12, 16 and 17 December 2026: R itself misbehaves here, shown with R's own output from live R 5.3-4 (rows listed above), and this package keeps the working behaviour instead of copying R's."
+    }
+   ]
+  }
+ },
+ "reporter": {
+  "cases": {
+   "optemm_reporter_fresh": [
+    {
+     "case": "rep/edge/const-yi/file",
+     "rule": "R2",
+     "evidence": "e2:rep:rep/edge/const-yi/file; live R 5.3-4, run 17 December 2026 (records/setaside-evidence-17dec/r2-emm-reporter/e2-r2-live-R.tsv) and this package (e2-r2-port.tsv); guard: R's rows show the fault (emmprep: bhat NA with a 0 x 0 covariance matrix while coef(fit) exists; reporter: an error from an `if (NA)` test) and this package's rows show the working behaviour",
+     "note": "Live R 5.3-4 (run of 17 December 2026): reporter() of an rma() fit whose yi are all equal (QE 0, tau2 0) stops with the error 'missing value where TRUE/FALSE needed' in the statement `if (ranktest$pval > 0.05 && regtest$pval > 0.05) {`: its test of funnel-plot asymmetry returns NA and R then asks `if (NA)`. This package writes the report. R2 (R fault, not copied) as read by the owner rulings of 12, 16 and 17 December 2026: R itself misbehaves here, shown with R's own output from live R 5.3-4 (rows listed above), and this package keeps the working behaviour instead of copying R's."
+    }
+   ]
+  }
+ },
+ "update": {
+  "cases": {
+   "usa_update_fresh": [
+    {
+     "case": "glmm/gFS/model_CMEL/q",
+     "rule": "R2",
+     "evidence": "e2:cmel:glmm/gFS/model_CMEL/q; live R 5.3-4 fits of the data set of the case, run 17 December 2026 (records/setaside-evidence-17dec/update-cmel/e2-update-cmel-R.tsv), and this package at the build (e2-update-cmel-port.tsv); guard: for each quantity the package value matches R's value under a non-default setting within the record's kind B tolerance (1e-8 + 1e-6 relative; for the printed standard error: the same four-digit print), R's default value does not and lies outside the range of R's four non-default values",
+     "note": "R's default numerical Hessian for the CM.EL model (numDeriv, r = 16) is noise limited on this likelihood, and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\", hesspack = \"calculus\") contradict it; the unmatched values of this case are all values of that Hessian. se: R default 0.3629911, R non-default settings 0.3435453 to 0.3435458, this package 0.3435452 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); zval: R default 0.09584219, R non-default settings 0.101267 to 0.1012672, this package 0.1012672 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); pval: R default 0.9236459, R non-default settings 0.9193384 to 0.9193385, this package 0.9193383 (matches hessianCtrl r = 4, hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); ci.lb: R default -0.6766597, R non-default settings -0.6385475 to -0.6385465, this package -0.6385464 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); ci.ub: R default 0.7462394, R non-default settings 0.7081263 to 0.7081273, this package 0.7081261 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model (rule R2 covers a default numerical setting of R whose value R's own alternative settings contradict), applied on 17 December 2026 to the update() cases, with evidence rows of live R 5.3-4 for the data set of these cases (records/setaside-evidence-17dec/update-cmel/): this package takes an accurate Hessian for CM.EL (r = 4, the integral taken to 1e-10) instead of copying R's default; a Hessian asked for through hessianCtrl or hesspack is computed as R computes it."
+    },
+    {
+     "case": "glmm/gFS/model_CMEL/print",
+     "rule": "R2",
+     "evidence": "e2:cmel:glmm/gFS/model_CMEL/print; live R 5.3-4 fits of the data set of the case, run 17 December 2026 (records/setaside-evidence-17dec/update-cmel/e2-update-cmel-R.tsv), and this package at the build (e2-update-cmel-port.tsv); guard: for each quantity the package value matches R's value under a non-default setting within the record's kind B tolerance (1e-8 + 1e-6 relative; for the printed standard error: the same four-digit print), R's default value does not and lies outside the range of R's four non-default values",
+     "note": "R's default numerical Hessian for the CM.EL model (numDeriv, r = 16) is noise limited on this likelihood, and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\", hesspack = \"calculus\") contradict it; the unmatched values of this case are all values of that Hessian. printed standard error of the heterogeneity variance (se.tau2, four digits): R default 0.5328, R non-default settings 0.5237 to 0.5238, this package 0.5237 (the same print as hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model (rule R2 covers a default numerical setting of R whose value R's own alternative settings contradict), applied on 17 December 2026 to the update() cases, with evidence rows of live R 5.3-4 for the data set of these cases (records/setaside-evidence-17dec/update-cmel/): this package takes an accurate Hessian for CM.EL (r = 4, the integral taken to 1e-10) instead of copying R's default; a Hessian asked for through hessianCtrl or hesspack is computed as R computes it."
+    }
+   ]
+  }
+ },
+ "update_rma": {
+  "cases": {
+   "usa_update_fresh": [
+    {
+     "case": "glmm/gFS/model_CMEL/q",
+     "rule": "R2",
+     "evidence": "e2:cmel:glmm/gFS/model_CMEL/q; live R 5.3-4 fits of the data set of the case, run 17 December 2026 (records/setaside-evidence-17dec/update-cmel/e2-update-cmel-R.tsv), and this package at the build (e2-update-cmel-port.tsv); guard: for each quantity the package value matches R's value under a non-default setting within the record's kind B tolerance (1e-8 + 1e-6 relative; for the printed standard error: the same four-digit print), R's default value does not and lies outside the range of R's four non-default values",
+     "note": "R's default numerical Hessian for the CM.EL model (numDeriv, r = 16) is noise limited on this likelihood, and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\", hesspack = \"calculus\") contradict it; the unmatched values of this case are all values of that Hessian. se: R default 0.3629911, R non-default settings 0.3435453 to 0.3435458, this package 0.3435452 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); zval: R default 0.09584219, R non-default settings 0.101267 to 0.1012672, this package 0.1012672 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); pval: R default 0.9236459, R non-default settings 0.9193384 to 0.9193385, this package 0.9193383 (matches hessianCtrl r = 4, hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); ci.lb: R default -0.6766597, R non-default settings -0.6385475 to -0.6385465, this package -0.6385464 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"); ci.ub: R default 0.7462394, R non-default settings 0.7081263 to 0.7081273, this package 0.7081261 (matches hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model (rule R2 covers a default numerical setting of R whose value R's own alternative settings contradict), applied on 17 December 2026 to the update() cases, with evidence rows of live R 5.3-4 for the data set of these cases (records/setaside-evidence-17dec/update-cmel/): this package takes an accurate Hessian for CM.EL (r = 4, the integral taken to 1e-10) instead of copying R's default; a Hessian asked for through hessianCtrl or hesspack is computed as R computes it."
+    },
+    {
+     "case": "glmm/gFS/model_CMEL/print",
+     "rule": "R2",
+     "evidence": "e2:cmel:glmm/gFS/model_CMEL/print; live R 5.3-4 fits of the data set of the case, run 17 December 2026 (records/setaside-evidence-17dec/update-cmel/e2-update-cmel-R.tsv), and this package at the build (e2-update-cmel-port.tsv); guard: for each quantity the package value matches R's value under a non-default setting within the record's kind B tolerance (1e-8 + 1e-6 relative; for the printed standard error: the same four-digit print), R's default value does not and lies outside the range of R's four non-default values",
+     "note": "R's default numerical Hessian for the CM.EL model (numDeriv, r = 16) is noise limited on this likelihood, and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\", hesspack = \"calculus\") contradict it; the unmatched values of this case are all values of that Hessian. printed standard error of the heterogeneity variance (se.tau2, four digits): R default 0.5328, R non-default settings 0.5237 to 0.5238, this package 0.5237 (the same print as hessianCtrl r = 8, hesspack = \"pracma\", hesspack = \"calculus\"). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model (rule R2 covers a default numerical setting of R whose value R's own alternative settings contradict), applied on 17 December 2026 to the update() cases, with evidence rows of live R 5.3-4 for the data set of these cases (records/setaside-evidence-17dec/update-cmel/): this package takes an accurate Hessian for CM.EL (r = 4, the integral taken to 1e-10) instead of copying R's default; a Hessian asked for through hessianCtrl or hesspack is computed as R computes it."
+    }
+   ]
+  }
+ },
+ "confint": {
+  "cases": {
+   "argsweep_confint_fresh": [
+    {
+     "case": "confint.rma.uni.selmodel/sel/parm",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/parm; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/fixed",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/fixed; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/transf",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/transf; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/targs",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/targs; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/verbose",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/verbose; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/control",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/control; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    },
+    {
+     "case": "confint.rma.uni.selmodel/sel/...",
+     "rule": "R1",
+     "evidence": "e2:sel:confint.rma.uni.selmodel/sel/...; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. R1 (R unstable): R's own result turns NA or moves by at least the gap under a change of 1e-12 of its inputs, as the evidence rows show."
+    }
+   ],
+   "profmat_confint": [
+    {
+     "case": "csel/bcg-beta/all/print",
+     "rule": "R3",
+     "evidence": "e2:sel:csel/bcg-beta/all/print; live R 5.3-4, 20 seeds plus the stored seed 0, run 17 December 2026 (records/setaside-evidence-17dec/selmodel-confint/e2-selconfint-R1.tsv, from e2_selconfint_R1.R) against this package at the build (e2-selconfint-port.tsv, e2-selconfint-aw-rows.json and e2-selconfint-pf-rows.json: the failing rows of the lane runs); guard: seed 0 reproduces R's stored value, R is NA in at least one seed or moves by at least the gap, and the row fails at this element only; R prints this package's text in at least one seed",
+     "note": "Live R 5.3-4 (run of 17 December 2026): the call of this row, selmodel(<ML fit of dat.bcg>, type = \"beta\") and confint(delta = 1), gives the upper bound of delta.1 3.769468 in seed 0 (R's stored value). With a random relative change of 1e-12 of every non-integer input (yi, vi), seeds 1 to 20, R's own upper bound is NA in 5 of the 20 seeds and otherwise lies between 3.713784 and 3.775722, moving by up to 0.0557 from the stored value. This package gives 3.769382, a gap of 8.6e-05; R's own move is 647 times that gap. The printed upper bound is 3.7694 here and 3.7695 in R's stored text; R itself prints 3.7694 for 1 of the 15 seeds in which it is not NA, so the difference is the last printed digit of a number that R does not hold to that digit (R3: a printed digit flip whose number is shown to be R noise; the number is the case csel/bcg-beta/all of the same group, set aside under R1)."
+    }
+   ]
+  }
+ }
+}

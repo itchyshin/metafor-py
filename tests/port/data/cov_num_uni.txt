@@ -1,0 +1,188 @@
+# numeric oracle cases for uni_methods.py (confint / predict / rstandard / leave1out / anova / vcov), dat.bcg (RR), metafor 5.3-4
+@R fR <- rma(yi, vi, data=bcg); fD <- rma(yi, vi, data=bcg, method="DL"); fFE <- rma(yi, vi, data=bcg, method="FE"); fM <- rma(yi, vi, data=bcg, mods=~ablat); fM2 <- rma(yi, vi, data=bcg, mods=~ablat+year); fK <- rma(yi, vi, data=bcg, test="knha"); fMK <- rma(yi, vi, data=bcg, mods=~ablat, test="knha"); fML <- rma(yi, vi, data=bcg, method="ML"); fMLM <- rma(yi, vi, data=bcg, method="ML", mods=~ablat); fGQ <- rma(yi, vi, data=bcg, method="GENQ", weights=1/vi); fGQM <- rma(yi, vi, data=bcg, mods=~ablat, method="GENQ", weights=1/vi)
+@R fS <- rma(yi, vi, data=bcg, scale=~ablat); fSM <- rma(yi, vi, data=bcg, mods=~ablat, scale=~ablat); fS0 <- rma(yi, vi, data=bcg, scale=~1)
+@R CIR <- function(...) as.vector(t(confint(...)$random)); CIF <- function(...) as.vector(t(confint(...)$fixed))
+@P rma = lambda **k: rma_uni(yi=bcg["yi"], vi=bcg["vi"], data=bcg, **k)
+@P fR = rma(); fD = rma(method="DL"); fFE = rma(method="FE"); fM = rma(mods="~ ablat"); fM2 = rma(mods="~ ablat + year"); fK = rma(test="knha"); fMK = rma(mods="~ ablat", test="knha"); fML = rma(method="ML"); fMLM = rma(method="ML", mods="~ ablat"); fGQ = rma(method="GENQ", weights=1 / bcg["vi"]); fGQM = rma(mods="~ ablat", method="GENQ", weights=1 / bcg["vi"])
+@P fS = rma(scale="~ ablat"); fSM = rma(mods="~ ablat", scale="~ ablat"); fS0 = rma(scale="~ 1")
+@P CIR = lambda *a, **k: np.ravel(confint(*a, **k).random); CIF = lambda *a, **k: np.ravel(confint(*a, **k).fixed)
+# ---- confint: Q-profile with the search interval forced to the edges
+ci.qp ;; CIR(fR) ;; CIR(fR)
+ci.qp.max.low ;; CIR(fR, control=list(tau2.max=0.2)) ;; CIR(fR, control=dict(tau2_max=0.2))
+ci.qp.min.high ;; CIR(fR, control=list(tau2.min=0.25)) ;; CIR(fR, control=dict(tau2_min=0.25))
+ci.qp.min.high2 ;; CIR(fR, control=list(tau2.min=0.25, tau2.max=0.28)) ;; CIR(fR, control=dict(tau2_min=0.25, tau2_max=0.28))
+ci.qp.xlim ;; CIR(fR, xlim=c(0, 3)) ;; CIR(fR, xlim=[0, 3])
+ci.qp.xlim1 ;; CIR(fR, xlim=2) ;; CIR(fR, xlim=2)
+ci.qp.negmin ;; CIR(fR, control=list(tau2.min=-0.02)) ;; CIR(fR, control=dict(tau2_min=-0.02))
+ci.qp.tiny ;; CIR(fR, control=list(tau2.min=0, tau2.max=0.01)) ;; CIR(fR, control=dict(tau2_min=0, tau2_max=0.01))
+ci.qp.dl ;; CIR(fD) ;; CIR(fD)
+ci.qp.mods ;; CIR(fM) ;; CIR(fM)
+ci.qp.mods.min ;; CIR(fM, control=list(tau2.min=0.1, tau2.max=0.12)) ;; CIR(fM, control=dict(tau2_min=0.1, tau2_max=0.12))
+ci.qp.level80 ;; CIR(fR, level=80) ;; CIR(fR, level=80)
+ci.qp.fixedrandom ;; c(CIF(fR, fixed=TRUE, random=FALSE)) ;; CIF(fR, fixed=True, random=False)
+ci.fixed.mods ;; CIF(fM, fixed=TRUE) ;; CIF(fM, fixed=True)
+ci.fixed.knha ;; CIF(fMK, fixed=TRUE) ;; CIF(fMK, fixed=True)
+ci.none ;; CIR(fR, fixed=FALSE, random=FALSE) ;; CIR(fR, fixed=False, random=False)
+ci.fe ;; CIR(fFE) ;; CIR(fFE)
+ci.type.bad ;; CIR(fR, type="zzz") ;; CIR(fR, type="zzz")
+ci.k1 ;; CIR(rma(yi[1], vi[1], data=bcg)) ;; CIR(rma_uni(yi=bcg["yi"][:1], vi=bcg["vi"][:1]))
+# ---- confint: generalised Q
+ci.genq.notgq ;; CIR(fR, type="GENQ") ;; CIR(fR, type="GENQ")
+ci.genq ;; CIR(fGQ, type="GENQ") ;; CIR(fGQ, type="GENQ")
+ci.genq.gq ;; CIR(fGQ) ;; CIR(fGQ)
+ci.genq.max.low ;; CIR(fGQ, type="GENQ", control=list(tau2.max=0.2)) ;; CIR(fGQ, type="GENQ", control=dict(tau2_max=0.2))
+ci.genq.min.high ;; CIR(fGQ, type="GENQ", control=list(tau2.min=0.25)) ;; CIR(fGQ, type="GENQ", control=dict(tau2_min=0.25))
+ci.genq.min.high2 ;; CIR(fGQ, type="GENQ", control=list(tau2.min=0.25, tau2.max=0.28)) ;; CIR(fGQ, type="GENQ", control=dict(tau2_min=0.25, tau2_max=0.28))
+ci.genq.mods ;; CIR(fGQM, type="GENQ") ;; CIR(fGQM, type="GENQ")
+# ---- confint: profile likelihood
+ci.pl ;; CIR(fR, type="PL") ;; CIR(fR, type="PL")
+ci.pl.ml ;; CIR(fML, type="PL") ;; CIR(fML, type="PL")
+ci.pl.min.bad ;; CIR(fR, type="PL", control=list(tau2.min=0.9)) ;; CIR(fR, type="PL", control=dict(tau2_min=0.9))
+ci.pl.max.bad ;; CIR(fR, type="PL", control=list(tau2.max=0.1)) ;; CIR(fR, type="PL", control=dict(tau2_max=0.1))
+ci.pl.xlim ;; CIR(fR, type="PL", xlim=c(0, 2)) ;; CIR(fR, type="PL", xlim=[0, 2])
+ci.pl.edge ;; CIR(fR, type="PL", control=list(tau2.min=0.3, tau2.max=0.4)) ;; CIR(fR, type="PL", control=dict(tau2_min=0.3, tau2_max=0.4))
+ci.pl.mods ;; CIR(fM, type="PL") ;; CIR(fM, type="PL")
+ci.pl.mods.edge ;; CIR(fM, type="PL", control=list(tau2.min=0.03, tau2.max=0.2)) ;; CIR(fM, type="PL", control=dict(tau2_min=0.03, tau2_max=0.2))
+# ---- confint: Higgins-Thompson and Wald types
+ci.ht ;; CIR(fR, type="HT") ;; CIR(fR, type="HT")
+ci.ht.mods ;; CIR(fM, type="HT") ;; CIR(fM, type="HT")
+ci.ht.k2 ;; CIR(rma(yi[1:2], vi[1:2], data=bcg), type="HT") ;; CIR(rma_uni(yi=bcg["yi"][:2], vi=bcg["vi"][:2]), type="HT")
+ci.ht.fewQ ;; CIR(rma(yi[c(1,2,3,12,13)], vi[c(1,2,3,12,13)], data=bcg), type="HT") ;; CIR(rma_uni(yi=bcg["yi"][[0,1,2,11,12]], vi=bcg["vi"][[0,1,2,11,12]]), type="HT")
+ci.wald ;; CIR(fR, type="Wald") ;; CIR(fR, type="Wald")
+ci.wald.log ;; CIR(fR, type="Wald.log") ;; CIR(fR, type="Wald.log")
+ci.wald.sqrt ;; CIR(fR, type="Wald.sqrt") ;; CIR(fR, type="Wald.sqrt")
+ci.wald.ml ;; CIR(fML, type="Wald") ;; CIR(fML, type="Wald")
+ci.wald.ml.log ;; CIR(fML, type="Wald.log") ;; CIR(fML, type="Wald.log")
+ci.wald.ml.sqrt ;; CIR(fML, type="Wald.sqrt") ;; CIR(fML, type="Wald.sqrt")
+ci.wald.mlm ;; CIR(fMLM, type="Wald") ;; CIR(fMLM, type="Wald")
+ci.wald.dl ;; CIR(fD, type="Wald") ;; CIR(fD, type="Wald")
+ci.wald.knha ;; CIR(fK, type="Wald") ;; CIR(fK, type="Wald")
+# ---- predict (rma.uni)
+@R PF <- "pred se ci.lb ci.ub pi.lb pi.ub"
+@P PF = "pred se ci.lb ci.ub pi.lb pi.ub"
+pr.basic ;; G(predict(fR), PF) ;; G(predict(fR), PF)
+pr.int.newmods ;; G(predict(fR, newmods=1), PF) ;; G(predict(fR, newmods=1), PF)
+pr.newmods ;; G(predict(fM, newmods=c(10,30)), PF) ;; G(predict(fM, newmods=[10,30]), PF)
+pr.newmods.noint ;; G(predict(fM, newmods=c(10,30), intercept=FALSE), PF) ;; G(predict(fM, newmods=[10,30], intercept=False), PF)
+pr.newmods.knha ;; G(predict(fMK, newmods=c(10,30)), PF) ;; G(predict(fMK, newmods=[10,30]), PF)
+pr.newmods.adjust ;; G(predict(fM, newmods=c(10,20,30), adjust=TRUE), PF) ;; G(predict(fM, newmods=[10, 20, 30], adjust=True), PF)
+pr.newmods.two ;; G(predict(fM2, newmods=cbind(c(10,20), c(1960,1970))), PF) ;; G(predict(fM2, newmods=np.column_stack([[10, 20], [1960, 1970]])), PF)
+pr.newmods.badcols ;; predict(fM2, newmods=cbind(1,2,3))$pred ;; predict(fM2, newmods=np.column_stack([[1], [2], [3]])).pred
+pr.newmods.int.ignored ;; predict(fM2, newmods=cbind(10,1960), intercept=TRUE)$pred ;; predict(fM2, newmods=[[10, 1960]], intercept=True).pred
+pr.hetvar ;; G(predict(fR, hetvar=0.2), PF) ;; G(predict(fR, hetvar=0.2), PF)
+pr.hetvar.vec ;; G(predict(fM, newmods=c(10,30), hetvar=c(0.1,0.2)), PF) ;; G(predict(fM, newmods=[10,30], hetvar=[0.1, 0.2]), PF)
+pr.hetvar.len ;; predict(fM, newmods=c(10,30), hetvar=c(0.1,0.2,0.3))$pred ;; predict(fM, newmods=[10,30], hetvar=[0.1, 0.2, 0.3]).pred
+pr.hetvar.chr ;; predict(fR, hetvar="a")$pred ;; predict(fR, hetvar="a").pred
+pr.newvi ;; G(predict(fR, newvi=0.05), PF) ;; G(predict(fR, newvi=0.05), PF)
+pr.newvi.len ;; predict(fM, newmods=c(10,30), newvi=c(0.1,0.2,0.3))$pred ;; predict(fM, newmods=[10,30], newvi=[0.1, 0.2, 0.3]).pred
+pr.pitype.riley ;; G(predict(fM, newmods=c(10,30), pi.type="Riley"), PF) ;; G(predict(fM, newmods=[10,30], pi_type="Riley"), PF)
+pr.pitype.simple ;; G(predict(fM, newmods=c(10,30), pi.type="simple"), PF) ;; G(predict(fM, newmods=[10,30], pi_type="simple"), PF)
+pr.pitype.t ;; G(predict(fM, newmods=c(10,30), pi.type="t"), PF) ;; G(predict(fM, newmods=[10,30], pi_type="t"), PF)
+pr.pitype.df ;; G(predict(fM, newmods=c(10,30), pi.type=5), PF) ;; G(predict(fM, newmods=[10,30], pi_type=5), PF)
+pr.prob.lt ;; G(predict(fR, prob="<0"), "pred prob") ;; G(predict(fR, prob="<0"), "pred prob")
+pr.prob.gt ;; G(predict(fK, prob=">-1"), "pred prob") ;; G(predict(fK, prob=">-1"), "pred prob")
+pr.prob.mods ;; G(predict(fMK, newmods=c(10,30), prob="<=-0.5"), "pred prob") ;; G(predict(fMK, newmods=[10,30], prob="<=-0.5"), "pred prob")
+pr.prob.adjust ;; predict(fM, newmods=c(10,30), prob="<0", adjust=TRUE)$pred ;; predict(fM, newmods=[10,30], prob="<0", adjust=True).pred
+pr.prob.bad ;; G(predict(fR, prob="zzz"), "pred") ;; G(predict(fR, prob="zzz"), "pred")
+pr.transf ;; G(predict(fR, transf=exp), PF) ;; G(predict(fR, transf=np.exp), PF)
+pr.level ;; G(predict(fM, level=90), PF) ;; G(predict(fM, level=90), PF)
+pr.noncallable.transf ;; G(predict(fR, transf=FALSE), PF) ;; G(predict(fR, transf=False), PF)
+pr.fe ;; G(predict(fFE), PF) ;; G(predict(fFE), PF)
+pr.fe.newmods ;; G(predict(rma(yi, vi, data=bcg, mods=~ablat, method="FE"), newmods=c(10,30)), PF) ;; G(predict(rma(mods="~ ablat", method="FE"), newmods=[10, 30]), PF)
+# ---- rstandard / leave1out / vcov / anova
+rs.marg ;; G(rstandard(fR), "resid se z") ;; G(rstandard(fR), "resid se z")
+rs.marg.mods ;; G(rstandard(fM), "resid se z") ;; G(rstandard(fM), "resid se z")
+rs.cond ;; G(rstandard(fR, type="conditional"), "resid se z") ;; G(rstandard(fR, type="conditional"), "resid se z")
+rs.cond.mods ;; G(rstandard(fM, type="conditional"), "resid se z") ;; G(rstandard(fM, type="conditional"), "resid se z")
+rs.cond.unw ;; rstandard(rma(yi, vi, data=bcg, weighted=FALSE), type="conditional")$resid ;; rstandard(rma(weighted=False), type="conditional").resid
+rs.cond.w ;; rstandard(rma(yi, vi, data=bcg, weights=1/vi), type="conditional")$resid ;; rstandard(rma(weights=1 / bcg["vi"]), type="conditional").resid
+rs.type.bad ;; rstandard(fR, type="zzz")$resid ;; rstandard(fR, type="zzz").resid
+rs.fe ;; G(rstandard(fFE), "resid se z") ;; G(rstandard(fFE), "resid se z")
+l1o.basic ;; G(leave1out(fR), "estimate se zval pval ci.lb ci.ub Q Qp tau2 I2 H2") ;; G(leave1out(fR), "estimate se zval pval ci.lb ci.ub Q Qp tau2 I2 H2")
+l1o.transf ;; G(leave1out(fR, transf=exp), "estimate ci.lb ci.ub") ;; G(leave1out(fR, transf=np.exp), "estimate ci.lb ci.ub")
+l1o.dl ;; G(leave1out(fD), "estimate se tau2") ;; G(leave1out(fD), "estimate se tau2")
+l1o.fe ;; G(leave1out(fFE), "estimate se tau2") ;; G(leave1out(fFE), "estimate se tau2")
+l1o.knha ;; G(leave1out(fK), "estimate se pval tau2") ;; G(leave1out(fK), "estimate se pval tau2")
+l1o.cluster ;; G(leave1out(fR, cluster=bcg$alloc), "estimate se tau2") ;; G(leave1out(fR, cluster=bcg["alloc"]), "estimate se tau2")
+l1o.cluster.len ;; G(leave1out(fR, cluster=1:5), "estimate") ;; G(leave1out(fR, cluster=np.arange(1, 6)), "estimate")
+l1o.mods ;; G(leave1out(fM), "estimate") ;; G(leave1out(fM), "estimate")
+l1o.k1 ;; G(leave1out(rma(yi[1], vi[1], data=bcg)), "estimate") ;; G(leave1out(rma_uni(yi=bcg["yi"][:1], vi=bcg["vi"][:1])), "estimate")
+vc.fixed ;; as.vector(vcov(fM)) ;; np.ravel(vcov(fM))
+vc.obs ;; as.vector(vcov(fR, type="obs")[1:3,1:3]) ;; np.ravel(vcov(fR, type="obs")[:3, :3])
+vc.fitted ;; as.vector(vcov(fR, type="fitted")[1:3,1:3]) ;; np.ravel(vcov(fR, type="fitted")[:3, :3])
+vc.resid ;; as.vector(vcov(fM, type="resid")[1:3,1:3]) ;; np.ravel(vcov(fM, type="resid")[:3, :3])
+vc.alpha.err ;; as.vector(vcov(fR, type="alpha")) ;; np.ravel(vcov(fR, type="alpha"))
+vc.ls.alpha ;; as.vector(vcov(fS, type="alpha")) ;; np.ravel(vcov(fS, type="alpha"))
+vc.delta.err ;; as.vector(vcov(fR, type="delta")) ;; np.ravel(vcov(fR, type="delta"))
+vc.ls.beta ;; unlist(vcov(fS, type="beta")) ;; np.ravel(vcov(fS, type="beta"))
+an.lrt ;; G(anova(fML, fMLM), "LRT pval R2 QE.f QE.r tau2.f tau2.r") ;; G(anova(fML, fMLM), "LRT pval R2 QE.f QE.r tau2.f tau2.r")
+an.lrt.swap ;; G(anova(fMLM, fML), "LRT pval R2 QE.f QE.r") ;; G(anova(fMLM, fML), "LRT pval R2 QE.f QE.r")
+an.lrt.reml ;; G(anova(fR, fM), "LRT pval R2") ;; G(anova(fR, fM), "LRT pval R2")
+an.lrt.refit ;; G(anova(fR, fM, refit=TRUE), "LRT pval R2") ;; G(anova(fR, fM, refit=True), "LRT pval R2")
+an.lrt.same ;; anova(fR, fR)$LRT ;; anova(fR, fR).LRT
+an.lrt.mix ;; anova(fR, fML)$LRT ;; anova(fR, fML).LRT
+an.lrt.fe ;; anova(fR, fFE)$LRT ;; anova(fR, fFE).LRT
+an.lrt.fefull ;; G(anova(fFE, rma(yi, vi, data=bcg, mods=~ablat, method="FE")), "LRT pval R2") ;; G(anova(fFE, rma(mods="~ ablat", method="FE")), "LRT pval R2")
+an.lrt.dl ;; G(anova(fD, rma(yi, vi, data=bcg, mods=~ablat, method="DL")), "LRT pval R2") ;; G(anova(fD, rma(mods="~ ablat", method="DL")), "LRT pval R2")
+an.wald ;; G(anova(fM2, fM, test="Wald"), "QM QMp") ;; G(anova(fM2, fM, test="Wald"), "QM QMp")
+an.wald.same ;; anova(fM, fM, test="Wald")$QM ;; anova(fM, fM, test="Wald").QM
+an.wald.mixmeth ;; anova(fML, fMLM, test="Wald")$QM ;; anova(fML, fMLM, test="Wald").QM
+an.wald.notnested ;; anova(fM2, rma(yi, vi, data=bcg, mods=~year), test="Wald")$QM ;; anova(fM2, rma(mods="~ year"), test="Wald").QM
+an.df ;; G(anova(fML, fMLM, df=3), "LRT pval") ;; G(anova(fML, fMLM, df=3), "LRT pval")
+an.obj2.bad ;; anova(fR, 5)$LRT ;; anova(fR, 5).LRT
+an.diffdata ;; anova(fML, rma(yi, vi, data=bcg, subset=1:10, method="ML", mods=~ablat))$LRT ;; anova(fML, rma(subset=list(range(1, 11)), method="ML", mods="~ ablat")).LRT
+# ---- predict for location-scale models (Hessian based: rtol 3e-3)
+@R PFL <- "pred se ci.lb ci.ub pi.lb pi.ub"
+@P PFL = "pred se ci.lb ci.ub pi.lb pi.ub"
+pr.ls.basic ;; G(predict(fS), PFL) ;; G(predict(fS), PFL)
+pr.ls.newscale ;; G(predict(fS, newscale=c(10,30)), PFL) ;; G(predict(fS, newscale=[10, 30]), PFL)
+pr.ls.newmods.int ;; predict(fS, newmods=c(10,30))$pred ;; predict(fS, newmods=[10, 30]).pred
+pr.ls.both ;; G(predict(fSM, newmods=c(10,30), newscale=c(20,40)), PFL) ;; G(predict(fSM, newmods=[10, 30], newscale=[20, 40]), PFL)
+pr.ls.newmods ;; G(predict(fSM, newmods=c(10,30)), PFL) ;; G(predict(fSM, newmods=[10, 30]), PFL)
+pr.ls.mismatch ;; predict(fSM, newmods=c(10,30), newscale=c(20,30,40))$pred ;; predict(fSM, newmods=[10, 30], newscale=[20, 30, 40]).pred
+pr.ls.scale0 ;; predict(fS0, newscale=c(10,30))$pred ;; predict(fS0, newscale=[10, 30]).pred
+pr.ls.baddims ;; predict(fSM, newmods=cbind(1,2,3))$pred ;; predict(fSM, newmods=np.column_stack([[1], [2], [3]])).pred
+pr.ls.badscaledims ;; predict(fSM, newmods=c(10,30), newscale=cbind(1,2,3))$pred ;; predict(fSM, newmods=[10, 30], newscale=np.column_stack([[1], [2], [3]])).pred
+pr.ls.int.ignored ;; predict(fSM, newmods=cbind(10), newscale=cbind(1,20), intercept=TRUE)$pred ;; predict(fSM, newmods=[[10]], newscale=[[1, 20]], intercept=True).pred
+pr.ls.int.ignored2 ;; predict(fSM, newmods=cbind(1,10), newscale=cbind(1,20), intercept=TRUE)$pred ;; predict(fSM, newmods=[[1, 10]], newscale=[[1, 20]], intercept=True).pred
+pr.ls.pitype.riley ;; G(predict(fSM, pi.type="Riley"), PFL) ;; G(predict(fSM, pi_type="Riley"), PFL)
+pr.ls.pitype.t ;; G(predict(fSM, pi.type="t"), PFL) ;; G(predict(fSM, pi_type="t"), PFL)
+pr.ls.pitype.simple ;; G(predict(fSM, pi.type="simple"), PFL) ;; G(predict(fSM, pi_type="simple"), PFL)
+pr.ls.pitype.df ;; predict(fSM, pi.type=7)$pred ;; predict(fSM, pi_type=7).pred
+pr.ls.newvi ;; G(predict(fSM, newvi=0.1), PFL) ;; G(predict(fSM, newvi=0.1), PFL)
+pr.ls.newvi.len ;; predict(fSM, newmods=c(10,30), newvi=c(0.1,0.2,0.3))$pred ;; predict(fSM, newmods=[10, 30], newvi=[0.1, 0.2, 0.3]).pred
+pr.ls.prob ;; G(predict(fSM, newmods=c(10,30), prob="<0"), "pred prob") ;; G(predict(fSM, newmods=[10, 30], prob="<0"), "pred prob")
+pr.ls.prob.t ;; G(predict(fSM, newmods=c(10,30), pi.type="t", prob=">-1"), "pred prob") ;; G(predict(fSM, newmods=[10, 30], pi_type="t", prob=">-1"), "pred prob")
+pr.ls.prob.adjust ;; predict(fSM, newmods=c(10,30), prob="<0", adjust=TRUE)$pred ;; predict(fSM, newmods=[10, 30], prob="<0", adjust=True).pred
+pr.ls.adjust ;; G(predict(fSM, newmods=c(10,30), newscale=c(10,30), adjust=TRUE), PFL) ;; G(predict(fSM, newmods=[10, 30], newscale=[10, 30], adjust=True), PFL)
+pr.ls.transf ;; G(predict(fS, transf=exp), PFL) ;; G(predict(fS, transf=np.exp), PFL)
+pr.ls.fe ;; G(predict(rma(yi, vi, data=bcg, scale=~ablat, test="knha")), PFL) ;; G(predict(rma(scale="~ ablat", test="knha")), PFL)
+# ---- anova (Wald tests of linear hypotheses)
+an.btt ;; G(anova(fM2, btt=2), "QM QMp") ;; G(anova(fM2, btt=2), "QM QMp")
+an.btt.23 ;; G(anova(fM2, btt=2:3), "QM QMp") ;; G(anova(fM2, btt=[2, 3]), "QM QMp")
+an.btt.bad ;; anova(fM2, btt=9)$QM ;; anova(fM2, btt=9).QM
+an.btt.knha ;; G(anova(fMK, btt=2), "QM QMp") ;; G(anova(fMK, btt=2), "QM QMp")
+an.btt.list ;; unlist(lapply(anova(fM2, btt=list(2, 3)), function(z) c(z$QM, z$QMp))) ;; np.concatenate([[a[k].QM, a[k].QMp] for k in a.keys()]) if (a := anova(fM2, btt=[[2], [3]])) else None
+an.btt.list.adj ;; unlist(lapply(anova(fM2, btt=list(2, 3), adjust="holm"), function(z) c(z$QM, z$QMp))) ;; np.concatenate([[a[k].QM, a[k].QMp] for k in a.keys()]) if (a := anova(fM2, btt=[[2], [3]], adjust="holm")) else None
+an.X ;; G(anova(fM2, X=c(0,1,0)), "QM QMp") ;; G(anova(fM2, X=[0, 1, 0]), "QM QMp")
+an.X.mat ;; G(anova(fM2, X=rbind(c(0,1,0), c(0,0,1))), "QM QMp") ;; G(anova(fM2, X=[[0, 1, 0], [0, 0, 1]]), "QM QMp")
+an.X.rhs ;; G(anova(fM2, X=c(0,1,0), rhs=0.1), "QM QMp") ;; G(anova(fM2, X=[0, 1, 0], rhs=0.1), "QM QMp")
+an.X.rhs.len ;; anova(fM2, X=c(0,1,0), rhs=c(1,2))$QM ;; anova(fM2, X=[0, 1, 0], rhs=[1, 2]).QM
+an.X.len ;; anova(fM2, X=c(0,1))$QM ;; anova(fM2, X=[0, 1]).QM
+an.X.chr ;; anova(fM2, X="a")$QM ;; anova(fM2, X="a").QM
+an.X.adjust ;; G(anova(fM2, X=rbind(c(0,1,0), c(0,0,1)), adjust="holm"), "QM QMp") ;; G(anova(fM2, X=[[0, 1, 0], [0, 0, 1]], adjust="holm"), "QM QMp")
+an.X.int.only ;; G(anova(fR, X=1), "QM QMp") ;; G(anova(fR, X=1), "QM QMp")
+an.att.plain ;; anova(fM2, att=1)$QS ;; anova(fM2, att=1).QS
+an.Z.plain ;; anova(fM2, Z=c(1,0))$QS ;; anova(fM2, Z=[1, 0]).QS
+an.ls.att ;; G(anova(fSM, att=2), "QS QSp") ;; G(anova(fSM, att=2), "QS QSp")
+an.ls.att.list ;; unlist(lapply(anova(fSM, att=list(1, 2)), function(z) c(z$QS, z$QSp))) ;; np.concatenate([[a[k].QS, a[k].QSp] for k in a.keys()]) if (a := anova(fSM, att=[[1], [2]])) else None
+an.ls.att.adj ;; unlist(lapply(anova(fSM, att=list(1, 2), adjust="bonferroni"), function(z) c(z$QS, z$QSp))) ;; np.concatenate([[a[k].QS, a[k].QSp] for k in a.keys()]) if (a := anova(fSM, att=[[1], [2]], adjust="bonferroni")) else None
+an.ls.att.rhs.list ;; anova(fSM, att=list(1, 2), rhs=0)$QS ;; anova(fSM, att=[[1], [2]], rhs=0).QS
+an.ls.Z ;; G(anova(fSM, Z=c(0,1)), "QS QSp") ;; G(anova(fSM, Z=[0, 1]), "QS QSp")
+an.ls.Z.mat ;; G(anova(fSM, Z=rbind(c(1,0), c(0,1))), "QS QSp") ;; G(anova(fSM, Z=[[1, 0], [0, 1]]), "QS QSp")
+an.ls.Z.rhs ;; G(anova(fSM, Z=c(0,1), rhs=0.1), "QS QSp") ;; G(anova(fSM, Z=[0, 1], rhs=0.1), "QS QSp")
+an.ls.Z.adj ;; G(anova(fSM, Z=rbind(c(1,0), c(0,1)), adjust="holm"), "QS QSp") ;; G(anova(fSM, Z=[[1, 0], [0, 1]], adjust="holm"), "QS QSp")
+an.ls.both ;; anova(fSM, att=2, Z=c(0,1))$QS ;; anova(fSM, att=2, Z=[0, 1]).QS
+an.ls.btt ;; G(anova(fSM, btt=2), "QM QMp") ;; G(anova(fSM, btt=2), "QM QMp")
+an.ls.default ;; G(anova(fSM), "QM QMp QS QSp") ;; G(anova(fSM), "QM QMp QS QSp")
+an.ls.nonnum ;; anova(fSM, Z="a")$QS ;; anova(fSM, Z="a").QS

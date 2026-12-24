@@ -1,0 +1,90 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "metafor for Python, Metafor for Julia. In R",
+   "span": true,
+   "python": "metafor for Python. In R",
+   "julia": "Metafor for Julia. In R"
+  },
+  {
+   "match": "the Python and Julia packages have their own fitting engine",
+   "span": true,
+   "python": "the Python package has its own fitting engine",
+   "julia": "the Julia package has its own fitting engine"
+  },
+  {
+   "match": "across the three languages.",
+   "span": true,
+   "python": "with R.",
+   "julia": "with R."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 119 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 119 quantities. 104 of them agree with R to within 1e-6. 15 differ by more than 1e-6; the largest difference is 6.1e-04. The quantities that differ are listed here:",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 119 quantities. 95 of them agree with R to within 1e-6. 24 differ by more than 1e-6; the largest difference is 1.9e-03. The quantities that differ are listed here:"
+  },
+  {
+   "match": "| Log odds ratio | UM.FS: estimate | 3.5e-12 | -2.0e-04 |",
+   "python": "| Section | Quantity | Python minus R |\n|---|---|---|\n| Log odds ratio | CM.EL: standard error | -1.7e-04 |\n| Log odds ratio | CM.EL: CI lower | 3.3e-04 |\n| Log odds ratio | CM.EL: CI upper | -3.3e-04 |\n| Log odds ratio | CM.EL: tau^2 | -1.4e-06 |\n| Log odds ratio | CM.EL: back-transformed CI lower | 4.2e-05 |\n| Log odds ratio | CM.EL: back-transformed CI upper | -1.7e-04 |\n| Log incidence rate ratio | UM.FS: estimate | 2.3e-05 |\n| Log incidence rate ratio | UM.FS: standard error | 9.5e-06 |\n| Log incidence rate ratio | UM.FS: CI lower | 3.9e-06 |\n| Log incidence rate ratio | UM.FS: CI upper | 4.1e-05 |\n| Log incidence rate ratio | UM.FS: tau^2 | 3.6e-05 |\n| Log incidence rate ratio | UM.FS: log-likelihood | 6.1e-04 |\n| Log incidence rate ratio | UM.FS: back-transformed estimate | 1.4e-05 |\n| Log incidence rate ratio | UM.FS: back-transformed CI lower | 1.6e-06 |\n| Log incidence rate ratio | UM.FS: back-transformed CI upper | 4.1e-05 |",
+   "julia": "| Section | Quantity | Julia minus R |\n|---|---|---|\n| Log odds ratio | UM.FS: estimate | -2.0e-04 |\n| Log odds ratio | UM.FS: standard error | 4.2e-05 |\n| Log odds ratio | UM.FS: CI lower | -2.8e-04 |\n| Log odds ratio | UM.FS: CI upper | -1.2e-04 |\n| Log odds ratio | UM.FS: tau^2 | 1.9e-04 |\n| Log odds ratio | UM.FS: log-likelihood | 1.9e-03 |\n| Log odds ratio | UM.FS: back-transformed estimate | -5.8e-05 |\n| Log odds ratio | UM.FS: back-transformed CI lower | -4.7e-05 |\n| Log odds ratio | UM.FS: back-transformed CI upper | -5.9e-05 |\n| Log odds ratio | CM.EL: standard error | -3.1e-04 |\n| Log odds ratio | CM.EL: CI lower | 6.1e-04 |\n| Log odds ratio | CM.EL: CI upper | -6.0e-04 |\n| Log odds ratio | CM.EL: tau^2 | -1.6e-06 |\n| Log odds ratio | CM.EL: back-transformed CI lower | 7.9e-05 |\n| Log odds ratio | CM.EL: back-transformed CI upper | -3.1e-04 |\n| Log incidence rate ratio | UM.FS: estimate | 2.3e-05 |\n| Log incidence rate ratio | UM.FS: standard error | 9.5e-06 |\n| Log incidence rate ratio | UM.FS: CI lower | 3.9e-06 |\n| Log incidence rate ratio | UM.FS: CI upper | 4.1e-05 |\n| Log incidence rate ratio | UM.FS: tau^2 | 3.6e-05 |\n| Log incidence rate ratio | UM.FS: log-likelihood | 6.1e-04 |\n| Log incidence rate ratio | UM.FS: back-transformed estimate | 1.4e-05 |\n| Log incidence rate ratio | UM.FS: back-transformed CI lower | 1.6e-06 |\n| Log incidence rate ratio | UM.FS: back-transformed CI upper | 4.0e-05 |"
+  },
+  {
+   "match": "`UM.FS`, odds ratio. Python reproduces the R estimate. Julia stops",
+   "python": "- `UM.FS`, odds ratio. Python reproduces the R estimate. R itself prints a convergence warning from lme4 for this fit\n  (a gradient larger than its tolerance), so the R value is not an exact optimum either.",
+   "julia": "- `UM.FS`, odds ratio. Julia stops at a slightly different point, with a log-likelihood\n  that is higher than the one R gives (by about 0.002). R itself prints a convergence warning from lme4 for this fit\n  (a gradient larger than its tolerance), so the R value is not an exact optimum either. The estimates differ in the fourth decimal."
+  },
+  {
+   "match": "`UM.FS`, incidence rate ratio. Python and Julia agree with each other",
+   "python": "- `UM.FS`, incidence rate ratio. Python reaches a log-likelihood about 0.0006 higher than R. The estimates differ in the fifth decimal.",
+   "julia": "- `UM.FS`, incidence rate ratio. Julia reaches a log-likelihood about 0.0006 higher than R. The estimates differ in the fifth decimal."
+  },
+  {
+   "match": "Python minus R is -1.7e-04 and Julia minus R is -3.1e-04",
+   "python": "- `CM.EL`, odds ratio. The estimate and the log-likelihood agree with R. The standard error does not: Python minus R is -1.7e-04, and the interval limits move with it (see the table above). The standard error comes from a numerically\n  differentiated Hessian of a likelihood that contains one numerical integral per trial. I did not trace which step produces the difference, so I give no cause. The next subsection reports how stable the values are from run to run.",
+   "julia": "- `CM.EL`, odds ratio. The estimate and the log-likelihood agree with R. The standard error does not: Julia minus R is -3.1e-04, and the interval limits move with it (see the table above). The standard error comes from a numerically\n  differentiated Hessian of a likelihood that contains one numerical integral per trial. I did not trace which step produces the difference, so I give no cause. The next subsection reports how stable the values are from run to run."
+  },
+  {
+   "match": "I fitted the `CM.EL` odds ratio model in a fresh process several times per language",
+   "python": "I fitted the `CM.EL` odds ratio model in a fresh process several times per language (`repeat_cmel.R`, `repeat_cmel.py`; the raw values are in `repeat_cmel.txt`):",
+   "julia": "I fitted the `CM.EL` odds ratio model in a fresh process several times per language (`repeat_cmel.R`, `repeat_cmel.jl`; the raw values are in `repeat_cmel.txt`):"
+  },
+  {
+   "match": "| Language | Fresh runs | Smallest standard error",
+   "python": "| Language | Fresh runs | Smallest standard error | Largest standard error | Spread |\n|---|---|---|---|---|\n| Python | 10 | 0.35098408806732023 | 0.35098408806732023 | 0.0e+00 |\n| R | 10 | 0.3511508518522245 | 0.3511508518522245 | 0.0e+00 |",
+   "julia": "| Language | Fresh runs | Smallest standard error | Largest standard error | Spread |\n|---|---|---|---|---|\n| Julia | 10 | 0.35084225536480307 | 0.35084225536480307 | 0.0e+00 |\n| R | 10 | 0.3511508518522245 | 0.3511508518522245 | 0.0e+00 |"
+  },
+  {
+   "match": "Within each language the value was the same to all 17 digits",
+   "python": "Within each language the value was the same to all 17 digits in every run.",
+   "julia": "keep"
+  },
+  {
+   "match": "Compare the log-likelihood rows between languages, not between models.",
+   "span": true,
+   "python": "Compare the log-likelihood rows between R and Python, not between models.",
+   "julia": "Compare the log-likelihood rows between R and Julia, not between models."
+  },
+  {
+   "match": "- In Python and Julia, `rma.glmm` is fitted by each package's own engine;",
+   "span": true,
+   "python": "- In Python, `rma.glmm` is fitted by the package's own engine;",
+   "julia": "- In Julia, `rma.glmm` is fitted by the package's own engine;"
+  },
+  {
+   "match": "The experimental measures `\"RR\"`",
+   "python": "- The experimental measures `\"RR\"`, `\"RD\"`, `\"PR\"` and `\"PLN\"` of `rma.glmm`, which use log and identity links. I tried each on the catheter data of part 1 (`exper.R`, `exper.py`). R prints a warning that the measure is experimental. The outcome differs between R and Python:",
+   "julia": "- The experimental measures `\"RR\"`, `\"RD\"`, `\"PR\"` and `\"PLN\"` of `rma.glmm`, which use log and identity links. I tried each on the catheter data of part 1 (`exper.R`, `exper.jl`). R and Julia print a warning that the measure is experimental. The outcome differs by data:"
+  },
+  {
+   "match": "\"Fit failed\" is the message that the model could not be fitted",
+   "python": "  \"Fit failed\" is the message that the model could not be fitted to these data; it is not a missing feature. `\"PR\"` fails in R as well as in Python on these data, so that failure is a property of the data and the identity link, not of one package.\n  Python has no `\"RR\"` or `\"RD\"` models at all (it raises a not-implemented error) and, unlike R, it fails to fit `\"PLN\"` here.\n  Nothing else on this page needs these measures.",
+   "julia": "  \"Fit failed\" is the message that the model could not be fitted to these data; it is not a missing feature. `\"RD\"` and `\"PR\"` fail in R as well as in Julia on these data, so those two failures are a property of the data and the identity link, not of one package.\n  In Julia `\"RR\"` and `\"PLN\"` do run, as in R.\n  Nothing else on this page needs these measures."
+  },
+  {
+   "match": "(`retfit`, `retdat`) are not available in Python.",
+   "python": "keep",
+   "julia": "drop"
+  }
+ ]
+}

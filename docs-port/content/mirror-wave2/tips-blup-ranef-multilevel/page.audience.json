@@ -1,0 +1,25 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The scripts that produced the saved results (`blup.R`, `blup.py`, `blup.jl`) run these snippets and write the numbers to `results_R.json`, `results_Python.json` and `results_Julia.json`. The results of `ranef()` are a named list of data frames in R, a dictionary of objects with fields `intrcpt`, `se`, `pi_lb`, `pi_ub` and `rownames` in Python, and a list of named tuples in Julia (the key for the school term is `Symbol(\"district/school\")`). In Julia the argument `struct` is written `struct_` because `struct` is a Julia keyword.",
+   "python": "The scripts that produced the saved results (`blup.R`, `blup.py`) run these snippets and write the numbers to `results_R.json` and `results_Python.json`. The results of `ranef()` are a named list of data frames in R and a dictionary of objects with fields `intrcpt`, `se`, `pi_lb`, `pi_ub` and `rownames` in Python.",
+   "julia": "The scripts that produced the saved results (`blup.R`, `blup.jl`) run these snippets and write the numbers to `results_R.json` and `results_Julia.json`. The results of `ranef()` are a named list of data frames in R and a list of named tuples in Julia (the key for the school term is `Symbol(\"district/school\")`). In Julia the argument `struct` is written `struct_` because `struct` is a Julia keyword."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 46 quantities. The check column uses the scaled difference |a - b| / max(1, |a|) against a tolerance of 1e-6. The largest scaled difference is 2.8e-10 and 0 quantities exceed the tolerance, so the predicted random effects, their standard errors, prediction intervals, covariance matrices and the combined study predictions agree between the three languages to optimiser accuracy.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 46 quantities. The check column uses the scaled difference |a - b| / max(1, |a|) against a tolerance of 1e-6. The largest scaled difference is 2.8e-10 and 0 quantities exceed the tolerance, so the predicted random effects, their standard errors, prediction intervals, covariance matrices and the combined study predictions agree between R and Python to optimiser accuracy.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 46 quantities. The check column uses the scaled difference |a - b| / max(1, |a|) against a tolerance of 1e-6. The largest scaled difference is 2.8e-10 and 0 quantities exceed the tolerance, so the predicted random effects, their standard errors, prediction intervals, covariance matrices and the combined study predictions agree between R and Julia to optimiser accuracy."
+  },
+  {
+   "match": "- **`blup()` for `rma.mv()` fits** does not exist in R either. In Python the call raises the same message as R (\"no applicable method for 'blup'\"). In Julia it fails with an internal field error (the model has no `weights` field) instead of a clear message. Use `ranef()` as shown. Tested in all three languages on the model above.",
+   "python": "- **`blup()` for `rma.mv()` fits** does not exist in R either. In Python the call raises the same message as R (\"no applicable method for 'blup'\"). Use `ranef()` as shown. Tested in R and Python on the model above.",
+   "julia": "- **`blup()` for `rma.mv()` fits** does not exist in R either. In Julia it fails with an internal field error (the model has no `weights` field) instead of a clear message. Use `ranef()` as shown. Tested in R and Julia on the model above."
+  },
+  {
+   "match": "- Nothing else needed for this page is missing. In particular, `ranef()` for `struct = \"GEN\"` works in Python and Julia (tested above, same values as R), although the source of the Julia copy suggested otherwise.",
+   "python": "- Nothing else needed for this page is missing. In particular, `ranef()` for `struct = \"GEN\"` works in Python (tested above, same values as R).",
+   "julia": "- Nothing else needed for this page is missing. In particular, `ranef()` for `struct = \"GEN\"` works in Julia (tested above, same values as R), although the source of the Julia copy suggested otherwise."
+  }
+ ]
+}

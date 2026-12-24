@@ -1,0 +1,162 @@
+[
+ {
+  "r_name": "metafor-package",
+  "native_name": null,
+  "r_signature": "(no usage: help topic for the package, aliases metafor-package and metafor)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not applicable: this is a help page, not a function.",
+  "behaviour_differences": [
+   "R has a help page describing the whole package. The Python package has no function or object with this name; its documentation is the reference pages of this site."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "escalc",
+  "native_name": "escalc",
+  "r_signature": "escalc(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni, yi, vi, sei, data, slab, flip, subset, include, add=1/2, to=\"only0\", drop00=FALSE, vtype=\"LS\", correct=TRUE, cutoff, var.names=c(\"yi\",\"vi\"), add.measure=FALSE, append=TRUE, replace=TRUE, digits, ...)",
+  "native_signature": "escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, fi=None, pi=None, sdi=None, r2i=None, mini=None, maxi=None, ni=None, yi=None, vi=None, sei=None, data=None, slab=None, flip=None, subset=None, include=None, add=None, to='only0', drop00=False, vtype='LS', correct=True, cutoff=None, var_names=('yi','vi'), add_measure=False, append=True, replace=True, digits=None, **kwargs)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ],
+   [
+    "add.measure",
+    "add_measure"
+   ]
+  ],
+  "returns_difference": "R returns a data frame of class escalc. Python returns an Escalc object (not a pandas DataFrame) holding named numpy columns, with row names stored as text starting at \"1\", and the measure, ni and slab kept as attributes; pandas.DataFrame(obj.to_dict()) converts it. Missing values are R-style NA stored as a special NaN (not pandas NA).",
+  "behaviour_differences": [
+   "R looks up column names without quotes; in Python you pass an array or the column name as a string.",
+   "The default for add is written as 1/2 in R; in Python it is None and the function then uses 0.5, or 0 for the measures AS, PHI, ZPHI, RTET, ZTET, IRSD, PAS, PFT, IRS and IRFT.",
+   "The extra arguments onlyo1, addyi and addvi are passed as keyword arguments; any other extra argument is ignored with a warning.",
+   "The old R formula and weights interface is refused with an error."
+  ],
+  "match_with_R": "measured with gaps: recorded group result is 2254 passes against 2491 R cases (about 40 of the 90 measures, plus slab, subset, flip and append); RTET agrees to 2e-9 on the same arm64 machine only",
+  "where": "src/metafor/escalc.py:647",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rcalc",
+  "native_name": "rcalc",
+  "r_signature": "rcalc(x, ni, data, rtoz=FALSE, nfun=\"min\", sparse=FALSE, ...)",
+  "native_signature": "rcalc(x, ni=None, data=None, rtoz=False, nfun='min', sparse=False, **kwargs)",
+  "argument_renames": [],
+  "returns_difference": "R returns a list with elements dat (data frame) and V (matrix). Python returns a dict {'dat': RFrame, 'V': RArray}, or a list of such dicts when simplify=False, or both entries None for a 0x0 or 1x1 matrix.",
+  "behaviour_differences": [
+   "x is a formula string such as 'ri ~ var1 + var2 | study', a square matrix, or a list or dict of matrices.",
+   "ni has no default and must be supplied; leaving it out is an error.",
+   "Extra arguments accepted are upper, simplify, rowid, vnames and noid; others are ignored with a warning."
+  ],
+  "match_with_R": "measured within tolerance (group result for the reshape functions: 979 passes against 978 R cases, gaps recorded as none; tolerance not recorded in the data)",
+  "where": "src/metafor/reshape.py:1663",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vcalc",
+  "native_name": "vcalc",
+  "r_signature": "vcalc(vi, cluster, subgroup, obs, type, time1, time2, grp1, grp2, w1, w2, data, rho, phi, rvars, checkpd=TRUE, nearpd=FALSE, sparse=FALSE, ...)",
+  "native_signature": "vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=None, grp1=None, grp2=None, w1=None, w2=None, data=None, rho=None, phi=None, rvars=None, checkpd=True, nearpd=False, sparse=False, retdat=False)",
+  "argument_renames": [],
+  "returns_difference": "R returns the variance-covariance matrix (a sparse Matrix object when sparse=TRUE). Python always returns a dense numpy array (k by k) with the same values, even when sparse=True.",
+  "behaviour_differences": [
+   "R's extra arguments (nearPD settings and retdat) become the explicit retdat argument in Python. retdat=True raised a not-implemented error when this record was written; it works now (checked on fresh R cases with retdat, labelled and list rho, sparse type, 1 December ledger). The R nearPD settings were not checked in this record.",
+   "rvars is a list of column names of data, or a string 'first:last' naming a range of columns."
+  ],
+  "match_with_R": "measured within tolerance (32 of 32 R cases at 1e-10; from the group's own report only)",
+  "where": "src/metafor/vcalc.py:94",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.wald",
+  "native_name": "conv_wald",
+  "r_signature": "conv.wald(out, ci.lb, ci.ub, zval, pval, n, data, include, level=95, transf, check=TRUE, var.names, append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, data=None, include=None, level=95, transf=False, check=True, var_names=None, append=True, replace='ifna', **ddd)",
+  "argument_renames": [
+   [
+    "ci.lb",
+    "ci_lb"
+   ],
+   [
+    "ci.ub",
+    "ci_ub"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame with yi and vi columns (appended to data when append=TRUE). Python returns the same kind of table as its own frame class (not pandas), with missing values stored as R-style NA.",
+  "behaviour_differences": [
+   "Only the extra argument cifac is accepted; others raise an error.",
+   "transf defaults to False in Python (R leaves it missing)."
+  ],
+  "match_with_R": "measured within tolerance (group result: Recorded as one group result for helpers and conversions (1121 passes against 1120 R cases); tolerance not recorded in the data)",
+  "where": "src/metafor/conv.py:313",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.delta",
+  "native_name": "conv_delta",
+  "r_signature": "conv.delta(yi, vi, ni, data, include, transf, var.names, append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, var_names=None, append=True, replace='ifna', **dots)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame of transformed yi and vi. Python returns the same kind of table as its own frame class (not pandas), with R-style NA for missing values.",
+  "behaviour_differences": [
+   "transf is a Python function; the derivative used for the variance is found numerically, as in R.",
+   "Extra arguments are passed on to transf, and an argument whose name partly matches func, method or side raises an error.",
+   "yi, vi and transf must be given; otherwise an error is raised."
+  ],
+  "match_with_R": "measured within tolerance (group result: Recorded as one group result for helpers and conversions (1121 passes against 1120 R cases); tolerance not recorded in the data)",
+  "where": "src/metafor/conv.py:212",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.fivenum",
+  "native_name": "conv_fivenum",
+  "r_signature": "conv.fivenum(min, q1, median, q3, max, n, data, include, method=\"default\", dist=\"norm\", transf=TRUE, test=TRUE, var.names=c(\"mean\",\"sd\"), append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data=None, include=None, method='default', dist='norm', transf=True, test=True, var_names=('mean','sd'), append=True, replace='ifna', **ddd)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame with mean and sd columns. Python returns the same kind of table as its own frame class (not pandas), with R-style NA for missing values.",
+  "behaviour_differences": [
+   "The methods \"qe\", \"bc\", \"mln\" (translated from estmeansd) and \"blue\" (translated from metaBLUE) run in Python without those R packages. qe uses SciPy where R uses its own qgamma and qbeta, so it agrees with R to about 1e-10, or about 1e-5 when the gamma distribution is chosen. The methods qe, bc and mln need the optional add-on metafor-estmeansd (GPL-3.0-or-later); install it from the addons/estmeansd folder of the repository.",
+   "Only the extra arguments verbose and seed are accepted."
+  ],
+  "match_with_R": "measured within tolerance (checked by a second person against fresh R 5.3-4 runs (PYFIX17-VERIFY, PYFIX18-VERIFY): blue to 3.4e-15, bc to 4.5e-15, mln to 4.1e-15 (bc and mln with seed=), qe to about 1e-10 (about 1e-5 when the gamma distribution is chosen); R's distribution choice and NA pattern reproduced in 500 of 500 random inputs; R's skewness-test carry-over after a skipped row reproduced. The methods qe, bc and mln need the optional add-on metafor-estmeansd (GPL-3.0-or-later))",
+  "where": "src/metafor/conv.py:637",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.2x2",
+  "native_name": "conv_2x2",
+  "r_signature": "conv.2x2(ori, ri, x2i, ni, n1i, n2i, sens, spec, ppv, npv, correct=TRUE, drop01=TRUE, data, include, var.names=c(\"ai\",\"bi\",\"ci\",\"di\"), append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None, spec=None, ppv=None, npv=None, correct=True, drop01=True, data=None, include=None, var_names=('ai','bi','ci','di'), append=True, replace='ifna', **ddd)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame with columns ai, bi, ci, di (cell counts). Python returns the same kind of table as its own frame class (not pandas), with R-style NA for missing values.",
+  "behaviour_differences": [
+   "The method (\"simple\", \"optim\" or \"search\") is passed as an extra keyword argument; the default is \"optim\".",
+   "Cell counts are rounded to whole numbers as in R."
+  ],
+  "match_with_R": "measured within tolerance (group result: Recorded as one group result for helpers and conversions (1121 passes against 1120 R cases); tolerance not recorded in the data)",
+  "where": "src/metafor/conv.py:452",
+  "status": "confirmed"
+ }
+]

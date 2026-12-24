@@ -1,0 +1,96 @@
+{
+ "stepcon": {
+  "status": "error",
+  "kind": "not implemented"
+ },
+ "optimizer_BFGS": {
+  "status": "ok",
+  "beta": [
+   0.13279956740484605
+  ],
+  "tau2": [
+   0.08112832942382636
+  ],
+  "delta": [
+   1.0,
+   0.5484540597055666
+  ],
+  "ll": [
+   -44.46435925714779
+  ]
+ },
+ "optimizer_Nelder-Mead": {
+  "status": "ok",
+  "beta": [
+   0.13283252538667395
+  ],
+  "tau2": [
+   0.08112689960490674
+  ],
+  "delta": [
+   1.0,
+   0.54850706241375
+  ],
+  "ll": [
+   -44.46435944441224
+  ]
+ },
+ "optimizer_nlminb": {
+  "status": "ok",
+  "beta": [
+   0.13279939643201147
+  ],
+  "tau2": [
+   0.0811282290305515
+  ],
+  "delta": [
+   1.0,
+   0.5484533897269491
+  ],
+  "ll": [
+   -44.46435925713942
+  ]
+ },
+ "optimizer_nlm": {
+  "status": "error",
+  "kind": "not implemented"
+ },
+ "optimizer_bobyqa": {
+  "status": "error",
+  "kind": "not implemented"
+ },
+ "optimizer_ucminf": {
+  "status": "error",
+  "kind": "not implemented"
+ },
+ "optimizer_nloptr": {
+  "status": "error",
+  "kind": "not implemented"
+ },
+ "plot_ci_wald": {
+  "status": "ok",
+  "ys_lb": [
+   1.0,
+   0.059420894435886995,
+   0.059420894435886995
+  ],
+  "ys_ub": [
+   1.0,
+   1.0374872249752463,
+   1.0374872249752463
+  ]
+ },
+ "plot_ci_boot": {
+  "status": "ok",
+  "ys_lb": [
+   1.0,
+   0.0728356790892721,
+   0.0728356790892721
+  ],
+  "ys_ub": [
+   1.0,
+   0.9968727217164172,
+   0.9968727217164172
+  ]
+ }
+}

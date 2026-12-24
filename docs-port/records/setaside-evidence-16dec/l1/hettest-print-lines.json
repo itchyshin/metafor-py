@@ -1,0 +1,10 @@
+{
+ "uk2_REML/hettest/boot=False/print": {
+  "r_line": "X^2(df = 1) = 0.0000, p = 1.0000",
+  "pkg_line": "X^2(df = 1) = NA, p = NA"
+ },
+ "uk2_REML/hettest/boot=False,test=wald/print": {
+  "r_line": "X^2(df = 1) = NA, p = NA",
+  "pkg_line": "X^2(df = 1) = -0.0000, p = 1.0000"
+ }
+}

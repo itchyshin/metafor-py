@@ -1,0 +1,233 @@
+{
+  "topic": "aggregate.escalc",
+  "title": "Aggregate Multiple Estimates Within Studies",
+  "r_functions": [
+    "aggregate",
+    "aggregate.escalc"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "aggregate_escalc",
+        "r_name": "aggregate.escalc",
+        "signature": "aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct=\"CS\", rho=None, phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False, subset=None, select=None, digits=<from x>, var_names=None)"
+      }
+    ]
+  },
+  "description": "Function to aggregate multiple estimates belonging to the same study (or to the same level of some other clustering variable) into a single combined estimate.",
+  "usage": [
+    "aggregate_escalc(x, cluster, time=None, obs=None, V=None, struct=\"CS\", rho=None, phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False, subset=None, select=None, digits=None, var_names=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "",
+      "description": "an Escalc object (as created by escalc()).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cluster",
+      "native_name": "cluster",
+      "default": "None",
+      "description": "vector to specify the clustering variable (e.g., study). A string names a column of x; a callable receives the columns and returns the variable.",
+      "availability": "available",
+      "note": "Required."
+    },
+    {
+      "r_name": "time",
+      "native_name": "time",
+      "default": "None",
+      "description": "optional vector to specify the time points (only relevant when struct=\"CAR\", \"CS+CAR\", or \"CS*CAR\"). Can also name a column of x.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "obs",
+      "native_name": "obs",
+      "default": "None",
+      "description": "optional vector to distinguish different estimates measured at the same time point (only relevant when struct=\"CS*CAR\"). Can also name a column of x.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "V",
+      "native_name": "V",
+      "default": "None",
+      "description": "optional argument to specify the variance-covariance matrix of the sampling errors. If unspecified, argument struct is used to specify the variance-covariance structure.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "struct",
+      "native_name": "struct",
+      "default": "\"CS\"",
+      "description": "string to specify the variance-covariance structure of the sampling errors within the same cluster (either \"ID\", \"CS\", \"CAR\", \"CS+CAR\", or \"CS*CAR\"). See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "rho",
+      "native_name": "rho",
+      "default": "None",
+      "description": "value of the correlation of the sampling errors within clusters (when struct=\"CS\", \"CS+CAR\", or \"CS*CAR\"). Can also be a vector with the value of the correlation for each cluster.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "phi",
+      "native_name": "phi",
+      "default": "None",
+      "description": "value of the autocorrelation of the sampling errors within clusters (when struct=\"CAR\", \"CS+CAR\", or \"CS*CAR\"). Can also be a vector with the value of the autocorrelation for each cluster.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "weighted",
+      "native_name": "weighted",
+      "default": "True",
+      "description": "logical to specify whether estimates within clusters should be aggregated using inverse-variance weighting (the default is True). If set to False, unweighted averages are computed.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "checkpd",
+      "native_name": "checkpd",
+      "default": "True",
+      "description": "logical to specify whether to check that the variance-covariance matrices of the sampling errors within clusters are positive definite (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "fun",
+      "native_name": "fun",
+      "default": "None",
+      "description": "optional sequence of three functions for aggregating other variables besides the estimates within clusters (for numeric/integer variables, for logicals, and for all other types, respectively).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "na.rm",
+      "native_name": "na_rm",
+      "default": "True",
+      "description": "logical to specify whether missing values should be removed before aggregating values within clusters (the default is True). Can also be a pair of logicals (the first pertaining to the estimates, the second to all other variables).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "addk",
+      "native_name": "addk",
+      "default": "False",
+      "description": "logical to specify whether to add the cluster size as a new variable (called ki) to the dataset (the default is False).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "optional (logical or numeric) vector to specify the subset of rows to include when aggregating the estimates (numeric values are 1-based row numbers, negative values exclude rows, as in R).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "select",
+      "native_name": "select",
+      "default": "None",
+      "description": "optional vector to specify the names (or 0-based positions) of the variables to include in the aggregated dataset.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "taken from x",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "var.names",
+      "native_name": "var_names",
+      "default": "None",
+      "description": "optional vector with two strings to specify the name of the variable that contains the estimates and the name of the variable with the corresponding sampling variances (when unspecified, the function attempts to set these automatically based on the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "aggregate_escalc() takes no further arguments; unknown keyword arguments raise an error."
+    }
+  ],
+  "details": [
+    "In meta-analyses, one can often extract multiple estimates from the same study. Ideally, such structures should be analyzed using an appropriate multilevel/multivariate model as can be fitted with the rma_mv() function. However, there may occasionally be reasons for aggregating multiple estimates belonging to the same study (or to the same level of some other clustering variable) into a single combined estimate. The present function can be used for this purpose.",
+    "The input must be an Escalc object; a plain data frame does not work. One can turn a regular data frame (containing the estimates and the corresponding sampling variances) into an Escalc object with the escalc() function (e.g., escalc(measure=\"SMD\", yi=\"yi\", vi=\"vi\", data=df)). See the 'Examples' below for an illustration of this.",
+    "The cluster variable is used to specify which estimates belong to the same study/cluster.",
+    "In the simplest case, the estimates within clusters (or, to be precise, their sampling errors) are assumed to be independent. This is usually a safe assumption as long as each study participant (or whatever the study units are) only contributes data to a single estimate. For example, if a study provides effect size estimates for male and female subjects separately, then the sampling errors can usually be assumed to be independent. In this case, one can set struct=\"ID\" and multiple estimates within the same cluster are combined using standard inverse-variance weighting (i.e., using weighted least squares) under the assumption of independence.",
+    "In other cases, the estimates within clusters cannot be assumed to be independent. For example, if multiple effect size estimates are computed for the same group of subjects (e.g., based on different scales to measure some construct of interest), then the estimates are likely to be correlated. If the actual correlation between the estimates is unknown, one can often still make an educated guess and set argument rho to this value, which is then assumed to be the same for all pairs of estimates within clusters when struct=\"CS\" (for a compound symmetric structure). Multiple estimates within the same cluster are then combined using inverse-variance weighting taking their correlation into consideration (i.e., using generalized least squares). One can also specify a different value of rho for each cluster by passing a vector (of the same length as the number of clusters) to this argument.",
+    "If multiple effect size estimates are computed for the same group of subjects at different time points, then it may be more sensible to assume that the correlation between the estimates decreases as a function of the distance between the time points. If so, one can specify struct=\"CAR\" (for a continuous-time autoregressive structure), set phi to the autocorrelation (for two estimates one time-unit apart), and use argument time to specify the actual time points corresponding to the estimates. The correlation between two estimates, y_it and y_it', in the ith cluster, with time points time_it and time_it', is then given by φ^|time_it − time_it'|. One can also specify a different value of phi for each cluster by passing a vector (of the same length as the number of clusters) to this argument.",
+    "One can also combine the compound symmetric and autoregressive structures if there are multiple time points and multiple effect size estimates available at these time points. One option is struct=\"CS+CAR\". In this case, one must specify the time argument and both rho and phi. The correlation between two estimates, y_it and y_it', in the ith cluster, with time points time_it and time_it', is then given by ρ + (1 − ρ) φ^|time_it − time_it'|.",
+    "Alternatively, one can specify struct=\"CS*CAR\". In this case, one must specify both the time and obs arguments and both rho and phi. The correlation between two estimates, y_ijt and y_ijt', with the same value for obs but different values for time, is then given by φ^|time_ijt − time_ijt'|, the correlation between two estimates, y_ijt and y_ij't, with different values for obs but the same value for time, is then given by ρ, and the correlation between two estimates, y_ijt and y_ij't', with different values for obs and different values for time, is then given by ρ × φ^|time_ijt − time_ijt'|.",
+    "Finally, if one actually knows the correlation (and hence the covariance) between each pair of estimates (or has an approximation thereof), one can also specify the entire variance-covariance matrix of the estimates (or more precisely, their sampling errors) via the V argument (in this case, arguments struct, time, obs, rho, and phi are ignored). Note that the vcalc() function can be used to construct such a V matrix and provides even more flexibility for specifying various types of dependencies. See the 'Examples' below for an illustration of this.",
+    "Instead of using inverse-variance weighting (i.e., weighted/generalized least squares) to combine the estimates within clusters, one can set weighted=False in which case the estimates are averaged within clusters without any weighting (although the correlations between estimates as specified are still taken into consideration).",
+    "Other variables (besides the estimates) will also be aggregated to the cluster level. By default, numeric/integer type variables are averaged, logicals are also averaged (yielding the proportion of True values), and for all other types of variables (e.g., strings or factors) the most frequent category/level is returned. One can also specify three functions via the fun argument for aggregating variables belonging to these three types.",
+    "Argument na_rm controls how missing values should be handled. By default, any missing estimates are first removed before aggregating the non-missing values within each cluster. The same applies when aggregating the other variables. One can also specify a pair of logicals for the na_rm argument to control how missing values should be handled when aggregating the estimates and when aggregating all other variables."
+  ],
+  "value": {
+    "summary": "An Escalc object (R class c(\"escalc\",\"data.frame\")) that contains the (selected) variables aggregated to the cluster level. The object is formatted and printed with print_escalc() (or print()).",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "escalc",
+    "vcalc",
+    "summary_escalc",
+    "rma_mv"
+  ],
+  "examples": {
+    "file": "examples/rd/aggregate.escalc.py",
+    "note": "Translation of the examples of the R help page."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "cluster",
+    "time",
+    "obs",
+    "V",
+    "struct",
+    "rho",
+    "phi",
+    "weighted",
+    "checkpd",
+    "fun",
+    "na.rm",
+    "addk",
+    "subset",
+    "select",
+    "digits",
+    "var.names",
+    "..."
+  ]
+}

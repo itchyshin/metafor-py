@@ -1,0 +1,15 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The snippets run on their own once the packages are installed (the Julia figure needs CairoMakie). The scripts that produced the",
+   "python": "The snippets run on their own once the packages are installed . The scripts that produced the\nsaved results (`remh.R`, `remh.py`) run these snippets and write the numbers to a results file; `build_page.py` turns\nthe results files into this page.",
+   "julia": "The snippets run on their own once the packages are installed  (the Julia figure needs CairoMakie). The scripts that produced the\nsaved results (`remh.R`, `remh.jl`) run these snippets and write the numbers to a results file; `build_page.py` turns\nthe results files into this page."
+  },
+  {
+   "match": "Nothing needed for this page is missing in Python or Julia.",
+   "python": "Nothing needed for this page is missing in Python.",
+   "julia": "Nothing needed for this page is missing in Julia."
+  }
+ ]
+}

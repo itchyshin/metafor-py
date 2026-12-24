@@ -1,0 +1,6 @@
+print(res)
+print(res_fe)
+print(mr)
+print(mr_n)
+print(resz)
+print(mrz)

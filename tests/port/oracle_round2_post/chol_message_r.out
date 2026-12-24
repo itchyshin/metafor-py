@@ -1,0 +1,54 @@
+DL z rstudent 	 OK 
+DL z influence 	 OK 
+DL z cooks.distance 	 OK 
+DL z dfbetas 	 OK 
+DL z dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+DL z covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+DL z hatvalues 	 OK 
+DL z rstandard 	 OK 
+DL knha rstudent 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+DL knha influence 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+DL knha cooks.distance 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+DL knha dfbetas 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+DL knha dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+DL knha covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+DL knha hatvalues 	 OK 
+DL knha rstandard 	 OK 
+EE z rstudent 	 OK 
+EE z influence 	 OK 
+EE z cooks.distance 	 OK 
+EE z dfbetas 	 OK 
+EE z dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+EE z covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+EE z hatvalues 	 OK 
+EE z rstandard 	 OK 
+EE knha rstudent 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+EE knha influence 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+EE knha cooks.distance 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+EE knha dfbetas 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+EE knha dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+EE knha covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+EE knha hatvalues 	 OK 
+EE knha rstandard 	 OK 
+REML z rstudent 	 OK 
+REML z influence 	 OK 
+REML z cooks.distance 	 OK 
+REML z dfbetas 	 OK 
+REML z dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+REML z covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+REML z hatvalues 	 OK 
+REML z rstandard 	 OK 
+REML knha rstudent 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+REML knha influence 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+REML knha cooks.distance 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+REML knha dfbetas 	 ERR error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order 1 is not positive 
+REML knha dffits 	 ERR no applicable method for 'dffits' applied to an object of class "c('rma.uni', 'rma')" 
+REML knha covratio 	 ERR lm object does not have a proper 'qr' component.
+ Rank zero or should not have used lm(.., qr=FALSE). 
+REML knha hatvalues 	 OK 
+REML knha rstandard 	 OK 

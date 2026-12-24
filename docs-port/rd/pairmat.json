@@ -1,0 +1,103 @@
+{
+  "topic": "pairmat",
+  "title": "Construct a Pairwise Contrast Matrix for 'rma' Objects",
+  "r_functions": [
+    "pairmat"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "pairmat",
+        "r_name": "pairmat",
+        "signature": "pairmat(x=None, btt=None, btt2=None, **kwargs)"
+      }
+    ]
+  },
+  "description": "Functions to construct a matrix of pairwise contrasts for fitted models (R class \"rma\").",
+  "usage": [
+    "pairmat(x, btt=None, btt2=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "None",
+      "description": "a fitted model (R class \"rma\", e.g., from rma_uni(), rma_mv() or rma_glmm()).",
+      "availability": "available",
+      "note": "In R, x can be left out inside a call to anova() or predict(). In Python the model is not passed on automatically, so x should always be given (e.g., anova(res, X=pairmat(res, btt=\"alloc\"))). An index vector or string given as the first argument is taken as btt."
+    },
+    {
+      "r_name": "btt",
+      "native_name": "btt",
+      "default": "None",
+      "description": "vector of indices (1-based, as in R; negative values exclude) to specify for which coefficients pairwise contrasts should be constructed. Can also be a string to search for (as a regular expression) in the coefficient names. See 'Details'.",
+      "availability": "available",
+      "note": "Required."
+    },
+    {
+      "r_name": "btt2",
+      "native_name": "btt2",
+      "default": "None",
+      "description": "optional argument to specify a second set of coefficients that should also be included in the contrast matrix.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**kwargs",
+      "default": "",
+      "description": "other arguments. fixed=True matches a btt string literally instead of as a regular expression; other names are disregarded with a warning.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "A contrast matrix (RArray) with one row per contrast, holding -1 and +1 entries, with rows named \"<name_i>-<name_j>\" (rows for btt2 come first).",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_glmm",
+    "rma_mv",
+    "anova",
+    "predict"
+  ],
+  "examples": {
+    "file": "examples/rd/pairmat.py",
+    "note": "Translation of the examples of the R help page."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Details",
+      "paragraphs": [
+        "When a meta-regression model includes a categorical moderator variable (i.e., a factor), there is often interest in testing whether the coefficients representing the various levels of the factor differ significantly from each other. The present function constructs the pairwise contrast matrix between all factor levels for a particular factor, which can be used together with the anova() function to carry out such tests and the predict() function to obtain corresponding confidence intervals.",
+        "The x argument is used to specify a meta-regression model and the btt argument the indices of the coefficients for which pairwise contrasts should be constructed. For example, with btt=[2, 3, 4], contrasts are formed based on the second, third, and fourth coefficient of the model. Instead of specifying the coefficient numbers, one can specify a string for btt. In that case, a regular-expression search is used to find all coefficient names that match the string.",
+        "At times, it may be useful to include a second set of coefficients in the contrast matrix (not as pairwise contrasts, but as 'main effects'). This can be done via the btt2 argument.",
+        "In R, when the function is used in a call to anova() or predict(), argument x does not need to be specified, as the contrast matrix is then constructed based on the model object passed to anova() or predict(). In Python, pass the model explicitly. See below for examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "btt",
+    "btt2",
+    "..."
+  ]
+}

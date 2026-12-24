@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "metafor": "5.3.4",
+    "R": "R version 4.6.0 (2026-04-24)"
+  },
+  "data": {
+    "yi": [-0.88931133392020545, -1.5853886572014306, -1.3480731482996933, -1.4415511900213054, -0.21754732221129558, -0.78611558581886398, -1.6208982235983918, 0.011952333523840508, -0.4694176487381494, -1.3713448034727844, -0.33935882833839059, 0.44591340057137874, -0.017313948216879815],
+    "vi": [0.32558476500396133, 0.19458112139814385, 0.41536796536796539, 0.020010031902247573, 0.051210172169630863, 0.0069056184559087574, 0.22301724757231517, 0.0039615792978177295, 0.056434210463248966, 0.07302479361302891, 0.01241221397155972, 0.53250584520015276, 0.071404659683986293],
+    "ac": [10.53846153846154, 21.53846153846154, 8.5384615384615401, 18.53846153846154, -20.46153846153846, 10.53846153846154, -14.46153846153846, -20.46153846153846, -6.4615384615384599, 8.5384615384615401, -15.46153846153846, -0.4615384615384599, -0.4615384615384599]
+  },
+  "digits": {
+    "default": null,
+    "named_pval4": {
+      "pval": 4
+    },
+    "named_est2_pval3": {
+      "est": 2,
+      "pval": 3
+    },
+    "unnamed3": [
+      3
+    ],
+    "unnamed2": [
+      2
+    ]
+  },
+  "cases": [
+    {
+      "id": "ls/default/TRUE",
+      "model": "ls",
+      "digits": "default",
+      "table": true,
+      "printed": ["", "Location Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -0.7226 0.1078 -6.7019  <.1 -0.9339 -0.5113     NA     NA ", "ac       -0.0291 0.0072 -4.0346  <.1 -0.0433 -0.0150 1.0000 1.0000 ", "", "Scale Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -2.5669 1.1858 -2.1647  <.1 -4.8911 -0.2428     NA     NA ", "ac       -0.0007 0.0796 -0.0092  1.0 -0.1567  0.1552 1.0000 1.0000 ", ""]
+    },
+    {
+      "id": "uni/default/TRUE",
+      "model": "uni",
+      "digits": "default",
+      "table": true,
+      "printed": ["", "        estimate     se    zval   pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -0.7223 0.1077 -6.7095 <.0001 -0.9333 -0.5113     NA     NA ", "ac       -0.0291 0.0072 -4.0444 <.0001 -0.0432 -0.0150 1.0000 1.0000 ", ""]
+    },
+    {
+      "id": "ls/default/FALSE",
+      "model": "ls",
+      "digits": "default",
+      "table": false,
+      "printed": ["", "Location Coefficients:", "", "    ac ", "1.0000 ", "", "Scale Coefficients:", "", "    ac ", "1.0000 ", ""]
+    },
+    {
+      "id": "uni/default/FALSE",
+      "model": "uni",
+      "digits": "default",
+      "table": false,
+      "printed": ["", "    ac ", "1.0000 ", ""]
+    },
+    {
+      "id": "ls/named_pval4/TRUE",
+      "model": "ls",
+      "digits": "named_pval4",
+      "table": true,
+      "printed": ["", "Location Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -0.7226 0.1078 -6.7019  <.1 -0.9339 -0.5113     NA     NA ", "ac       -0.0291 0.0072 -4.0346  <.1 -0.0433 -0.0150 1.0000 1.0000 ", "", "Scale Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -2.5669 1.1858 -2.1647  <.1 -4.8911 -0.2428     NA     NA ", "ac       -0.0007 0.0796 -0.0092  1.0 -0.1567  0.1552 1.0000 1.0000 ", ""]
+    },
+    {
+      "id": "uni/named_pval4/TRUE",
+      "model": "uni",
+      "digits": "named_pval4",
+      "table": true,
+      "printed": ["", "        estimate     se    zval   pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -0.7223 0.1077 -6.7095 <.0001 -0.9333 -0.5113     NA     NA ", "ac       -0.0291 0.0072 -4.0444 <.0001 -0.0432 -0.0150 1.0000 1.0000 ", ""]
+    },
+    {
+      "id": "ls/named_pval4/FALSE",
+      "model": "ls",
+      "digits": "named_pval4",
+      "table": false,
+      "printed": ["", "Location Coefficients:", "", "    ac ", "1.0000 ", "", "Scale Coefficients:", "", "    ac ", "1.0000 ", ""]
+    },
+    {
+      "id": "uni/named_pval4/FALSE",
+      "model": "uni",
+      "digits": "named_pval4",
+      "table": false,
+      "printed": ["", "    ac ", "1.0000 ", ""]
+    },
+    {
+      "id": "ls/named_est2_pval3/TRUE",
+      "model": "ls",
+      "digits": "named_est2_pval3",
+      "table": true,
+      "printed": ["", "Location Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -0.7226 0.1078 -6.7019  <.1 -0.9339 -0.5113     NA     NA ", "ac       -0.0291 0.0072 -4.0346  <.1 -0.0433 -0.0150 1.0000 1.0000 ", "", "Scale Coefficients:", "", "        estimate     se    zval pval   ci.lb   ci.ub    vif    sif ", "intrcpt  -2.5669 1.1858 -2.1647  <.1 -4.8911 -0.2428     NA     NA ", "ac       -0.0007 0.0796 -0.0092  1.0 -0.1567  0.1552 1.0000 1.0000 ", ""]
+    },
+    {
+      "id": "uni/named_est2_pval3/TRUE",
+      "model": "uni",
+      "digits": "named_est2_pval3",
+      "table": true,
+      "printed": ["", "        estimate     se    zval  pval   ci.lb   ci.ub  vif  sif ", "intrcpt    -0.72 0.1077 -6.7095 <.001 -0.9333 -0.5113   NA   NA ", "ac         -0.03 0.0072 -4.0444 <.001 -0.0432 -0.0150 1.00 1.00 ", ""]
+    },
+    {
+      "id": "ls/named_est2_pval3/FALSE",
+      "model": "ls",
+      "digits": "named_est2_pval3",
+      "table": false,
+      "printed": ["", "Location Coefficients:", "", "    ac ", "1.0000 ", "", "Scale Coefficients:", "", "    ac ", "1.0000 ", ""]
+    },
+    {
+      "id": "uni/named_est2_pval3/FALSE",
+      "model": "uni",
+      "digits": "named_est2_pval3",
+      "table": false,
+      "printed": ["", "  ac ", "1.00 ", ""]
+    },
+    {
+      "id": "ls/unnamed3/TRUE",
+      "model": "ls",
+      "digits": "unnamed3",
+      "table": true,
+      "printed": ["", "Location Coefficients:", "", "        estimate    se   zval  pval  ci.lb  ci.ub   vif   sif ", "intrcpt   -0.723 0.108 -6.702 <.001 -0.934 -0.511    NA    NA ", "ac        -0.029 0.007 -4.035 <.001 -0.043 -0.015 1.000 1.000 ", "", "Scale Coefficients:", "", "        estimate    se   zval  pval  ci.lb  ci.ub   vif   sif ", "intrcpt   -2.567 1.186 -2.165 0.030 -4.891 -0.243    NA    NA ", "ac        -0.001 0.080 -0.009 0.993 -0.157  0.155 1.000 1.000 ", ""]
+    },
+    {
+      "id": "uni/unnamed3/TRUE",
+      "model": "uni",
+      "digits": "unnamed3",
+      "table": true,
+      "printed": ["", "        estimate    se   zval  pval  ci.lb  ci.ub   vif   sif ", "intrcpt   -0.722 0.108 -6.710 <.001 -0.933 -0.511    NA    NA ", "ac        -0.029 0.007 -4.044 <.001 -0.043 -0.015 1.000 1.000 ", ""]
+    },
+    {
+      "id": "ls/unnamed3/FALSE",
+      "model": "ls",
+      "digits": "unnamed3",
+      "table": false,
+      "printed": ["", "Location Coefficients:", "", "   ac ", "1.000 ", "", "Scale Coefficients:", "", "   ac ", "1.000 ", ""]
+    },
+    {
+      "id": "uni/unnamed3/FALSE",
+      "model": "uni",
+      "digits": "unnamed3",
+      "table": false,
+      "printed": ["", "   ac ", "1.000 ", ""]
+    },
+    {
+      "id": "ls/unnamed2/TRUE",
+      "model": "ls",
+      "digits": "unnamed2",
+      "table": true,
+      "printed": ["", "Location Coefficients:", "", "        estimate   se  zval pval ci.lb ci.ub  vif  sif ", "intrcpt    -0.72 0.11 -6.70 <.01 -0.93 -0.51   NA   NA ", "ac         -0.03 0.01 -4.03 <.01 -0.04 -0.01 1.00 1.00 ", "", "Scale Coefficients:", "", "        estimate   se  zval pval ci.lb ci.ub  vif  sif ", "intrcpt    -2.57 1.19 -2.16 0.03 -4.89 -0.24   NA   NA ", "ac         -0.00 0.08 -0.01 0.99 -0.16  0.16 1.00 1.00 ", ""]
+    },
+    {
+      "id": "uni/unnamed2/TRUE",
+      "model": "uni",
+      "digits": "unnamed2",
+      "table": true,
+      "printed": ["", "        estimate   se  zval pval ci.lb ci.ub  vif  sif ", "intrcpt    -0.72 0.11 -6.71 <.01 -0.93 -0.51   NA   NA ", "ac         -0.03 0.01 -4.04 <.01 -0.04 -0.01 1.00 1.00 ", ""]
+    },
+    {
+      "id": "ls/unnamed2/FALSE",
+      "model": "ls",
+      "digits": "unnamed2",
+      "table": false,
+      "printed": ["", "Location Coefficients:", "", "  ac ", "1.00 ", "", "Scale Coefficients:", "", "  ac ", "1.00 ", ""]
+    },
+    {
+      "id": "uni/unnamed2/FALSE",
+      "model": "uni",
+      "digits": "unnamed2",
+      "table": false,
+      "printed": ["", "  ac ", "1.00 ", ""]
+    }
+  ]
+}

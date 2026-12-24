@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iirft",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.16, 0.25, 0.33])",
+   "out": ""
+  },
+  {
+   "src": "t = np.array([100, 250, 400])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iirft(x, ti=t))",
+   "out": "[0.02084414 0.060516   0.10765359]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.3,
+ "python": "3.13.2"
+}

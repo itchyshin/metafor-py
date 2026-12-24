@@ -1,0 +1,106 @@
+{
+  "topic": "print.list.rma",
+  "title": "Print Method for 'list.rma' Objects",
+  "r_functions": [
+    "print.list.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "ListRma.print",
+        "r_name": "print.list.rma",
+        "signature": "ListRma.print(self, digits=None, file=None)"
+      },
+      {
+        "native_name": "ListRma.format",
+        "r_name": "print.list.rma (text only)",
+        "signature": "ListRma.format(self, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to print list-type results (R class \"list.rma\"), such as those returned by predict(), leave1out() or blup(), which are ListRma objects in Python.",
+  "usage": [
+    "x.print(digits=None)",
+    "print(x)",
+    "x.format(digits=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "self",
+      "default": "",
+      "description": "a ListRma result (R class \"list.rma\"); print() is called as a method of the object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default, None, is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "file",
+      "default": "None",
+      "description": "other arguments. In Python, file gives an open text stream to write to (sys.stdout when None).",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "See the documentation of the function that creates the result for details on what is printed. In R, a data frame with the results is also returned invisibly; in Python, print() returns None and as_data_frame_list_rma(x) gives that data frame.",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "references"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "See methods.list.rma for some additional method functions for these results (e.g., subset_list_rma, head_list_rma, tail_list_rma, as_data_frame_list_rma, as_matrix_list_rma)."
+      ]
+    },
+    {
+      "heading": "See also",
+      "see_also": [
+        "predict",
+        "leave1out",
+        "blup",
+        "as_data_frame_list_rma",
+        "subset_list_rma"
+      ]
+    },
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

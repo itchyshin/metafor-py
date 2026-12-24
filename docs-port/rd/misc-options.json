@@ -1,0 +1,214 @@
+{
+  "topic": "misc-options",
+  "title": "Miscellaneous Options and Features",
+  "r_functions": [
+    "misc-options",
+    "setmfopt",
+    "getmfopt"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "setmfopt",
+        "r_name": "setmfopt",
+        "signature": "setmfopt(*unnamed, **newopts)"
+      },
+      {
+        "native_name": "getmfopt",
+        "r_name": "getmfopt",
+        "signature": "getmfopt(x=<all>, default=None)"
+      },
+      {
+        "native_name": "get_digits",
+        "r_name": null,
+        "signature": "get_digits(xdigits=None, digits=None)"
+      },
+      {
+        "native_name": "space_on",
+        "r_name": null,
+        "signature": "space_on()"
+      }
+    ]
+  },
+  "description": "This page documents some miscellaneous options and features that do not fit very well elsewhere. The R help page has no arguments of its own; the options listed below are those of setmfopt and getmfopt.",
+  "usage": [],
+  "arguments": [
+    {
+      "r_name": null,
+      "native_name": "space (setmfopt)",
+      "default": "True",
+      "description": "whether an empty line is added before and after printed output.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "digits (setmfopt)",
+      "default": "None",
+      "description": "a number, or a dict naming the parts of the output (est, se, test, pval, ci, var, sevar, fit, het).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "style (setmfopt)",
+      "default": "None",
+      "description": "styles for parts of the output (a dict), or False to switch styling off. Stored only; colored output is not available yet.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "theme (setmfopt)",
+      "default": "None",
+      "description": "plot theme: \"default\", \"light\", \"dark\", \"auto\", \"custom\", or the variants ending in 2.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "fg, bg (setmfopt)",
+      "default": "None",
+      "description": "foreground and background colors for theme=\"custom\".",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "x (getmfopt)",
+      "default": "all options",
+      "description": "name of the option to return; if omitted, all options are returned.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "default (getmfopt)",
+      "default": "None",
+      "description": "value returned if the option is not set.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    {
+      "heading": "Specifying the Confidence Level",
+      "paragraphs": [
+        "Several functions in the package have a level argument for specifying the confidence level when calculating confidence (and prediction) intervals. The default is to use a 95% level throughout the package by convention. Note that values >= 1 are treated as coverage percentages, values between 0.5 and 1 as coverage proportions, and values below 0.5 as (two-sided) alpha values, so level=95 is the same as level=0.95 and level=0.05 (but level=0 is always treated as a 0% confidence level)."
+      ]
+    },
+    {
+      "heading": "Controlling the Number of Digits in the Output",
+      "paragraphs": [
+        "Many functions in the package have a digits argument, which can be used to control the number of digits that are displayed in the output when printing numeric values. For more control over the displayed output, one can set this argument to a named dict of the form digits={\"est\": 2, \"se\": 3, \"test\": 2, \"pval\": 3, \"ci\": 2, \"var\": 3, \"sevar\": 3, \"fit\": 3, \"het\": 3}, where the elements control the displayed number of digits for various aspects of the output, namely: est for estimates (e.g., effect size estimates, model coefficients, predicted values), se for standard errors, test for test statistics, pval for p-values, ci for confidence/prediction interval bounds, var for sampling variances and variance components, sevar for standard errors thereof, fit for fit statistics, het for heterogeneity statistics.",
+        "Instead of setting this argument in each function call, one can use setmfopt(digits=...) to set the desired number of digits for the various elements. For example, setmfopt(digits={\"est\": 2, \"se\": 3, \"test\": 2, \"pval\": 3, \"ci\": 2, \"var\": 3, \"sevar\": 3, \"fit\": 3, \"het\": 3}) could be a sensible choice when analyzing various types of standardized effect size measures.",
+        "The options are stored and returned by getmfopt (and read by get_digits and space_on), but the print methods in this version do not yet read the digits, space and style options, and the plotting functions do not yet read the theme options."
+      ]
+    },
+    {
+      "heading": "Styled Output with the crayon Package",
+      "paragraphs": [
+        "In R, the crayon package provides colored output, and metafor uses it automatically when it is installed and loaded (on terminals that support ANSI color/highlight codes). The color style can be modified with setmfopt(style=...), where the elements header, body1, body2, na, section, text, result, stop, warning, message, verbose and legend specify the styles for various parts of the output; setmfopt(style=False) switches styling off.",
+        "In Python, setmfopt accepts and stores a style option (a dict, or False to switch styling off), but colored output is not available yet: printed output is always plain text."
+      ]
+    },
+    {
+      "heading": "Removing Empty Lines Before and After the Output",
+      "paragraphs": [
+        "When printing output, an empty line is usually added before and after the output. For more compact output, this can be suppressed with setmfopt(space=False)."
+      ]
+    },
+    {
+      "heading": "Dark Mode for Plots",
+      "paragraphs": [
+        "By default, plots have a white background and use black (and other darker colors) as the plotting color. In R, all plotting functions in the package are designed so that switching to a dark background is easily possible, by setting the background to a dark color (e.g., \"black\" or \"gray10\") and the foreground color to a bright color (e.g., \"gray90\", \"gray95\", or \"white\"), for example with setmfopt(theme=\"custom\", fg=\"gray95\", bg=\"gray10\"). Figures that use additional colors for various plot elements then by default use colors that are compatible with the chosen background. With setmfopt(theme=\"dark\"), all plots use a dark mode; in RStudio, theme=\"auto\" (or \"auto2\") follows the RStudio theme.",
+        "In Python, setmfopt checks and stores theme (one of \"default\", \"light\", \"dark\", \"auto\", \"custom\" and the variants ending in 2), fg and bg, but the plotting functions do not read them yet."
+      ]
+    },
+    {
+      "heading": "Version Check",
+      "paragraphs": [
+        "In R, loading the package in an interactive session compares the installed version with the one on CRAN (or, with METAFOR_VERSION_CHECK=\"devel\", the development version on GitHub) and notifies the user if a newer version exists; the check can be suppressed with the environment variable METAFOR_VERSION_CHECK=FALSE or options(metafor=list(check=FALSE)). The Python package does not carry out such a check."
+      ]
+    },
+    {
+      "heading": "Model Fitting / Processing Time",
+      "paragraphs": [
+        "In R, the model fitting functions (rma.uni, rma.mh, rma.peto, rma.glmm, rma.mv, selmodel) and various other functions (e.g., confint, cumul, leave1out, profile, rstudent) keep track of the processing time, stored as element time (in seconds), and the argument time=TRUE prints it. In Python, the time argument is accepted by the model fitting functions but the processing time is not recorded or printed yet."
+      ]
+    },
+    {
+      "heading": "Model Object Sizes",
+      "paragraphs": [
+        "In R, the objects returned by the model fitting functions contain information needed by method functions, which can make them large. The undocumented argument outlist can reduce the object size (outlist=\"minimal\" keeps only what is needed to print the object, or a string such as outlist=\"coef=beta, vcov=vb\" names the objects to keep). There is no guarantee that method functions still work with only a subset of the information. In Python, outlist is accepted by the model fitting functions but has no effect yet: the full object is always returned."
+      ]
+    },
+    {
+      "heading": "Load Balancing",
+      "paragraphs": [
+        "In R, several functions can use parallel processing (e.g., profile with parallel=\"snow\"), and load balancing can be enabled with pbapply::pboptions(use_lb=TRUE). This is specific to R's parallel package and has no equivalent in Python."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "details",
+    "author",
+    "references"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "setmfopt returns None; getmfopt returns the value of the chosen option, all options, or default.",
+        "fields": []
+      }
+    },
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "Options set with setmfopt stay in effect for the session; set an option to None to remove it."
+      ]
+    },
+    {
+      "heading": "See also",
+      "see_also": [
+        "setmfopt",
+        "getmfopt",
+        "get_digits",
+        "space_on"
+      ]
+    },
+    {
+      "heading": "Usage",
+      "code": [
+        "setmfopt(digits={\"est\": 2, \"se\": 3, \"test\": 2, \"pval\": 3, \"ci\": 2, \"var\": 3, \"sevar\": 3, \"fit\": 3, \"het\": 3})",
+        "setmfopt(space=False)",
+        "setmfopt(theme=\"custom\", fg=\"gray95\", bg=\"gray10\")",
+        "getmfopt(\"digits\")"
+      ]
+    },
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section; the code snippets in 'Details' illustrate setmfopt. No example script exists for this topic."
+      ]
+    }
+  ],
+  "rd_arguments": []
+}

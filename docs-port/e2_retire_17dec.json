@@ -1,0 +1,9 @@
+{
+ "ruling": "Owner rulings of 16 and 17 December 2026 (all yes): retire the stale lane-report groups p_addpoly and p_gosh (the plot-data comparison covers addpoly, plot_gosh and gosh) and the lane-report groups emm and reporter (the options, emm and reporter comparison covers emmprep and reporter). The old records stay on disk.",
+ "groups": {
+  "p_addpoly": {"label": "addpoly (default, rma, predict)", "names": ["addpoly"], "replaced_by": ["plotdat_addpoly"], "why": "a lane report of 3 December 2026 (6 of 6) that the plot-data comparison of addpoly (every drawing call of the figures, compared with R's) replaces"},
+  "p_gosh": {"label": "gosh + plot.gosh", "names": ["gosh", "plot_gosh"], "replaced_by": ["plotdat_gosh", "argsweep_gosh_fresh", "plotdat_plot_gosh"], "why": "a lane report (7 of 7, with an unreconciled difference of 36 of 511 DL subsets) that the plot-data comparison of gosh and plot_gosh and the argument sweep of gosh replace"},
+  "emm": {"label": "emmprep", "names": ["emmprep"], "replaced_by": ["optemm_emmprep_fresh"], "why": "a lane report (27 listed, 8 not implemented) that the options, emm and reporter comparison of emmprep replaces"},
+  "reporter": {"label": "reporter (R Markdown text and error messages)", "names": ["reporter"], "replaced_by": ["optemm_reporter_fresh"], "why": "a lane report (11 of 11 and 13 of 13) that the options, emm and reporter comparison of reporter replaces"}
+ }
+}

@@ -1,0 +1,10 @@
+mode plotprofile seconds 24
+profile_mv         cases 29 pass 29 fail 0
+profile_parallel   cases 15 pass 15 fail 0
+profile_plot       cases 15 pass 11 fail 4
+total 59 pass 55
+quantities (compared, ok): {"num": [3560, 3560], "txt": [74, 74], "trace": [14, 10], "err": [8, 8], "errtext": [8, 8], "print": [1, 1]} max rel gap among matching 7.16e-14
+FAIL V_nest/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL V_nest/pplot-cline :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[5] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL V_bk_CS/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]
+FAIL L_re/pplot :: ["trace[0] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'", "trace[4] plot/ylab[0]: R 'Restricted Log-Likelihood' vs port 'Log-Likelihood'"]

@@ -1,0 +1,32 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The data come from `dat.bcg` (Python: `metadat.load(\"dat.bcg\")`; Julia: `Metadat.dat_bcg()`); the page uses the columns for the two-by-two counts, the allocation method (`alloc`, three levels)",
+   "python": "The data come from `dat.bcg` (Python: `metadat.load(\"dat.bcg\")`); the page uses the columns for the two-by-two counts, the allocation method (`alloc`, three levels)\nand the absolute latitude (`ablat`). Log risk ratios and their sampling variances are computed with `escalc`.",
+   "julia": "The data come from `dat.bcg` (Julia: `Metadat.dat_bcg()`); the page uses the columns for the two-by-two counts, the allocation method (`alloc`, three levels)\nand the absolute latitude (`ablat`). Log risk ratios and their sampling variances are computed with `escalc`."
+  },
+  {
+   "match": "3. Compare what each omnibus test asks, and obtain all three pairwise differences from the no-intercept fit with a contrast matrix.",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "In the intercept model the test of moderators covers only the two difference coefficients, so it asks whether the allocation methods differ: QM = 1.7675, p = 0.4132.",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "- **A note on the Python data frame.** After `escalc`, assigning a derived column into the returned object stored whole-number values for a new column in the version tested here, so the centred latitude was computed on the plain data frame before `escalc`. Adding the column before `escalc` works in all three languages.",
+   "python": "- **A note on the Python data frame.** After `escalc`, assigning a derived column into the returned object stored whole-number values for a new column in the version tested here, so the centred latitude was computed on the plain data frame before `escalc`. Adding the column before `escalc` works in Python and R.",
+   "julia": "drop"
+  },
+  {
+   "match": "These snippets run on their own once the package and the data package are installed. The scripts that produced the saved results (`intercept.R`, `intercept.py`, `intercept.jl`)",
+   "python": "These snippets run on their own once the package and the data package are installed. The scripts that produced the saved results (`intercept.R`, `intercept.py`)\nrun these snippets and additionally write the numbers to a results file.  In the Python snippet the centred latitude is computed before `escalc` on purpose; see the note at the end of the page.",
+   "julia": "These snippets run on their own once the package and the data package are installed. The scripts that produced the saved results (`intercept.R`, `intercept.jl`)\nrun these snippets and additionally write the numbers to a results file. "
+  }
+ ]
+}

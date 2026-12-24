@@ -1,0 +1,83 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "packages (the R package, `metadat` for Python and `Metadat.jl` for Julia)",
+   "python": "packages (the R package and `metadat` for Python)",
+   "julia": "packages (the R package and `Metadat.jl` for Julia)",
+   "span": true
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, metafor for Python, Metafor for Julia.",
+   "python": "Versions: R metafor 5.3-4, metafor for Python.",
+   "julia": "Versions: R metafor 5.3-4, Metafor for Julia."
+  },
+  {
+   "match": "7. Compare the numbers across the three languages.",
+   "python": "7. Compare the numbers with R.",
+   "julia": "7. Compare the numbers with R."
+  },
+  {
+   "match": "The fits are the same in the three languages, but the code around them",
+   "python": "The fits are the same in R and Python, but the code around them is written in the manner of each language. R builds\nthe grid of options with `expand.grid` and `sapply`. Python loops over `itertools.product` and collects the rows in a pandas\n`DataFrame`.",
+   "julia": "The fits are the same in R and Julia, but the code around them is written in the manner of each language. R builds\nthe grid of options with `expand.grid` and `sapply`. Julia pushes rows into a `DataFrame` inside a double `for` loop and uses keyword shorthand (`regtest(re; model, predictor, ni)`)."
+  },
+  {
+   "match": "and the Python and Julia packages stop in the same place.",
+   "python": "and the Python package stops in the same place.",
+   "julia": "and the Julia package stops in the same place.",
+   "span": true
+  },
+  {
+   "match": "The R and Python figures come from each package's `funnel` function",
+   "python": "The R and Python figures come from each package's `funnel` function, with a legend added by base graphics and by matplotlib.",
+   "julia": "The R figure comes from the `funnel` function, with a legend added by base graphics. The Julia figure is drawn with CairoMakie from the\nnumbers of the trim-and-fill fit (`tf.yi`, `tf.vi`, `tf.fill`); the reason is given under \"Not yet available\"."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 239 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 239 quantities. 239 of them agree with R to within 1e-6. The largest difference is 1.1e-12.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 239 quantities. 239 of them agree with R to within 1e-6. The largest difference is 1.1e-12."
+  },
+  {
+   "match": "All of these methods are closed-form or use the same one-dimensional REML fit",
+   "python": "All of these methods are closed-form or use the same one-dimensional REML fit, so agreement to many digits is expected. The three rows \"stops with an error\" and the row\n\"side is right\" are yes or no checks coded as 1 or 0; they agree because Python stops where R stops and picks the side that R picks.",
+   "julia": "All of these methods are closed-form or use the same one-dimensional REML fit, so agreement to many digits is expected. The three rows \"stops with an error\" and the row\n\"side is right\" are yes or no checks coded as 1 or 0; they agree because Julia stops where R stops and picks the side that R picks."
+  },
+  {
+   "match": "Each point below was tried in the three languages for this page.",
+   "python": "Each point below was tried in Python and R for this page.",
+   "julia": "Each point below was tried in Julia and R for this page."
+  },
+  {
+   "match": "- **Julia, `regtest` with sample-size predictors.**",
+   "python": "drop",
+   "julia": "- **`regtest` with sample-size predictors.** In R, a fit made from the 2x2 counts keeps the trial sizes, and `regtest(re, predictor = \"ni\")` works as it is. In Julia the same call stops with \"No sample size information available to use this predictor\"; the sizes have to be passed with `ni = dat.n1i .+ dat.n2i`, as in the snippet. With `ni` passed, the Julia results equal those of R."
+  },
+  {
+   "match": "- **Julia, funnel plot of a trim-and-fill fit.**",
+   "python": "drop",
+   "julia": "- **Funnel plot of a trim-and-fill fit.** `funnel_trace(tf)` draws the plot, but the filled-in trials get the same solid symbol as the observed ones, so the two cannot be told apart. R draws them as open circles. The Julia figure above is therefore drawn with CairoMakie."
+  },
+  {
+   "match": "- **Julia, cumulative forest plot.**",
+   "python": "drop",
+   "julia": "- **Cumulative forest plot.** `forest_cumul_trace(cum)` draws the plot with the right numbers, but labels the rows \"Study 16\", \"+ Study 14\" and so on in place of the labels given with `slab`. The Julia figure above is therefore drawn with CairoMakie. R shows the labels."
+  },
+  {
+   "match": "- **Python, `funnel(..., legend=True)`.**",
+   "python": "- **`funnel(..., legend=True)`.** The plot is drawn, but the legend shows unformatted expression text. The Python figure above adds its legend with matplotlib. In R `legend = TRUE` gives a readable legend.",
+   "julia": "drop"
+  },
+  {
+   "match": "fails for these data in all three languages, R included.",
+   "python": "fails for these data in both R and Python.",
+   "julia": "fails for these data in both R and Julia.",
+   "span": true
+  },
+  {
+   "match": "Everything else on this page (twelve regression tests",
+   "python": "Everything else on this page (twelve regression tests, rank test, `L0` and `R0` on both sides, four types of fail-safe N, cumulative analysis in either order) runs in R and in Python.",
+   "julia": "Everything else on this page (twelve regression tests, rank test, `L0` and `R0` on both sides, four types of fail-safe N, cumulative analysis in either order) runs in R and in Julia."
+  }
+ ]
+}

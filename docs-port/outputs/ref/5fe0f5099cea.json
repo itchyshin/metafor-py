@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, anova, as_data_frame_anova",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "tst = anova(res)",
+   "out": ""
+  },
+  {
+   "src": "print(tst)",
+   "out": "\nTest of Moderators (coefficients 2:4):\nQM(df = 3) = 11.0605, p-val = 0.0114\n\n"
+  },
+  {
+   "src": "print(as_data_frame_anova(tst).format())",
+   "out": "  coefs       QM df       pval\n1   2:4 11.06053  3 0.01140301\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.9,
+ "python": "3.13.2"
+}

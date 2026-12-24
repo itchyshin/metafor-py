@@ -1,0 +1,30 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "In Julia the structure option is spelled `struct_`, because `struct` is a reserved word of the language. The scripts that produced the saved results (`i2.R`, `i2.py`, `i2.jl`) run these snippets and write the numbers to the results files.",
+   "python": " The scripts that produced the saved results (`i2.R`, `i2.py`) run these snippets and write the numbers to the results files.",
+   "julia": "In Julia the structure option is spelled `struct_`, because `struct` is a reserved word of the language.  The scripts that produced the saved results (`i2.R`, `i2.jl`) run these snippets and write the numbers to the results files."
+  },
+  {
+   "match": "R 5.3-4 values first, then the three languages side by side.",
+   "python": "R 5.3-4 values first, then Python and R side by side.",
+   "julia": "R 5.3-4 values first, then Julia and R side by side."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 35 quantities. The largest absolute difference from R in any of them is 1.5e-05;",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 35 quantities. The largest absolute difference from R in any of them is 1.5e-05;\n1 quantity differs by more than 1e-6. The tolerance used in the check column is 1e-6. All values were produced by the scripts in this folder.\nThe variance components of the `rma.mv` fits come from a numerical optimiser, so they agree less tightly than the closed-form quantities (V, s^2).\nThe flagged row is the residual I^2 of the model with year as moderator: the R `rma.mv` estimate of sigma^2 is 0.2665562 against 0.2665558 (Python), and the `rma()` value of tau^2 is 0.2665558. Python agrees with `rma()` more closely than R `rma.mv` does; the unscaled year (values near 1950) probably makes the optimisation less well conditioned, which we did not test. The I^2 is affected only in the fifth decimal.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 35 quantities. The largest absolute difference from R in any of them is 1.4e-05;\n1 quantity differs by more than 1e-6. The tolerance used in the check column is 1e-6. All values were produced by the scripts in this folder.\nThe variance components of the `rma.mv` fits come from a numerical optimiser, so they agree less tightly than the closed-form quantities (V, s^2).\nThe flagged row is the residual I^2 of the model with year as moderator: the R `rma.mv` estimate of sigma^2 is 0.2665562 against 0.2665558 (Julia), and the `rma()` value of tau^2 is 0.2665558. Julia agrees with `rma()` more closely than R `rma.mv` does; the unscaled year (values near 1950) probably makes the optimisation less well conditioned, which we did not test. The I^2 is affected only in the fifth decimal."
+  },
+  {
+   "match": "Nothing needed for this page is missing from the Python or Julia copies: `vcov(type = \"obs\")`, `model_matrix`, `bldiag` and `struct = \"UN\"` were all run in both for this page. There is no built-in function that returns this I^2 in any of the three languages, so the helper above is",
+   "python": "Nothing needed for this page is missing from the Python copy: `vcov(type = \"obs\")`, `model_matrix`, `bldiag` and `struct = \"UN\"` were all run in Python for this page. There is no built-in function that returns this I^2 in R or Python, so the helper above is written out in each script.",
+   "julia": "Nothing needed for this page is missing from the Julia copy: `vcov(type = \"obs\")`, `model_matrix`, `bldiag` and `struct = \"UN\"` were all run in Julia for this page. There is no built-in function that returns this I^2 in R or Julia, so the helper above is written out in each script."
+  },
+  {
+   "match": "Inspired by the \"I2 for Multilevel and Multivariate Models\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate; see the original for the R version. The trace-based definition of the typical sampling variance is the one that page uses, and the choice of datasets is shared with it. The helper function, the extra examples (publication year as moderator, per-outcome values, the effect of dropping covariances), the Python and Julia versions and all text were written for this project.",
+   "python": "Inspired by the \"I2 for Multilevel and Multivariate Models\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate; see the original for the R version. The trace-based definition of the typical sampling variance is the one that page uses, and the choice of datasets is shared with it. The helper function, the extra examples (publication year as moderator, per-outcome values, the effect of dropping covariances), the Python version and all text were written for this project.",
+   "julia": "Inspired by the \"I2 for Multilevel and Multivariate Models\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate; see the original for the R version. The trace-based definition of the typical sampling variance is the one that page uses, and the choice of datasets is shared with it. The helper function, the extra examples (publication year as moderator, per-outcome values, the effect of dropping covariances), the Julia version and all text were written for this project."
+  }
+ ]
+}

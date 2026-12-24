@@ -1,0 +1,60 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma, selmodel",
+   "out": ""
+  },
+  {
+   "src": "from metafor import plot_selmodel",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.hackshaw1998\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"ML\")",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nRandom-Effects Model (k = 37; tau^2 estimator: ML)\n\ntau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)\ntau (square root of estimated tau^2 value):      0.1427\nI^2 (total heterogeneity / total variability):   27.62%\nH^2 (total variability / sampling variability):  1.38\n\nTest for Heterogeneity:\nQ(df = 36) = 47.4979, p-val = 0.0952\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.2171  0.0486  4.4712  <.0001  0.1219  0.3123  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "sel1 = selmodel(res, type=\"stepfun\", steps=[0.05, 0.10, 0.50, 1.00])",
+   "out": ""
+  },
+  {
+   "src": "plot_selmodel(sel1, scale=True)",
+   "out": ""
+  },
+  {
+   "src": "sel2 = selmodel(res, type=\"negexp\")",
+   "out": ""
+  },
+  {
+   "src": "plot_selmodel(sel2, add=True, col=\"blue\")",
+   "out": ""
+  },
+  {
+   "src": "plot_selmodel(sel1, ci=\"wald\")",
+   "out": ""
+  },
+  {
+   "src": "plot_selmodel(sel2, ci=\"wald\")",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 6.4,
+ "python": "3.13.2"
+}

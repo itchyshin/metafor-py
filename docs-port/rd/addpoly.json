@@ -1,0 +1,95 @@
+{
+  "topic": "addpoly",
+  "title": "Add Polygons to Forest Plots",
+  "r_functions": [
+    "addpoly"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "addpoly",
+        "r_name": "addpoly",
+        "signature": "addpoly(x, *args, **kw)"
+      }
+    ]
+  },
+  "description": "Function to add polygons (sometimes called 'diamonds') to a forest plot, for example to show pooled estimates for subgroups of studies or to show fitted/predicted values based on models involving moderators.",
+  "usage": [
+    "addpoly(res)",
+    "addpoly(predict(res, newmods=...))",
+    "addpoly([0.1, 0.3], vi=[0.01, 0.02])"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "required",
+      "description": "either a fitted model, the result of predict, or the values at which polygons should be drawn. See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "*args, **kw",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Passed on to the method chosen for x."
+    }
+  ],
+  "details": [
+    "Currently, methods exist for three types of situations.",
+    "In the first case, object x is a fitted model coming from the rma_uni, rma_mh, rma_peto, rma_glmm, or rma_mv functions. The model must either be an equal- or a random-effects model, that is, the model should not contain any moderators. The corresponding method is addpoly_rma. It can be used to add a polygon to an existing forest plot (usually at the bottom), showing the pooled estimate (with its confidence interval) based on the fitted model.",
+    "Alternatively, x can be the result of the predict function. In this case, polygons based on the predicted values are drawn. The corresponding method is addpoly_predict_rma.",
+    "Alternatively, object x can be a vector with the values at which one or more polygons should be drawn. The corresponding method is addpoly_default.",
+    "addpoly dispatches on the type of x: a fitted model goes to addpoly_rma, a predict result to addpoly_predict_rma, and numbers to addpoly_default."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "addpoly_rma",
+    "addpoly_predict_rma",
+    "addpoly_default",
+    "forest"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "See the help page of the specific method.",
+        "fields": []
+      }
+    },
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "See the example scripts of the specific methods: examples/rd/addpoly.default.py, examples/rd/addpoly.rma.py and examples/rd/addpoly.predict.rma.py."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "..."
+  ]
+}

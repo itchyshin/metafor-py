@@ -1,0 +1,61 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(the Python and Julia data packages hold the same table)",
+   "python": "(the Python data package holds the same table)",
+   "julia": "(the Julia data package holds the same table)",
+   "span": true
+  },
+  {
+   "match": "then compare the three languages.",
+   "python": "then compare with R.",
+   "julia": "then compare with R.",
+   "span": true
+  },
+  {
+   "match": "Idioms differ. In Python the formula is a string",
+   "python": "Idioms differ. In Python the formula is a string and the sample size column is named with a string (`ni=\"ni\"`), the 4 x 4 matrix is passed together with its\nnames as a tuple `(matrix, names)`, and `matreg` returns a dictionary whose `\"tab\"` entry holds the coefficient table. R reads all of this from the formula and the row names of the matrix.",
+   "julia": "Idioms differ. In Julia the formula is wrapped in `RFormula(...)`,\nthe column is given as the symbol `:ni`, the matrix and its names are a named tuple `(mat = ..., names = ...)`, and `struct_` stands in for the keyword `struct`. The data set that `rcalc` returns is not a\n`DataFrame` in Julia, so columns are read as `dat[\"yi\"]`. R reads all of this from the formula and the row names of the matrix."
+  },
+  {
+   "match": "the fitting functions in all three languages drop them",
+   "python": "the fitting functions in R and Python drop them",
+   "julia": "the fitting functions in R and Julia drop them",
+   "span": true
+  },
+  {
+   "match": "the other two\nlanguages return the same `V` sums",
+   "python": "Python returns the same `V` sums",
+   "julia": "Julia returns the same `V` sums",
+   "span": true
+  },
+  {
+   "match": "matplotlib (Python) and CairoMakie (Julia).",
+   "python": "and matplotlib (Python).",
+   "julia": "and CairoMakie (Julia).",
+   "span": true
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 164 quantities.",
+   "python": "The tables above set the R value beside the Python value for 164 quantities. The largest absolute difference from R in any of them is 1.5e-06;\n1 quantity differs by more than the absolute tolerance of 1e-6 used in the check column. It is the QM statistic of the pooled Fisher z fit (about 240.67, absolute difference 1.5e-06, relative difference about 6e-09). The larger differences all occur in rows that depend on the variance components fitted by `rma.mv`. We suspect the optimisers (R and Python each run their own) because the fixed-effects fit and `matreg` given the same matrix agree to near machine precision, but we did not test this, for example by feeding the same variance components to both, so the cause is not established. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Python.json`.",
+   "julia": "The tables above set the R value beside the Julia value for 164 quantities. The largest absolute difference from R in any of them is 2.4e-07;\nno quantity differs by more than the absolute tolerance of 1e-6 used in the check column. The largest difference is the QM statistic of the raw-correlation fit (about 412). The larger differences all occur in rows that depend on the variance components fitted by `rma.mv`. We suspect the optimisers (R and Julia each run their own) because the fixed-effects fit and `matreg` given the same matrix agree to near machine precision, but we did not test this, for example by feeding the same variance components to both, so the cause is not established. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Julia.json`."
+  },
+  {
+   "match": "converges in all three languages here",
+   "python": "converges in both R and Python here",
+   "julia": "converges in both R and Julia here",
+   "span": true
+  },
+  {
+   "match": "- **Not yet available.** Tested in all three languages (table below)",
+   "python": "- **Not yet available.** Tested in Python and R (table below): everything used on this page works in R and Python. One call style is missing. Giving a single predictor as a bare name (`x = \"conf\"`) works in R, but fails in Python: Python reads the string as\n  separate letters and says it cannot find the variables \"o, n, f\". Putting the single name in a vector or list (`x = [\"conf\"]`, `c(\"conf\")` in R) works in both. The formula form, positions, a fixed-effects matrix, `predict` on the fitted regression and the unstructured fit all work in both.",
+   "julia": "- **Not yet available.** Tested in Julia and R (table below): everything used on this page works in R and Julia. One call style is missing. Giving a single predictor as a bare name (`x = \"conf\"`) works in R, but fails in Julia: Julia stops with an error from `round`. Putting the single name in a vector or list (`x = [\"conf\"]`, `c(\"conf\")` in R) works in both. The formula form, positions, a fixed-effects matrix, `predict` on the fitted regression and the unstructured fit all work in both."
+  },
+  {
+   "match": "| Check | R | Python | Julia | Result |",
+   "python": "| Check | Python | R | Result |\n|---|---|---|---|\n| `perf ~ acog + asom + conf` as the first argument | runs | runs | R and Python agree, largest difference 1.2e-11 |\n| a single predictor given as a bare name, `x = \"conf\"` | fails | runs | see the note above |\n| a single predictor given inside a vector or list, `x = [\"conf\"]` | runs | runs | R and Python agree, largest difference 7.8e-12 |\n| variables given by position, `y = 4, x = 1:3` | runs | runs | R and Python agree, largest difference 1.2e-11 |\n| regression built from the fixed-effects pooled matrix | runs | runs | R and Python agree, largest difference 1.2e-15 |\n| `predict()` on the fitted regression at `newmods = (0, 0, 1)` | runs | runs | R and Python agree, largest difference 1.2e-11 |\n| pooled correlations with unstructured random effects, `struct = \"UN\"` (21 variance parameters) | runs | runs | R and Python agree, largest difference 5.2e-08 |",
+   "julia": "| Check | Julia | R | Result |\n|---|---|---|---|\n| `perf ~ acog + asom + conf` as the first argument | runs | runs | R and Julia agree, largest difference 6.8e-10 |\n| a single predictor given as a bare name, `x = \"conf\"` | fails | runs | see the note above |\n| a single predictor given inside a vector or list, `x = [\"conf\"]` | runs | runs | R and Julia agree, largest difference 3.4e-10 |\n| variables given by position, `y = 4, x = 1:3` | runs | runs | R and Julia agree, largest difference 6.8e-10 |\n| regression built from the fixed-effects pooled matrix | runs | runs | R and Julia agree, largest difference 9.3e-16 |\n| `predict()` on the fitted regression at `newmods = (0, 0, 1)` | runs | runs | R and Julia agree, largest difference 6.8e-10 |\n| pooled correlations with unstructured random effects, `struct = \"UN\"` (21 variance parameters) | runs | runs | R and Julia agree, largest difference 3.8e-08 |"
+  }
+ ]
+}

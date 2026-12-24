@@ -1,0 +1,12 @@
+diff --git a/docs-port/fresh_records.py b/docs-port/fresh_records.py
+index 7fa5a8d6..9da98cdc 100644
+--- a/docs-port/fresh_records.py
++++ b/docs-port/fresh_records.py
+@@ -106,6 +106,7 @@ _F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
+ _F['rt'] = 'record-r7b-rt.json'     # 16 December 2026 (planning/w5/py-mvopt-16dec): the 15 December record with the harness repair of the rma.mv 'dist' slot (two cases changed to matched)
+ _F['ri'] = 'record-r7c-ri.json'     # 16 December 2026 (merge c): the resid-influence comparison run again at the merged package (scoped R-order arithmetic of the influence functions); runner, oracle and comparison unchanged
+ _F['infl'] = 'record-r7c-infl.json'     # 16 December 2026 (planning/w5/py-r21-16dec): the influence and bias comparison run again at the commit with the scoped R-order arithmetic, influence runner = the exact-input copy (user ruling of 16 December 2026)
++_F['fits'] = 'record-r7f-fits.json'   # py-optmv-16dec labels-only derivation
+ _F['bt'] = 'record-r7b-bt.json'     # 16 December 2026: the full rerun of the bias-tests comparison at the commit that carries the print path of vif for rma.ls fits (three printed-text cases changed to matched)
+ # 16 December 2026 (py-cmel-16dec): the comparisons whose outcomes changed in the rerun on commit d4133665 (branch py-cmel-16dec; the only source change against d85341f4 is the default Hessian of
+ # rma_glmm(model = "CM.EL", method = "ML"), owner ruling of 16 December 2026).  Records made by planning/w5/py-cmel-16dec/scripts/make_r8_records.py.  The r7 record each supersedes stays in records/fresh.

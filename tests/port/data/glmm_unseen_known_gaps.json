@@ -1,0 +1,23 @@
+{
+ "bcg.OR.UM.RS.FE.ablat": {
+  "gaps": {
+   "QE.Wld": 0.000198,
+   "QEp.Wld": 0.00159,
+   "pval": 0.000149
+  },
+  "inf": []
+ },
+ "li.OR.UM.RS.EE": {
+  "gaps": {
+   "QEp.Wld": 0.000546
+  },
+  "inf": []
+ },
+ "li.OR.UM.RS.ML": {
+  "gaps": {
+   "QE.Wld": 0.000175,
+   "QEp.Wld": 0.00316
+  },
+  "inf": []
+ }
+}

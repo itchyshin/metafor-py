@@ -1,0 +1,18 @@
+a/l_1/el/alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/va	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/se.alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/zval.alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/pval.alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/ci.lb.alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/ci.ub.alpha	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/QS	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/l_1/el/QSp	boundary fit, R-sensitive	scale coefficients at -25 and -9 (tau2 = 1e-11 to 1e-15): R returns very large standard errors that move by 2 to 5 % under the 1e-12 jitter; the port returns NA for the variance of alpha and what follows from it
+a/g_cmel/el/se	R numerical noise	R moves by rel 0.000133 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000116
+a/g_cmel/el/zval	R numerical noise	R moves by rel 0.000133 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000116
+a/g_cmel/el/pval	R numerical noise	R moves by rel 0.000481 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000418
+a/g_cmel/el/ci.lb	R numerical noise	R moves by rel 0.00103 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000895
+a/g_cmel/el/ci.ub	R numerical noise	R moves by rel 7.13e-05 under the 1e-12 jitter, more than the R-to-Python gap of rel 6.19e-05
+a/g_cmel/el/vb	R numerical noise	R moves by rel 0.000267 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000232
+a/g_cmel/el/se.tau2	iterative gap above kind B	gap rel 0.00052; R is jitter-sensitive here but moves less (rel 6.22e-05), so not classed as R noise
+a/g_cmel/el/QM	R numerical noise	R moves by rel 0.000267 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000232
+a/g_cmel/el/QMp	R numerical noise	R moves by rel 0.000481 under the 1e-12 jitter, more than the R-to-Python gap of rel 0.000418

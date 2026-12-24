@@ -1,0 +1,1815 @@
+{
+ "rma": [
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/DL",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.131425272488967
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/ML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/FE",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/hack/mods",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.1371634619767876
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc+alloc/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.6771856371470175
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/ML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.099574411142423
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc+alloc/ML",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.9846268674461879
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/test=t",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337150293729474
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/test=t",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/test=knha",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337150293729474
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/test=knha",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/link=log-explicit",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/level90",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/alpha-half-fixed",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.0
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/tau2-fixed-error",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/weights",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=nlminb",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=optim",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.8372735517632406
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=nlm",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.0020036196913157307
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=Nelder-Mead",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.7980816074323014
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=BFGS",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.8372735517632406
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=uobyqa",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.379133499171932
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/k2",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.194799687498177
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/zerovar",
+   "batch": "NOT NOISE (NA position)",
+   "setaside_wire": null,
+   "ratio": 6.663390647802199
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/bcg",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/bcg-t",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/scale-only",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "meth_fit",
+   "case": "u-ML-ls|fit",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.688926414194982
+  },
+  {
+   "record": "meth_fit",
+   "case": "u-REML-ls|fit",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.8477209077808395
+  },
+  {
+   "record": "argsweep_rma_uni_fresh",
+   "case": "rma.uni/r2/r2i",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (r2i, dl/btt cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_rma_uni_fresh",
+   "case": "rma.uni/dl/btt",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (r2i, dl/btt cases), outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "rma_uni": [
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/DL",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.131425272488967
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/ML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/bcg/mods=yearablat/FE",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.2805644597810328
+  },
+  {
+   "record": "fits_uni",
+   "case": "uni/hack/mods",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.1371634619767876
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc+alloc/REML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.6771856371470175
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/ML",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.099574411142423
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc+alloc/ML",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.9846268674461879
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/test=t",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337150293729474
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/test=t",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/mods+scale/test=knha",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337150293729474
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/scale=ablatc/test=knha",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/link=log-explicit",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/level90",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/alpha-half-fixed",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.0
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/tau2-fixed-error",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/weights",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.427261102547497
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=nlminb",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.337144673715867
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=optim",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.8372735517632406
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=nlm",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.0020036196913157307
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=Nelder-Mead",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.7980816074323014
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=BFGS",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.8372735517632406
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/bcg/optimizer=uobyqa",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.379133499171932
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/k2",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.194799687498177
+  },
+  {
+   "record": "fits_ls",
+   "case": "ls/zerovar",
+   "batch": "NOT NOISE (NA position)",
+   "setaside_wire": null,
+   "ratio": 6.663390647802199
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/bcg",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/bcg-t",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "fits_ls_print",
+   "case": "lsprint/scale-only",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "meth_fit",
+   "case": "u-ML-ls|fit",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.688926414194982
+  },
+  {
+   "record": "meth_fit",
+   "case": "u-REML-ls|fit",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.8477209077808395
+  },
+  {
+   "record": "argsweep_rma_uni_fresh",
+   "case": "rma.uni/r2/r2i",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (r2i, dl/btt cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_rma_uni_fresh",
+   "case": "rma.uni/dl/btt",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (r2i, dl/btt cases), outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "anova": [
+  {
+   "record": "fits_uni_m_anova",
+   "case": "anova/att-ls",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 2.4275048025480275
+  },
+  {
+   "record": "fits_ls_m_anova",
+   "case": "lsanova/bcg-att",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 1.3443770317114052
+  },
+  {
+   "record": "pc_anova_fresh",
+   "case": "l_1/anova/att2",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  },
+  {
+   "record": "pc_anova_fresh",
+   "case": "l_1/anova/Z",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  },
+  {
+   "record": "pc_anova_fresh",
+   "case": "l_3/anova/att2",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  },
+  {
+   "record": "argsweep_anova_fresh",
+   "case": "anova.rma/ls/att",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  },
+  {
+   "record": "argsweep_anova_fresh",
+   "case": "anova.rma/ls/Z",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  }
+ ],
+ "confint": [
+  {
+   "record": "fits_sel_m_confint",
+   "case": "selconfint/bcg-delta1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.000001074594904
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_1/confint",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_1/confint/level90",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_3/confint",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_3/confint/level90",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_ties/confint",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_ties/confint/level90",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_t/confint",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_t/confint/level90",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "m_g/confint/tau2_1",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "m_dvi/confint/rho_1",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "m_g/confint/gamma2_1",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "m_dvi/confint",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_confint_fresh",
+   "case": "l_1/confint/transf_error_or_ok",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (13 cases, rma_ls/mv), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "profmat_confint",
+   "case": "cls/kon-scale-yearc/all",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": null
+  },
+  {
+   "record": "profmat_confint",
+   "case": "cls/kon-scale-yearc/all/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "profmat_confint",
+   "case": "cls/hom-scale-x/all",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": null
+  },
+  {
+   "record": "profmat_confint",
+   "case": "cls/hom-scale-x/all/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "profmat_confint",
+   "case": "csel/bcg-beta/all",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.000001074594904
+  },
+  {
+   "record": "profmat_confint",
+   "case": "csel/bcg-beta/all/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/parm",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/fixed",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/digits",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/transf",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/targs",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/verbose",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/control",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_confint_fresh",
+   "case": "confint.rma.uni.selmodel/sel/...",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "vcov": [
+  {
+   "record": "meth_vcov",
+   "case": "u-ML-ls|vcov",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.6890987885847957
+  },
+  {
+   "record": "meth_vcov",
+   "case": "u-REML-ls|vcov",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.8477314080340199
+  },
+  {
+   "record": "fits_ls_m_vcov",
+   "case": "lsvcov/bcg",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3371489529909804
+  },
+  {
+   "record": "fits_ls_m_vcov",
+   "case": "lsvcov/bcg-alpha",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3371489529909804
+  },
+  {
+   "record": "pc_vcov_fresh",
+   "case": "l_1/vcov",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (rma_ls and glmm cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_vcov_fresh",
+   "case": "l_3/vcov",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (rma_ls and glmm cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_vcov_fresh",
+   "case": "g_cmel/vcov",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (rma_ls and glmm cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_vcov_fresh",
+   "case": "g_irr/vcov",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (rma_ls and glmm cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "pc_vcov_fresh",
+   "case": "l_1/vcov/alpha",
+   "batch": "NOT RUN",
+   "reason": "not run: predict-confint lane (rma_ls and glmm cases), outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "selmodel": [
+  {
+   "record": "fits_selmodel",
+   "case": "sel/bcg/negexp/plain",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.8769266613839024
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/bcg/logistic/plain",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.538213913895917
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/bcg/logistic/alternative=two.sided",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.7557411236282187
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/hackshaw/negexp/plain",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3242019562619594
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/hackshaw/halfnorm/alternative=less",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.344860331878941
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/hackshaw/negexp/alternative=less",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.1881227375182057
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/molloy/negexp/plain",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.796439071608687
+  },
+  {
+   "record": "fits_selmodel",
+   "case": "sel/molloy/logistic/alternative=two.sided",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.0000063217178965
+  },
+  {
+   "record": "fits_sel_print",
+   "case": "selprint/bcg/negexp",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_selmodel_fresh",
+   "case": "selmodel.rma.uni/ml/prec",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane, outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "profile_selmodel": [
+  {
+   "record": "profile_sel",
+   "case": "profile|sel/bcg-beta/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 6.3342294093504865
+  },
+  {
+   "record": "profile_sel",
+   "case": "profile|sel/bcg-halfnorm/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.7345163103618084
+  },
+  {
+   "record": "profile_sel",
+   "case": "profile|sel/hack-negexp/delta=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.446750871017171
+  },
+  {
+   "record": "profile_sel",
+   "case": "profile|sel/bcg-logistic/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.332665827688119
+  },
+  {
+   "record": "profile_sel",
+   "case": "profile|sel/bcg-logistic/delta=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.566229647297083
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-beta/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.120268059986775
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-halfnorm/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.28151495853288
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-negexp/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.364844299700543
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-negexp/delta=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 2.876840023111551
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-logistic/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.5057268061231106
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-logistic/delta=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 5.566229647297083
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-power/tau2=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.3602758882479886
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-halfnorm/all-steps4",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 69.97371391955899
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 69.97371391955899
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/hack-negexp/delta=1",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.4509571321317927
+  },
+  {
+   "record": "profmat_profile_selmodel",
+   "case": "psel/tie-halfnorm/delta=1",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.7819133505199086
+  }
+ ],
+ "confint_selmodel": [
+  {
+   "record": "profmat_confint_selmodel",
+   "case": "csel/bcg-beta/all",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.000001074594904
+  },
+  {
+   "record": "profmat_confint_selmodel",
+   "case": "csel/bcg-beta/all/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  }
+ ],
+ "as_data_frame_confint": [
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "ls16_a/confint/alpha=1/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 12.65551120812712
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "ls16_ML/confint/alpha=1/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 1.23634688597635
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "ls16NA/confint/alpha=1/as.data.frame",
+   "batch": "NOT NOISE (NA position)",
+   "setaside_wire": "R1",
+   "ratio": null
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "ls16NA_excl/confint/alpha=1/as.data.frame",
+   "batch": "NOT NOISE (NA position)",
+   "setaside_wire": "R1",
+   "ratio": null
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "lsk3/confint/alpha=1/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 2.242646618642505
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "lszh/confint/alpha=1/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 5.093541250671344
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "sel_beta/confint/fixed=True/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 5.496201800941236
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "sel_power_m1/confint/fixed=True/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 8.345954075468063
+  },
+  {
+   "record": "asdfse_as_data_frame_confint",
+   "case": "selNA_logistic/confint/fixed=True/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 4.391485506000914
+  }
+ ],
+ "as_data_frame_list_rma": [
+  {
+   "record": "asdfse_as_data_frame_list_rma",
+   "case": "sel_beta/predict/default/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 5.496201800941236
+  },
+  {
+   "record": "asdfse_as_data_frame_list_rma",
+   "case": "sel_power_m1/predict/default/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 8.339197085272547
+  },
+  {
+   "record": "asdfse_as_data_frame_list_rma",
+   "case": "selNA_logistic/predict/default/as.data.frame",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 4.391485506000874
+  }
+ ],
+ "as_matrix_list_rma": [
+  {
+   "record": "asdfse_as_matrix_list_rma",
+   "case": "sel_beta/predict/default/as.matrix",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 5.496201800941236
+  },
+  {
+   "record": "asdfse_as_matrix_list_rma",
+   "case": "sel_power_m1/predict/default/as.matrix",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 8.339197085272547
+  },
+  {
+   "record": "asdfse_as_matrix_list_rma",
+   "case": "selNA_logistic/predict/default/as.matrix",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 4.391485506000874
+  }
+ ],
+ "render_permutest": [
+  {
+   "record": "printers_selperm_render_permutest_fresh",
+   "case": "perm/LS",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.0
+  },
+  {
+   "record": "printers_selperm_render_permutest_fresh",
+   "case": "perm/LS-d2-nostars",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.0
+  },
+  {
+   "record": "printers_selperm_render_permutest_fresh",
+   "case": "perm/LS-legend-false",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.0
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_a/permutest/iter=40,seed=1234/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_a/permutest/iter=40,seed=42,att=2/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_a/permutest/iter=40,seed=42,btt=1/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_c/permutest/iter=40,seed=1234/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_c/permutest/iter=40,seed=42,att=2/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_c/permutest/iter=40,seed=42,btt=1/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "lsNA_c/permutest/iter=40,seed=1234/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "lsNA_c_excl/permutest/iter=40,seed=1234/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_render_permutest",
+   "case": "ls3_a/permutest/iter=40,seed=1234/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  }
+ ],
+ "influence": [
+  {
+   "record": "infl_influence",
+   "case": "REML_mods/na.omit/influence",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 1.6062364907772346
+  },
+  {
+   "record": "infl_influence",
+   "case": "REML_mods/na.omit/influence-btt2",
+   "batch": "NOISE",
+   "setaside_wire": "R1",
+   "ratio": 1.617454513554248
+  },
+  {
+   "record": "ri_influence_fresh",
+   "case": "uzy_FE/influence/default/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (already set aside as R3 in setaside_wire)",
+   "setaside_wire": "R3"
+  },
+  {
+   "record": "ri_influence_fresh",
+   "case": "uzy_DL/influence/default/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (already set aside as R3 in setaside_wire)",
+   "setaside_wire": "R3"
+  },
+  {
+   "record": "ri_influence_fresh",
+   "case": "uzy_REML/influence/default/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (already set aside as R3 in setaside_wire)",
+   "setaside_wire": "R3"
+  }
+ ],
+ "rstandard": [
+  {
+   "record": "infl_rstandard",
+   "case": "REML_mods/na.omit/rstandard-marg",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.069675923034723
+  },
+  {
+   "record": "infl_rstandard",
+   "case": "REML_mods/na.omit/rstandard-cond",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 3.0931618660319358
+  },
+  {
+   "record": "ri_rstandard_fresh",
+   "case": "ueqv_FE/rstandard/default/print",
+   "batch": "NOT RUN",
+   "reason": "ueqv_FE print case (printed text); ls16_c/rstandard/default not run",
+   "setaside_wire": null
+  },
+  {
+   "record": "ri_rstandard_fresh",
+   "case": "ls16_c/rstandard/default",
+   "batch": "NOT RUN",
+   "reason": "ueqv_FE print case (printed text); ls16_c/rstandard/default not run",
+   "setaside_wire": null
+  }
+ ],
+ "forest": [
+  {
+   "record": "plots_forest",
+   "case": "f.mods2",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3966729864420453
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/gl13/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/glNA/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": null
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/glZ/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": null
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/glZZ/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/gl13/forest-transf",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/gl13/forest-addpred",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "grid/gl13/forest-order-prec",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "na/glNA/exclude/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": null
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "na/glNA/pass/forest",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": null
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "named/forest/unknown-arg/gl13",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  },
+  {
+   "record": "plotdat_forest",
+   "case": "named/forest/unknown-arg-chr/gl13",
+   "batch": "NOT RUN",
+   "reason": "rma_glmm plots (cluster C; 7 of 11 already set aside as R4 in setaside_wire)",
+   "setaside_wire": "R4"
+  }
+ ],
+ "regplot": [
+  {
+   "record": "plots_regplot",
+   "case": "g.mod2",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3967526053876431
+  },
+  {
+   "record": "plots_regplot",
+   "case": "g.mod.index",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3952940352351932
+  }
+ ],
+ "permutest": [
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.uni/resm2dl/btt",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls/x",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls6/exact",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls/iter",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls2/btt",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls2/att",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls/progbar",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls/control",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "argsweep_permutest_fresh",
+   "case": "permutest.rma.ls/ls/...",
+   "batch": "NOT RUN",
+   "reason": "not run: argsweep lane (9 cases), outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "permutest_ls": [
+  {
+   "record": "fits_permutest_ls",
+   "case": "lspermutest/bcg-mod/exact",
+   "batch": "NOT NOISE (NA position)",
+   "setaside_wire": null,
+   "ratio": 1.0395990554719514
+  },
+  {
+   "record": "fits_permutest_ls",
+   "case": "lspermutest/bcg-mod/random",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.999999985260911
+  },
+  {
+   "record": "fits_permutest_ls",
+   "case": "lspermutest/bcg-mod/permci",
+   "batch": "NOISE",
+   "setaside_wire": null,
+   "ratio": 1.3371497534027397
+  },
+  {
+   "record": "fits_permutest_ls",
+   "case": "lspermutest/bcg-btt-att",
+   "batch": "NOT NOISE",
+   "setaside_wire": null,
+   "ratio": 0.40790985421514403
+  },
+  {
+   "record": "fits_permutest_ls",
+   "case": "lspermutest/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=1234",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,att=2",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,att=2/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,btt=1",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,btt=1/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_a/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_b/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_b/permutest/iter=40,seed=42,att=2/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_b/permutest/iter=40,seed=42,btt=1/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_b/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=1234",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,att=2",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,att=2/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,btt=1",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,btt=1/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_c/permutest/iter=40,seed=42,control=(stat=coef)/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls_ML/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "lsNA_c/permutest/iter=40,seed=1234",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "lsNA_c/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "lsNA_c_excl/permutest/iter=40,seed=1234",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "lsNA_c_excl/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls3_a/permutest/iter=40,seed=1234",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_permutest_ls",
+   "case": "ls3_a/permutest/iter=40,seed=1234/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: bias lane (27 rma.ls permutest cases incl. printed), outside this batch",
+   "setaside_wire": null
+  }
+ ],
+ "fitted": [
+  {
+   "record": "ri_fitted_fresh",
+   "case": "ls16_c/fitted/default",
+   "batch": "NOT RUN",
+   "reason": "not run here: resid lane; a 20-seed run of the same protocol already exists (py-infl-13dec/resid/noise_out), not repeated",
+   "setaside_wire": null
+  },
+  {
+   "record": "ri_fitted_fresh",
+   "case": "ls16_ML/fitted/default",
+   "batch": "NOT RUN",
+   "reason": "not run here: resid lane; a 20-seed run of the same protocol already exists (py-infl-13dec/resid/noise_out), not repeated",
+   "setaside_wire": null
+  },
+  {
+   "record": "ri_fitted_fresh",
+   "case": "ls3_a/fitted/default",
+   "batch": "NOT RUN",
+   "reason": "not run here: resid lane; a 20-seed run of the same protocol already exists (py-infl-13dec/resid/noise_out), not repeated",
+   "setaside_wire": null
+  }
+ ],
+ "blup": [
+  {
+   "record": "ri_blup_fresh",
+   "case": "ueqv_FE/blup/default/print",
+   "batch": "NOT RUN",
+   "reason": "printed text (needs the printed-text ruling)",
+   "setaside_wire": "R3"
+  },
+  {
+   "record": "ri_blup_fresh",
+   "case": "ls16_c/blup/default",
+   "batch": "NOT RUN",
+   "reason": "not run by this batch (no lane run)",
+   "setaside_wire": "R1"
+  }
+ ],
+ "vif": [
+  {
+   "record": "bias_vif",
+   "case": "vif-bcg2DL-table",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-mv2-table=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-mv2-reestimate=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-mv2ml-reestimate=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls1-",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls1-table=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls1-reestimate=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls2-",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls2-table=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls2-reestimate=TRUE",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "bias_vif",
+   "case": "vif-ls2-att=L2",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases (rma_mv and rma_ls; name also blocked by cluster D), outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_vif",
+   "case": "ls_c/vif/reestimate=True",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_vif",
+   "case": "ls_c/vif/sim=10,seed=42/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_vif",
+   "case": "lsNA_c/vif/table=True",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases, outside this batch",
+   "setaside_wire": null
+  },
+  {
+   "record": "biasall_vif",
+   "case": "lsNA_c/vif/sim=10,seed=42/dist",
+   "batch": "NOT RUN",
+   "reason": "not run: vif cases, outside this batch",
+   "setaside_wire": null
+  }
+ ]
+}

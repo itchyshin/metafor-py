@@ -1,0 +1,89 @@
+{
+  "topic": "methods.deltamethod",
+  "title": "Extract the Estimates and Variance-Covariance Matrix from deltamethod Objects",
+  "r_functions": [
+    "coef.deltamethod",
+    "vcov.deltamethod"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "coef_deltamethod",
+        "r_name": "coef.deltamethod",
+        "signature": "coef_deltamethod(object, **ddd)  # also obj.coef()"
+      },
+      {
+        "native_name": "vcov_deltamethod",
+        "r_name": "vcov.deltamethod",
+        "signature": "vcov_deltamethod(object, **ddd)  # also obj.vcov()"
+      }
+    ]
+  },
+  "description": "Methods for objects returned by deltamethod (R class \"deltamethod\").",
+  "usage": [
+    "coef_deltamethod(sav)",
+    "vcov_deltamethod(sav)",
+    "sav.coef()",
+    "sav.vcov()"
+  ],
+  "arguments": [
+    {
+      "r_name": "object",
+      "native_name": "object",
+      "default": "required",
+      "description": "an object returned by deltamethod (R class \"deltamethod\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Accepted and ignored, as in R."
+    }
+  ],
+  "details": [
+    "The coef function extracts the transformed estimates from deltamethod objects. The vcov function extracts the corresponding variance-covariance matrix."
+  ],
+  "value": {
+    "summary": "Either a vector with the transformed estimates (a NamedVec, named by the row names of the results table) or a variance-covariance matrix (with row and column names when fun returned names).",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "deltamethod"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "This page has no examples; see examples/rd/deltamethod.py."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "object",
+    "..."
+  ]
+}

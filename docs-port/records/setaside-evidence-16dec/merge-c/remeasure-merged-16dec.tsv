@@ -1,0 +1,9 @@
+record_group	case_id	name	outcome_cb36cd69	outcome_merged	text_equals_stored_R_merged	text_equals_stored_R_cb36cd69	lines_differing_cb36cd69	lines_differing_merged	first_line_R	first_line_port_cb36cd69	first_line_port_merged
+ri_dfbetas_fresh	uzy_DL/dfbetas/default/print	dfbetas	FAIL	PASS	1	0	8	0	1  0.0000 	1 -0.0000 	1  0.0000 
+ri_dfbetas_fresh	uzy_FE/dfbetas/default/print	dfbetas	FAIL	PASS	1	0	8	0	1  0.0000 	1 -0.0000 	1  0.0000 
+ri_dfbetas_fresh	uzy_REML/dfbetas/default/print	dfbetas	FAIL	PASS	1	0	8	0	1  0.0000 	1 -0.0000 	1  0.0000 
+ri_influence_fresh	uzy_DL/influence/default/print	influence	FAIL	PASS	1	0	8	0	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     	1   0.0000 -0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518 -0.0000     	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     
+ri_influence_fresh	uzy_FE/influence/default/print	influence	FAIL	PASS	1	0	8	0	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     	1   0.0000 -0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518 -0.0000     	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     
+ri_influence_fresh	uzy_REML/influence/default/print	influence	FAIL	PASS	1	0	8	0	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     	1   0.0000 -0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518 -0.0000     	1   0.0000  0.0000 0.0000 1.1044   0.0000 0.0000 0.0945  9.4518  0.0000     
+ri_rstandard_fresh	ueqv_FE/rstandard/default/print	rstandard	FAIL	PASS	1	0	7	0	1 -0.0512 0.1871 -0.2739 	1 -0.0513 0.1871 -0.2739 	1 -0.0512 0.1871 -0.2739 
+ri_rstudent_fresh	uk3_REML/rstudent/default/print	rstudent	FAIL	PASS	1	0	1	0	1  0.3213 0.2754  1.1667 	1  0.3212 0.2754  1.1667 	1  0.3213 0.2754  1.1667 

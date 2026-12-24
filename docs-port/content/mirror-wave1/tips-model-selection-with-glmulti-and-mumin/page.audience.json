@@ -1,0 +1,27 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "In R this is usually done with the glmulti or MuMIn packages. Neither exists for Python or Julia, so **this page writes the whole",
+   "python": "In R this is usually done with the glmulti or MuMIn packages. Neither exists for Python, so **this page writes the whole\nprocedure out by hand** in about forty lines per language, using only `rma`, `logLik` and `predict`. The steps are plain arithmetic\non the fitted models, which also makes it easy to see what each number means.",
+   "julia": "In R this is usually done with the glmulti or MuMIn packages. Neither exists for Julia, so **this page writes the whole\nprocedure out by hand** in about forty lines per language, using only `rma`, `logLik` and `predict`. The steps are plain arithmetic\non the fitted models, which also makes it easy to see what each number means."
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor, Julia Metafor. The data come from the metadat package in R and from its Python and Julia companions.",
+   "python": "Versions: R metafor 5.3-4, Python metafor. The data come from the metadat package in R and from its Python companion.",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor. The data come from the metadat package in R and from its Julia companion."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 64 quantities. The largest absolute difference from R is",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 64 quantities. The largest absolute difference from R is at most\n4.5e-13; no quantity differs by more than 1e-6. The tolerance of the check column is 1e-6. Over all 128 models, the largest difference in AICc between R and\nPython is at most 9.2e-14, and the ranking of the 128 models is the same in R and Python.\nEvery value was produced by the scripts in this folder (`modsel.R`, `modsel.py`) and written to `results_R.json`\nand `results_Python.json`. The figures were drawn with base R graphics and matplotlib; they are not\npackage plot functions.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 64 quantities. The largest absolute difference from R is at most\n4.5e-13; no quantity differs by more than 1e-6. The tolerance of the check column is 1e-6. Over all 128 models, the largest difference in AICc between R and\nJulia is at most 9.2e-14, and the ranking of the 128 models is the same in R and Julia.\nEvery value was produced by the scripts in this folder (`modsel.R`, `modsel.jl`) and written to `results_R.json`\nand `results_Julia.json`. The figures were drawn with base R graphics and CairoMakie; they are not\npackage plot functions."
+  },
+  {
+   "match": "and both packages can include",
+   "span": true,
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  }
+ ]
+}

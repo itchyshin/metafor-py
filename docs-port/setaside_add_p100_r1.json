@@ -1,0 +1,20 @@
+{
+ "robust": {
+  "cases": {
+   "fits_club": [
+    {
+     "case": "club/uni/hack-design/CR2",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 5 values differ from R (largest absolute gap 4.96e-09; tolerance 1e-12 + 1e-10 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 19.98 (tightest element zval[1]: gap 3.59e-10, R moves 7.17e-09). R is never NA at a failing element.",
+     "evidence": "p100:r1:club/uni/hack-design/CR2; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/cr2/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-cr2.json)"
+    },
+    {
+     "case": "club/uni/hack-design/adjust-FALSE",
+     "rule": "R1",
+     "note": "Measured at source commit 4465222c: 5 values differ from R (largest absolute gap 4.96e-09; tolerance 1e-12 + 1e-10 relative, unchanged). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces the stored R value), R's own value moves by at least the gap at every failing element: smallest move/gap 19.98 (tightest element zval[1]: gap 3.59e-10, R moves 7.17e-09). R is never NA at a failing element.",
+     "evidence": "p100:r1:club/uni/hack-design/adjust-FALSE; live R 5.3-4, 20 seeds plus seed 0, run 20 December 2026 (records/setaside-evidence-p100/r1/cr2/runs.json, made by r1_jitter.py) and the package values at commit 4465222c (port-cr2.json)"
+    }
+   ]
+  }
+ }
+}

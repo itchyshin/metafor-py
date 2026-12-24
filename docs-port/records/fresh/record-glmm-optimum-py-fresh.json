@@ -1,0 +1,654 @@
+{
+ "lane": "glmm-optimum: diagnosis whether the rma.glmm UM.FS / UM.RS / CM.EL differences against R are optimiser end points (package 9 of PLAN-PARITY-FINISH.md); Python cases P01 to P10",
+ "port": "python",
+ "date": "2026-12-06",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 + lme4 2.0.1 (Rlib-5.3-4), run 2026-12-06 03:04:47",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-06 03:05:58",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  },
+  "criterion": "max |beta_R* - beta_port| <= 1e-7 (absolute) in at least 18 of the 20 cases of the lane (both ports together)"
+ },
+ "tolerance_S": "not used: no text is compared in this lane (kind T: J08, where R and the Julia port stop with the same text)",
+ "criterion": {
+  "cases": 20,
+  "met": 5,
+  "needed": 18,
+  "verdict": "NOT MET"
+ },
+ "groups": {
+  "UM.FS": {
+   "cases": 6,
+   "passed": 0,
+   "failed": 6,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB_beta_port_vs_Rdefault": 2,
+   "max_gap_port_Rdefault": 0.00015335304478854284,
+   "max_d_port_Rstar": 0.00012652564035425806,
+   "max_d_Rdefault_Rstar": 0.0002798786851428009
+  },
+  "UM.RS": {
+   "cases": 2,
+   "passed": 0,
+   "failed": 2,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB_beta_port_vs_Rdefault": 2,
+   "max_gap_port_Rdefault": 3.888425789688732e-09,
+   "max_d_port_Rstar": 2.8102266808993637e-05,
+   "max_d_Rdefault_Rstar": 2.8104834300990422e-05
+  },
+  "CM.EL": {
+   "cases": 2,
+   "passed": 2,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB_beta_port_vs_Rdefault": 2,
+   "max_gap_port_Rdefault": 9.842538589710514e-11,
+   "max_d_port_Rstar": 2.7155533821598965e-08,
+   "max_d_Rdefault_Rstar": 2.7126781043662618e-08
+  }
+ },
+ "total": {
+  "cases": 10,
+  "passed": 2,
+  "failed": 8,
+  "r_errors": 0,
+  "r_errors_same_text": 0,
+  "kindB_beta_port_vs_Rdefault": 6,
+  "max_gap_port_Rdefault": 0.00015335304478854284,
+  "max_d_port_Rstar": 0.00012652564035425806,
+  "max_d_Rdefault_Rstar": 0.0002798786851428009
+ },
+ "failures": [
+  {
+   "id": "P01",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 9.38e-06 > 1e-7 (gap port to R default 7.31e-10; R default to R* 9.38e-06; spread of R's tightened refits 3.18e-06)"
+   ],
+   "cls": "C0",
+   "cause": "nothing to explain in beta: the port sits at R's default end point within 1e-7"
+  },
+  {
+   "id": "P03",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 1.76e-06 > 1e-7 (gap port to R default 1.04e-06; R default to R* 2.8e-06; spread of R's tightened refits 2.18e-06)"
+   ],
+   "cls": "C2",
+   "cause": "optimiser end point: the port lies within the spread of R's own tightened refits"
+  },
+  {
+   "id": "P04",
+   "group": "UM.RS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 1.66e-05 > 1e-7 (gap port to R default 3.89e-09; R default to R* 1.66e-05; spread of R's tightened refits 4.57e-06)"
+   ],
+   "cls": "C0",
+   "cause": "nothing to explain in beta: the port sits at R's default end point within 1e-7"
+  },
+  {
+   "id": "P06",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 0.000127 > 1e-7 (gap port to R default 0.000153; R default to R* 0.00028; spread of R's tightened refits 1.18e-07)"
+   ],
+   "cls": "C3",
+   "cause": "optimiser end point: the port is nearer to R's tightened optimum than R's default fit and not higher on R's objective"
+  },
+  {
+   "id": "P07",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 2.31e-05 > 1e-7 (gap port to R default 4.56e-10; R default to R* 2.31e-05; spread of R's tightened refits 3.24e-07)"
+   ],
+   "cls": "C0",
+   "cause": "nothing to explain in beta: the port sits at R's default end point within 1e-7"
+  },
+  {
+   "id": "P08",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 2.41e-05 > 1e-7 (gap port to R default 1.46e-07; R default to R* 2.4e-05; spread of R's tightened refits 6.57e-07)"
+   ],
+   "cls": "C4",
+   "cause": "not explained as an end point by the pre-registered rule"
+  },
+  {
+   "id": "P09",
+   "group": "UM.FS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 9.18e-07 > 1e-7 (gap port to R default 1.32e-06; R default to R* 2.23e-06; spread of R's tightened refits 1.1e-06)"
+   ],
+   "cls": "C2",
+   "cause": "optimiser end point: the port lies within the spread of R's own tightened refits"
+  },
+  {
+   "id": "P10",
+   "group": "UM.RS",
+   "fn": "rma.glmm",
+   "reason": [
+    "d(port, R*) = 2.81e-05 > 1e-7 (gap port to R default 2.57e-09; R default to R* 2.81e-05; spread of R's tightened refits 5.01e-06)"
+   ],
+   "cls": "C0",
+   "cause": "nothing to explain in beta: the port sits at R's default end point within 1e-7"
+  }
+ ],
+ "by_function": {
+  "rma.glmm": {
+   "cases": 10,
+   "passed": 2,
+   "failed": 8,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB_beta_port_vs_Rdefault": 6,
+   "max_gap_port_Rdefault": 0.00015335304478854284,
+   "max_d_port_Rstar": 0.00012652564035425806,
+   "max_d_Rdefault_Rstar": 0.0002798786851428009
+  }
+ },
+ "by_name": {
+  "rma_glmm": {
+   "record_id": "glmm_optimum_fresh",
+   "r_function": "rma.glmm",
+   "cases": 10,
+   "passed": 2,
+   "failed": 8,
+   "failing_ids": [
+    "P01",
+    "P03",
+    "P04",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10"
+   ]
+  }
+ },
+ "by_function_rule": "every case is one rma.glmm fit; a case passes when it meets the pre-registered criterion",
+ "classes": {
+  "C0": [
+   "P01",
+   "P02",
+   "P04",
+   "P05",
+   "P07",
+   "P10"
+  ],
+  "C2": [
+   "P03",
+   "P09"
+  ],
+  "C3": [
+   "P06"
+  ],
+  "C4": [
+   "P08"
+  ]
+ },
+ "class_meaning": {
+  "C0": "nothing to explain in beta: the port sits at R's default end point within 1e-7",
+  "C1": "R's tightened refit reaches the port within 1e-7",
+  "C2": "optimiser end point: the port lies within the spread of R's own tightened refits",
+  "C3": "optimiser end point: the port is nearer to R's tightened optimum than R's default fit and not higher on R's objective",
+  "C4": "not explained as an end point by the pre-registered rule"
+ },
+ "per_case": [
+  {
+   "id": "P01",
+   "measure": "OR",
+   "model": "UM.FS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-predict-confint g_umfs (also g_umfs_l90)",
+   "meets": false,
+   "cls": "C0",
+   "gap_port_Rdef": 7.305414606584293e-10,
+   "d_port": 9.377128699472603e-06,
+   "d_Rdef": 9.376398158011945e-06,
+   "band": 3.1750895736482e-06,
+   "noise": 6.12327819502118e-14,
+   "beta_port": [
+    0.33826817027455847
+   ],
+   "beta_Rdef": [
+    0.338268169544017
+   ],
+   "beta_star": [
+    0.338258793145859
+   ],
+   "tau2_port": 0.07892810211247214,
+   "tau2_Rdef": 0.0789281066995039,
+   "tau2_star": 0.0789344425749563,
+   "se_port": [
+    0.2068104588958527
+   ],
+   "se_Rdef": [
+    0.206810520598732
+   ],
+   "se_star": [
+    0.206813230732245
+   ],
+   "dll_T_port": 1.589855003203411e-08,
+   "dll_T_star": 1.732630039441574e-08,
+   "dll_port_own": -8.675318952100497e-08,
+   "jitter_move": 1.306399988187934e-10,
+   "star": "nlminb/R",
+   "lme4_messages": []
+  },
+  {
+   "id": "P02",
+   "measure": "OR",
+   "model": "CM.EL",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-predict-confint g_cmel",
+   "meets": true,
+   "cls": "C0",
+   "gap_port_Rdef": 2.875277793634723e-11,
+   "d_port": 2.7155533821598965e-08,
+   "d_Rdef": 2.7126781043662618e-08,
+   "band": 3.26059232391707e-08,
+   "noise": 1.57765228548716e-14,
+   "beta_port": [
+    0.3386925356344142
+   ],
+   "beta_Rdef": [
+    0.338692535663167
+   ],
+   "beta_star": [
+    0.338692562789948
+   ],
+   "tau2_port": 0.08849050928388474,
+   "tau2_Rdef": 0.0884905092519171,
+   "tau2_star": 0.0884904683844476,
+   "se_port": [
+    0.20956145229779674
+   ],
+   "se_Rdef": [
+    0.209586977011998
+   ],
+   "se_star": [
+    0.209563699216191
+   ],
+   "dll_T_port": -0.0,
+   "dll_T_star": 9.947598300641403e-14,
+   "dll_port_own": -1.0658141036401503e-13,
+   "jitter_move": 1.6297019289623904e-11,
+   "star": "NM/R",
+   "lme4_messages": []
+  },
+  {
+   "id": "P03",
+   "measure": "IRR",
+   "model": "UM.FS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-predict-confint g_irr",
+   "meets": false,
+   "cls": "C2",
+   "gap_port_Rdef": 1.0427820675840138e-06,
+   "d_port": 1.7589199374223874e-06,
+   "d_Rdef": 2.801702005006401e-06,
+   "band": 2.17856495482449e-06,
+   "noise": 9.69715197077264e-15,
+   "beta_port": [
+    0.3114832106076696
+   ],
+   "beta_Rdef": [
+    0.311482167825602
+   ],
+   "beta_star": [
+    0.311484969527607
+   ],
+   "tau2_port": 0.025317653666765926,
+   "tau2_Rdef": 0.0253192505137114,
+   "tau2_star": 0.0253210426234836,
+   "se_port": [
+    0.18074153106834637
+   ],
+   "se_Rdef": [
+    0.180742370249799
+   ],
+   "se_star": [
+    0.180742345618808
+   ],
+   "dll_T_port": 4.857501068045167e-10,
+   "dll_T_star": 8.399005935189052e-10,
+   "dll_port_own": -4.671008305479063e-05,
+   "jitter_move": 1.2750600575373028e-10,
+   "star": "nlminb/P",
+   "lme4_messages": []
+  },
+  {
+   "id": "P04",
+   "measure": "OR",
+   "model": "UM.RS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/model_UMRS",
+   "meets": false,
+   "cls": "C0",
+   "gap_port_Rdef": 3.888425789688732e-09,
+   "d_port": 1.6572344741588863e-05,
+   "d_Rdef": 1.6568456315799174e-05,
+   "band": 4.56833681628313e-06,
+   "noise": 1.08060412533093e-13,
+   "beta_port": [
+    0.01588943101713329
+   ],
+   "beta_Rdef": [
+    0.0158894271287075
+   ],
+   "beta_star": [
+    0.0158728586723917
+   ],
+   "tau2_port": 0.910366716423678,
+   "tau2_Rdef": 0.910366781007365,
+   "tau2_star": 0.910317957107449,
+   "se_port": [
+    0.3388539450873058
+   ],
+   "se_Rdef": [
+    0.33885395470578
+   ],
+   "se_star": [
+    0.340478833140085
+   ],
+   "dll_T_port": 2.0684964852080157e-09,
+   "dll_T_star": 4.659649732730031e-08,
+   "dll_port_own": 1.2121859072067309e-11,
+   "jitter_move": 3.835215298120254e-09,
+   "star": "bobyqa/P",
+   "lme4_messages": [
+    "boundary (singular) fit: see help('isSingular')"
+   ]
+  },
+  {
+   "id": "P05",
+   "measure": "OR",
+   "model": "CM.EL",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/model_CMEL",
+   "meets": true,
+   "cls": "C0",
+   "gap_port_Rdef": 9.842538589710514e-11,
+   "d_port": 1.3464429619858276e-08,
+   "d_Rdef": 1.3562855005755381e-08,
+   "band": 1.35628549571831e-08,
+   "noise": 1.23318406090425e-14,
+   "beta_port": [
+    0.03478986320305778
+   ],
+   "beta_Rdef": [
+    0.0347898631046324
+   ],
+   "beta_star": [
+    0.0347898766674874
+   ],
+   "tau2_port": 0.9226102955357837,
+   "tau2_Rdef": 0.922610295327952,
+   "tau2_star": 0.922610349481655,
+   "se_port": [
+    0.33520538887033935
+   ],
+   "se_Rdef": [
+    0.362991120541166
+   ],
+   "se_star": [
+    0.33665899063699
+   ],
+   "dll_T_port": -0.0,
+   "dll_T_star": -0.0,
+   "dll_port_own": -1.2079226507921703e-13,
+   "jitter_move": 1.1662296128811533e-11,
+   "star": "BFGS/P",
+   "lme4_messages": []
+  },
+  {
+   "id": "P06",
+   "measure": "OR",
+   "model": "UM.FS",
+   "mods": null,
+   "nAGQ": 1,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/nAGQ1",
+   "meets": false,
+   "cls": "C3",
+   "gap_port_Rdef": 0.00015335304478854284,
+   "d_port": 0.00012652564035425806,
+   "d_Rdef": 0.0002798786851428009,
+   "band": 1.17619773323807e-07,
+   "noise": 7.93089154154181e-14,
+   "beta_port": [
+    0.032832833419553245
+   ],
+   "beta_Rdef": [
+    0.0326794803747647
+   ],
+   "beta_star": [
+    0.0329593590599075
+   ],
+   "tau2_port": 0.9138161355294704,
+   "tau2_Rdef": 0.913346681437503,
+   "tau2_star": 0.913439812141492,
+   "se_port": [
+    0.3421686975312613
+   ],
+   "se_Rdef": [
+    0.342105813414255
+   ],
+   "se_star": [
+    0.342121329311925
+   ],
+   "dll_T_port": 5.438095058707404e-07,
+   "dll_T_star": 8.572560048492051e-07,
+   "dll_port_own": 0.0007897766366156134,
+   "jitter_move": 1.1109863029545863e-13,
+   "star": "nlminb/P",
+   "lme4_messages": []
+  },
+  {
+   "id": "P07",
+   "measure": "OR",
+   "model": "UM.FS",
+   "mods": "x2",
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/mods_x2",
+   "meets": false,
+   "cls": "C0",
+   "gap_port_Rdef": 4.562481503711524e-10,
+   "d_port": 2.3146018888198228e-05,
+   "d_Rdef": 2.3145562640047856e-05,
+   "band": 3.24249436634005e-07,
+   "noise": 3.87701244072284e-14,
+   "beta_port": [
+    0.5404105061527456,
+    -1.0491239755355481
+   ],
+   "beta_Rdef": [
+    0.540410506296363,
+    -1.0491239750793
+   ],
+   "beta_star": [
+    0.540399277524854,
+    -1.04910082951666
+   ],
+   "tau2_port": 0.6733621734334011,
+   "tau2_Rdef": 0.673362166496265,
+   "tau2_star": 0.673346740941485,
+   "se_port": [
+    0.4162358527635545,
+    0.6091857018947304
+   ],
+   "se_Rdef": [
+    0.416235716156644,
+    0.60918550255793
+   ],
+   "se_star": [
+    0.41623239278769,
+    0.609180145902393
+   ],
+   "dll_T_port": 4.332349590185913e-09,
+   "dll_T_star": 5.7619509163941984e-09,
+   "dll_port_own": 1.7348142478113004e-08,
+   "jitter_move": 2.049915792667889e-12,
+   "star": "nlminb/P",
+   "lme4_messages": []
+  },
+  {
+   "id": "P08",
+   "measure": "OR",
+   "model": "UM.FS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/subset (rows 1:7)",
+   "meets": false,
+   "cls": "C4",
+   "gap_port_Rdef": 1.4634865232177052e-07,
+   "d_port": 2.4098460111324216e-05,
+   "d_Rdef": 2.3952111459002445e-05,
+   "band": 6.56792442446652e-07,
+   "noise": 2.80187821966422e-14,
+   "beta_port": [
+    0.11550511493464732
+   ],
+   "beta_Rdef": [
+    0.115504968585995
+   ],
+   "beta_star": [
+    0.115481016474536
+   ],
+   "tau2_port": 0.6693469395814403,
+   "tau2_Rdef": 0.669346783716586,
+   "tau2_star": 0.669340843240483,
+   "se_port": [
+    0.3578672904414735
+   ],
+   "se_Rdef": [
+    0.357867254849568
+   ],
+   "se_star": [
+    0.357866951917795
+   ],
+   "dll_T_port": 8.156749942145325e-09,
+   "dll_T_star": 1.0584351173292816e-08,
+   "dll_port_own": 3.539622142056942e-07,
+   "jitter_move": 1.870031907102998e-13,
+   "star": "nlminb/R",
+   "lme4_messages": []
+  },
+  {
+   "id": "P09",
+   "measure": "OR",
+   "model": "UM.FS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "failing",
+   "origin": "py-update-simulate glmm/gFS/data_NA (ai[4] NA: row 4 dropped)",
+   "meets": false,
+   "cls": "C2",
+   "gap_port_Rdef": 1.3151679525424953e-06,
+   "d_port": 9.180125984664667e-07,
+   "d_Rdef": 2.233180551008962e-06,
+   "band": 1.09958594218806e-06,
+   "noise": 3.58691499072254e-14,
+   "beta_port": [
+    0.15055190228258847
+   ],
+   "beta_Rdef": [
+    0.150553217450541
+   ],
+   "beta_star": [
+    0.15055098426999
+   ],
+   "tau2_port": 0.8895508972244605,
+   "tau2_Rdef": 0.889565765074625,
+   "tau2_star": 0.88962424876163,
+   "se_port": [
+    0.3565105184408184
+   ],
+   "se_Rdef": [
+    0.356512688294072
+   ],
+   "se_star": [
+    0.356521538815807
+   ],
+   "dll_T_port": 1.7724449996592284e-07,
+   "dll_T_star": 1.8657530098664665e-07,
+   "dll_port_own": -2.9312272509685044e-05,
+   "jitter_move": 3.799016656813592e-12,
+   "star": "nlminb/P",
+   "lme4_messages": []
+  },
+  {
+   "id": "P10",
+   "measure": "OR",
+   "model": "UM.RS",
+   "mods": null,
+   "nAGQ": 7,
+   "lane_status": "matching",
+   "origin": "py-predict-confint g_umrs",
+   "meets": false,
+   "cls": "C0",
+   "gap_port_Rdef": 2.5674919967855203e-09,
+   "d_port": 2.8102266808993637e-05,
+   "d_Rdef": 2.8104834300990422e-05,
+   "band": 5.01347299947108e-06,
+   "noise": 7.82399666341296e-14,
+   "beta_port": [
+    0.343927732941205
+   ],
+   "beta_Rdef": [
+    0.343927730373713
+   ],
+   "beta_star": [
+    0.343955835208014
+   ],
+   "tau2_port": 0.10026583476723465,
+   "tau2_Rdef": 0.100265878525189,
+   "tau2_star": 0.100316655223013,
+   "se_port": [
+    0.20998906643779702
+   ],
+   "se_Rdef": [
+    0.209989068520289
+   ],
+   "se_star": [
+    0.210605760319022
+   ],
+   "dll_T_port": 2.0594605132373545e-07,
+   "dll_T_star": 2.641257026425592e-07,
+   "dll_port_own": -3.18962634082709e-11,
+   "jitter_move": 2.5017050098163907e-09,
+   "star": "glmerBQ/R",
+   "lme4_messages": []
+  }
+ ],
+ "not_class": "'port bug' of the source lanes is refined here by C0 to C4; no port source was edited"
+}

@@ -1,0 +1,29 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "`[0, None]` (Python) and `[0.0, NaN]` (Julia)",
+   "span": true,
+   "python": "`[0, None]` (Python)",
+   "julia": "`[0.0, NaN]` (Julia)"
+  },
+  {
+   "match": "In `sigma2 = c(0, NA)` (R),",
+   "span": true,
+   "python": "In `sigma2 = c(0, NA)` (R),",
+   "julia": "In `sigma2 = c(0, NA)` (R),"
+  },
+  {
+   "match": " The Julia axis labels show R plotmath text in plain form.",
+   "span": true,
+   "python": "",
+   "julia": "keep"
+  },
+  {
+   "match": " Profile plot axis labels in the Julia figures are shown as plain text instead of R's typeset mathematics.",
+   "span": true,
+   "python": "",
+   "julia": "keep"
+  }
+ ]
+}

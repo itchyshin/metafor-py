@@ -1,0 +1,38 @@
+{
+ "about": "Hand marks for audience.py: Python site keeps Python and R only, Julia site keeps Julia and R only. Written by hand next to a generated source; the builder is not edited.",
+ "entries": [
+  {
+   "match": "coloured by presence in the Python and Julia versions",
+   "python": "coloured by presence in the Python version",
+   "julia": "coloured by presence in the Julia version",
+   "span": true
+  },
+  {
+   "match": "from the real export lists of the three packages (the NAMESPACE file of the R library, the `__all__` list of the Python package and the exported names of the Julia module)",
+   "python": "from the real export lists of both packages (the NAMESPACE file of the R library and the `__all__` list of the Python package)",
+   "julia": "from the real export lists of both packages (the NAMESPACE file of the R library and the exported names of the Julia module)",
+   "span": true
+  },
+  {
+   "match": "Hover over a box (in a browser) to see the Python and Julia names.",
+   "python": "Hover over a box (in a browser) to see the R and Python names.",
+   "julia": "Hover over a box (in a browser) to see the R and Julia names.",
+   "span": true
+  },
+  {
+   "match": "Teal means the name is exported in R, Python and Julia.",
+   "python": "- Teal means the name is exported in R and Python. A yellow box with a dashed outline means the name exists in R only.",
+   "julia": "- Teal means the name is exported in R and Julia. A yellow box with a dashed outline means the name exists in R only."
+  },
+  {
+   "match": "The numbers on each panel count names",
+   "python": "- The numbers on each panel count names, so a panel that says \"in Python N | R only M\" has N names present in Python and M names that exist in R only.",
+   "julia": "- The numbers on each panel count names, so a panel that says \"in Julia N | R only M\" has N names present in Julia and M names that exist in R only."
+  },
+  {
+   "match": "Of 157 names (functions and generics)",
+   "python": "Of 157 names (functions and generics), 156 are present in Python and 1 is in R only. The one R function with no counterpart is `metafor.news`, which opens the news file of the R package. Presence of a name does not prove that every argument works as in R; see the cheat sheet and the comparison pages for that.",
+   "julia": "Of 157 names (functions and generics), 155 are present in Julia and 2 are in R only. The two R names with no exported counterpart are the generic `points` and the function `metafor.news`, which opens the news file of the R package. Presence of a name does not prove that every argument works as in R; see the cheat sheet and the comparison pages for that."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "group": "helpers+reshape (W1)",
+  "run_date": "2026-11-28",
+  "oracle": {
+    "helpers": {"file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-helpers.json", "cases": 1120, "error_cases": 218, "warning_cases": 65, "unique_ids": 1120},
+    "reshape": {"file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-reshape.json", "cases": 978, "error_cases": 176, "warning_cases": 587, "unique_ids": 978},
+    "provenance": "oracle meta records metafor 5.3.4 on R 4.6.0 (generated via ORACLE_LIB); not regenerated in this check, so not independently confirmed as the Rlib-5.3-4 install"
+  },
+  "python": {
+    "worktree": "/Users/z3437171/metafor-work/metafor-py-m2",
+    "command": "PYTHONPATH=src <repo .venv>/bin/python -m pytest -q tests/port/test_w1_{helpers,reshape}.py -s (NumPy 2.5.5)",
+    "helpers": {"r_oracle_cases": 1120, "compared": 1120, "passed": 1120, "failed": 0, "skipped_or_not_implemented": 0, "known_mismatch_exempt": 0, "r_error_reproduced": 218, "error_message_rule": "exact match after whitespace normalisation (failure otherwise)", "pytest_items": 1121, "extra_item": "test_zz_summary", "reported_only": {"R_warned_port_silent": ["conv.delta-warn-vi-name-se"], "port_warned_R_did_not": 0}},
+    "reshape": {"r_oracle_cases": 978, "compared": 978, "passed": 978, "failed": 0, "skipped_or_not_implemented": 0, "known_mismatch_exempt": 0, "r_error_reproduced": 176, "error_message_rule": "exact match after whitespace normalisation (failure otherwise)", "pytest_items": 979, "extra_item": "test_zz_summary", "reported_only": {"R_warned_port_silent": 0, "port_warned_R_did_not": 3}},
+    "tolerance": {"default": "rtol 1e-10 relative to |R value|, atol 0; integers, strings, logicals, NA positions, names, row names, classes, attributes exact; NA and NaN not distinguished in helpers outputs", "overrides": []}
+  },
+  "julia": {
+    "worktree": "/Users/z3437171/metafor-work/Metafor.jl-m2",
+    "command": "julia --project=test/port test/port/runtests_w1_{helpers,reshape}.jl",
+    "helpers": {"r_oracle_cases": 1120, "compared": 1120, "passed": 1120, "failed": 0, "skipped_or_not_implemented": 0, "r_error_reproduced": 218, "error_message_rule": "first line of R message must occur in port message; mismatch reported only, never a failure (0 mismatches)", "testset_count": "2 of 2 (@test tot == 1120 and @test isempty(failures))", "reported_only": {"R_warned_port_silent": 0}},
+    "reshape": {"r_oracle_cases": 978, "compared": 978, "passed": 978, "failed": 0, "skipped_or_not_implemented": 0, "r_error_reproduced": 176, "error_message_rule": "exact match after whitespace normalisation, except 3 INTERNAL_ERR ids where only the throw is checked", "message_check_exempt": ["to.table-RR-bcg-append_unused", "to.table-OR-len1-vlong", "to.wide-hass-missing-grpvars"], "testset_count": "978 of 978", "reported_only": {"R_warned_port_silent": 0, "port_warned_R_did_not": 0}},
+    "tolerance": {"default": "helpers: |g-w| <= 1e-10 * max(|g|,|w|); reshape: isapprox(rtol=1e-10, atol=0); exact for strings/NA/names/attributes", "overrides": []}
+  },
+  "conflicts_explained": [
+    "Python 1121 vs oracle 1120 (helpers) and 979 vs 978 (reshape): pytest counts one extra non-case item, test_zz_summary, which only prints warning statistics; case passes are 1120 and 978.",
+    "Julia helpers reports 2 passing @tests, not 1120: it tallies all cases in one loop and asserts two aggregates (total == 1120, no failures); its printed tally gives 1120/1120.",
+    "Error cases: Python requires the exact R message, Julia helpers only requires a throw (message reported, 0 mismatches) and Julia reshape skips the message check for 3 R-internal errors (unused/missing argument), so pass definitions differ slightly though all 394 error cases pass in both.",
+    "Tolerance base differs: Python scales rtol by |R value|, Julia by max(|port|,|R|); both are 1e-10 with no per-case overrides.",
+    "Warnings (reported only, not counted as failures): Python helpers misses R's warning in conv.delta-warn-vi-name-se and Python reshape warns in 3 cases where R does not; Julia reports 0 of each."
+  ]
+}

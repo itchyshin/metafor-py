@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, confint, as_data_frame_confint",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "ci = confint(res)",
+   "out": ""
+  },
+  {
+   "src": "print(ci)",
+   "out": "\n       estimate   ci.lb   ci.ub \ntau^2    0.3132  0.1197  1.1115 \ntau      0.5597  0.3460  1.0543 \nI^2(%)  92.2214 81.9177 97.6781 \nH^2     12.8558  5.5303 43.0680 \n\n"
+  },
+  {
+   "src": "print(as_data_frame_confint(ci))",
+   "out": "[[ 0.31324333  0.11969531  1.11148626]\n [ 0.55968145  0.3459701   1.05427049]\n [92.22138607 81.91772272 97.67808961]\n [12.8557608   5.53027688 43.06798411]]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

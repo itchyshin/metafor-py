@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_ilogit",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([-2.0, 0.0, 1.5])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_ilogit(x))",
+   "out": "[0.11920292 0.5        0.81757448]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

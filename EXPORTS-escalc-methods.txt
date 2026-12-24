@@ -1,0 +1,16 @@
+AttrArray
+new_escalc
+default_digits
+copy_escalc
+getitem_escalc
+dollar_assign_escalc
+cbind_escalc
+rbind_escalc
+summary_escalc
+aggregate_escalc
+print_escalc
+format_escalc
+head_escalc
+escalc_info
+register_escalc_methods
+unregister_escalc_methods

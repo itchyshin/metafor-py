@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iabt_mode",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.9, 1.6, 2.3])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iabt_mode(x, targs={\"tau2\": 0.1}))",
+   "out": "[0.63214086 0.81731859 0.90928503]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

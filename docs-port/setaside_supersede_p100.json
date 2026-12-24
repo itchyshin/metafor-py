@@ -1,0 +1,38 @@
+{
+ "_about": "Lane P4 of 20 December 2026. gen.py has no reader for this file yet: the integrator has to wire it. Counts are those of the rerun on the export of 4465222c (records/p100/rerun/). No label depends on these sentences in the dry run of the 10 names.",
+ "stale_gap_sentences": [
+  {
+   "record": "rp",
+   "group": "profile",
+   "starts": "rma_mv UN model, profile of tau2 component 2",
+   "replacement": "none among the cases run",
+   "counts": "57 of 57"
+  },
+  {
+   "record": "mh",
+   "group": "methods_print",
+   "starts": "u-REML-ls|print and u-REML-ls|summary (2 cases)",
+   "replacement": "none among the cases run",
+   "counts": "64 of 64"
+  },
+  {
+   "record": "mh",
+   "group": "glmm_methods_print",
+   "starts": "CM.EL: the Wald-type heterogeneity statistic prints as 163.0895",
+   "replacement": "g-bcg-CMEL-ML|print and g-bcg-CMEL-ML|summary (2 cases): R's default numerical Hessian prints the Wald-type heterogeneity statistic as 268.4537 and this package prints 163.0895 (exact value), R fault not copied, set aside under the owner ruling of 19 December 2026.",
+   "counts": "10 of 12 (the UM.FS summary case that differed in the last digit now matches)"
+  }
+ ],
+ "set_aside_entries_on_file_whose_guard_fails_at_4465222c": [
+  {
+   "names": [
+    "rma",
+    "rma_uni"
+   ],
+   "group": "fits_ls",
+   "case": "ls/bcg/optimizer=uobyqa",
+   "rule": "R1",
+   "why": "R moves by 0.46 of the gap at the tightest failing element over 20 seeds (14 December 2026: 2.38 on the source of that day). The entry of setaside_wire.json should be retired; rma and rma_uni then read Partly."
+  }
+ ]
+}

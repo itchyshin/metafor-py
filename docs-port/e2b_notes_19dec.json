@@ -1,0 +1,8 @@
+{
+ "what": "Name-level notes of the E2b wiring of 19 December 2026, printed on the reference page of the name below its set-aside cases. Each note is checked by check_e2b.py against the wiring and the evidence it names.",
+ "notes": {
+  "llplot": "Owner ruling of 18 December 2026: for the 15 odds-ratio cases of this page (llplot/OR/...), rule R2 is read widely. R's code runs as designed there, but the BiasedUrn routine it calls is less precise than the tolerance of the comparison (a precision shortfall, not an R error), and this package is not made to copy that shortfall. The 2 other cases (llplot/GEN/subset-logical...) are R2 in the plain sense: R stops with an error of its own. The old test report of llplot (5 of 7 cases, 3 December 2026) is retired by the same ruling; the plot-data comparison above replaces it.",
+  "plot_profile": "Owner ruling of 18 December 2026: the old test report of plot.profile (2 of 2 cases of the plotting step only, 3 December 2026) is retired; the profile comparison above (value, printed text and plot data of plot.profile.rma) replaces it.",
+  "plot_selmodel": "Four of the six set-aside cases (sel/negexp/wald, sel/negexp/boot-seed, sel/negexp1/wald, sel/negexp1/boot-seed) fail only with the R-order arithmetic of rma_uni that is the default on macOS arm64: in the rerun of 17 December 2026 with the Mac defaults switched off, all four matched R within the tolerance. The two scale = TRUE cases (sel/negexp/wald-scale, sel/negexp1/wald-scale) fail with the defaults on and off. For all six, the difference comes from the 15-digit inputs of this comparison: on the 17-digit data that live R holds, this package has no value outside the tolerance."
+ }
+}

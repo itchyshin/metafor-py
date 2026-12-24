@@ -1,0 +1,161 @@
+generic	class	outcome	error_type	error	print_ok	print_note	decision	other_names
+[	list.rma	error	KeyError	KeyError: key (1:2, Colon()) not found				
+[	vcovmat	ok			yes			
+$<-	list.rma	ok			yes			
+[	escalc	ok			yes			
+$<-	escalc	error	MethodError	MethodError: no method matching _norm(::Int64) The function `_norm` exists, but no method is defined for this combination of argument types. Closest candidates are: _norm(!Matched::EFactor) @ Metafor 				
+addpoly	default	error	MethodError	MethodError: no method matching forest(::Vector{Float64}; vi::Vector{Float64}) The function `forest` exists, but no method is defined for this combination of argument types. Closest candidates are: fo				addpoly_default;addpoly_predict;addpoly_rma
+addpoly	predict.rma	ok			yes			addpoly_default;addpoly_predict;addpoly_rma
+addpoly	rma	ok			yes			addpoly_default;addpoly_predict;addpoly_rma
+aggregate	escalc	ok			yes			
+AIC	matreg	ok			yes			
+AIC	rma	ok			yes			
+anova	rma	ok			yes			anova_list
+as.data.frame	anova.rma	ok			no	no show method defined in Metafor for RFrame		as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.data.frame	confint.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.data.frame	vif.rma	ok			no	no show method defined in Metafor for RFrame		as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.data.frame	list.anova.rma	error	MethodError	MethodError: no method matching round(::Vector{Int64}, ::RoundingMode{:Nearest}) The function `round` exists, but no method is defined for this combination of argument types. Closest candidates are: r				as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.data.frame	list.confint.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.data.frame	list.rma	error	KeyError	KeyError: key "vif" not found				as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif
+as.matrix	list.rma	error	MethodError	MethodError: no method matching as_matrix(::Metafor.W4Influence.PropDict) The function `as_matrix` exists, but no method is defined for this combination of argument types. Closest candidates are: as_m				as_matrix_list_rma
+baujat	rma	ok			yes			
+BIC	matreg	ok			yes			
+BIC	rma	ok			yes			
+blup	rma.uni	ok			yes			
+cbind	escalc	error	MethodError	MethodError: no method matching _norm(::Int64) The function `_norm` exists, but no method is defined for this combination of argument types. Closest candidates are: _norm(!Matched::EFactor) @ Metafor 				
+coef	deltamethod	ok			yes			coef_deltamethod
+coef	matreg	ok			yes			coef_deltamethod
+coef	rma	ok			yes			coef_deltamethod
+coef	summary.rma	error	MethodError	MethodError: no method matching coef(::SummaryRma) The function `coef` exists, but no method is defined for this combination of argument types. Closest candidates are: coef(!Matched::SummaryGlmm) @ Me				coef_deltamethod
+coef	permutest.rma.uni	error	MethodError	MethodError: no method matching coef(::PermutestRmaUni) The function `coef` exists, but no method is defined for this combination of argument types. Closest candidates are: coef(!Matched::SummaryGlmm)				coef_deltamethod
+confint	rma.glmm	error	ArgumentError	ArgumentError: Method not available for objects of class "rma.glmm".				confint_rma_mv;confint_selmodel
+confint	rma.mh	ok			yes			confint_rma_mv;confint_selmodel
+confint	rma.mv	ok			yes			confint_rma_mv;confint_selmodel
+confint	rma.peto	ok			yes			confint_rma_mv;confint_selmodel
+confint	rma.uni	ok			yes			confint_rma_mv;confint_selmodel
+confint	rma.uni.selmodel	ok			no	no show method defined in Metafor for ListSelmodelConfint		confint_rma_mv;confint_selmodel
+confint	rma.ls	ok			yes			confint_rma_mv;confint_selmodel
+confint	matreg	ok			yes			confint_rma_mv;confint_selmodel
+cooks.distance	rma.mv	ok			yes			
+cooks.distance	rma.uni	ok			yes			
+cumul	rma.mh	ok			yes			
+cumul	rma.peto	ok			yes			
+cumul	rma.uni	ok			yes			
+deviance	rma	ok			yes			
+df.residual	rma	ok			yes			
+dfbetas	rma.mv	ok			yes			
+dfbetas	rma.uni	ok			yes			
+fitstats	rma	ok			yes			
+fitted	rma	ok			yes			
+forest	default	error	MethodError	MethodError: no method matching forest(::Vector{Float64}; vi::Vector{Float64}) The function `forest` exists, but no method is defined for this combination of argument types. Closest candidates are: fo				forest_cumul_trace;forest_default_trace;forest_trace
+forest	rma	ok			yes			forest_cumul_trace;forest_default_trace;forest_trace
+forest	cumul.rma	error	MethodError	MethodError: no method matching forest(::Metafor.RResult{:cumul}) The function `forest` exists, but no method is defined for this combination of argument types. Closest candidates are: forest(!Matched				forest_cumul_trace;forest_default_trace;forest_trace
+formula	rma	error	ErrorException	Metafor exports no 'formula' (R name 'formula')				formula_rma
+funnel	default	error	MethodError	MethodError: no method matching funnel(::Vector{Float64}; vi::Vector{Float64}) The function `funnel` exists, but no method is defined for this combination of argument types. Closest candidates are: fu				funnel_default_trace;funnel_trace
+funnel	rma	ok			yes			funnel_default_trace;funnel_trace
+gosh	rma	error	NotImplementedInPort	NotImplementedInPort: gosh() with random subsets depends on R's RNG and is not ported.				
+hatvalues	rma.mv	ok			yes			
+hatvalues	rma.uni	ok			yes			
+hc	rma.uni	ok			yes			
+influence	rma.uni	ok			yes			
+labbe	rma	error	ArgumentError	ArgumentError: Information needed to construct the plot is not available in the model object (pass the 2x2 tables via 'tables').				
+leave1out	rma.mh	ok			yes			
+leave1out	rma.peto	ok			yes			
+leave1out	rma.uni	ok			yes			
+logLik	matreg	ok			yes			
+logLik	rma	ok			yes			
+regplot	rma	ok			yes			
+model.matrix	rma	ok			yes			model_matrix_rma
+nobs	rma	ok			yes			
+permutest	rma.uni	ok			yes			permutest_ls
+permutest	rma.ls	ok			yes			permutest_ls
+plot	cumul.rma	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	gosh.rma	error	NotImplementedInPort	NotImplementedInPort: gosh() with random subsets depends on R's RNG and is not ported.				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	infl.rma.uni	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	permutest.rma.uni	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	profile.rma	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	vif.rma	error	MethodError	MethodError: no method matching vif(::RmaUni; sim::Int64, seed::Int64) This method does not support all of the given keyword arguments (and may not support any). Closest candidates are: vif(::Any; btt				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.glmm	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.mh	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.mv	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.peto	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.uni	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+plot	rma.uni.selmodel	error	ErrorException	Metafor exports no 'plot' (R name 'plot')				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif
+points	regplot	error	ErrorException	Metafor exports no 'points' (R name 'points')				points_regplot
+predict	matreg	ok			yes			
+predict	rma	ok			yes			
+predict	rma.ls	ok			yes			
+print	anova.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	confint.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	confint.matreg	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	deltamethod	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	list.anova.rma	error	MethodError	MethodError: no method matching round(::Vector{Int64}, ::RoundingMode{:Nearest}) The function `round` exists, but no method is defined for this combination of argument types. Closest candidates are: r				print_deltamethod;print_escalc;print_rma_glmm
+print	list.confint.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	escalc	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	fsn	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	gosh.rma	error	NotImplementedInPort	NotImplementedInPort: gosh() with random subsets depends on R's RNG and is not ported.				print_deltamethod;print_escalc;print_rma_glmm
+print	hettest	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	infl.rma.uni	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	list.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+head	list.rma	error	MethodError	MethodError: no method matching head(::Metafor.W4Influence.PropDict) The function `head` exists, but no method is defined for this combination of argument types. Closest candidates are: head(!Matched:				head_list_rma
+tail	list.rma	error	ErrorException	Metafor exports no 'tail' (R name 'tail')				tail_list_rma
+print	hc.rma.uni	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	matreg	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	permutest.rma.uni	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	profile.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	ranktest	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	regtest	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	rma.glmm	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	rma.mh	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	rma.mv	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	rma.peto	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	rma.uni	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	summary.matreg	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	summary.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	tes	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	vif.rma	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+print	vcovmat	ok			yes			print_deltamethod;print_escalc;print_rma_glmm
+profile	rma.mv	ok			yes			profile_rma_ls;profile_rma_mv;profile_rma_uni;profile_selmodel
+profile	rma.uni	ok			yes			profile_rma_ls;profile_rma_mv;profile_rma_uni;profile_selmodel
+profile	rma.uni.selmodel	ok			yes			profile_rma_ls;profile_rma_mv;profile_rma_uni;profile_selmodel
+profile	rma.ls	ok			yes			profile_rma_ls;profile_rma_mv;profile_rma_uni;profile_selmodel
+qqnorm	rma.glmm	error	ArgumentError	ArgumentError: Method not available for objects of class "rma.glmm".				qqnorm_rma_glmm;qqnorm_rma_mv
+qqnorm	rma.mh	ok			yes			qqnorm_rma_glmm;qqnorm_rma_mv
+qqnorm	rma.mv	error	MethodError	MethodError: no method matching qqnorm(::RmaMv) The function `qqnorm` exists, but no method is defined for this combination of argument types. Closest candidates are: qqnorm(!Matched::RmaUni; type, pc				qqnorm_rma_glmm;qqnorm_rma_mv
+qqnorm	rma.peto	ok			yes			qqnorm_rma_glmm;qqnorm_rma_mv
+qqnorm	rma.uni	error	NotImplementedInPort	NotImplementedInPort: qqnorm(envelope=true) draws random simulations from R's RNG (reps = 1000) and is not ported; use envelope=false.				qqnorm_rma_glmm;qqnorm_rma_mv
+radial	rma	ok			yes			
+ranef	rma.mv	ok			yes			
+ranef	rma.uni	ok			yes			
+rbind	escalc	ok			yes			
+reporter	rma.uni	error	NotImplementedInPort	NotImplementedInPort: reporter(): the checks passed, but generating and rendering the R Markdown report (rmarkdown, pandoc, forest/funnel plots) is not ported.				
+residuals	rma	ok			yes			
+robust	rma.mv	ok			yes			
+robust	rma.uni	ok			yes			
+selmodel	rma.uni	ok			yes			
+rstandard	rma.mh	ok			yes			
+rstandard	rma.mv	ok			yes			
+rstandard	rma.peto	ok			yes			
+rstandard	rma.uni	ok			yes			
+rstudent	rma.mh	ok			yes			
+rstudent	rma.mv	ok			yes			
+rstudent	rma.peto	ok			yes			
+rstudent	rma.uni	ok			yes			
+se	default	ok			yes			se_rma
+se	rma	ok			yes			se_rma
+sigma	matreg	ok			yes			
+simulate	rma	ok			yes			simulate_rma
+summary	escalc	ok			yes			
+summary	matreg	ok			yes			
+summary	rma	ok			yes			
+trimfill	rma.uni	ok			yes			
+update	rma	error	ArgumentError	ArgumentError: Need an object with call component.				update_formula;update_rma
+vif	rma	ok			yes			
+vcov	deltamethod	ok			yes			vcov_deltamethod;vcov_mat
+vcov	matreg	ok			yes			vcov_deltamethod;vcov_mat
+vcov	rma	ok			yes			vcov_deltamethod;vcov_mat
+weights	rma.glmm	error	ArgumentError	ArgumentError: Method not available for objects of class "rma.glmm".				
+weights	rma.mh	ok			yes			
+weights	rma.mv	ok			yes			
+weights	rma.peto	ok			yes			
+weights	rma.uni	ok			yes			

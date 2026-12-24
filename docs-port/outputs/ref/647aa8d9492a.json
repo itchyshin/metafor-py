@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma_peto",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "print(rma_peto(ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg))",
+   "out": "\nEqual-Effects Model (k = 13)\n\nI^2 (total heterogeneity / total variability):  92.85%\nH^2 (total variability / sampling variability): 13.98\n\nTest for Heterogeneity: \nQ(df = 12) = 167.7302, p-val < .0001\n\nModel Results (log scale):\n\nestimate      se      zval    pval    ci.lb    ci.ub \n -0.4744  0.0407  -11.6689  <.0001  -0.5541  -0.3948 \n\nModel Results (OR scale):\n\nestimate   ci.lb   ci.ub \n  0.6222  0.5746  0.6738 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

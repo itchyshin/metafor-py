@@ -1,0 +1,105 @@
+{
+  "topic": "print.regtest.rma",
+  "title": "Print Method for 'regtest' Objects",
+  "r_functions": [
+    "print.regtest"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_regtest",
+        "r_name": "print.regtest",
+        "signature": "render_regtest(x, digits=None, ret_fit=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of regtest (R class \"regtest\").",
+  "usage": [
+    "render_regtest(x, digits=None, ret_fit=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "a result of regtest.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ret.fit",
+      "native_name": "ret_fit",
+      "default": "None",
+      "description": "logical to specify whether the full results from the fitted model should also be shown. If unspecified (None), the default is to take the value from the object. For model=\"lm\", ret_fit=True raises NotImplementedError, since the summary of a weighted least squares fit is not available.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "Python has no other arguments here."
+    }
+  ],
+  "details": [
+    "The output includes:",
+    "the model used for the regression test",
+    "the predictor used for the regression test",
+    "the results from the fitted model (only when ret_fit=True)",
+    "the test statistic for the regression test",
+    "the degrees of freedom of the test statistic (only if the test statistic follows a t-distribution)",
+    "the corresponding p-value",
+    "the 'limit estimate' and its corresponding CI (only for predictors \"sei\", \"vi\", \"ninv\", or \"sqrtninv\" and when the model does not contain any additional moderators)"
+  ],
+  "value": {
+    "summary": "The function returns the printed text as a string (the same text that R writes to the console); print() it to show it.",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "regtest"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "ret.fit",
+    "..."
+  ]
+}

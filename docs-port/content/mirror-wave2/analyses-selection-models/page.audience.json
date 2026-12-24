@@ -1,0 +1,43 @@
+{
+ "about": "Hand marks for audience.py (pilot SPLIT-1, 2026-12-01). Each entry names one block of page.md by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text. The per-port numbers in the 'Compared with R' paragraph were recomputed from results_*.json (316 finite values per port).",
+ "entries": [
+  {
+   "match": "`plot_selmodel` in Python and Julia",
+   "span": true,
+   "python": "`plot_selmodel` in Python",
+   "julia": "`plot_selmodel` in Julia"
+  },
+  {
+   "match": "In Python the data are pandas tables and the model table is a `DataFrame`",
+   "python": "In Python the data are pandas tables and the model table is a `DataFrame` built from a dictionary of fits.",
+   "julia": "In Julia the data are DataFrames.jl tables and the fits sit in a `Dict`.\nJulia has no `NA`, so the Julia table uses `missing` for the model without selection."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 163 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 163 quantities. The largest absolute difference from R in any of them is 1.1e-09;\nno quantity differs by more than 1e-6. The tolerance for the check column is 1e-6.\nThe tables do not show every stored number. Over all 316 finite values in the results files that can be compared with R (including z values, p values and standard errors of tau^2), the largest absolute difference is 2.3e-09 (halfnorm, zval), so the 1e-6 conclusion holds there too.\nPython maximises the same likelihood as R with its own implementation of the BFGS optimiser. Differences of about 1e-9 are plausibly optimiser tolerance, but this was not tested here.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 163 quantities. The largest absolute difference from R in any of them is 3.8e-09;\nno quantity differs by more than 1e-6. The tolerance for the check column is 1e-6.\nThe tables do not show every stored number. Over all 316 finite values in the results files that can be compared with R (including z values, p values and standard errors of tau^2), the largest absolute difference is 1.0e-08 (step2, zval), so the 1e-6 conclusion holds there too.\nJulia maximises the same likelihood as R with its own implementation of the BFGS optimiser. Differences of about 1e-8 are plausibly optimiser tolerance, but this was not tested here."
+  },
+  {
+   "match": "In R it needs the Rsolnp package",
+   "note": "r-exception",
+   "note_text": "type = \"stepcon\": R needs the Rsolnp package, which is not installed on the build machine, so there is no R result for this option.",
+   "python": "- **`type = \"stepcon\"`** was not available in Python when this page was run: it raised a \"not implemented\" error. In R it needs the Rsolnp package, which is not installed on the machine that built this page, so there is no R result to show either. **Update, 2 December:** since this page was run, Python fits `type = \"stepcon\"` with a translation of Rsolnp, and a second person compared it with R (Rsolnp installed) on new data sets. The main fit agrees with R to about 1e-8 in the log-likelihood and 1e-5 in the estimates. The likelihood-ratio test of tau^2 for `stepcon` is decided by rounding, in R too, and can differ from R. The saved results of this page were made before that and were not re-run.",
+   "julia": "- **`type = \"stepcon\"`** was not available in Julia when this page was run: it raised a \"not implemented\" error. In R it needs the Rsolnp package, which is not installed on the machine that built this page, so there is no R result to show either. **Update, 2 December:** since this page was run, Julia fits `type = \"stepcon\"` with a translation of Rsolnp, and a second person compared it with R (Rsolnp installed) on new data sets. The main fit agrees with R to 4.5e-7 for fits with an interior optimum. The likelihood-ratio test of tau^2 for `stepcon` is decided by rounding, in R too, and can differ from R. The saved results of this page were made before that and were not re-run."
+  },
+  {
+   "match": "**Optimisers.** Python and Julia offer",
+   "python": "- **Optimisers.** Python offers \"BFGS\" (the default), \"Nelder-Mead\" and \"nlminb\", and all of them match R. The R options \"nlm\", \"bobyqa\" and \"nloptr\" are not available in Python. In R, \"ucminf\" did not converge on this model.",
+   "julia": "- **Optimisers.** Julia offers \"BFGS\" (the default), \"Nelder-Mead\" and \"nlminb\", and all of them match R. The R options \"nlm\", \"bobyqa\" and \"nloptr\" are not available in Julia. In R, \"ucminf\" did not converge on this model."
+  },
+  {
+   "match": "**Bootstrap interval in the plot (`ci = TRUE`).**",
+   "python": "- **Bootstrap interval in the plot (`ci = TRUE`).** The interval comes from random draws. Python takes a `seed` and reproduces the R draws: with seed 1234 the limits at p = 0.5 are 0.0728 to 0.9969 in R and 0.0728 to 0.9969 in Python.\n  The Wald interval (`ci = \"wald\"`) involves no random numbers and agrees with R.",
+   "julia": "- **Bootstrap interval in the plot (`ci = TRUE`).** The interval comes from random draws. Julia's `seed` argument drives Julia's own random number generator, so the same seed gives other draws than in R: the limits at p = 0.5 are 0.0712 to 1.0185 in Julia against 0.0728 to 0.9969 in R, a difference that comes from the draws and not from the model.\n  The Julia plot also accepts the simulated weights directly (`dsim`). `option_tests.jl` builds R's draws with the package's R-compatible generator (`Metafor.RRngCore`, seeded with 1234) in the same way R's `mvrnorm` does and passes them in. The limits at p = 0.5 are then 0.0728 to 0.9969, within 8.5e-11 of R. So the R bootstrap interval can be reproduced in Julia, but it takes this extra step; the `seed` argument alone does not do it. The Wald interval (`ci = \"wald\"`) involves no random numbers and agrees with R."
+  },
+  {
+   "match": "Everything else on this page runs in all three languages.",
+   "python": "Everything else on this page runs in R and in Python.",
+   "julia": "Everything else on this page runs in R and in Julia."
+  }
+ ]
+}

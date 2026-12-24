@@ -1,0 +1,696 @@
+{
+ "lane": "py-printers-selperm-r3 (render_permutest, render_profile, render_selmodel, confint_selmodel, render_bias_result, format_real; had a translation test only)",
+ "port": "python",
+ "date": "2026-12-17",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-05 09:34, locale en_US.UTF-8",
+ "tolerance": {
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80, UTF-8); format_real: every string equal",
+ "end_to_end": "every case fits the model with the port and renders it; no R fields are read by the Python side",
+ "groups": {
+  "perm": {
+   "cases": 26,
+   "passed": 26,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindB": 0,
+   "kindS": 26,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 335
+  },
+  "prof": {
+   "cases": 14,
+   "passed": 14,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindB": 0,
+   "kindS": 14,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 81
+  },
+  "sel": {
+   "cases": 33,
+   "passed": 33,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindB": 0,
+   "kindS": 33,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 839
+  },
+  "ci": {
+   "cases": 29,
+   "passed": 29,
+   "failed": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindB": 29,
+   "kindS": 0,
+   "maxrel_B": 0.0,
+   "maxabs_B": 7.399358903370512e-13,
+   "values": 234
+  },
+  "bias": {
+   "cases": 41,
+   "passed": 41,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB": 0,
+   "kindS": 41,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 349
+  },
+  "fmt": {
+   "cases": 67,
+   "passed": 67,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB": 0,
+   "kindS": 67,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 118
+  }
+ },
+ "total": {
+  "cases": 210,
+  "passed": 210,
+  "failed": 0,
+  "r_errors": 11,
+  "r_errors_same_text": 11
+ },
+ "failures": [],
+ "by_function": {
+  "print.permutest.rma.uni": {
+   "cases": 26,
+   "passed": 26,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindB": 0,
+   "kindS": 26,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 335,
+   "key": "printers_selperm_render_permutest_fresh",
+   "label": "print.permutest.rma.uni (printed text; exact permutation tests of rma.uni and rma.ls fits, k <= 6)",
+   "export": [
+    "render_permutest"
+   ],
+   "case_ids": [
+    "perm/DL",
+    "perm/DL-d2",
+    "perm/DL-nostars",
+    "perm/DL-legend-false",
+    "perm/DL-legend-na",
+    "perm/DLm",
+    "perm/DLm-d3",
+    "perm/DLm-nostars",
+    "perm/DLm-nolegend-signif",
+    "perm/DLm-num",
+    "perm/DLm-legend-false-nostars",
+    "perm/KH2",
+    "perm/KH2-d5",
+    "perm/KH2-btt3",
+    "perm/ties",
+    "perm/NA-row",
+    "perm/k2",
+    "perm/permci",
+    "perm/permci-d2",
+    "perm/LS",
+    "perm/LS-d2-nostars",
+    "perm/LS-legend-false",
+    "perm/LS0",
+    "perm/LS0-num",
+    "perm/k1",
+    "perm/err-class"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  },
+  "print.profile.rma": {
+   "cases": 14,
+   "passed": 14,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindB": 0,
+   "kindS": 14,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 81,
+   "key": "printers_selperm_render_profile_fresh",
+   "label": "print.profile.rma (printed text; profiles of rma.uni tau2 and rma.mv sigma2, steps = 5)",
+   "export": [
+    "render_profile"
+   ],
+   "case_ids": [
+    "prof/uni-REML",
+    "prof/uni-ML",
+    "prof/uni-xlim",
+    "prof/uni-mods",
+    "prof/uni-k2",
+    "prof/uni-tau2-zero",
+    "prof/uni-DL",
+    "prof/uni-xlim-neg",
+    "prof/mv-all",
+    "prof/mv-sigma2-2",
+    "prof/mv-sigma2-1-xlim",
+    "prof/mv-one",
+    "prof/err-mv-nosuch",
+    "prof/err-class"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  },
+  "print.rma.uni(selmodel)": {
+   "cases": 33,
+   "passed": 33,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindB": 0,
+   "kindS": 33,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 839,
+   "key": "printers_selperm_render_selmodel_fresh",
+   "label": "print.rma.uni of rma.uni.selmodel fits (printed text; types beta, halfnorm, negexp, logistic, power, stepfun)",
+   "export": [
+    "render_selmodel"
+   ],
+   "case_ids": [
+    "sel/beta",
+    "sel/beta-showfit",
+    "sel/beta-d2",
+    "sel/beta-d4-showfit",
+    "sel/halfnorm",
+    "sel/halfnorm-showfit",
+    "sel/halfnorm-d2",
+    "sel/halfnorm-d4-showfit",
+    "sel/negexp",
+    "sel/negexp-showfit",
+    "sel/negexp-d2",
+    "sel/negexp-d4-showfit",
+    "sel/logistic",
+    "sel/logistic-showfit",
+    "sel/logistic-d2",
+    "sel/logistic-d4-showfit",
+    "sel/power",
+    "sel/power-showfit",
+    "sel/power-d2",
+    "sel/power-d4-showfit",
+    "sel/stepfun",
+    "sel/stepfun-showfit",
+    "sel/stepfun-d2",
+    "sel/stepfun-d4-showfit",
+    "sel/logistic-nostars",
+    "sel/mods",
+    "sel/mods-showfit",
+    "sel/FE",
+    "sel/tau2-fixed",
+    "sel/delta-fixed",
+    "sel/subset",
+    "sel/err-empty-interval",
+    "sel/err-class"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  },
+  "confint.rma.uni.selmodel": {
+   "cases": 29,
+   "passed": 29,
+   "failed": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindB": 29,
+   "kindS": 0,
+   "maxrel_B": 0.0,
+   "maxabs_B": 7.399358903370512e-13,
+   "values": 234,
+   "key": "printers_selperm_confint_selmodel_fresh",
+   "label": "confint.rma.uni.selmodel (profile-likelihood CIs of tau2 and delta, Wald CIs of the fixed effects)",
+   "export": [
+    "confint_selmodel"
+   ],
+   "case_ids": [
+    "ci/halfnorm-default",
+    "ci/halfnorm-tau2",
+    "ci/halfnorm-delta-l90",
+    "ci/negexp-default",
+    "ci/negexp-tau2",
+    "ci/negexp-delta-l90",
+    "ci/logistic-default",
+    "ci/logistic-tau2",
+    "ci/logistic-delta-l90",
+    "ci/power-default",
+    "ci/power-tau2",
+    "ci/power-delta-l90",
+    "ci/beta-default",
+    "ci/beta-delta2",
+    "ci/beta-tau2-l90",
+    "ci/stepfun-delta2",
+    "ci/stepfun-delta4-l90",
+    "ci/halfnorm-fixed",
+    "ci/mods-fixed-l90",
+    "ci/mods-tau2",
+    "ci/FE-default",
+    "ci/tau2fixed-delta",
+    "ci/err-FE-tau2",
+    "ci/err-tau2fixed-tau2",
+    "ci/err-delta-fixed",
+    "ci/err-delta-nosuch",
+    "ci/err-both",
+    "ci/err-level",
+    "ci/err-class"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  },
+  "print": {
+   "cases": 41,
+   "passed": 41,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB": 0,
+   "kindS": 41,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 349,
+   "key": "printers_selperm_render_bias_result_fresh",
+   "label": "print() of fsn, regtest, ranktest, tes, hc, hettest, vif and influence results through the dispatcher (printed text)",
+   "export": [
+    "render_bias_result"
+   ],
+   "case_ids": [
+    "bias/fsn/rosenthal",
+    "bias/fsn/orwin",
+    "bias/fsn/rosenberg",
+    "bias/fsn/general",
+    "bias/fsn/first-data",
+    "bias/fsn/d2",
+    "bias/fsn/k2",
+    "bias/regtest/default",
+    "bias/regtest/lm",
+    "bias/regtest/vi",
+    "bias/regtest/mods",
+    "bias/regtest/first-data",
+    "bias/regtest/d2",
+    "bias/regtest/ret-fit",
+    "bias/ranktest/default",
+    "bias/ranktest/first-data",
+    "bias/ranktest/d2",
+    "bias/ranktest/k3",
+    "bias/tes/default",
+    "bias/tes/first-data",
+    "bias/tes/binom",
+    "bias/tes/exact",
+    "bias/tes/d2",
+    "bias/hc/default",
+    "bias/hc/first-data",
+    "bias/hc/d2",
+    "bias/hc/transf",
+    "bias/hettest/score",
+    "bias/hettest/wald",
+    "bias/hettest/ML",
+    "bias/hettest/first-data",
+    "bias/hettest/d2",
+    "bias/vif/default",
+    "bias/vif/table",
+    "bias/vif/btt",
+    "bias/vif/d2",
+    "bias/infl/default",
+    "bias/infl/mods",
+    "bias/infl/REML",
+    "bias/infl/infonly",
+    "bias/infl/d2"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  },
+  "format": {
+   "cases": 67,
+   "passed": 67,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindB": 0,
+   "kindS": 67,
+   "maxrel_B": 0.0,
+   "maxabs_B": 0.0,
+   "values": 118,
+   "key": "printers_selperm_format_real_fresh",
+   "label": "format(x, digits =) (compared with the base R function, not a metafor function)",
+   "export": [
+    "format_real"
+   ],
+   "case_ids": [
+    "fmt/one",
+    "fmt/zero",
+    "fmt/allzero",
+    "fmt/neg",
+    "fmt/pi-d7",
+    "fmt/pi-d1",
+    "fmt/pi-d3",
+    "fmt/pi-d15",
+    "fmt/pow10",
+    "fmt/mixed-dec",
+    "fmt/big9",
+    "fmt/big13",
+    "fmt/e5",
+    "fmt/e5-and-1",
+    "fmt/span20",
+    "fmt/span20-d3",
+    "fmt/e-4",
+    "fmt/e-5",
+    "fmt/small-sig",
+    "fmt/small-big-d4",
+    "fmt/tiny300",
+    "fmt/huge300",
+    "fmt/exp3-mixed",
+    "fmt/na",
+    "fmt/na-mid",
+    "fmt/na-na",
+    "fmt/nan",
+    "fmt/nan-mid",
+    "fmt/inf",
+    "fmt/infs-zero",
+    "fmt/inf-na-mix",
+    "fmt/infs-d2",
+    "fmt/tie-0.15",
+    "fmt/tie-0.25",
+    "fmt/tie-2.5",
+    "fmt/ties-half",
+    "fmt/ties-eighth",
+    "fmt/tie-1.005",
+    "fmt/tie-2.675",
+    "fmt/round-0.95",
+    "fmt/round-9.995",
+    "fmt/round-99.5",
+    "fmt/d15-tenths",
+    "fmt/third-d15",
+    "fmt/e-sqrt2-d10",
+    "fmt/negzero",
+    "fmt/negzero-one",
+    "fmt/pm-milli",
+    "fmt/neg-big-half",
+    "fmt/d5-12345",
+    "fmt/d2-12345",
+    "fmt/d1-98765",
+    "fmt/d6-123456",
+    "fmt/e5-e-5",
+    "fmt/e15",
+    "fmt/e16",
+    "fmt/d7-long",
+    "fmt/d12-long",
+    "fmt/d3-thresh",
+    "fmt/d2-0.0995",
+    "fmt/e-15-16",
+    "fmt/avogadro-d8",
+    "fmt/subnormal",
+    "fmt/na-table-d9",
+    "fmt/growing",
+    "fmt/growing-d14",
+    "fmt/d13-third"
+   ],
+   "failing_ids": [],
+   "failing_by_cause": {}
+  }
+ },
+ "by_function_rule": "a case belongs to the R function its call ends in (field fn of the case, typed in run_r.R before the run); the functions add up to the groups",
+ "port_only_checks": {
+  "rule": "render_bias_result on an unsupported object: no R counterpart (R's generic print() never stops), not counted as an R case",
+  "checks": [
+   {
+    "id": "bias/unsupported/rma_uni fit",
+    "raised": "ValueError",
+    "message": "No R print method is implemented for this object.",
+    "pass": true
+   },
+   {
+    "id": "bias/unsupported/number",
+    "raised": "ValueError",
+    "message": "No R print method is implemented for this object.",
+    "pass": true
+   }
+  ]
+ },
+ "r_faults_not_copied": [
+  "R's decimal parser on arm64 (no long double) reads 1e-300, 1e300, 1.5e-200, -2.5e150 and 1.602176634e-19 as doubles a few ulp away from the correctly rounded value (4 format cases; the port is given the correctly rounded doubles and its strings still equal R's)"
+ ],
+ "rerun": {
+  "what": "post-fix rerun, NOT blind: the port side only (the lane's run_py.py once and compare.py once, byte copies) against the lane's frozen R results, after fixers changed the port source knowing the failing cases; unchanged tolerances (kind A rtol 1e-10 + atol 1e-12, kind B rtol 1e-6 + atol 1e-8, text equal, both stop with the same text)",
+  "blind": false,
+  "base_lane": "py-printers-selperm-r3",
+  "folder": "py-printers-selperm-r4",
+  "package": "7 (PLAN-PARITY-FINISH.md)",
+  "lane_first_compare": {
+   "cases": 210,
+   "passed": 191,
+   "failed": 19,
+   "source": "py-printers-selperm-r3/first-compare/compare-details.json"
+  },
+  "lane_final_compare": {
+   "cases": 210,
+   "passed": 200,
+   "failed": 10,
+   "source": "py-printers-selperm-r3/compare-details.json"
+  },
+  "post_fix": {
+   "cases": 210,
+   "passed": 200,
+   "failed": 10
+  },
+  "flipped_fail_to_pass": [],
+  "flipped_pass_to_fail": [],
+  "still_failing": [
+   "perm/LS",
+   "perm/LS-d2-nostars",
+   "perm/LS-legend-false",
+   "sel/FE",
+   "fmt/tiny300",
+   "fmt/huge300",
+   "fmt/exp3-mixed",
+   "fmt/nan",
+   "fmt/nan-mid",
+   "fmt/avogadro-d8"
+  ],
+  "post_fix_failed_by_class": {
+   "open": 3,
+   "R noise": 1,
+   "R fault": 4,
+   "port limitation": 2
+  },
+  "remaining_failures": [
+   {
+    "id": "perm/LS",
+    "fn": "print.permutest.rma.uni",
+    "cls": "open",
+    "cause": "R-noise test (yi[1] + 1e-12), printed tokens that differ (line: R, R-jitter, Python): 8: R 0.7261, R-jitter 0.7255, Python 0.7251; 17: R -24.8910, R-jitter -24.8909, Python -25.5296; 18: R -11.5323, R-jitter -11.5322, Python -11.9863. R does not move as much as the gap on every token, so R noise is not shown (ill-conditioned fit, not a port bug as far as checked: rma.ls with scale ~zP on k = 6 sits on the flat tau2 -> 0 boundary, every tau2 below 2e-11 on both sides; R warns it cannot invert the Hessian; the REML log-likelihoods agree to 1.3e-10, the port's slightly higher; the scale estimates and 720 permutation refits stop at different points of the flat ridge)",
+    "reason": [
+     "text: 3 of 23 lines differ (R 23 lines, Python 23); first at line 8: R 'intrcpt   -0.1058  0.1912  -0.5533  0.7261   -0.4806  0.2690' | Python 'intrcpt   -0.1058  0.1912  -0.5533  0.7251   -0.4806  0.2690'"
+    ]
+   },
+   {
+    "id": "perm/LS-d2-nostars",
+    "fn": "print.permutest.rma.uni",
+    "cls": "open",
+    "cause": "R-noise test (yi[1] + 1e-12), printed tokens that differ (line: R, R-jitter, Python): 17: R -24.89, R-jitter -24.89, Python -25.53; 18: R -11.53, R-jitter -11.53, Python -11.99. R does not move as much as the gap on every token, so R noise is not shown (ill-conditioned fit, not a port bug as far as checked: rma.ls with scale ~zP on k = 6 sits on the flat tau2 -> 0 boundary, every tau2 below 2e-11 on both sides; R warns it cannot invert the Hessian; the REML log-likelihoods agree to 1.3e-10, the port's slightly higher; the scale estimates and 720 permutation refits stop at different points of the flat ridge)",
+    "reason": [
+     "text: 2 of 21 lines differ (R 21 lines, Python 21); first at line 17: R 'intrcpt    -24.89  NA    NA    NA      NA     NA' | Python 'intrcpt    -25.53  NA    NA    NA      NA     NA'"
+    ]
+   },
+   {
+    "id": "perm/LS-legend-false",
+    "fn": "print.permutest.rma.uni",
+    "cls": "open",
+    "cause": "R-noise test (yi[1] + 1e-12), printed tokens that differ (line: R, R-jitter, Python): 8: R 0.7261, R-jitter 0.7255, Python 0.7251; 17: R -24.8910, R-jitter -24.8909, Python -25.5296; 18: R -11.5323, R-jitter -11.5322, Python -11.9863. R does not move as much as the gap on every token, so R noise is not shown (ill-conditioned fit, not a port bug as far as checked: rma.ls with scale ~zP on k = 6 sits on the flat tau2 -> 0 boundary, every tau2 below 2e-11 on both sides; R warns it cannot invert the Hessian; the REML log-likelihoods agree to 1.3e-10, the port's slightly higher; the scale estimates and 720 permutation refits stop at different points of the flat ridge)",
+    "reason": [
+     "text: 3 of 21 lines differ (R 21 lines, Python 21); first at line 8: R 'intrcpt   -0.1058  0.1912  -0.5533  0.7261   -0.4806  0.2690' | Python 'intrcpt   -0.1058  0.1912  -0.5533  0.7251   -0.4806  0.2690'"
+    ]
+   },
+   {
+    "id": "sel/FE",
+    "fn": "print.rma.uni(selmodel)",
+    "cls": "R noise",
+    "cause": "R-noise test (yi[1] + 1e-12), printed tokens that differ (line: R, R-jitter, Python): 7: R 4.9193, R-jitter 4.9225, Python 4.9189; 15: R 1.8011, R-jitter 1.7976, Python 1.8017; 15: R 3.5308, R-jitter 3.5238, Python 3.5318. R moves at least as much as the gap on every differing token",
+    "reason": [
+     "text: 2 of 18 lines differ (R 18 lines, Python 18); first at line 7: R '  0.2202  0.0448  4.9193  <.0001  0.1325  0.3080  ***' | Python '  0.2202  0.0448  4.9189  <.0001  0.1325  0.3080  ***'"
+    ]
+   },
+   {
+    "id": "fmt/tiny300",
+    "fn": "format",
+    "cls": "R fault",
+    "cause": "R fault: R's decimal parser (R_strtod, no long double on arm64) reads 1e-300 as 9.9999999999999936e-301; the two sides formatted different doubles. Port strings equal R's anyway, and equal R's on R's own doubles (diag-format-rdoubles.json)",
+    "reason": [
+     "harness: the two sides read different input doubles R [9.999999999999994e-301] Python [1e-300]"
+    ]
+   },
+   {
+    "id": "fmt/huge300",
+    "fn": "format",
+    "cls": "R fault",
+    "cause": "R fault: as fmt/tiny300 (1e300 read as 1.0000000000000006e+300); strings equal",
+    "reason": [
+     "harness: the two sides read different input doubles R [1.0000000000000006e+300, 1.0] Python [1e+300, 1.0]"
+    ]
+   },
+   {
+    "id": "fmt/exp3-mixed",
+    "fn": "format",
+    "cls": "R fault",
+    "cause": "R fault: as fmt/tiny300 (1.5e-200 and -2.5e150 read off by a few ulp); strings equal",
+    "reason": [
+     "harness: the two sides read different input doubles R [1.4999999999999994e-200, -2.5000000000000008e+150] Python [1.5e-200, -2.5e+150]"
+    ]
+   },
+   {
+    "id": "fmt/nan",
+    "fn": "format",
+    "cls": "port limitation",
+    "cause": "port has one missing-value code (nan): NaN is printed as 'NA' (R 'NaN')",
+    "reason": [
+     "value[0]: R 'NaN' vs Python 'NA'"
+    ]
+   },
+   {
+    "id": "fmt/nan-mid",
+    "fn": "format",
+    "cls": "port limitation",
+    "cause": "same as fmt/nan; the common width follows ('NA' is 2 wide, 'NaN' 3)",
+    "reason": [
+     "value[0]: R '  1' vs Python ' 1'"
+    ]
+   },
+   {
+    "id": "fmt/avogadro-d8",
+    "fn": "format",
+    "cls": "R fault",
+    "cause": "R fault: as fmt/tiny300 (1.602176634e-19 read off by one ulp); strings equal",
+    "reason": [
+     "harness: the two sides read different input doubles R [6.02214076e+23, 1.6021766340000001e-19] Python [6.02214076e+23, 1.602176634e-19]"
+    ]
+   }
+  ],
+  "per_function": {
+   "print.permutest.rma.uni": {
+    "cases": 26,
+    "lane_first_compare_passed": 22,
+    "lane_final_passed": 23,
+    "post_fix_passed": 23,
+    "post_fix_failed": 3,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {
+     "open": 3
+    }
+   },
+   "print.profile.rma": {
+    "cases": 14,
+    "lane_first_compare_passed": 13,
+    "lane_final_passed": 14,
+    "post_fix_passed": 14,
+    "post_fix_failed": 0,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {}
+   },
+   "print.rma.uni(selmodel)": {
+    "cases": 33,
+    "lane_first_compare_passed": 31,
+    "lane_final_passed": 32,
+    "post_fix_passed": 32,
+    "post_fix_failed": 1,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {
+     "R noise": 1
+    }
+   },
+   "confint.rma.uni.selmodel": {
+    "cases": 29,
+    "lane_first_compare_passed": 28,
+    "lane_final_passed": 29,
+    "post_fix_passed": 29,
+    "post_fix_failed": 0,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {}
+   },
+   "print": {
+    "cases": 41,
+    "lane_first_compare_passed": 41,
+    "lane_final_passed": 41,
+    "post_fix_passed": 41,
+    "post_fix_failed": 0,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {}
+   },
+   "format": {
+    "cases": 67,
+    "lane_first_compare_passed": 56,
+    "lane_final_passed": 61,
+    "post_fix_passed": 61,
+    "post_fix_failed": 6,
+    "flipped_to_pass": [],
+    "flipped_to_fail": [],
+    "post_fix_failed_by_class": {
+     "R fault": 4,
+     "port limitation": 2
+    }
+   }
+  },
+  "port_state": "port-state.txt (git status -s of the worktree, mtimes and sha256 of the changed src files, run times)",
+  "copies_check": "COPY-SHA256-CHECK.txt: every copied oracle, tolerance, spec, runner and compare file has the sha256 of the lane's file",
+  "frozen_compare": "first-compare/ with SHA256SUMS: the one compare of this folder; this record is computed from it"
+ },
+ "superseded_record": "record-r14-ps.json",
+ "port_commit": "729256414a869a91c8f609f800d7c0f0926e62c2",
+ "run_stack": {
+  "python": "3.13.2",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2",
+  "numpy_blas_lapack": "accelerate / accelerate",
+  "scipy_blas": "Accelerate",
+  "platform": "macOS 27.2.1 arm64",
+  "rma_mv_r_order_path": true,
+  "METAFOR_MV_RLINALG": null,
+  "rma_glmm": "lme4-exact arithmetic (default)",
+  "threads": "OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1",
+  "interpreter": "miniconda Python"
+ },
+ "rerun_17dec_flips": {
+  "cases": 210,
+  "compared_new": 210,
+  "compared_prev": 210,
+  "passed_new": 210,
+  "passed_prev": 204,
+  "to_matched": [
+   "fmt/nan",
+   "fmt/nan-mid",
+   "perm/LS",
+   "perm/LS-d2-nostars",
+   "perm/LS-legend-false",
+   "sel/FE"
+  ],
+  "to_not_matched": [],
+  "rule": "outcome of every compared case in this run (17 December 2026, commit 72925641) against the failing list of the superseded record (record-r14-ps.json)"
+ },
+ "rerun_17dec": "Rerun, Python side only, of the comparison whose record is superseded (record-r14-ps.json), on the committed source of git commit 72925641 (local commit; git archive export; rma_uni, rma.ls, rma_mv and the glm.fit paths in R's arithmetic, the default on macOS arm64), 17 December 2026, macOS arm64, one job at a time, one thread. Stored R results, specification, inputs, tolerances, runner and comparison scripts unchanged."
+}

@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import load_dataset, escalc, rma, deltamethod",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(deltamethod(res, fun=lambda b: np.exp(b)))",
+   "out": "\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.4894  0.0880  5.5623  <.0001  0.3170  0.6619  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(deltamethod(res, fun=lambda b1, b2, b3, b4: b3 - b4))",
+   "out": "\nestimate      se     zval    pval    ci.lb   ci.ub    \n -0.3260  0.3104  -1.0501  0.2937  -0.9343  0.2824    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

@@ -1,0 +1,53 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor, Julia Metafor. Data:",
+   "python": "Versions: R metafor 5.3-4, Python metafor. Data: the metadat package for R, metadat for Python.",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor. Data: the metadat package for R, Metadat.jl for Julia.",
+   "_by": "split2"
+  },
+  {
+   "match": "6. Compare all numbers across the three languages.",
+   "python": "6. Compare all numbers with R.",
+   "julia": "6. Compare all numbers with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "These snippets run on their own once the packages are installed.",
+   "python": "These snippets run on their own once the packages are installed. In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (`Correlation`) with one extra line, because the renderer does not draw it.\nThe first subphylum is drawn at the top. The vertical offsets use a fixed sequence rather than random numbers so that R and Python draw the same positions.\nThe scripts that produced the saved results (`orchard.R`, `orchard.py`) run these snippets and additionally write the numbers to a results file.",
+   "julia": "These snippets run on their own once the packages are installed. The first subphylum is drawn at the top. Julia spells the `struct` argument `struct_`, because `struct` is a reserved word in Julia. The vertical offsets use a fixed sequence rather than random numbers so that R and Julia draw the same positions.\nThe scripts that produced the saved results (`orchard.R`, `orchard.jl`) run these snippets and additionally write the numbers to a results file.",
+   "_by": "split2"
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value for 52 quantities.",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 52 quantities. The largest absolute difference from R in any of them is 1.1e-09;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Python.json`. The variance components come from a numerical optimiser; the largest difference from R in any of the ten is 2.1e-10.\nThe two figures were compared by eye: the point positions, the pooled estimates and the intervals agree. Both R and Python accept 8-digit hex colours (red, green, blue, alpha), so the points are semi-transparent in both figures; we viewed both. Two small differences remain: R prints the axis ticks as -1.0, -0.5, 0.0 and so on (it follows `digits = 1`), while Python prints -1, -0.5, 0, 0.5, 1; and the x axis title in Python is added by hand, as described above. The jitter is deterministic, so the figures can be reproduced exactly.",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 52 quantities. The largest absolute difference from R in any of them is 1.1e-09;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Julia.json`. The variance components come from a numerical optimiser; the largest difference from R in any of the ten is 2.1e-10.\nThe two figures were compared by eye: the point positions, the pooled estimates and the intervals agree. Both R and Julia accept 8-digit hex colours (red, green, blue, alpha), so the points are semi-transparent in both figures; we viewed both. Two small differences remain: R prints the axis ticks as -1.0, -0.5, 0.0 and so on (it follows `digits = 1`), while Julia prints -1, -0.5, 0, 0.5, 1. The jitter is deterministic, so the figures can be reproduced exactly.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Full data set.**",
+   "python": "- **Full data set.** The model on all 1828 correlations (11 subphyla, 457 studies, 22 variance components) was not used for the figure. We did run it once in each of R and Python on this machine, with `sparse = TRUE` and one run each (single timings, so only a rough guide): R took 92 seconds and Python 267 seconds. R without `sparse` took 361 seconds. Both gave the same 22 variance components to four decimals. Python accepts `sparse` but we did not check whether it uses it internally, so do not read the timings as a comparison of sparse algebra. The subset above keeps every call quick. The phylogenetic tree that comes with the data set is not used on this page.",
+   "julia": "- **Full data set.** The model on all 1828 correlations (11 subphyla, 457 studies, 22 variance components) was not used for the figure. We did run it once in each of R and Julia on this machine, with `sparse = TRUE` and one run each (single timings, so only a rough guide): R took 92 seconds and Julia 437 seconds (the Julia time includes compiling). R without `sparse` took 361 seconds. Both gave the same 22 variance components to four decimals. Julia accepts `sparse` but we did not check whether it uses it internally, so do not read the timings as a comparison of sparse algebra. The subset above keeps every call quick. The phylogenetic tree that comes with the data set is not used on this page.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Transparent colours.**",
+   "python": "- **Transparent colours.** These work in both languages: 8-digit hex colours such as `#0072B28C` produced semi-transparent points in R and Python (we ran each one). R's `adjustcolor()` is not needed.",
+   "julia": "- **Transparent colours.** These work in both languages: 8-digit hex colours such as `#0072B28C` produced semi-transparent points in R and Julia (we ran each one). R's `adjustcolor()` is not needed.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Fonts and axis title.**",
+   "python": "- **Fonts and axis title.** Bold text in Python needs the helper mentioned above, and so does the axis title (a one-line addition).",
+   "julia": "- **Fonts and axis title.** In Julia, bold headers and the axis title work directly.",
+   "_by": "split2"
+  },
+  {
+   "match": "**The orchaRd package.**",
+   "python": "- **The orchaRd package.** R's `orchaRd` package draws orchard plots directly; there is no counterpart in Python here, so the plot is assembled by hand in both languages.",
+   "julia": "- **The orchaRd package.** R's `orchaRd` package draws orchard plots directly; there is no counterpart in Julia here, so the plot is assembled by hand in both languages.",
+   "_by": "split2"
+  }
+ ]
+}

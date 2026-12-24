@@ -1,0 +1,144 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg)",
+   "out": ""
+  },
+  {
+   "src": "slab = [\"%s, %d\" % (a, int(y)) for a, y in zip(bcg[\"author\"], bcg[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "D = dict(draw=False)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, atransf=np.exp, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, atransf=np.exp, label=\"out\", **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(dat[\"yi\"], dat[\"vi\"], **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(dat[\"yi\"], dat[\"vi\"], **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, refline=0, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, atransf=np.exp, at=np.log([0.125, 0.25, 0.5, 1, 2]), digits=3, ylim=(0, 0.8), **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, level=[90, 95, 99], shade=[\"white\", \"gray55\", \"gray75\"], refline=0, legend=True, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, level=[90, 95, 99], refline=0, legend=True, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, level=[90, 95, 99], digits=3, ylim=(0, 0.8), atransf=np.exp, at=np.log([0.125, 0.25, 0.5, 1, 2, 4, 8]), refline=0, legend=True, **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, level=[90, 95, 99], digits=3, ylim=(0, 0.8), atransf=np.exp, at=np.log([0.125, 0.25, 0.5, 1, 2, 4, 8]), refline=0, legend=dict(show=\"cis\"), **D)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, subset=np.arange(2, 11))",
+   "out": ""
+  },
+  {
+   "src": "yi_ = np.asarray(dat[\"yi\"], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "vi_ = np.asarray(dat[\"vi\"], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, pch=np.where(yi_ > -1, 19, 21), col=np.where(np.sqrt(vi_) > 0.3, \"red\", \"blue\"), **D)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, atransf=np.exp, at=np.log([0.125, 0.25, 0.5, 1, 2, 4]), digits=3, ylim=(0, 0.8), refline2=0, **D)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "funnel(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "rng = np.random.default_rng(1234)",
+   "out": ""
+  },
+  {
+   "src": "def gencor(rhoi, ni):\n    x1 = rng.normal(0, 1, ni); x2 = rng.normal(0, 1, ni)\n    x3 = rhoi * x1 + np.sqrt(1 - rhoi ** 2) * x2\n    return np.corrcoef(x1, x3)[0, 1]",
+   "out": ""
+  },
+  {
+   "src": "k = 200",
+   "out": ""
+  },
+  {
+   "src": "ni = np.round(rng.chisquare(2, k) * 20 + 20).astype(int)",
+   "out": ""
+  },
+  {
+   "src": "ri = np.array([gencor(0.2, int(n)) for n in ni])",
+   "out": ""
+  },
+  {
+   "src": "res = rma(measure=\"ZCOR\", ri=ri, ni=ni, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "for key, ya in zip((\"L84\", \"L85\", \"L86\", \"L87\", \"L88\", \"L89\", \"L90\", \"L91\", \"L92\", \"L93\"),\n                   (\"sei\", \"vi\", \"seinv\", \"vinv\", \"ni\", \"ninv\", \"sqrtni\", \"sqrtninv\", \"lni\", \"wi\")):\n    funnel(res, yaxis=ya, **D)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

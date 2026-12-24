@@ -1,0 +1,19 @@
+
+Random-Effects Model (k = 37; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)
+tau (square root of estimated tau^2 value):      0.1427
+I^2 (total heterogeneity / total variability):   27.62%
+H^2 (total variability / sampling variability):  1.38
+
+Test for Heterogeneity:
+Q(df = 36) = 47.4979, p-val = 0.0952
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2171  0.0486  4.4712  <.0001  0.1219  0.3123  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

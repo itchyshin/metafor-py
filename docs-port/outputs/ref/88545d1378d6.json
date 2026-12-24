@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, profile, plot_profile",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "prof = profile(res, draw=False)",
+   "out": ""
+  },
+  {
+   "src": "out = plot_profile(prof)",
+   "out": ""
+  },
+  {
+   "src": "out[\"fig\"].savefig(\"profile.png\")",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.6,
+ "python": "3.13.2"
+}

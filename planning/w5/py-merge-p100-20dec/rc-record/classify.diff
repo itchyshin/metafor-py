@@ -1,0 +1,2 @@
+38a39
+>     (r"^NA/na/print:as_character$", PB, "G28", "the port's NA is the float NaN, and format_real prints NaN as 'NaN' since local commit b466f04c (owner ruling of 13 December 2026: NaN prints NaN, None prints NA); R prints NA_real_ as 'NA'"),  # py-merge-p100-20dec: rule added for the new failure of the rerun of 20 December 2026

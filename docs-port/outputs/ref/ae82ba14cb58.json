@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, residuals",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(residuals(res))",
+   "out": "{'1': np.float64(0.13969745253816201), '2': np.float64(-0.23626160053490008), '3': np.float64(-0.37726768369735564), '4': np.float64(-0.17972911613881948), '5': np.float64(-0.09069002452138802), '6': np.float64(0.24289320063950348), '7': np.float64(-1.319430960340395), '8': np.float64(0.13880963121374806), '9': np.float64(0.06486290194396593), '10': np.float64(-0.4005393388704468), '11': np.float64(-0.0669932260084089), '12': np.float64(1.154803916821583), '13': np.float64(0.6915765680333243)}\n"
+  },
+  {
+   "src": "print(residuals(res, type=\"pearson\"))",
+   "out": "{'1': np.float64(0.2203475187182522), '2': np.float64(-0.45389973766797403), '3': np.float64(-0.5380089426537248), '4': np.float64(-0.5789744405534466), '5': np.float64(-0.2539182868187536), '6': np.float64(0.8417756090634944), '7': np.float64(-2.4114658889734732), '8': np.float64(0.4897989209973554), '9': np.float64(0.1779981464363806), '10': np.float64(-1.0363338716078003), '11': np.float64(-0.22485644675418748), '12': np.float64(1.47995780699169), '13': np.float64(1.7991309624066179)}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

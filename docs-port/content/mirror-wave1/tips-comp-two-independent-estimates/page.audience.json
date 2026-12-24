@@ -1,0 +1,21 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "- **Independence.** All three approaches assume that no trial contributes to both groups and that the groups are not sampled in a way that links them. Dependent estimates (the same study in both sets) need a model that accounts for the covariance.",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "Nothing needed for this page is missing in Python or Julia. The R helper `dfround` (rounding data frame columns) is not used; the tables here show six significant digits.",
+   "python": "Nothing needed for this page is missing in Python. The R helper `dfround` (rounding data frame columns) is not used; the tables here show six significant digits.",
+   "julia": "Nothing needed for this page is missing in Julia. The R helper `dfround` (rounding data frame columns) is not used; the tables here show six significant digits."
+  },
+  {
+   "match": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`comp-two-independent-estimates.R`, `comp-two-independent-estimates.py`, `comp-two-independent-estimates.jl`) run these snippets and write the numbers to",
+   "python": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`comp-two-independent-estimates.R`, `comp-two-independent-estimates.py`) run these snippets and write the numbers to\na results file; `build_page.py` turns the results files into this page.",
+   "julia": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`comp-two-independent-estimates.R`, `comp-two-independent-estimates.jl`) run these snippets and write the numbers to\na results file; `build_page.py` turns the results files into this page."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, anova",
+   "out": ""
+  },
+  {
+   "src": "from metafor import as_data_frame",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ alloc + ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "sav = anova(res, btt=\"alloc\")",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 1.2850, p-val = 0.5260\n\n"
+  },
+  {
+   "src": "print(as_data_frame(sav).format())",
+   "out": "  coefs       QM df      pval\n1   2:3 1.285017  2 0.5259714\n"
+  },
+  {
+   "src": "sav = anova(res, X=[0, 1, -1, 0])",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\nHypothesis:                                     \n1: allocrandom - allocsystematic = 0 \n\nResults:\n   estimate     se    zval   pval   \n1:  -0.3260 0.3104 -1.0501 0.2937   \n\nTest of Hypothesis:\nQM(df = 1) = 1.1027, p-val = 0.2937\n\n"
+  },
+  {
+   "src": "print(as_data_frame(sav).format())",
+   "out": "                                 hyp   estimate        se      zval      pval\n1: allocrandom - allocsystematic = 0 -0.3259536 0.3104031 -1.050098 0.2936731\n"
+  },
+  {
+   "src": "res0 = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "sav = anova(res, res0, refit=True)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 \nFull     5 24.0269 26.8517 32.5984  -7.0135                 26.2034 0.0294 \nReduced  2 29.3302 30.4601 30.5302 -12.6651 11.3032 0.0102 152.2330 0.2800 \n             R^2 \nFull             \nReduced 89.4967% \n\n"
+  },
+  {
+   "src": "print(as_data_frame(sav).format())",
+   "out": "        df      AIC      BIC     AICc     logLik      LRT       pval        QE\nFull     5 24.02692 26.85167 32.59835  -7.013462       NA         NA  26.20344\nReduced  2 29.33015 30.46005 30.53015 -12.665076 11.30323 0.01019428 152.23301\n             tau^2      R^2\nFull    0.02941209       NA\nReduced 0.28002817 89.49674\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

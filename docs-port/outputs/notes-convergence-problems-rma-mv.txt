@@ -1,0 +1,30 @@
+[0.01791005 0.04121567 0.02589354] -10.478788678493267
+{'nlminb': -10.478788678493267, 'NelderMead': -10.478788730274378, 'BFGS': -10.478788678506234, 'LBFGSB': -10.478788678493258, 'nlm': -10.478788678493254}
+[0.11699038 0.038396   0.09669719 0.11231064] [0.66192179 0.35676871 0.95775849 0.93639856 0.84951871 0.61034758] -7.222957272294771
+      setting  ...                                            message
+0      nlminb  ...                                                   
+1  NelderMead  ...  Optimizer (optim) did not achieve convergence ...
+2        BFGS  ...                                                   
+3      LBFGSB  ...                                                   
+4         nlm  ...                                                   
+5    NM_maxit  ...                                                   
+6   bad_start  ...  Cannot take Choleski decomposition of initial ...
+7  good_start  ...                                                   
+
+[8 rows x 5 columns]
+        method  maxit  converged    logLik
+0         BFGS     20      False       NaN
+1         BFGS     30       True -7.222957
+2         BFGS     50       True -7.222957
+3         BFGS    100       True -7.222957
+4         BFGS    120       True -7.222957
+5         BFGS    200       True -7.222957
+6  Nelder-Mead    500      False       NaN
+7  Nelder-Mead   2000      False       NaN
+8  Nelder-Mead  10000       True -7.223432
+              obj1      obj2      obj3
+logLik   -7.222957 -10.00465 -10.69445
+deviance 14.445915  20.00929  21.38890
+AIC      36.445915  32.00929  27.38890
+BIC      56.319202  42.84927  32.80889
+AICc     44.445915  34.21982  27.97427

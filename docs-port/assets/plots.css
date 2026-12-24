@@ -1,0 +1,23 @@
+
+/* ---- plots gallery and plot pages ---- */
+.plotgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.plotcard { display: block; border: 1px solid var(--border); border-radius: .5rem; padding: .6rem; text-decoration: none; color: var(--fg); background: var(--surface); }
+.plotcard:hover { border-color: var(--accent); }
+.plotcard img { width: 100%; height: 9rem; object-fit: contain; background: #fff; border-radius: .25rem; display: block; margin-bottom: .4rem; }
+.plotcard span { display: block; font-size: .85rem; color: var(--muted); }
+.plotrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin: 0 0 1.5rem; }
+.plotfig { margin: 0; }
+.plotfig img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: .25rem; }
+.plotfig figcaption { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.badge-line { margin: .2rem 0 1rem; padding: .4rem .7rem; border-left: 3px solid var(--accent); background: var(--surface); font-size: .92rem; }
+.plotfig.lesson { max-width: 46rem; margin-bottom: 1.5rem; }
+.plotmissing { border: 1px dashed var(--nv-bd); background: var(--nv-bg); color: var(--nv-fg); border-radius: .4rem; padding: 1rem; min-height: 8rem; }
+@media (max-width: 60rem) { .plotrow { grid-template-columns: minmax(0, 1fr); } .plotfig { max-width: 34rem; } }
+.tabs { margin: 0 0 1.5rem; }
+.tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs > label { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: .4rem .4rem 0 0; cursor: pointer; background: var(--surface); color: var(--muted); margin-right: .15rem; }
+.tabs > input:checked + label { background: var(--code-bg); color: var(--fg); font-weight: 600; }
+.tabs > input:focus-visible + label { outline: 2px solid var(--accent); }
+.tabs .tabpanel { display: none; }
+.tabs .tabpanel pre { margin: 0; border-top-left-radius: 0; max-height: 32rem; }
+.tabs > .t-r:checked ~ .p-r, .tabs > .t-py:checked ~ .p-py { display: block; }

@@ -1,0 +1,90 @@
+{
+  "topic": "print.fsn",
+  "title": "Print Method for 'fsn' Objects",
+  "r_functions": [
+    "print.fsn"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_fsn",
+        "r_name": "print.fsn",
+        "signature": "render_fsn(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of fsn. render_fsn returns the text that R prints; write it with print(render_fsn(res)).",
+  "usage": [
+    "render_fsn(x, digits=None)",
+    "print(render_fsn(fsn(yi, vi)))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "The result of fsn.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "No extra arguments are taken."
+    }
+  ],
+  "details": [
+    "The output shows the results from the fail-safe N calculation."
+  ],
+  "value": {
+    "summary": "The text as a String; nothing is printed until it is written (for example with print). R's print.fsn returns no object.",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "fsn"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

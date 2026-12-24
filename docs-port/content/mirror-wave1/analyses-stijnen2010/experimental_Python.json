@@ -1,0 +1,29 @@
+{
+ "language": "Python",
+ "rows": [
+  {
+   "measure": "RR",
+   "status": "not implemented",
+   "estimate": null,
+   "note": "rma_glmm(measure='RR'): the log / identity link GLMMs of this experimental measure are not ported."
+  },
+  {
+   "measure": "RD",
+   "status": "not implemented",
+   "estimate": null,
+   "note": "rma_glmm(measure='RD'): the log / identity link GLMMs of this experimental measure are not ported."
+  },
+  {
+   "measure": "PR",
+   "status": "fit failed",
+   "estimate": null,
+   "note": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+  },
+  {
+   "measure": "PLN",
+   "status": "fit failed",
+   "estimate": null,
+   "note": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+  }
+ ]
+}

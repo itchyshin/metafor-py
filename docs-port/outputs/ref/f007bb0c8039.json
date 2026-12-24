@@ -1,0 +1,104 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, profile",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, rma_mv, confint",
+   "out": ""
+  },
+  {
+   "src": "dat0 = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat0)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"REML\")",
+   "out": ""
+  },
+  {
+   "src": "print(confint(res))",
+   "out": "\n       estimate   ci.lb   ci.ub \ntau^2    0.3132  0.1197  1.1115 \ntau      0.5597  0.3460  1.0543 \nI^2(%)  92.2214 81.9177 97.6781 \nH^2     12.8558  5.5303 43.0680 \n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(confint(res))",
+   "out": "\n       estimate   ci.lb   ci.ub \ntau^2    0.0764  0.0167  0.7849 \ntau      0.2763  0.1292  0.8859 \nI^2(%)  68.3931 32.1080 95.6976 \nH^2      3.1639  1.4729 23.2428 \n\n"
+  },
+  {
+   "src": "dk = load_dataset(\"dat.konstantopoulos2011\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | district/school\", data=dk)",
+   "out": ""
+  },
+  {
+   "src": "profile(res, sigma2=1, steps=40, cline=True)",
+   "out": ""
+  },
+  {
+   "src": "sav = confint(res, sigma2=1)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n          estimate  ci.lb  ci.ub \nsigma^2.1   0.0651 0.0222 0.2072 \nsigma.1     0.2551 0.1491 0.4552 \n\n"
+  },
+  {
+   "src": "profile(res, sigma2=2, steps=40, cline=True)",
+   "out": ""
+  },
+  {
+   "src": "sav = confint(res, sigma2=2)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n          estimate  ci.lb  ci.ub \nsigma^2.2   0.0327 0.0163 0.0628 \nsigma.2     0.1809 0.1276 0.2507 \n\n"
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ school | district\", data=dk)",
+   "out": ""
+  },
+  {
+   "src": "profile(res, tau2=1, steps=40, cline=True)",
+   "out": ""
+  },
+  {
+   "src": "sav = confint(res, tau2=1)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n      estimate  ci.lb  ci.ub \ntau^2   0.0978 0.0528 0.2398 \ntau     0.3127 0.2298 0.4897 \n\n"
+  },
+  {
+   "src": "profile(res, rho=1, steps=40, cline=True)",
+   "out": ""
+  },
+  {
+   "src": "sav = confint(res, rho=1)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n    estimate  ci.lb  ci.ub \nrho   0.6653 0.3282 0.8855 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.6,
+ "python": "3.13.2"
+}

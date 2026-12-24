@@ -1,0 +1,31 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "| rma.glmm FE, R | 0.481692 | 0.0894902 |",
+   "python": "| Implementation | Log odds ratio | Standard error |\n|---|---|---|\n| rma.glmm FE, R | 0.481692 | 0.0894902 |\n| rma.glmm FE, Python | 0.481692 | 0.0894902 |\n| survival::clogit on the pairs, R | 0.481692 | 0.0894908 |\n| statsmodels ConditionalLogit on the pairs, Python | 0.481692 | 0.0894908 |",
+   "julia": "| Implementation | Log odds ratio | Standard error |\n|---|---|---|\n| rma.glmm FE, R | 0.481692 | 0.0894902 |\n| rma_glmm FE, Julia | 0.481692 | 0.0894902 |\n| survival::clogit on the pairs, R | 0.481692 | 0.0894908 |"
+  },
+  {
+   "match": "| Implementation | Log odds ratio | Standard error | tau^2 |",
+   "python": "| Implementation | Log odds ratio | Standard error | tau^2 |\n|---|---|---|---|\n| rma.glmm ML, R | 0.501092 | 0.197579 | 0.337326 |\n| rma_glmm ML, Python | 0.501092 | 0.197579 | 0.337326 |\n| lme4::glmer, 7 quadrature points, R | 0.501092 | 0.197579 | 0.337326 |",
+   "julia": "| Implementation | Log odds ratio | Standard error | tau^2 |\n|---|---|---|---|\n| rma.glmm ML, R | 0.501092 | 0.197579 | 0.337326 |\n| rma_glmm ML, Julia | 0.501092 | 0.197579 | 0.337326 |\n| lme4::glmer, 7 quadrature points, R | 0.501092 | 0.197579 | 0.337326 |"
+  },
+  {
+   "match": "- The metafor `rma.glmm` for Python and Julia is a partial copy of the R function: it fits the measure used here (PLO), but several other measures and options are not matched to R at 1e-4 in the existing test suite (for example the incidence rate ratio with random effects, and `cor = TRUE`); nothing used on this page is affected, as the table shows.",
+   "python": "- The metafor `rma.glmm` for Python is a partial copy of the R function: it fits the measure used here (PLO), but several other measures and options are not matched to R at 1e-4 in the existing test suite (for example the incidence rate ratio with random effects, and `cor = TRUE`); nothing used on this page is affected, as the table shows.",
+   "julia": "- The metafor `rma.glmm` for Julia is a partial copy of the R function: it fits the measure used here (PLO), but several other measures and options are not matched to R at 1e-4 in the existing test suite (for example the incidence rate ratio with random effects, and `cor = TRUE`); nothing used on this page is affected, as the table shows."
+  },
+  {
+   "match": "- `survival::clogit` and `lme4::glmer` are R packages and are used only as R-side cross-checks. For Python the statsmodels conditional logit stands in for `clogit`; no mixed-model counterpart of `glmer` is run for Python or Julia here, so the random-effects numbers there are checked against R only.",
+   "python": "- `survival::clogit` and `lme4::glmer` are R packages and are used only as R-side cross-checks. For Python the statsmodels conditional logit stands in for `clogit`;  no mixed-model counterpart of `glmer` is run for Python here, so the random-effects numbers there are checked against R only.",
+   "julia": "- `survival::clogit` and `lme4::glmer` are R packages and are used only as R-side cross-checks.  no counterpart of `clogit` or of the mixed-model `glmer` is run for Julia here, so the Julia numbers are checked against R only."
+  },
+  {
+   "match": "the three-language agreement count",
+   "span": true,
+   "python": "the agreement count",
+   "julia": "the agreement count"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_logit",
+   "out": ""
+  },
+  {
+   "src": "p = np.array([0.1, 0.4, 0.75])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_logit(p))",
+   "out": "[-2.19722458 -0.40546511  1.09861229]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

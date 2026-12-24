@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_probit",
+   "out": ""
+  },
+  {
+   "src": "p = np.array([0.1, 0.4, 0.75])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_probit(p))",
+   "out": "[-1.28155157 -0.2533471   0.67448975]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.3,
+ "python": "3.13.2"
+}

@@ -1,0 +1,47 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "6. Compare the numbers behind the figures across the three languages.",
+   "python": "6. Compare the numbers behind the figures with R.",
+   "julia": "6. Compare the numbers behind the figures with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "The first three snippets run on their own",
+   "python": "The first three snippets run on their own once the packages are installed; the second-figure snippets continue from them. In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does\nnot do that by itself. The scripts that produced the saved results (`bmj.R`, `bmj.py`) run these snippets and additionally write the numbers to a results file.",
+   "julia": "The first three snippets run on their own once the packages are installed; the second-figure snippets continue from them. The scripts that produced the saved results (`bmj.R`, `bmj.jl`) run these snippets and additionally write the numbers to a results file.",
+   "_by": "split2"
+  },
+  {
+   "match": "The p values written on the figure by `fmtp`",
+   "python": "The p values written on the figure by `fmtp` are the same text in R and Python: yes (pooled-effect test \"0.047\", Q test \"0.035\").",
+   "julia": "The p values written on the figure by `fmtp` are the same text in R and Julia: yes (pooled-effect test \"0.047\", Q test \"0.035\").",
+   "_by": "split2"
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 29 quantities. Nothing on this page is random (the data are typed in and the custom predictive distribution is a fixed set of quantiles), so a re-run gives the same numbers; we re-ran R and Python from scratch to confirm that. The largest absolute difference from R in any of them is 4.6e-14;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Python.json`. The two figures were compared by eye: the layout, the numbers in the columns and the text lines are the same;\nfonts, line weights and the spacing around the axis differ a little. In the second figure the shaded density and the interval printed beside it agree in both; only the header text of the right-hand column differs (R prints \"Risk Difference [95% CI]\", Python prints \"Estimate [95% CI]\").",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 29 quantities. Nothing on this page is random (the data are typed in and the custom predictive distribution is a fixed set of quantiles), so a re-run gives the same numbers; we re-ran R and Julia from scratch to confirm that. The largest absolute difference from R in any of them is 4.6e-14;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Julia.json`. The two figures were compared by eye: the layout, the numbers in the columns and the text lines are the same;\nfonts, line weights and the spacing around the axis differ a little. In the second figure the shaded density and the interval printed beside it agree in both; only the header text of the right-hand column differs (R prints \"Risk Difference [95% CI]\", Julia prints \"Estimate [95% CI]\").",
+   "_by": "split2"
+  },
+  {
+   "match": "**Fonts.**",
+   "python": "- **Fonts.** What we measured: in R, `forest(res, fonts = c(\"serif\", \"sans\"))` is accepted. In Python, `forest(..., fonts=\"serif\")` is accepted, drawing unchanged (no error, but the argument has no effect). So only R can set fonts for parts of the plot. The Python figure above uses a small helper for bold headers.",
+   "julia": "- **Fonts.** What we measured: in R, `forest(res, fonts = c(\"serif\", \"sans\"))` is accepted. In Julia, `forest_trace(res; fonts = \"serif\")` fails with a `MethodError` (the argument does not exist). So only R can set fonts for parts of the plot. The Julia figure draws bold headers by itself.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Prediction-interval display.**",
+   "python": "- **Prediction-interval display.** `predstyle = \"dist\"`, `predlim` and `preddist` all ran in Python (second figure above) and give the same interval as R (-0.1270 to 0.0470). We did not test `predlim` together with a transformation of the axis (`transf`), because risk differences are not transformed; check that combination on your own data before relying on it outside R.",
+   "julia": "- **Prediction-interval display.** `predstyle = \"dist\"`, `predlim` and `preddist` all ran in Julia (second figure above) and give the same interval as R (-0.1270 to 0.0470). We did not test `predlim` together with a transformation of the axis (`transf`), because risk differences are not transformed; check that combination on your own data before relying on it outside R.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Typography.**",
+   "python": "- **Typography.** The shape of arrow heads, the fonts and the exact spacing differ between the R and Python figures, because the Python figure is drawn by replaying R's drawing instructions with matplotlib.",
+   "julia": "- **Typography.** The shape of arrow heads, the fonts and the exact spacing differ between the R and Julia figures, because the Julia figure is drawn by replaying R's drawing instructions with CairoMakie.",
+   "_by": "split2"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+  "topic": "conv.wald",
+  "title": "Convert Wald-Type Confidence Intervals and Tests to Sampling Variances",
+  "r_functions": [
+    "conv.wald"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "conv_wald",
+        "r_name": "conv.wald",
+        "signature": "conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, data=None, include=None, level=95, transf=False, check=True, var_names=None, append=True, replace=\"ifna\", **ddd)"
+      }
+    ]
+  },
+  "description": "Function to convert Wald-type confidence intervals (CIs) and test statistics (or the corresponding p-values) to sampling variances.",
+  "usage": [
+    "conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, data=None, include=None, level=95, transf=False, check=True, var_names=None, append=True, replace=\"ifna\", **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "out",
+      "native_name": "out",
+      "default": null,
+      "description": "Vector with the effect size estimates; a vector, or a column name (str) in data.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ci.lb",
+      "native_name": "ci_lb",
+      "default": null,
+      "description": "Vector with the lower bounds of the corresponding Wald-type CIs.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ci.ub",
+      "native_name": "ci_ub",
+      "default": null,
+      "description": "Vector with the upper bounds of the corresponding Wald-type CIs.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "zval",
+      "native_name": "zval",
+      "default": null,
+      "description": "Vector with the Wald-type test statistics.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pval",
+      "native_name": "pval",
+      "default": null,
+      "description": "Vector with the p-values of the Wald-type tests.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n",
+      "native_name": "n",
+      "default": null,
+      "description": "Vector with the total sample sizes of the studies.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": null,
+      "description": "Optional data containing the variables given to the arguments above: a dict of columns, a pandas DataFrame or an escalc data frame.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "include",
+      "native_name": "include",
+      "default": null,
+      "description": "Optional (logical or numeric) vector to specify the subset of studies for which the conversion should be carried out. Numeric positions are 1-based, as in R.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "95",
+      "description": "Numeric value (or vector) to specify the confidence interval level(s).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "transf",
+      "native_name": "transf",
+      "default": "False",
+      "description": "Optional function to transform out, ci_lb and ci_ub (e.g., transf=np.log). The default False means no transformation.",
+      "availability": "available",
+      "note": "R leaves this argument missing by default."
+    },
+    {
+      "r_name": "check",
+      "native_name": "check",
+      "default": "True",
+      "description": "Logical: whether the function should check if the estimates fall (approximately) halfway between the CI bounds.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "var.names",
+      "native_name": "var_names",
+      "default": null,
+      "description": "Vector with two names: the name of the variable for the estimates and the name of the variable for the corresponding sampling variances (if data is an escalc object, the names are taken from the object; otherwise the defaults are \"yi\" and \"vi\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "append",
+      "native_name": "append",
+      "default": "True",
+      "description": "Logical: whether the data given via data should be returned together with the estimated values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "replace",
+      "native_name": "replace",
+      "default": "\"ifna\"",
+      "description": "Character string or logical to specify how values in var_names should be replaced (only relevant when using data and if variables in var_names already exist in the data). See Value.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "Other arguments. Only cifac is recognized (default 0.1): the largest allowed distance of the estimate from the CI midpoint, as a fraction of the CI width, before check warns.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The escalc function can be used to compute a wide variety of effect size measures. However, the inputs required to compute certain measures with this function may not be reported for all of the studies. Under certain circumstances, other information may be available that can be converted into the appropriate format needed for a meta-analysis. The purpose of the present function is to facilitate this process.",
+    "The function typically takes a data frame created with escalc as input via the data argument. This object should contain variables yi and vi (unless var_names was used to adjust these variable names when the escalc object was created) for the effect size estimates and the corresponding sampling variances, respectively. For some studies, the values for these variables may be missing.",
+    {
+      "heading": "Converting Estimates and Confidence Intervals",
+      "paragraphs": [
+        "In some studies, the effect size estimate of interest may already be reported. If so, such values can be supplied via the out argument and are then substituted for missing yi values. At times, it may be necessary to transform the reported values (e.g., reported odds ratios to log odds ratios). Via argument transf, an appropriate transformation function can be specified (e.g., transf=np.log), in which case $y_i = f(\\text{out})$ where $f(\\cdot)$ is the function specified via transf.",
+        "Moreover, a confidence interval (CI) may have been reported together with the effect size estimate. The bounds of the CI can be supplied via arguments ci_lb and ci_ub, which are also transformed if a function is specified via transf. Assume that the bounds were obtained from a Wald-type CI of the form $y_i \\pm z_{crit} \\sqrt{v_i}$ (on the transformed scale if transf is specified), where $v_i$ is the sampling variance corresponding to the estimate (so that $\\sqrt{v_i}$ is the corresponding standard error) and $z_{crit}$ is the appropriate critical value from a standard normal distribution (e.g., 1.96 for a 95% CI). Then $v_i = \\left(\\frac{\\text{ci.ub} - \\text{ci.lb}}{2 \\times z_{crit}}\\right)^2$ is used to back-calculate the sampling variances of the (transformed) estimates and these values are then substituted for missing vi values in the dataset.",
+        "For example, consider the following dataset of three RCTs used as input for a meta-analysis of log odds ratios:",
+        "```python\nimport numpy as np\nfrom metafor import escalc, conv_wald\nnan = np.nan\ndat = {\"study\": [1, 2, 3],\n       \"cases.trt\": [23, nan, 4], \"n.trt\": [194, 183, 46],\n       \"cases.plc\": [38, nan, 7], \"n.plc\": [201, 188, 44],\n       \"oddsratio\": [nan, 0.64, nan], \"lower\": [nan, 0.33, nan], \"upper\": [nan, 1.22, nan]}\ndat = escalc(measure=\"OR\", ai=\"cases.trt\", n1i=\"n.trt\", ci=\"cases.plc\", n2i=\"n.plc\", data=dat)\ndat\n\n#   study cases.trt n.trt cases.plc n.plc oddsratio lower upper      yi     vi\n# 1     1        23   194        38   201        NA    NA    NA -0.5500 0.0818\n# 2     2        NA   183        NA   188      0.64  0.33  1.22      NA     NA\n# 3     3         4    46         7    44        NA    NA    NA -0.6864 0.4437\n```",
+        "where variable yi contains the log odds ratios and vi the corresponding sampling variances as computed from the counts and group sizes by escalc().",
+        "Study 2 does not report the counts (or sufficient information to reconstruct them), but the odds ratio and a corresponding 95% confidence interval (CI) directly, as given by variables oddsratio, lower and upper. The CI is a standard Wald-type CI that was computed on the log scale (and whose bounds were then exponentiated). Then the present function can be used as follows:",
+        "```python\ndat2 = conv_wald(out=\"oddsratio\", ci_lb=\"lower\", ci_ub=\"upper\", data=dat, transf=np.log)\ndat2\n\n#   study cases.trt n.trt cases.plc n.plc oddsratio lower upper      yi     vi\n# 1     1        23   194        38   201        NA    NA    NA -0.5500 0.0818\n# 2     2        NA   183        NA   188      0.64  0.33  1.22 -0.4463 0.1113\n# 3     3         4    46         7    44        NA    NA    NA -0.6864 0.4437\n```",
+        "Now variables yi and vi in the dataset are complete.",
+        "If the CI was not a 95% CI, then one can specify the appropriate level via the level argument. This can also be an entire vector in case different studies used different levels.",
+        "By default (i.e., when check=True), the function carries out a rough check to examine if the estimate falls (approximately) halfway between the CI bounds (on the transformed scale) for each study for which the conversion was carried out. A warning is issued if there are studies where this is not the case. This may indicate that a particular CI was not a Wald-type CI or was computed on a different scale (in which case the back-calculation above would be inappropriate), but can also arise due to rounding of the reported values (in which case the back-calculation would still be appropriate, albeit possibly a bit inaccurate). Care should be taken when using such back-calculated values in a meta-analysis.",
+        "When the CI bounds are log transformed (as in the example above) and rounded, then using the lower bound in the back-calculation can be more inaccurate than using the upper CI bound and the estimate for the back-calculation. When the lower CI bounds are not specified or are missing for a study, then the function automatically uses the formula $v_i = \\left(\\frac{\\text{ci.ub} - y_i}{z_{crit}}\\right)^2$ for the back-calculation (after first applying the transformation specified via transf). In the example above, we could therefore do:",
+        "```python\ndat3 = conv_wald(out=\"oddsratio\", ci_ub=\"upper\", data=dat, transf=np.log)\ndat3\n\n# 2     2        NA   183        NA   188      0.64  0.33  1.22 -0.4463 0.1083\n```",
+        "In this case, the check that the estimate falls halfway between the CI bounds is of course skipped."
+      ]
+    },
+    {
+      "heading": "Converting Test Statistics and P-Values",
+      "paragraphs": [
+        "Similarly, study authors may report the test statistic and/or p-value from a Wald-type test of the form $\\text{zval} = y_i / \\sqrt{v_i}$ (on the transformed scale if transf is specified), with the corresponding two-sided p-value given by $\\text{pval} = 2(1 - \\Phi(|\\text{zval}|))$, where $\\Phi(\\cdot)$ denotes the cumulative distribution function of a standard normal distribution. Test statistics and/or corresponding p-values of this form can be supplied via arguments zval and pval.",
+        "A given p-value can be back-transformed into the corresponding test statistic (if it is not already available) with $\\text{zval} = \\Phi^{-1}(1 - \\text{pval}/2)$, where $\\Phi^{-1}(\\cdot)$ denotes the quantile function (i.e., the inverse of the cumulative distribution function) of a standard normal distribution. Then $v_i = (y_i / \\text{zval})^2$ is used to back-calculate a missing vi value in the dataset.",
+        "Note that the conversion of a p-value to the corresponding test statistic (which is then converted into a sampling variance) as shown above assumes that the exact p-value is reported. If authors only report that the p-value fell below a certain threshold (e.g., $p < 0.01$, or if authors only state that the test was significant, which typically implies $p < 0.05$), then a common approach is to use the value of the cutoff reported (e.g., if $p < 0.01$ is reported, then assume $p = 0.01$), which is conservative (since the actual p-value was below that assumed value by some unknown amount). The conversion will therefore tend to be much less accurate.",
+        "Using the earlier example, suppose that only the odds ratio and the corresponding two-sided p-value from a Wald-type test (whether the log odds ratio differs significantly from zero) is reported for study 2.",
+        "```python\ndat = {\"study\": [1, 2, 3],\n       \"cases.trt\": [23, nan, 4], \"n.trt\": [194, 183, 46],\n       \"cases.plc\": [38, nan, 7], \"n.plc\": [201, 188, 44],\n       \"oddsratio\": [nan, 0.64, nan], \"pval\": [nan, 0.17, nan]}\ndat = escalc(measure=\"OR\", ai=\"cases.trt\", n1i=\"n.trt\", ci=\"cases.plc\", n2i=\"n.plc\", data=dat)\n```",
+        "Then the function can be used as follows:",
+        "```python\ndat4 = conv_wald(out=\"oddsratio\", pval=\"pval\", data=dat, transf=np.log)\ndat4\n\n# 2     2        NA   183        NA   188      0.64 0.17 -0.4463 0.1058\n```",
+        "Note that the back-calculated sampling variance for study 2 is not identical in these two examples, because the CI bounds and p-value are rounded to two decimal places, which introduces some inaccuracies. Also, if both (ci_lb, ci_ub) and either zval or pval is available for a study, then the back-calculation of $v_i$ via the confidence interval is preferred."
+      ]
+    },
+    "Optionally, one can use the n argument to supply the total sample sizes of the studies. This has no relevance for the calculations done by the present function, but some other functions may use this information (e.g., when drawing a funnel plot with the funnel function and one adjusts the yaxis argument to one of the options that puts the sample sizes or some transformation thereof on the y-axis)."
+  ],
+  "value": {
+    "summary": "If data was not specified or append=False, an escalc data frame with two variables called var_names[0] (by default \"yi\") and var_names[1] (by default \"vi\") with the (transformed) estimates and the corresponding sampling variances (computed as described above).\n\nIf data was specified and append=True, then the original data are returned. If var_names[0] is a variable in data and replace=\"ifna\" (or replace=False), then only missing values in this variable are replaced with the (possibly transformed) estimates from out (where possible) and otherwise a new variable called var_names[0] is added. Similarly, if var_names[1] is a variable in data and replace=\"ifna\" (or replace=False), then only missing values in this variable are replaced with the sampling variances back-calculated as described above (where possible) and otherwise a new variable called var_names[1] is added.\n\nIf replace=\"all\" (or replace=True), then all values in var_names[0] and var_names[1] are replaced, even for cases where the value is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use replace=\"complete\".",
+    "fields": [
+      {
+        "r_name": "yi",
+        "native_name": "yi",
+        "description": "The (transformed) estimates (named by var_names[0])."
+      },
+      {
+        "r_name": "vi",
+        "native_name": "vi",
+        "description": "The back-calculated sampling variances (named by var_names[1])."
+      }
+    ]
+  },
+  "note": "A word of caution: except for the check on the CI bounds, there is no possibility to determine if the back-calculations done by the function are appropriate in a given context. They are only appropriate when the CI bounds and test statistics (or p-values) arose from Wald-type CIs / tests as described above. Using the same back-calculations for other purposes is likely to yield nonsensical values.",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "escalc"
+  ],
+  "examples": {
+    "file": "examples/rd/conv.wald.py",
+    "note": "The R examples of this help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "out",
+    "ci.lb",
+    "ci.ub",
+    "zval",
+    "pval",
+    "n",
+    "data",
+    "include",
+    "level",
+    "transf",
+    "check",
+    "var.names",
+    "append",
+    "replace",
+    "..."
+  ]
+}

@@ -1,0 +1,1176 @@
+{
+ "OR.bcg.CM.EL.CE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "OR.bcg.CM.EL.EE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "OR.bcg.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "OR.bcg.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "OR.bcg.NA-in-count.err.UM.FS": {
+  "gaps": {
+   "tau2": 0.000107
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.FS.ML.coding-0": {
+  "above_table_of_2026-11-26": {
+   "fit.stats.ML": [
+    0.000148,
+    0.000309
+   ],
+   "se": [
+    0.0,
+    0.000116
+   ],
+   "vb": [
+    0.000164,
+    0.000233
+   ]
+  },
+  "gaps": {
+   "H2": 0.000127,
+   "QM": 0.000201,
+   "QMp": 0.0021,
+   "fit.stats.ML": 0.000309,
+   "pval": 0.0021,
+   "se": 0.000116,
+   "tau2": 0.000143,
+   "vb": 0.000233,
+   "zval": 0.0001
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.FS.ML.coding-1": {
+  "gaps": {
+   "QMp": 0.00013,
+   "pval": 0.00013
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-2": {
+  "gaps": {
+   "QMp": 0.000318,
+   "pval": 0.000318
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-3": {
+  "gaps": {
+   "QMp": 0.000896,
+   "pval": 0.000896
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-5": {
+  "gaps": {
+   "H2": 0.000113,
+   "fit.stats.ML": 0.000186,
+   "tau2": 0.000124,
+   "vb": 0.000153
+  },
+  "inf": []
+ },
+ "OR.bcg.UM.RS.ML.nw07": {
+  "gaps": {
+   "QE.Wld": 0.00354,
+   "QEp.Wld": 0.00492
+  },
+  "inf": [],
+  "not_finite_on_one_side_on_2026-11-26": [
+   "QE.Wld",
+   "QEp.Wld"
+  ]
+ },
+ "OR.bcg.btt-2.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.829,
+   "QEp.Wld": 5340000000.0,
+   "QM": 0.0108,
+   "QMp": 0.168,
+   "ci.lb": 0.0164,
+   "ci.ub": 0.0161,
+   "ci.ub.tau2": 0.849,
+   "pval": 0.168,
+   "se": 0.0141,
+   "se.tau2": 0.00959,
+   "vb": 0.0279,
+   "zval": 0.0143
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"I2\": 0.000191, \"QE.Wld\": 0.829, \"QEp.Wld\": 5340000000.0, \"QM\": 0.0111, \"QMp\": 0.173, \"ci.lb\": 0.00907, \"ci.ub\": 0.00884, \"ci.ub.tau2\": 0.066, \"pval\": 0.173, \"se\": 0.00778, \"se.tau2\": 0.00119, \"tau2\": 0.000193, \"vb\": 0.0192, \"zval\": 0.00783}"
+ },
+ "OR.bcg.digits-2.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "OR.bcg.k1.FE.CM.AL": {
+  "gaps": {},
+  "inf": [
+   "vt"
+  ]
+ },
+ "OR.bcg.k2.CM.EL.ML": {
+  "gaps": {
+   "H2": 0.00174,
+   "I2": 0.998,
+   "QE.Wld": 0.000941,
+   "QEp.Wld": 0.000684,
+   "QM": 1.0,
+   "QMp": 75200000.0,
+   "ci.lb": 0.495,
+   "ci.ub": 0.495,
+   "fit.stats.ML": 0.00254,
+   "pval": 75200000.0,
+   "se": 232000.0,
+   "se.tau2": 0.0041,
+   "se.warn": 1.0,
+   "tau2": 0.998,
+   "vb": 53800000000.0,
+   "zval": 1.0
+  },
+  "inf": [
+   "ci.lb.tau2",
+   "ci.ub.tau2"
+  ]
+ },
+ "OR.bcg.level-0.99.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000185,
+   "ci.ub.tau2": 0.000185,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"ci.lb.tau2\": 0.000113, \"ci.ub.tau2\": 0.000113, \"pval\": 0.000336}"
+ },
+ "OR.bcg.mods-ablat.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.855,
+   "QEp.Wld": 8850000000.0,
+   "QM": 0.000593,
+   "ci.lb": 0.000244,
+   "ci.ub": 0.000103,
+   "pval": 0.00884,
+   "se": 0.00036,
+   "vb": 0.0008,
+   "zval": 0.00036
+  },
+  "inf": []
+ },
+ "OR.bcg.mods-ablat.UM.RS.FE": {
+  "above_table_of_2026-11-26": {
+   "pval": [
+    0.0,
+    0.000149
+   ]
+  },
+  "gaps": {
+   "QE.Wld": 0.000198,
+   "QEp.Wld": 0.00159,
+   "pval": 0.000149
+  },
+  "inf": []
+ },
+ "OR.bcg.mods-alloc.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.106,
+   "QM": 0.000731,
+   "QMp": 0.000691,
+   "ci.lb": 0.0049,
+   "ci.ub": 0.0121,
+   "pval": 0.00786,
+   "se": 0.00408,
+   "vb": 0.00873,
+   "zval": 0.00406
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.106, \"QM\": 0.00182, \"QMp\": 0.00172, \"ci.lb\": 0.00182, \"ci.lb.tau2\": 0.000151, \"ci.ub\": 0.0116, \"ci.ub.tau2\": 0.000152, \"pval\": 0.00748, \"se\": 0.00245, \"se.tau2\": 0.000156, \"vb\": 0.00544, \"zval\": 0.00246}"
+ },
+ "OR.bcg.mods-alloc.UM.FS.ML": {
+  "above_table_of_2026-11-26": {
+   "se": [
+    0.0,
+    0.0003
+   ],
+   "vb": [
+    0.000238,
+    0.000712
+   ]
+  },
+  "gaps": {
+   "H2": 0.000129,
+   "QM": 0.000209,
+   "QMp": 0.000197,
+   "beta": 0.00026,
+   "ci.lb": 0.000259,
+   "ci.ub": 0.00171,
+   "fit.stats.ML": 0.000236,
+   "pval": 0.00109,
+   "se": 0.0003,
+   "tau2": 0.000152,
+   "vb": 0.000712,
+   "zval": 0.00043
+  },
+  "inf": []
+ },
+ "OR.bcg.mods-noint.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 48000000000000.0,
+   "QEp.Wld": 1.0,
+   "ci.lb.tau2": 0.000183,
+   "ci.ub.tau2": 0.000185,
+   "se.tau2": 0.000109
+  },
+  "inf": []
+ },
+ "OR.bcg.subset-index": {
+  "gaps": {
+   "QMp": 0.000169,
+   "pval": 0.000169
+  },
+  "inf": []
+ },
+ "OR.bcg.subset-year": {
+  "gaps": {
+   "QMp": 0.000241,
+   "pval": 0.000241
+  },
+  "inf": []
+ },
+ "OR.bcg.tdist-FALSE-over-test-t.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "OR.bcg.tdist-TRUE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000102,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000102,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000136, \"pval\": 0.000136}"
+ },
+ "OR.bcg00.FE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.389,
+   "QM": 0.000256,
+   "se": 0.000127,
+   "vb": 0.000254,
+   "zval": 0.000128
+  },
+  "inf": []
+ },
+ "OR.bcg00.FE.drop00-FALSE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.389,
+   "QM": 0.000256,
+   "se": 0.000127,
+   "vb": 0.000254,
+   "zval": 0.000128
+  },
+  "inf": []
+ },
+ "OR.bcg00.add-0": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.add-1": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.add-vec": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.addvi-FALSE": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.addyi-FALSE": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.drop00-FALSE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.389,
+   "QM": 0.000221,
+   "QMp": 0.0016,
+   "ci.lb.tau2": 0.000178,
+   "ci.ub": 0.000125,
+   "ci.ub.tau2": 0.000178,
+   "pval": 0.0016,
+   "se": 0.00011,
+   "se.tau2": 0.000155,
+   "vb": 0.000221,
+   "zval": 0.00011
+  },
+  "inf": []
+ },
+ "OR.bcg00.drop00-FALSE.UM.FS": {
+  "gaps": {
+   "QMp": 0.000183,
+   "pval": 0.000183
+  },
+  "inf": []
+ },
+ "OR.bcg00.drop00-TRUE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.389,
+   "QM": 0.000247,
+   "QMp": 0.00179,
+   "ci.lb.tau2": 0.000139,
+   "ci.ub": 0.000139,
+   "ci.ub.tau2": 0.000139,
+   "pval": 0.00179,
+   "se": 0.000123,
+   "se.tau2": 0.000121,
+   "vb": 0.000247,
+   "zval": 0.000123
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.389, \"QM\": 0.000186, \"QMp\": 0.00135, \"ci.lb.tau2\": 0.000436, \"ci.ub\": 0.000105, \"ci.ub.tau2\": 0.000435, \"pval\": 0.00135, \"se.tau2\": 0.000381, \"vb\": 0.000185}"
+ },
+ "OR.bcg00.drop00-TRUE.UM.FS": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.i2def": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.onlyo1": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.to-all": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.to-if0all": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.to-none": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.to-only0": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.bcg00.to-vec": {
+  "gaps": {
+   "QM": 0.000154,
+   "QMp": 0.00116,
+   "pval": 0.00116,
+   "vb": 0.000154
+  },
+  "inf": []
+ },
+ "OR.nw07.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.000137,
+   "QEp.Wld": 0.000147,
+   "QMp": 0.000668,
+   "pval": 0.000668
+  },
+  "inf": []
+ },
+ "OR.nw07.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.000137,
+   "QEp.Wld": 0.000147,
+   "QM": 0.00162,
+   "QMp": 0.0129,
+   "ci.lb": 0.000274,
+   "ci.lb.tau2": 0.0126,
+   "ci.ub": 0.00084,
+   "ci.ub.tau2": 0.0128,
+   "pval": 0.0129,
+   "se": 0.000813,
+   "se.tau2": 0.00704,
+   "vb": 0.00163,
+   "zval": 0.000812
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.000137, \"QEp.Wld\": 0.000147, \"QM\": 0.000397, \"QMp\": 0.00313, \"ci.lb.tau2\": 0.00342, \"ci.ub\": 0.000205, \"ci.ub.tau2\": 0.00343, \"pval\": 0.00313, \"se\": 0.000198, \"se.tau2\": 0.0019, \"vb\": 0.000397, \"zval\": 0.000199}"
+ },
+ "OR.nw07.UM.RS.ML": {
+  "gaps": {
+   "QE.Wld": 0.00354,
+   "QEp.Wld": 0.00492
+  },
+  "inf": [],
+  "not_finite_on_one_side_on_2026-11-26": [
+   "QE.Wld",
+   "QEp.Wld"
+  ]
+ },
+ "OR.nw07.sparse.CM.EL.FE.drop00-FALSE": {
+  "gaps": {
+   "QE.Wld": 0.00103,
+   "QEp.Wld": 0.000899,
+   "QMp": 0.000668,
+   "pval": 0.000668
+  },
+  "inf": []
+ },
+ "OR.nw07.sparse.CM.EL.ML.mods": {
+  "gaps": {
+   "QM": 0.0003,
+   "QMp": 0.000496,
+   "ci.lb": 0.000866,
+   "ci.lb.tau2": 0.00266,
+   "ci.ub": 0.000885,
+   "ci.ub.tau2": 0.00265,
+   "pval": 0.000501,
+   "se": 0.00015,
+   "se.tau2": 0.00124,
+   "vb": 0.000301,
+   "zval": 0.00015
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"ci.lb.tau2\": 0.00337, \"ci.ub.tau2\": 0.00336, \"se.tau2\": 0.00157}"
+ },
+ "ctrl.control-argument-partial-glmerCtrl": {
+  "gaps": {
+   "QMp": 0.000113,
+   "pval": 0.000113
+  },
+  "inf": []
+ },
+ "ctrl.dnchgcalc-dnoncenhypergeom.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.000533
+  },
+  "inf": []
+ },
+ "ctrl.dnchgcalc-dnoncenhypergeom.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.000533,
+   "QMp": 0.000447,
+   "ci.lb.tau2": 0.000257,
+   "ci.ub.tau2": 0.000257,
+   "pval": 0.000447,
+   "se.tau2": 0.000254
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.000533, \"QMp\": 0.000364, \"pval\": 0.000364}"
+ },
+ "ctrl.dnchgprec-1e-14.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.393
+  },
+  "inf": []
+ },
+ "ctrl.dnchgprec-1e-6.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.393,
+   "QM": 0.000122,
+   "QMp": 0.00112,
+   "ci.lb.tau2": 0.000216,
+   "ci.ub.tau2": 0.000217,
+   "pval": 0.00112,
+   "se.tau2": 0.000214,
+   "vb": 0.000122
+  },
+  "inf": []
+ },
+ "ctrl.glmerCtrl-Nelder.UM.FS": {
+  "gaps": {
+   "QMp": 0.000158,
+   "pval": 0.000158
+  },
+  "inf": []
+ },
+ "ctrl.glmerCtrl-bobyqa.UM.FS": {
+  "gaps": {
+   "QMp": 0.000113,
+   "pval": 0.000113
+  },
+  "inf": []
+ },
+ "ctrl.glmerCtrl-bobyqa.UM.RS": {
+  "gaps": {
+   "QE.Wld": 0.00356,
+   "QM": 0.00724,
+   "QMp": 0.0693,
+   "ci.lb": 0.00125,
+   "ci.ub": 0.0031,
+   "pval": 0.0693,
+   "se": 0.00373,
+   "vb": 0.00747,
+   "zval": 0.00362
+  },
+  "inf": []
+ },
+ "ctrl.glmerCtrl-maxfun.UM.FS": {
+  "gaps": {
+   "H2": 0.167,
+   "I2": 0.0162,
+   "QM": 0.158,
+   "QMp": 0.727,
+   "beta": 0.00612,
+   "ci.lb": 0.0295,
+   "ci.ub": 0.0635,
+   "fit.stats.ML": 0.254,
+   "pval": 0.727,
+   "se": 0.0766,
+   "tau2": 0.181,
+   "vb": 0.147,
+   "zval": 0.0763
+  },
+  "inf": []
+ },
+ "ctrl.hessianCtrl-numDeriv.d.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.0552
+  },
+  "inf": []
+ },
+ "ctrl.hesspack.numDeriv.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "ctrl.hesspack.numDeriv.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "ctrl.hesspack.pracma.CM.EL.ML": {
+  "gaps": {
+   "QMp": 0.000373,
+   "ci.lb.tau2": 0.000142,
+   "ci.ub.tau2": 0.000142,
+   "pval": 0.000373,
+   "se.tau2": 0.000141
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QMp\": 0.00029, \"pval\": 0.00029}"
+ },
+ "ctrl.intCtrl-rel.tol.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000652,
+   "ci.lb.tau2": 0.000124,
+   "ci.ub.tau2": 0.000124,
+   "pval": 0.000652,
+   "se.tau2": 0.000123
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000813, \"pval\": 0.000813}"
+ },
+ "ctrl.intCtrl-sub.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000277,
+   "ci.lb.tau2": 0.000242,
+   "ci.ub.tau2": 0.000242,
+   "pval": 0.000277,
+   "se.tau2": 0.000239
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"ci.lb.tau2\": 0.000313, \"ci.ub.tau2\": 0.000309, \"se.tau2\": 0.000305}"
+ },
+ "ctrl.optCtrl-bobyqa-rhoend": {
+  "gaps": {
+   "QE.Wld": 0.393,
+   "QM": 0.00119,
+   "ci.ub": 0.000121,
+   "se": 0.000594,
+   "vb": 0.00119,
+   "zval": 0.000594
+  },
+  "inf": []
+ },
+ "ctrl.optCtrl-maxit.optim": {
+  "gaps": {
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optCtrl-nloptr-algo": {
+  "gaps": {
+   "QM": 0.00154,
+   "ci.lb": 0.000106,
+   "ci.ub": 0.000163,
+   "se": 0.000767,
+   "vb": 0.00153,
+   "zval": 0.000772
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optCtrl-nloptr-ftol": {
+  "gaps": {
+   "QE.LRT": 0.0144,
+   "QE.Wld": 0.237,
+   "QM": 0.00247,
+   "beta": 0.00108,
+   "ci.lb": 0.000899,
+   "ci.ub": 0.00133,
+   "fit.stats.ML": 0.0144,
+   "se": 0.00016,
+   "vb": 0.00032,
+   "zval": 0.00124
+  },
+  "inf": []
+ },
+ "ctrl.optCtrl-reltol.optim": {
+  "gaps": {
+   "QE.Wld": 0.293,
+   "QM": 0.000317,
+   "se": 0.000158,
+   "vb": 0.000317,
+   "zval": 0.000158
+  },
+  "inf": []
+ },
+ "ctrl.optCtrl-subplex-reltol": {
+  "gaps": {
+   "QM": 0.000384,
+   "se": 0.000192,
+   "vb": 0.000384,
+   "zval": 0.000192
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer-k1.err": {
+  "gaps": {
+   "QM": 0.000317,
+   "QMp": 0.000496,
+   "ci.ub": 0.000791,
+   "pval": 0.000496,
+   "se": 0.000158,
+   "vb": 0.000317,
+   "zval": 0.000158
+  },
+  "inf": [
+   "vt"
+  ]
+ },
+ "ctrl.optimizer-partial": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": []
+ },
+ "ctrl.optimizer-partial2": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.BFGS.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.BFGS.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QMp": 0.000694,
+   "ci.lb.tau2": 0.000223,
+   "ci.ub.tau2": 0.000215,
+   "pval": 0.000694,
+   "se.tau2": 0.000212
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.CG.CM.EL.FE": {
+  "gaps": {},
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.L-BFGS-B.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.00235,
+   "QM": 0.000908,
+   "se": 0.000454,
+   "vb": 0.000909,
+   "zval": 0.000454
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.Nelder-Mead.CM.EL.FE": {
+  "gaps": {
+   "QM": 0.00065,
+   "se": 0.000372,
+   "vb": 0.000744,
+   "zval": 0.000325
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.bobyqa.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 163000000000000.0,
+   "QEp.Wld": 1.0,
+   "QM": 0.00102,
+   "ci.ub": 0.000104,
+   "se": 0.000511,
+   "vb": 0.00102,
+   "zval": 0.000511
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.bobyqa.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 163000000000000.0,
+   "QEp.Wld": 1.0,
+   "QM": 0.000128,
+   "QMp": 0.00118,
+   "ci.lb.tau2": 0.000116,
+   "ci.ub.tau2": 0.000116,
+   "pval": 0.00118,
+   "se.tau2": 0.000115,
+   "vb": 0.000128
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.newuoa.CM.EL.FE": {
+  "gaps": {
+   "QM": 0.000789,
+   "se": 0.000395,
+   "vb": 0.00079,
+   "zval": 0.000395
+  },
+  "inf": [
+   "QE.Wld",
+   "QEp.Wld"
+  ]
+ },
+ "ctrl.optimizer.nlm.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 163000000000000.0,
+   "QEp.Wld": 1.0,
+   "QM": 0.00123,
+   "ci.ub": 0.000127,
+   "se": 0.000617,
+   "vb": 0.00123,
+   "zval": 0.000617
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.nlminb.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.nlminb.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "ctrl.optimizer.nloptr.CM.EL.FE": {
+  "gaps": {
+   "QM": 0.000716,
+   "ci.ub": 0.000105,
+   "se": 0.000326,
+   "vb": 0.000651,
+   "zval": 0.000358
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.nloptr.CM.EL.ML": {
+  "gaps": {
+   "QMp": 0.000159,
+   "pval": 0.000159
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.optim.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": []
+ },
+ "ctrl.optimizer.subplex.CM.EL.FE": {
+  "gaps": {
+   "QM": 0.000384,
+   "se": 0.000192,
+   "vb": 0.000384,
+   "zval": 0.000192
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.ucminf.CM.EL.FE": {
+  "gaps": {
+   "QM": 0.000112,
+   "vb": 0.000111
+  },
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.optimizer.uobyqa.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.0014,
+   "ci.lb": 0.000102,
+   "ci.ub": 0.000143,
+   "se": 0.000702,
+   "vb": 0.00141,
+   "zval": 0.000702
+  },
+  "inf": []
+ },
+ "ctrl.optmethod-BFGS.optim": {
+  "gaps": {
+   "QE.Wld": 0.0634,
+   "QM": 0.00107,
+   "ci.ub": 0.000109,
+   "se": 0.000535,
+   "vb": 0.00107,
+   "zval": 0.000534
+  },
+  "inf": []
+ },
+ "ctrl.optmethod-CG.optim": {
+  "gaps": {},
+  "inf": [
+   "QE.LRT",
+   "QE.Wld",
+   "QE.df",
+   "QEp.LRT",
+   "QEp.Wld",
+   "fit.stats.ML"
+  ]
+ },
+ "ctrl.package-glmmTMB.IRR": {
+  "gaps": {
+   "tau2": 0.000158
+  },
+  "inf": []
+ },
+ "ctrl.package-glmmTMB.mods": {
+  "gaps": {
+   "I2": 0.00198,
+   "tau2": 0.00074
+  },
+  "inf": []
+ },
+ "ctrl.scaleX-FALSE.CM.AL": {
+  "gaps": {
+   "QMp": 0.000533,
+   "ci.lb": 0.000761,
+   "ci.ub": 0.00114,
+   "pval": 0.000516,
+   "vb": 0.000236
+  },
+  "inf": [],
+  "not_finite_on_one_side_on_2026-11-26": [
+   "QMp",
+   "ci.lb",
+   "ci.ub",
+   "pval"
+  ]
+ },
+ "ctrl.scaleX-FALSE.UM.RS.FE": {
+  "gaps": {
+   "pval": 0.000202
+  },
+  "inf": []
+ },
+ "ctrl.tau2tol-0.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "ctrl.tau2tol-1e-2.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QMp": 0.000253,
+   "ci.lb.tau2": 0.000141,
+   "ci.ub.tau2": 0.000141,
+   "pval": 0.000253,
+   "se.tau2": 0.000139
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.392, \"QMp\": 0.000336, \"pval\": 0.000336}"
+ },
+ "ctrl.tau2tol-big.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ },
+ "ctrl.tau2tol-on-nw07.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.000137,
+   "QEp.Wld": 0.000147,
+   "QM": 0.00162,
+   "QMp": 0.0129,
+   "ci.lb": 0.000274,
+   "ci.lb.tau2": 0.0126,
+   "ci.ub": 0.00084,
+   "ci.ub.tau2": 0.0128,
+   "pval": 0.0129,
+   "se": 0.000813,
+   "se.tau2": 0.00704,
+   "vb": 0.00163,
+   "zval": 0.000812
+  },
+  "inf": [],
+  "remeasured_PYFIX19": "CM.EL ML now fitted by the nlminb translation on R's integrate() objective: beta, tau2 and logLik moved 2-3 orders closer to R; the standard-error fields are numDeriv r=16 noise (R's own value moves by up to ~2e-3 with hessianCtrl r); previous table: {\"QE.Wld\": 0.000137, \"QEp.Wld\": 0.000147, \"QM\": 0.000397, \"QMp\": 0.00313, \"ci.lb.tau2\": 0.00342, \"ci.ub\": 0.000205, \"ci.ub.tau2\": 0.00343, \"pval\": 0.00313, \"se\": 0.000198, \"se.tau2\": 0.0019, \"vb\": 0.000397, \"zval\": 0.000199}"
+ },
+ "verbose-TRUE.CM.EL.FE": {
+  "gaps": {
+   "QE.Wld": 0.392,
+   "QM": 0.00191,
+   "ci.lb": 0.000137,
+   "ci.ub": 0.000195,
+   "se": 0.000953,
+   "vb": 0.0019,
+   "zval": 0.000955
+  },
+  "inf": []
+ }
+}

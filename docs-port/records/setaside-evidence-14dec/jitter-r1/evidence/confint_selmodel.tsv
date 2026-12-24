@@ -1,0 +1,2 @@
+record_group	lane	case_id	gap_port_vs_R (abs, tightest failing element)	R_jitter_move_at_that_element (max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_at_an_element	verdict
+profmat_confint_selmodel	py-docs-wire-14dec/pf	csel/bcg-beta/all	0.05568	0.05568	1.0000	20/20	5	NOISE (R moves by 1.000001x the gap at the tightest of 1 failing elements; R NA at an element in up to 5 of 20 seeds)

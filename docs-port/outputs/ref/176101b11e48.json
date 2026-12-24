@@ -1,0 +1,56 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, vif",
+   "out": ""
+  },
+  {
+   "src": "from metafor import as_data_frame_vif",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year + alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "sav = vif(res)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n ablat    year  allocrandom  allocsystematic \n1.7697  1.9148       2.0858           2.0193 \n\n"
+  },
+  {
+   "src": "print(as_data_frame_vif(sav).format())",
+   "out": "                coefs m      vif      sif\nablat               2 1 1.769732 1.330313\nyear                3 1 1.914820 1.383770\nallocrandom         4 1 2.085765 1.444218\nallocsystematic     5 1 2.019317 1.421027\n"
+  },
+  {
+   "src": "sav = vif(res, btt=[\"ablat\", \"alloc\", \"year\"])",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\n   spec coefs m    vif    sif \n1 ablat     2 1 1.7697 1.3303 \n2 alloc   4:5 2 1.2339 1.0540 \n3  year     3 1 1.9148 1.3838 \n\n"
+  },
+  {
+   "src": "print(as_data_frame_vif(sav).format())",
+   "out": "   spec coefs m      vif      sif\n1 ablat     2 1 1.769732 1.330313\n2 alloc   4:5 2 1.233922 1.053955\n3  year     3 1 1.914820 1.383770\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

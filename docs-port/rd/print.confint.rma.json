@@ -1,0 +1,108 @@
+{
+  "topic": "print.confint.rma",
+  "title": "Print Methods for 'confint.rma' and 'list.confint.rma' Objects",
+  "r_functions": [
+    "print.confint.rma",
+    "print.list.confint.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "ListRma.print",
+        "r_name": "print.confint.rma",
+        "signature": "ci.print(digits=None, file=None)"
+      },
+      {
+        "native_name": "ListRma.format",
+        "r_name": "print.list.confint.rma",
+        "signature": "ci.format(digits=None)"
+      }
+    ]
+  },
+  "description": "Functions to print the results of confint (R classes confint.rma and list.confint.rma). In Python, confint returns a ListRma object; ci.print() writes the text that R prints, ci.format() returns it as a string, and print(ci) shows the same text.",
+  "usage": [
+    "ci = confint(res)",
+    "ci.print(digits=None)",
+    "print(ci.format(digits=None))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "ci (the object)",
+      "default": "(required)",
+      "description": "an object obtained with confint (R classes confint.rma or list.confint.rma).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "There is no catch-all argument in Python."
+    },
+    {
+      "r_name": "",
+      "native_name": "file",
+      "default": "None",
+      "description": "a file-like object to write to; the default is standard output.",
+      "availability": "available",
+      "note": "Python-only argument of ci.print()."
+    }
+  ],
+  "details": [
+    "The output includes:",
+    "- estimate of the model coefficient or variance/correlation parameter",
+    "- lower bound of the confidence interval",
+    "- upper bound of the confidence interval"
+  ],
+  "value": {
+    "summary": "ci.print() returns None (it writes the text); ci.format() returns the text as a string. R's print method does not return an object.",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "confint"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section; see examples/rd/confint.rma.py for printed results."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

@@ -2,7 +2,7 @@
 
 Question: Which estimates and intervals are drawn for each study and for the pooled REML result?
 
-The example creates row-aligned study labels, estimates, standard errors, and confidence limits, then writes an original SVG. The plot is generated from those data by the Python port.
+The example creates row-aligned study labels, estimates, standard errors, and confidence limits, then writes an original SVG. The plot is generated from those data by the Python package.
 
 Run the example from the repository root:
 
@@ -18,4 +18,4 @@ The figure is generated from the BCG fixture documented in {download}`reference/
 
 ## Differences from R metafor
 
-The port provides forest-plot data and an original SVG layout. It does not reproduce the defaults or full layout options of R's `forest.rma()`.
+The package provides forest-plot data and an original SVG layout. It does not reproduce the defaults or full layout options of R's `forest.rma()`.

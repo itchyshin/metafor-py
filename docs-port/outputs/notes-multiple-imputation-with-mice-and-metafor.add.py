@@ -1,0 +1,7 @@
+print("complete cases:", int(cc.sum()), "of", k)
+print(res_cc)
+print("pooled coefficients:", qbar)
+print("standard errors:", se)
+print("p values:", pval)
+print("share of variance due to missing values:", lam)
+print("mean tau2 over the 20 imputations:", tau2_mean)

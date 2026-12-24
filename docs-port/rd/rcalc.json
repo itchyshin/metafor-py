@@ -1,0 +1,146 @@
+{
+  "topic": "rcalc",
+  "title": "Calculate the Variance-Covariance of Dependent Correlation Coefficients",
+  "r_functions": [
+    "rcalc"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "rcalc",
+        "r_name": "rcalc",
+        "signature": "rcalc(x, ni=None, data=None, rtoz=False, nfun=\"min\", sparse=False, **kwargs)"
+      }
+    ]
+  },
+  "description": "Function to calculate the variance-covariance matrix of correlation coefficients computed based on the same sample of subjects.",
+  "usage": [
+    "rcalc(x, ni=None, data=None, rtoz=False, nfun=\"min\", sparse=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "",
+      "description": "a formula string of the form \"ri ~ var1 + var2 | study\". Can also be a correlation matrix, or a list (or dict) of correlation matrices. See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "vector to specify the sample sizes based on which the correlations were computed. With a formula, this can be the name (string) of the sample size variable in data.",
+      "availability": "available",
+      "note": "Required."
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "data frame containing the variables specified via the formula (and the sample sizes).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "rtoz",
+      "native_name": "rtoz",
+      "default": "False",
+      "description": "logical to specify whether to transform the correlations via Fisher's r-to-z transformation (the default is False).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "nfun",
+      "native_name": "nfun",
+      "default": "\"min\"",
+      "description": "a string to specify how the 'common' sample size within each study should be computed. Possible options are \"min\" (for the minimum), \"harmonic\" (for the harmonic mean), or \"mean\" (for the arithmetic mean). Can also be a function. See 'Details'.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sparse",
+      "native_name": "sparse",
+      "default": "False",
+      "description": "logical to specify whether the variance-covariance matrix should be returned as a sparse matrix (the default is False).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**kwargs",
+      "default": "",
+      "description": "other arguments. upper (default False): for a matrix input, read the correlations from the upper instead of the lower triangle. simplify (default True): for a list of matrices, combine the results into one data set and one block-diagonal matrix instead of returning a list. rowid, vnames and noid are used internally for the formula interface. Other names are disregarded with a warning.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "A meta-analysis of correlation coefficients may involve multiple correlation coefficients extracted from the same study. When these correlations are computed based on the same sample of subjects, then they are typically not independent. The rcalc() function can be used to create a dataset with the correlation coefficients (possibly transformed with Fisher's r-to-z transformation) and the corresponding variance-covariance matrix. The dataset and variance-covariance matrix can then be further meta-analyzed using the rma_mv() function.",
+    "When computing the covariance between two correlation coefficients, we can distinguish two cases:",
+    "1. In the first case, one of the variables involved in the two correlation coefficients is the same. For example, in r₁₂ and r₁₃, variable 1 is common to both correlation coefficients. This is sometimes called the (partially) 'overlapping' case. The covariance between the two correlation coefficients, Cov[r₁₂, r₁₃], then depends on the degree of correlation between variables 2 and 3 (i.e., r₂₃).",
+    "2. In the second case, none of the variables are common to both correlation coefficients. For example, this would be the case if we have correlations r₁₂ and r₃₄ based on 4 variables. This is sometimes called the 'non-overlapping' case. The covariance between the two correlation coefficients, Cov[r₁₂, r₃₄], then depends on r₁₃, r₁₄, r₂₃, and r₂₄.",
+    "Equations to compute these covariances can be found, for example, in Steiger (1980) and Olkin and Finn (1990).",
+    "To use the rcalc() function, one needs to construct a data frame that contains a study identifier (say study), two variable identifiers (say var1 and var2), the corresponding correlation coefficients (say ri), and the sample sizes based on which the correlation coefficients were computed (say ni). Then the first argument should be a formula string of the form \"ri ~ var1 + var2 | study\", argument ni is set equal to the name of the variable containing the sample sizes (e.g., ni=\"ni\"), and the data frame containing these variables is specified via the data argument. When using the function for a single study, one can leave out the study identifier from the formula.",
+    "When argument rtoz is set to True, then the correlations are transformed with Fisher's r-to-z transformation (Fisher, 1921) and the variance-covariance matrix is computed for the transformed values.",
+    "In some cases, the sample size may not be identical within a study (e.g., r₁₂ may have been computed based on 120 subjects while r₁₃ was computed based on 118 subjects due to 2 missing values in variable 3). For constructing the variance-covariance matrix, we need to assume a 'common' sample size for all correlation coefficients within the study. Argument nfun provides some options for how the common sample size should be computed. Possible options are \"min\" (for using the minimum sample size within a study as the common sample size), \"harmonic\" (for using the harmonic mean), or \"mean\" (for using the arithmetic mean). The default is \"min\", which is a conservative choice (i.e., it will overestimate the sampling variances of coefficients that were computed based on a sample size that was actually larger than the minimum sample size). One can also specify a function via the nfun argument (which should take a numeric vector as input and return a single value).",
+    "Instead of specifying a formula, one can also pass a correlation matrix to the function via argument x. Argument ni then specifies the (common) sample size based on which the elements in the correlation matrix were computed. One can also pass a list (or dict) of correlation matrices via argument x, in which case argument ni should be a vector of sample sizes of the same length as x."
+  ],
+  "value": {
+    "summary": "A dict with the components below (for a matrix of size 1 x 1 or smaller both are None; with simplify=False and several matrices, a list of such dicts). Note that a particular covariance can only be computed when all of the correlation coefficients involved in the covariance equation are included in the dataset. If one or more coefficients needed for the computation are missing, then the resulting covariance will also be missing (i.e., NaN).",
+    "fields": [
+      {
+        "r_name": "dat",
+        "native_name": "[\"dat\"]",
+        "description": "a data frame with the study identifier, the two variable identifiers, a variable pair identifier, the correlation coefficients (possibly transformed with Fisher's r-to-z transformation), and the (common) sample sizes."
+      },
+      {
+        "r_name": "V",
+        "native_name": "[\"V\"]",
+        "description": "corresponding variance-covariance matrix (given as a sparse matrix when sparse=True; otherwise a dense matrix, R class \"vcovmat\")."
+      }
+    ]
+  },
+  "note": [
+    "For raw correlation coefficients, the variance-covariance matrix is computed with n − 1 in the denominator (instead of n as suggested in Steiger, 1980, and Olkin & Finn, 1990). This is more consistent with the usual equation for computing the sampling variance of a correlation coefficient (which also typically uses n − 1 in the denominator).",
+    "For raw and r-to-z transformed coefficients, the variance-covariance matrix will only be computed when the (common) sample size for a study is at least 5."
+  ],
+  "references": [
+    "Fisher, R. A. (1921). On the \"probable error\" of a coefficient of correlation deduced from a small sample. Metron, 1, 1-32. https://hdl.handle.net/2440/15169",
+    "Olkin, I., & Finn, J. D. (1990). Testing correlated correlations. Psychological Bulletin, 108(2), 330-333. https://doi.org/10.1037/0033-2909.108.2.330",
+    "Steiger, J. H. (1980). Tests for comparing elements of a correlation matrix. Psychological Bulletin, 87(2), 245-251. https://doi.org/10.1037/0033-2909.87.2.245"
+  ],
+  "see_also": [
+    "rma_mv",
+    "blsplit",
+    "dat.craft2003 (example data)"
+  ],
+  "examples": {
+    "file": "examples/rd/rcalc.py",
+    "note": "Translation of the examples of the R help page."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "ni",
+    "data",
+    "rtoz",
+    "nfun",
+    "sparse",
+    "..."
+  ]
+}

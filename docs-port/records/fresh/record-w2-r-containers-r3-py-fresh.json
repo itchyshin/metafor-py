@@ -1,0 +1,2926 @@
+{
+ "lane": "py-w2-r-containers-r3: post-fix rerun, not blind; py-w2-r-containers (the port's R-style containers and escalc helpers against the base R / Matrix behaviour they emulate)",
+ "port": "python",
+ "date": "2026-12-07",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 + Matrix 1.7.5 (Rlib-5.3-4), run 2026-12-06 02:10:45",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-07 20:08:18",
+ "port_source_state": {
+  "git_head": "62914d8cce76e3479b159fd8aec02ea0ecfea899",
+  "git_branch": "m2/local-snapshot-2026-11-28",
+  "git_status_src": [
+   "M src/metafor/__init__.py",
+   " M src/metafor/_rhelp.py",
+   " M src/metafor/escalc.py",
+   " M src/metafor/escalc_methods.py",
+   " M src/metafor/mf_options.py",
+   " M src/metafor/reshape.py",
+   " M src/metafor/tr_list_rma_vcovmat.py",
+   " M src/metafor/tr_matreg_methods.py",
+   " M src/metafor/uni_methods.py"
+  ],
+  "files": {
+   "_rhelp.py": {
+    "mtime": "2026-12-07 20:06:21",
+    "size": 49753,
+    "sha256": "1a4674426cb2594940b9af02ad078516e9fe171a0eeda88539fcca0f05ce8b9c"
+   },
+   "reshape.py": {
+    "mtime": "2026-12-07 18:54:29",
+    "size": 96559,
+    "sha256": "4e5a6984095ef0e27ed0bb129f52fe20b0168b3eb4c58d2699fbb5c95c7e96c7"
+   },
+   "uni_methods.py": {
+    "mtime": "2026-12-07 20:06:21",
+    "size": 118962,
+    "sha256": "da8ca103f5b2240f457ef1debe750090ee1ba326d69dbf91c09b82c427855df6"
+   },
+   "escalc_methods.py": {
+    "mtime": "2026-12-07 18:54:45",
+    "size": 91452,
+    "sha256": "cf712c4da7d56d628f7f6adedeb3b5b4b9786dee8d3d3e5fe16e38dc356c758e"
+   },
+   "escalc.py": {
+    "mtime": "2026-12-07 20:06:34",
+    "size": 108105,
+    "sha256": "b8fd58b6a9eb7ebbad95fafed65d8e630a54dbd152377d2696976435a05e48fd"
+   },
+   "_rformat.py": {
+    "mtime": "2026-12-06 06:13:28",
+    "size": 7323,
+    "sha256": "d077a444665f4e224d2a5b134765f24cd15c18900a3e18e25b72ed54a8cfbe78"
+   },
+   "vcalc.py": {
+    "mtime": "2026-12-06 05:56:15",
+    "size": 31407,
+    "sha256": "9cddf9e5a02317de7dedaa3e26ac37ecb799389651b06a45eae0e8fb6b2abf3c"
+   },
+   "__init__.py": {
+    "mtime": "2026-12-07 20:06:59",
+    "size": 28624,
+    "sha256": "dd2d1146ba1d146e534b3e3deffee40fff7c22390f2ad174f6130427c6bb956d"
+   },
+   "tr_print_permutest_gosh_profile_selmodel.py": {
+    "mtime": "2026-12-07 16:57:16",
+    "size": 21622,
+    "sha256": "14c139127d532eca7bfc77d8e9656b46e6c2786d19d8b17e1268e7afb85296d9"
+   }
+  },
+  "note": "another team edits port source while lanes run; the counts describe this state only"
+ },
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "N": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80)",
+ "tolerance_kind_rule": "A values without NA, N values with NA (positions must agree), S printed text, T R stops and the port must stop; typed in spec.json before the first run; no kind B",
+ "names_rule": "names, dimnames and attributes are compared; a result that drops names R keeps (or keeps attributes R drops) is a failure in this lane",
+ "error_rule": "when R stops the port must stop; the message text is not compared (r_errors_same_text is 0 by definition)",
+ "skip_rule": "no case is skipped",
+ "total": {
+  "cases": 1088,
+  "r_cases": 1088,
+  "passed": 1019,
+  "failed": 69,
+  "skipped": 0,
+  "r_errors": 10,
+  "r_errors_port_stops_too": 4,
+  "r_errors_same_text": 0,
+  "kindA": 817,
+  "kindN": 139,
+  "kindS": 129,
+  "kindT": 3
+ },
+ "by_kind": {
+  "A": {
+   "cases": 817,
+   "r_cases": 817,
+   "passed": 771,
+   "failed": 46,
+   "skipped": 0,
+   "r_errors": 7,
+   "r_errors_port_stops_too": 1,
+   "r_errors_same_text": 0,
+   "kindA": 817,
+   "kindN": 0,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "N": {
+   "cases": 139,
+   "r_cases": 139,
+   "passed": 123,
+   "failed": 16,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindN": 139,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "T": {
+   "cases": 3,
+   "r_cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_port_stops_too": 3,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindN": 0,
+   "kindS": 0,
+   "kindT": 3
+  },
+  "S": {
+   "cases": 129,
+   "r_cases": 129,
+   "passed": 122,
+   "failed": 7,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindN": 0,
+   "kindS": 129,
+   "kindT": 0
+  }
+ },
+ "failure_classes": {
+  "port bug": 62,
+  "R fault": 6,
+  "harness fault": 1
+ },
+ "failure_groups": {
+  "G02": {
+   "n": 7,
+   "klass": "port bug"
+  },
+  "G08": {
+   "n": 6,
+   "klass": "port bug"
+  },
+  "G09": {
+   "n": 1,
+   "klass": "port bug"
+  },
+  "G11": {
+   "n": 3,
+   "klass": "port bug"
+  },
+  "G14": {
+   "n": 3,
+   "klass": "port bug"
+  },
+  "G15": {
+   "n": 10,
+   "klass": "port bug"
+  },
+  "G16": {
+   "n": 2,
+   "klass": "port bug"
+  },
+  "G18": {
+   "n": 6,
+   "klass": "R fault"
+  },
+  "G20": {
+   "n": 5,
+   "klass": "port bug"
+  },
+  "G21": {
+   "n": 14,
+   "klass": "port bug"
+  },
+  "G22": {
+   "n": 7,
+   "klass": "port bug"
+  },
+  "G23": {
+   "n": 1,
+   "klass": "port bug"
+  },
+  "G26": {
+   "n": 1,
+   "klass": "harness fault"
+  },
+  "G27": {
+   "n": 3,
+   "klass": "port bug"
+  }
+ },
+ "failures_by_construction": 37,
+ "failures": [
+  {
+   "id": "Factor/f_nan/levels",
+   "name": "Factor",
+   "op": "levels",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "<value>: length: R 3 vs port 2 (R [\"1\", \"2\", \"NaN\"]; port [\"1\", \"2\"])"
+   ]
+  },
+  {
+   "id": "Factor/f_nan/codes",
+   "name": "Factor",
+   "op": "codes",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "[1]: R 2 vs port null"
+   ]
+  },
+  {
+   "id": "Factor/f_nan/as_character",
+   "name": "Factor",
+   "op": "as_character",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "[1]: R \"NaN\" vs port null"
+   ]
+  },
+  {
+   "id": "RFactor/f_nan/levels",
+   "name": "RFactor",
+   "op": "levels",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "<value>: length: R 3 vs port 2 (R [\"1\", \"2\", \"NaN\"]; port [\"1\", \"2\"])"
+   ]
+  },
+  {
+   "id": "RFactor/f_nan/codes",
+   "name": "RFactor",
+   "op": "codes",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "[1]: R 2 vs port null"
+   ]
+  },
+  {
+   "id": "RFactor/f_nan/as_list",
+   "name": "RFactor",
+   "op": "as_list",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "[1]: R \"NaN\" vs port null"
+   ]
+  },
+  {
+   "id": "RFactor/f_nan/format",
+   "name": "RFactor",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G02",
+   "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '[1] 1    NaN  <NA> 2' vs port '[1] 1    <NA> <NA> 2'",
+    "line 2: R 'Levels: 1 2 NaN' vs port 'Levels: 1 2'"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_zero/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 2 vs port 0"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_one/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 2 vs port 1"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_chr/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 2 vs port 3"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_fac/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 2 vs port 3"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_rn/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 2 vs port 3"
+   ]
+  },
+  {
+   "id": "RDataFrame/df_nocol/len",
+   "name": "RDataFrame",
+   "op": "len",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G08",
+   "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+   "by_construction": true,
+   "reason": [
+    "[0]: number: R 0 vs port 2"
+   ]
+  },
+  {
+   "id": "RFrame/rf_sci/format",
+   "name": "RFrame",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G09",
+   "cause": "print of a column holding 1e-10, 1, 2: R switches the column to scientific (1e-10 1e+00 2e+00); the port prints 0 1 2",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '      a            b' vs port '  a            b'",
+    "line 2: R '1 1e-10  10000000000' vs port '1 0  10000000000'"
+   ]
+  },
+  {
+   "id": "RFrame/rf_dup/select:p0",
+   "name": "RFrame",
+   "op": "select",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G11",
+   "cause": "R makes duplicated column names unique on df[pos] and df[[col]] <- (n, n.1); RFrame keeps n, n",
+   "by_construction": false,
+   "reason": [
+    ".names[1]: R \"n.1\" vs port string \"n\""
+   ]
+  },
+  {
+   "id": "RFrame/rf_dup/select:p1",
+   "name": "RFrame",
+   "op": "select",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G11",
+   "cause": "R makes duplicated column names unique on df[pos] and df[[col]] <- (n, n.1); RFrame keeps n, n",
+   "by_construction": false,
+   "reason": [
+    ".names[1]: R \"n.1\" vs port string \"n\""
+   ]
+  },
+  {
+   "id": "RFrame/rf_dup/set_col:new",
+   "name": "RFrame",
+   "op": "set_col",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G11",
+   "cause": "R makes duplicated column names unique on df[pos] and df[[col]] <- (n, n.1); RFrame keeps n, n",
+   "by_construction": false,
+   "reason": [
+    ".names[2]: R \"n.1\" vs port string \"n\""
+   ]
+  },
+  {
+   "id": "RArray/a_03/format",
+   "name": "RArray",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G14",
+   "cause": "zero-row matrix: header indentation differs",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '     a b c' vs port ' a b c'"
+   ]
+  },
+  {
+   "id": "RArray/a_na/format",
+   "name": "RArray",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G14",
+   "cause": "NaN in a matrix prints as 'NaN' in R; the port prints 'NA'",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '    a   b' vs port '    a  b'",
+    "line 2: R 'r1  1   3' vs port 'r1  1  3'"
+   ]
+  },
+  {
+   "id": "RArray/a_chr/format",
+   "name": "RArray",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G14",
+   "cause": "character matrix: R left-aligns quoted strings and their column headers; the port right-aligns",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '   x    y' vs port '      x     y'",
+    "line 2: R 'r1 \"a\"  \"ccc\"' vs port 'r1  \"a\" \"ccc\"'"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:rows",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r2\", \"r1\"], [\"a\", \"b\", \"c\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:row1",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"a\", \"b\", \"c\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:col",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r1\", \"r2\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:mask",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G16",
+   "cause": "by construction: numpy boolean indexing is row-major, R logical subsetting is column-major",
+   "by_construction": true,
+   "reason": [
+    ".values[1]: number: R 4 vs port 5",
+    ".values[2]: number: R 5 vs port 4"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:t",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"a\", \"b\", \"c\"], [\"r1\", \"r2\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_23dn/subset:mul2",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r1\", \"r2\"], [\"a\", \"b\", \"c\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_nodn/subset:mask",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G16",
+   "cause": "by construction: numpy boolean indexing is row-major, R logical subsetting is column-major",
+   "by_construction": true,
+   "reason": [
+    ".values[0]: number: R 2.5 vs port 3.5",
+    ".values[1]: number: R 3.5 vs port 2.5"
+   ]
+  },
+  {
+   "id": "RArray/a_3d/subset:slice3",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r1\", \"r2\"], [\"c1\", \"c2\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_3d/subset:rows",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r2\", \"r1\"], [\"c1\", \"c2\"], [\"k1\", \"k2\" vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_3d/subset:mul2",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"r1\", \"r2\"], [\"c1\", \"c2\"], [\"k1\", \"k2\" vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_1d/subset:elems",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"c\", \"a\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RArray/a_1d/subset:mul2",
+   "name": "RArray",
+   "op": "subset",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G15",
+   "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+   "by_construction": true,
+   "reason": [
+    ".dimnames: R [[\"a\", \"b\", \"c\"]] vs port null"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/blocks_names",
+   "name": "RSparse",
+   "op": "blocks_names",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns [\"b\", \"a\"]"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/blocks_shape",
+   "name": "RSparse",
+   "op": "blocks_shape",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns [[2, 2], [2, 2]]"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/blocks_toarray",
+   "name": "RSparse",
+   "op": "blocks_toarray",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns [{\"dim\": [2, 2], \"values\": [0.19999999999999998, 0.0, 0.0, 0.19999999999999993],"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/blocks_cls",
+   "name": "RSparse",
+   "op": "blocks_cls",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns [\"dgCMatrix\", \"dgCMatrix\"]"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/blocks_dimnames",
+   "name": "RSparse",
+   "op": "blocks_dimnames",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns [null, null]"
+   ]
+  },
+  {
+   "id": "RSparse/sp_blsplit_ties/bldiag_back",
+   "name": "RSparse",
+   "op": "bldiag_back",
+   "kind": "A",
+   "klass": "R fault",
+   "group": "G18",
+   "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+   "by_construction": false,
+   "reason": [
+    "R stops (Argument 'x' must be a matrix.); port returns {\"dim\": [4, 4], \"values\": [0.19999999999999998, 0.0, 0.0, 0.0, 0.0, 0.1999999999"
+   ]
+  },
+  {
+   "id": "NamedVec/v_nan/format",
+   "name": "NamedVec",
+   "op": "format",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G20",
+   "cause": "NaN prints as 'NaN' in R; NamedVec.format prints 'NA'",
+   "by_construction": false,
+   "reason": [
+    "line 1: R '  a   b   c' vs port ' a  b  c'",
+    "line 2: R '  1 NaN   3' vs port ' 1 NA  3'"
+   ]
+  },
+  {
+   "id": "NamedVec/v_fit/getitem_slice",
+   "name": "NamedVec",
+   "op": "getitem_slice",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G20",
+   "cause": "x[0:2] returns a plain array: names dropped; R keeps them",
+   "by_construction": false,
+   "reason": [
+    ".names: R [\"ll\", \"dev\"] vs port null"
+   ]
+  },
+  {
+   "id": "NamedVec/v_fit/arith:gt0",
+   "name": "NamedVec",
+   "op": "arith",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G20",
+   "cause": "x > 0 returns a plain bool array: names dropped (and NA > 0 is False, R: NA)",
+   "by_construction": false,
+   "reason": [
+    ".names: R [\"ll\", \"dev\", \"AIC\", \"BIC\", \"AICc\"] vs port null"
+   ]
+  },
+  {
+   "id": "NamedVec/v_na/getitem_slice",
+   "name": "NamedVec",
+   "op": "getitem_slice",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G20",
+   "cause": "x[0:2] returns a plain array: names dropped; R keeps them",
+   "by_construction": false,
+   "reason": [
+    ".names: R [\"a\", \"b\"] vs port null"
+   ]
+  },
+  {
+   "id": "NamedVec/v_na/arith:gt0",
+   "name": "NamedVec",
+   "op": "arith",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G20",
+   "cause": "x > 0 returns a plain bool array: names dropped (and NA > 0 is False, R: NA)",
+   "by_construction": false,
+   "reason": [
+    ".names: R [\"a\", \"b\", \"c\"] vs port null",
+    ".values[1]: R null vs port false"
+   ]
+  },
+  {
+   "id": "AttrArray/e_or/round2",
+   "name": "AttrArray",
+   "op": "round2",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "np.round(x, 2) drops ni / slab / measure; R round() keeps them",
+   "by_construction": false,
+   "reason": [
+    ".attrs.ni: key only in R ([65, 41, 25, 110, 32])",
+    ".attrs.slab: key only in R ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_or/gt0",
+   "name": "AttrArray",
+   "op": "gt0",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([65.0, 41.0, 25.0, 110.0, 32.0])",
+    ".attrs.slab: key only in port ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_or/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([65.0, 41.0, 25.0, 110.0, 32.0])",
+    ".attrs.slab: key only in port ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_or/mean",
+   "name": "AttrArray",
+   "op": "mean",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([65.0, 41.0, 25.0, 110.0, 32.0])",
+    ".attrs.slab: key only in port ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_or/sort",
+   "name": "AttrArray",
+   "op": "sort",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([65.0, 41.0, 25.0, 110.0, 32.0])",
+    ".attrs.slab: key only in port ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_smd/round2",
+   "name": "AttrArray",
+   "op": "round2",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "np.round(x, 2) drops ni / slab / measure; R round() keeps them",
+   "by_construction": false,
+   "reason": [
+    ".attrs.ni: key only in R ([42, 65, 30, 98])",
+    ".attrs.measure: key only in R ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_smd/gt0",
+   "name": "AttrArray",
+   "op": "gt0",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([42.0, 65.0, 30.0, 98.0])",
+    ".attrs.measure: key only in port ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_smd/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([42.0, 65.0, 30.0, 98.0])",
+    ".attrs.measure: key only in port ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_smd/mean",
+   "name": "AttrArray",
+   "op": "mean",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([42.0, 65.0, 30.0, 98.0])",
+    ".attrs.measure: key only in port ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_smd/sort",
+   "name": "AttrArray",
+   "op": "sort",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([42.0, 65.0, 30.0, 98.0])",
+    ".attrs.measure: key only in port ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_gen/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([40.0, 50.0, 60.0, 70.0])",
+    ".attrs.measure: key only in port ([\"GEN\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_na/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([65.0, null, null, 110.0])",
+    ".attrs.slab: key only in port ([\"a\", \"b\", \"c\", \"d\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_k1/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.ni: key only in port ([42.0])",
+    ".attrs.measure: key only in port ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "AttrArray/e_ties/sum",
+   "name": "AttrArray",
+   "op": "sum",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G21",
+   "cause": "by construction: x > 0, x.sum(), x.mean(), np.sort(x) keep ni / slab / measure (__array_finalize__ copies them); R drops them",
+   "by_construction": true,
+   "reason": [
+    ".attrs.measure: key only in port ([\"GEN\"])"
+   ]
+  },
+  {
+   "id": "NA/na/compare:eq1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "NA/na/compare:eq_na",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "NA/na/compare:ne1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port true"
+   ]
+  },
+  {
+   "id": "NA/na/compare:lt1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "NA/na/compare:gt1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "NA/na/compare:le1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "NA/na/compare:ge1",
+   "name": "NA",
+   "op": "compare",
+   "kind": "N",
+   "klass": "port bug",
+   "group": "G22",
+   "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+   "by_construction": true,
+   "reason": [
+    "[0]: R null vs port false"
+   ]
+  },
+  {
+   "id": "new_escalc/ne_dfonly/print",
+   "name": "new_escalc",
+   "op": "print",
+   "kind": "S",
+   "klass": "port bug",
+   "group": "G23",
+   "cause": "new_escalc(cls=('data.frame',)) builds an object that format_escalc refuses; R prints it as a data frame",
+   "by_construction": false,
+   "reason": [
+    "port stops (ValueError: Argument 'x' must be an object of class \"escalc\". at escalc_methods.py:1273); R returns \"    yi   vi\\n1  0.1 0.01\\n2 -0.2 0.02\""
+   ]
+  },
+  {
+   "id": "register_escalc_methods/g_gen/present:head",
+   "name": "register_escalc_methods",
+   "op": "present",
+   "kind": "A",
+   "klass": "harness fault",
+   "group": "G26",
+   "cause": "spec error: metafor has no head.escalc (head() reaches [.escalc through head.data.frame); the three head result cases match R",
+   "by_construction": false,
+   "reason": [
+    "[0]: R false vs port true"
+   ]
+  },
+  {
+   "id": "register_escalc_methods/g_or/result:sub_col_yi",
+   "name": "register_escalc_methods",
+   "op": "result",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G27",
+   "cause": "dat[:, 'yi'] drops ni / slab / measure; R dat[, 'yi'] keeps them (dat['yi'] keeps them)",
+   "by_construction": false,
+   "reason": [
+    ".attrs.ni: key only in R ([65, 41, 25, 110, 32])",
+    ".attrs.slab: key only in R ([\"Smith\", \"Jones\", \"Lee\", \"Kim\", \"Park\"])"
+   ]
+  },
+  {
+   "id": "register_escalc_methods/g_smd/result:sub_col_yi",
+   "name": "register_escalc_methods",
+   "op": "result",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G27",
+   "cause": "dat[:, 'yi'] drops ni / slab / measure; R dat[, 'yi'] keeps them (dat['yi'] keeps them)",
+   "by_construction": false,
+   "reason": [
+    ".attrs.ni: key only in R ([42, 65, 30, 98])",
+    ".attrs.measure: key only in R ([\"SMD\"])"
+   ]
+  },
+  {
+   "id": "register_escalc_methods/g_gen/result:sub_col_yi",
+   "name": "register_escalc_methods",
+   "op": "result",
+   "kind": "A",
+   "klass": "port bug",
+   "group": "G27",
+   "cause": "dat[:, 'yi'] drops ni / slab / measure; R dat[, 'yi'] keeps them (dat['yi'] keeps them)",
+   "by_construction": false,
+   "reason": [
+    ".attrs.measure: key only in R ([\"GEN\"])"
+   ]
+  }
+ ],
+ "by_function": {
+  "Factor": {
+   "cases": 93,
+   "r_cases": 93,
+   "passed": 90,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_port_stops_too": 1,
+   "r_errors_same_text": 0,
+   "kindA": 78,
+   "kindN": 14,
+   "kindS": 0,
+   "kindT": 1,
+   "r_counterpart": "factor()",
+   "ops": {
+    "levels": {
+     "cases": 24,
+     "passed": 23,
+     "failed": 1
+    },
+    "codes": {
+     "cases": 23,
+     "passed": 22,
+     "failed": 1
+    },
+    "as_character": {
+     "cases": 23,
+     "passed": 22,
+     "failed": 1
+    },
+    "length": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0
+    },
+    "ordered": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "take": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "getitem_scalar": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "getitem_vector": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "Factor/f_nan/levels",
+    "Factor/f_nan/codes",
+    "Factor/f_nan/as_character"
+   ],
+   "causes": {
+    "port bug / G02": {
+     "klass": "port bug",
+     "group": "G02",
+     "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+     "by_construction": false,
+     "ids": [
+      "Factor/f_nan/levels",
+      "Factor/f_nan/codes",
+      "Factor/f_nan/as_character"
+     ]
+    }
+   }
+  },
+  "RFactor": {
+   "cases": 66,
+   "r_cases": 66,
+   "passed": 62,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_port_stops_too": 1,
+   "r_errors_same_text": 0,
+   "kindA": 39,
+   "kindN": 11,
+   "kindS": 15,
+   "kindT": 1,
+   "r_counterpart": "factor()",
+   "ops": {
+    "levels": {
+     "cases": 16,
+     "passed": 15,
+     "failed": 1
+    },
+    "codes": {
+     "cases": 15,
+     "passed": 14,
+     "failed": 1
+    },
+    "as_list": {
+     "cases": 15,
+     "passed": 14,
+     "failed": 1
+    },
+    "format": {
+     "cases": 15,
+     "passed": 14,
+     "failed": 1
+    },
+    "length": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "copy_semantics": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "RFactor/f_nan/levels",
+    "RFactor/f_nan/codes",
+    "RFactor/f_nan/as_list",
+    "RFactor/f_nan/format"
+   ],
+   "causes": {
+    "port bug / G02": {
+     "klass": "port bug",
+     "group": "G02",
+     "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)",
+     "by_construction": false,
+     "ids": [
+      "RFactor/f_nan/levels",
+      "RFactor/f_nan/codes",
+      "RFactor/f_nan/as_list",
+      "RFactor/f_nan/format"
+     ]
+    }
+   }
+  },
+  "RDataFrame": {
+   "cases": 74,
+   "r_cases": 74,
+   "passed": 68,
+   "failed": 6,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 66,
+   "kindN": 8,
+   "kindS": 0,
+   "kindT": 0,
+   "r_counterpart": "data.frame()",
+   "ops": {
+    "names": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "nrow": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "ncol": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "rownames": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "getcols": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "len": {
+     "cases": 10,
+     "passed": 4,
+     "failed": 6
+    },
+    "setcol": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0
+    },
+    "contains": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "copy_semantics": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "cls": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "attrs": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "RDataFrame/df_zero/len",
+    "RDataFrame/df_one/len",
+    "RDataFrame/df_chr/len",
+    "RDataFrame/df_fac/len",
+    "RDataFrame/df_rn/len",
+    "RDataFrame/df_nocol/len"
+   ],
+   "causes": {
+    "port bug / G08": {
+     "klass": "port bug",
+     "group": "G08",
+     "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)",
+     "by_construction": true,
+     "ids": [
+      "RDataFrame/df_zero/len",
+      "RDataFrame/df_one/len",
+      "RDataFrame/df_chr/len",
+      "RDataFrame/df_fac/len",
+      "RDataFrame/df_rn/len",
+      "RDataFrame/df_nocol/len"
+     ]
+    }
+   }
+  },
+  "RFrame": {
+   "cases": 125,
+   "r_cases": 125,
+   "passed": 121,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 95,
+   "kindN": 15,
+   "kindS": 15,
+   "kindT": 0,
+   "r_counterpart": "data.frame()",
+   "ops": {
+    "names": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "dim": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "row_names": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "getcols": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "format": {
+     "cases": 15,
+     "passed": 14,
+     "failed": 1
+    },
+    "head": {
+     "cases": 20,
+     "passed": 20,
+     "failed": 0
+    },
+    "take": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "select": {
+     "cases": 6,
+     "passed": 4,
+     "failed": 2
+    },
+    "set_col": {
+     "cases": 6,
+     "passed": 5,
+     "failed": 1
+    },
+    "copy_semantics": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "to_dict_names": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "contains": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "getitem_name": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "RFrame/rf_sci/format",
+    "RFrame/rf_dup/select:p0",
+    "RFrame/rf_dup/select:p1",
+    "RFrame/rf_dup/set_col:new"
+   ],
+   "causes": {
+    "port bug / G09": {
+     "klass": "port bug",
+     "group": "G09",
+     "cause": "print of a column holding 1e-10, 1, 2: R switches the column to scientific (1e-10 1e+00 2e+00); the port prints 0 1 2",
+     "by_construction": false,
+     "ids": [
+      "RFrame/rf_sci/format"
+     ]
+    },
+    "port bug / G11": {
+     "klass": "port bug",
+     "group": "G11",
+     "cause": "R makes duplicated column names unique on df[pos] and df[[col]] <- (n, n.1); RFrame keeps n, n",
+     "by_construction": false,
+     "ids": [
+      "RFrame/rf_dup/select:p0",
+      "RFrame/rf_dup/select:p1",
+      "RFrame/rf_dup/set_col:new"
+     ]
+    }
+   }
+  },
+  "RList": {
+   "cases": 52,
+   "r_cases": 52,
+   "passed": 52,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 35,
+   "kindN": 3,
+   "kindS": 14,
+   "kindT": 0,
+   "r_counterpart": "list()",
+   "ops": {
+    "length": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0
+    },
+    "names": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0
+    },
+    "format": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0
+    },
+    "items": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "RMatrix": {
+   "cases": 28,
+   "r_cases": 28,
+   "passed": 28,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 24,
+   "kindN": 4,
+   "kindS": 0,
+   "kindT": 0,
+   "r_counterpart": "matrix()",
+   "ops": {
+    "dim": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0
+    },
+    "values": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0
+    },
+    "rownames": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0
+    },
+    "colnames": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "RArray": {
+   "cases": 75,
+   "r_cases": 75,
+   "passed": 60,
+   "failed": 15,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 55,
+   "kindN": 4,
+   "kindS": 16,
+   "kindT": 0,
+   "r_counterpart": "matrix() / array()",
+   "ops": {
+    "dim": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "dimnames": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "format": {
+     "cases": 16,
+     "passed": 13,
+     "failed": 3
+    },
+    "cls": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "rowcolnames": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "subset": {
+     "cases": 19,
+     "passed": 7,
+     "failed": 12
+    }
+   },
+   "failing_ids": [
+    "RArray/a_03/format",
+    "RArray/a_na/format",
+    "RArray/a_chr/format",
+    "RArray/a_23dn/subset:rows",
+    "RArray/a_23dn/subset:row1",
+    "RArray/a_23dn/subset:col",
+    "RArray/a_23dn/subset:mask",
+    "RArray/a_23dn/subset:t",
+    "RArray/a_23dn/subset:mul2",
+    "RArray/a_nodn/subset:mask",
+    "RArray/a_3d/subset:slice3",
+    "RArray/a_3d/subset:rows",
+    "RArray/a_3d/subset:mul2",
+    "RArray/a_1d/subset:elems",
+    "RArray/a_1d/subset:mul2"
+   ],
+   "causes": {
+    "port bug / G14": {
+     "klass": "port bug",
+     "group": "G14",
+     "cause": "zero-row matrix: header indentation differs",
+     "by_construction": false,
+     "ids": [
+      "RArray/a_03/format",
+      "RArray/a_na/format",
+      "RArray/a_chr/format"
+     ]
+    },
+    "port bug / G15": {
+     "klass": "port bug",
+     "group": "G15",
+     "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them",
+     "by_construction": true,
+     "ids": [
+      "RArray/a_23dn/subset:rows",
+      "RArray/a_23dn/subset:row1",
+      "RArray/a_23dn/subset:col",
+      "RArray/a_23dn/subset:t",
+      "RArray/a_23dn/subset:mul2",
+      "RArray/a_3d/subset:slice3",
+      "RArray/a_3d/subset:rows",
+      "RArray/a_3d/subset:mul2",
+      "RArray/a_1d/subset:elems",
+      "RArray/a_1d/subset:mul2"
+     ]
+    },
+    "port bug / G16": {
+     "klass": "port bug",
+     "group": "G16",
+     "cause": "by construction: numpy boolean indexing is row-major, R logical subsetting is column-major",
+     "by_construction": true,
+     "ids": [
+      "RArray/a_23dn/subset:mask",
+      "RArray/a_nodn/subset:mask"
+     ]
+    }
+   }
+  },
+  "RStrVec": {
+   "cases": 36,
+   "r_cases": 36,
+   "passed": 36,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 18,
+   "kindN": 4,
+   "kindS": 14,
+   "kindT": 0,
+   "r_counterpart": "character vector / noquote()",
+   "ops": {
+    "str": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0
+    },
+    "length": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0
+    },
+    "values": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0
+    },
+    "getitem": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "eq": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "RSparse": {
+   "cases": 44,
+   "r_cases": 44,
+   "passed": 38,
+   "failed": 6,
+   "skipped": 0,
+   "r_errors": 6,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 44,
+   "kindN": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "r_counterpart": "Matrix sparse matrix (dgCMatrix / dsCMatrix)",
+   "ops": {
+    "shape": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "toarray": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "dimnames": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "subset": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0
+    },
+    "cls": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "blocks_names": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    },
+    "blocks_shape": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    },
+    "blocks_toarray": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    },
+    "blocks_cls": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    },
+    "blocks_dimnames": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    },
+    "bldiag_back": {
+     "cases": 2,
+     "passed": 1,
+     "failed": 1
+    }
+   },
+   "failing_ids": [
+    "RSparse/sp_blsplit_ties/blocks_names",
+    "RSparse/sp_blsplit_ties/blocks_shape",
+    "RSparse/sp_blsplit_ties/blocks_toarray",
+    "RSparse/sp_blsplit_ties/blocks_cls",
+    "RSparse/sp_blsplit_ties/blocks_dimnames",
+    "RSparse/sp_blsplit_ties/bldiag_back"
+   ],
+   "causes": {
+    "R fault / G18": {
+     "klass": "R fault",
+     "group": "G18",
+     "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks",
+     "by_construction": false,
+     "ids": [
+      "RSparse/sp_blsplit_ties/blocks_names",
+      "RSparse/sp_blsplit_ties/blocks_shape",
+      "RSparse/sp_blsplit_ties/blocks_toarray",
+      "RSparse/sp_blsplit_ties/blocks_cls",
+      "RSparse/sp_blsplit_ties/blocks_dimnames",
+      "RSparse/sp_blsplit_ties/bldiag_back"
+     ]
+    }
+   }
+  },
+  "NamedVector": {
+   "cases": 21,
+   "r_cases": 21,
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_port_stops_too": 1,
+   "r_errors_same_text": 0,
+   "kindA": 18,
+   "kindN": 2,
+   "kindS": 0,
+   "kindT": 1,
+   "r_counterpart": "named atomic vector",
+   "ops": {
+    "values": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "names": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0
+    },
+    "length": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "NamedVec": {
+   "cases": 92,
+   "r_cases": 92,
+   "passed": 87,
+   "failed": 5,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 58,
+   "kindN": 23,
+   "kindS": 11,
+   "kindT": 0,
+   "r_counterpart": "named numeric vector",
+   "ops": {
+    "names": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0
+    },
+    "values": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0
+    },
+    "format": {
+     "cases": 11,
+     "passed": 10,
+     "failed": 1
+    },
+    "mean": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0
+    },
+    "sum": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0
+    },
+    "length": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0
+    },
+    "head": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0
+    },
+    "getitem_name": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "getitem_pos": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "getitem_slice": {
+     "cases": 2,
+     "passed": 0,
+     "failed": 2
+    },
+    "arith": {
+     "cases": 16,
+     "passed": 14,
+     "failed": 2
+    }
+   },
+   "failing_ids": [
+    "NamedVec/v_nan/format",
+    "NamedVec/v_fit/getitem_slice",
+    "NamedVec/v_fit/arith:gt0",
+    "NamedVec/v_na/getitem_slice",
+    "NamedVec/v_na/arith:gt0"
+   ],
+   "causes": {
+    "port bug / G20": {
+     "klass": "port bug",
+     "group": "G20",
+     "cause": "NaN prints as 'NaN' in R; NamedVec.format prints 'NA'",
+     "by_construction": false,
+     "ids": [
+      "NamedVec/v_nan/format",
+      "NamedVec/v_fit/getitem_slice",
+      "NamedVec/v_fit/arith:gt0",
+      "NamedVec/v_na/getitem_slice",
+      "NamedVec/v_na/arith:gt0"
+     ]
+    }
+   }
+  },
+  "AttrArray": {
+   "cases": 62,
+   "r_cases": 62,
+   "passed": 48,
+   "failed": 14,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 57,
+   "kindN": 5,
+   "kindS": 0,
+   "kindT": 0,
+   "r_counterpart": "attributes(dat$yi)",
+   "ops": {
+    "attrs": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "idx_slice": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "idx_scalar": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "idx_mask": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "idx_rev": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "mul2": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "add_self": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "add_vec": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "neg": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "exp": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "round2": {
+     "cases": 2,
+     "passed": 0,
+     "failed": 2
+    },
+    "gt0": {
+     "cases": 2,
+     "passed": 0,
+     "failed": 2
+    },
+    "sum": {
+     "cases": 6,
+     "passed": 0,
+     "failed": 6
+    },
+    "mean": {
+     "cases": 2,
+     "passed": 0,
+     "failed": 2
+    },
+    "sub_mean": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "concat": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "sort": {
+     "cases": 2,
+     "passed": 0,
+     "failed": 2
+    },
+    "kind": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "AttrArray/e_or/round2",
+    "AttrArray/e_or/gt0",
+    "AttrArray/e_or/sum",
+    "AttrArray/e_or/mean",
+    "AttrArray/e_or/sort",
+    "AttrArray/e_smd/round2",
+    "AttrArray/e_smd/gt0",
+    "AttrArray/e_smd/sum",
+    "AttrArray/e_smd/mean",
+    "AttrArray/e_smd/sort",
+    "AttrArray/e_gen/sum",
+    "AttrArray/e_na/sum",
+    "AttrArray/e_k1/sum",
+    "AttrArray/e_ties/sum"
+   ],
+   "causes": {
+    "port bug / G21": {
+     "klass": "port bug",
+     "group": "G21",
+     "cause": "np.round(x, 2) drops ni / slab / measure; R round() keeps them",
+     "by_construction": false,
+     "ids": [
+      "AttrArray/e_or/round2",
+      "AttrArray/e_or/gt0",
+      "AttrArray/e_or/sum",
+      "AttrArray/e_or/mean",
+      "AttrArray/e_or/sort",
+      "AttrArray/e_smd/round2",
+      "AttrArray/e_smd/gt0",
+      "AttrArray/e_smd/sum",
+      "AttrArray/e_smd/mean",
+      "AttrArray/e_smd/sort",
+      "AttrArray/e_gen/sum",
+      "AttrArray/e_na/sum",
+      "AttrArray/e_k1/sum",
+      "AttrArray/e_ties/sum"
+     ]
+    }
+   }
+  },
+  "NA": {
+   "cases": 43,
+   "r_cases": 43,
+   "passed": 36,
+   "failed": 7,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindN": 38,
+   "kindS": 5,
+   "kindT": 0,
+   "r_counterpart": "NA_real_",
+   "ops": {
+    "is_na": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    },
+    "is_nan": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    },
+    "typeof": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    },
+    "nan_is_na": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    },
+    "nan_is_nan": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    },
+    "arith": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0
+    },
+    "compare": {
+     "cases": 7,
+     "passed": 0,
+     "failed": 7
+    },
+    "print": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0
+    },
+    "escalc_out": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "NA/na/compare:eq1",
+    "NA/na/compare:eq_na",
+    "NA/na/compare:ne1",
+    "NA/na/compare:lt1",
+    "NA/na/compare:gt1",
+    "NA/na/compare:le1",
+    "NA/na/compare:ge1"
+   ],
+   "causes": {
+    "port bug / G22": {
+     "klass": "port bug",
+     "group": "G22",
+     "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA",
+     "by_construction": true,
+     "ids": [
+      "NA/na/compare:eq1",
+      "NA/na/compare:eq_na",
+      "NA/na/compare:ne1",
+      "NA/na/compare:lt1",
+      "NA/na/compare:gt1",
+      "NA/na/compare:le1",
+      "NA/na/compare:ge1"
+     ]
+    }
+   }
+  },
+  "new_escalc": {
+   "cases": 65,
+   "r_cases": 65,
+   "passed": 64,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 46,
+   "kindN": 3,
+   "kindS": 16,
+   "kindT": 0,
+   "r_counterpart": "structure() / escalc() by hand",
+   "ops": {
+    "frame": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0
+    },
+    "attrs": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0
+    },
+    "values": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0
+    },
+    "print": {
+     "cases": 16,
+     "passed": 15,
+     "failed": 1
+    },
+    "colattrs": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "new_escalc/ne_dfonly/print"
+   ],
+   "causes": {
+    "port bug / G23": {
+     "klass": "port bug",
+     "group": "G23",
+     "cause": "new_escalc(cls=('data.frame',)) builds an object that format_escalc refuses; R prints it as a data frame",
+     "by_construction": false,
+     "ids": [
+      "new_escalc/ne_dfonly/print"
+     ]
+    }
+   }
+  },
+  "copy_escalc": {
+   "cases": 48,
+   "r_cases": 48,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 36,
+   "kindN": 0,
+   "kindS": 12,
+   "kindT": 0,
+   "r_counterpart": "R value semantics (dat2 <- dat)",
+   "ops": {
+    "orig_state": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0
+    },
+    "copy_state": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0
+    },
+    "orig_print": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0
+    },
+    "copy_print": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "escalc_info": {
+   "cases": 86,
+   "r_cases": 86,
+   "passed": 86,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 81,
+   "kindN": 5,
+   "kindS": 0,
+   "kindT": 0,
+   "r_counterpart": "attributes(dat), attributes(dat$yi)",
+   "ops": {
+    "frame": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "kinds": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "cattrs": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "rows": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "attrs": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0
+    },
+    "levels": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  },
+  "register_escalc_methods": {
+   "cases": 67,
+   "r_cases": 67,
+   "passed": 63,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_port_stops_too": 1,
+   "r_errors_same_text": 0,
+   "kindA": 57,
+   "kindN": 0,
+   "kindS": 10,
+   "kindT": 0,
+   "r_counterpart": "S3 dispatch on class escalc",
+   "ops": {
+    "present": {
+     "cases": 8,
+     "passed": 7,
+     "failed": 1
+    },
+    "result": {
+     "cases": 47,
+     "passed": 44,
+     "failed": 3
+    },
+    "result_print": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0
+    },
+    "result_after_cycle": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "result_print_after_cycle": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [
+    "register_escalc_methods/g_gen/present:head",
+    "register_escalc_methods/g_or/result:sub_col_yi",
+    "register_escalc_methods/g_smd/result:sub_col_yi",
+    "register_escalc_methods/g_gen/result:sub_col_yi"
+   ],
+   "causes": {
+    "harness fault / G26": {
+     "klass": "harness fault",
+     "group": "G26",
+     "cause": "spec error: metafor has no head.escalc (head() reaches [.escalc through head.data.frame); the three head result cases match R",
+     "by_construction": false,
+     "ids": [
+      "register_escalc_methods/g_gen/present:head"
+     ]
+    },
+    "port bug / G27": {
+     "klass": "port bug",
+     "group": "G27",
+     "cause": "dat[:, 'yi'] drops ni / slab / measure; R dat[, 'yi'] keeps them (dat['yi'] keeps them)",
+     "by_construction": false,
+     "ids": [
+      "register_escalc_methods/g_or/result:sub_col_yi",
+      "register_escalc_methods/g_smd/result:sub_col_yi",
+      "register_escalc_methods/g_gen/result:sub_col_yi"
+     ]
+    }
+   }
+  },
+  "unregister_escalc_methods": {
+   "cases": 11,
+   "r_cases": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_port_stops_too": 0,
+   "r_errors_same_text": 0,
+   "kindA": 10,
+   "kindN": 0,
+   "kindS": 1,
+   "kindT": 0,
+   "r_counterpart": "S3 dispatch without class escalc",
+   "ops": {
+    "absent": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0
+    },
+    "function_while_unregistered": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0
+    },
+    "function_print_while_unregistered": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0
+    }
+   },
+   "failing_ids": [],
+   "causes": {}
+  }
+ },
+ "by_name": {
+  "Factor": {
+   "record_id": "w2rc_factor_fresh",
+   "r_function": "factor()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 93,
+   "r_cases": 93,
+   "passed": 90,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "Factor/f_nan/levels",
+    "Factor/f_nan/codes",
+    "Factor/f_nan/as_character"
+   ],
+   "failing_by_class": {
+    "port bug": 3
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G02",
+     "n": 3,
+     "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)"
+    }
+   ],
+   "note": null
+  },
+  "RFactor": {
+   "record_id": "w2rc_rfactor_fresh",
+   "r_function": "factor()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 66,
+   "r_cases": 66,
+   "passed": 62,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "RFactor/f_nan/levels",
+    "RFactor/f_nan/codes",
+    "RFactor/f_nan/as_list",
+    "RFactor/f_nan/format"
+   ],
+   "failing_by_class": {
+    "port bug": 4
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G02",
+     "n": 4,
+     "cause": "R keeps NaN as a level ('NaN') and only NA as missing; the port turns NaN into NA (RFactor also keeps float levels, G04)"
+    }
+   ],
+   "note": null
+  },
+  "RDataFrame": {
+   "record_id": "w2rc_rdataframe_fresh",
+   "r_function": "data.frame()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 74,
+   "r_cases": 74,
+   "passed": 68,
+   "failed": 6,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "RDataFrame/df_zero/len",
+    "RDataFrame/df_one/len",
+    "RDataFrame/df_chr/len",
+    "RDataFrame/df_fac/len",
+    "RDataFrame/df_rn/len",
+    "RDataFrame/df_nocol/len"
+   ],
+   "failing_by_class": {
+    "port bug": 6
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G08",
+     "n": 6,
+     "cause": "by design: len(RDataFrame) is the number of rows; R length(df) is the number of columns (RFrame follows R)"
+    }
+   ],
+   "note": "4 of the 10 len cases match only because nrow == ncol for those inputs"
+  },
+  "RFrame": {
+   "record_id": "w2rc_rframe_fresh",
+   "r_function": "data.frame()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 125,
+   "r_cases": 125,
+   "passed": 121,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "RFrame/rf_sci/format",
+    "RFrame/rf_dup/select:p0",
+    "RFrame/rf_dup/select:p1",
+    "RFrame/rf_dup/set_col:new"
+   ],
+   "failing_by_class": {
+    "port bug": 4
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G09",
+     "n": 1,
+     "cause": "print of a column holding 1e-10, 1, 2: R switches the column to scientific (1e-10 1e+00 2e+00); the port prints 0 1 2"
+    },
+    {
+     "klass": "port bug",
+     "group": "G11",
+     "n": 3,
+     "cause": "R makes duplicated column names unique on df[pos] and df[[col]] <- (n, n.1); RFrame keeps n, n"
+    }
+   ],
+   "note": null
+  },
+  "RList": {
+   "record_id": "w2rc_rlist_fresh",
+   "r_function": "list()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 52,
+   "r_cases": 52,
+   "passed": 52,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": null
+  },
+  "RMatrix": {
+   "record_id": "w2rc_rmatrix_fresh",
+   "r_function": "matrix()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 28,
+   "r_cases": 28,
+   "passed": 28,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": "no public method: 28 cases read the stored fields back (storage round trip)"
+  },
+  "RArray": {
+   "record_id": "w2rc_rarray_fresh",
+   "r_function": "matrix() / array()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 75,
+   "r_cases": 75,
+   "passed": 60,
+   "failed": 15,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "RArray/a_03/format",
+    "RArray/a_na/format",
+    "RArray/a_chr/format",
+    "RArray/a_23dn/subset:rows",
+    "RArray/a_23dn/subset:row1",
+    "RArray/a_23dn/subset:col",
+    "RArray/a_23dn/subset:mask",
+    "RArray/a_23dn/subset:t",
+    "RArray/a_23dn/subset:mul2",
+    "RArray/a_nodn/subset:mask",
+    "RArray/a_3d/subset:slice3",
+    "RArray/a_3d/subset:rows",
+    "RArray/a_3d/subset:mul2",
+    "RArray/a_1d/subset:elems",
+    "RArray/a_1d/subset:mul2"
+   ],
+   "failing_by_class": {
+    "port bug": 15
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G14",
+     "n": 3,
+     "cause": "zero-row matrix: header indentation differs"
+    },
+    {
+     "klass": "port bug",
+     "group": "G15",
+     "n": 10,
+     "cause": "by construction: RArray drops dimnames on [ , .T and arithmetic (no __array_finalize__ / __getitem__); R keeps them"
+    },
+    {
+     "klass": "port bug",
+     "group": "G16",
+     "n": 2,
+     "cause": "by construction: numpy boolean indexing is row-major, R logical subsetting is column-major"
+    }
+   ],
+   "note": null
+  },
+  "RStrVec": {
+   "record_id": "w2rc_rstrvec_fresh",
+   "r_function": "character vector / noquote()",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 36,
+   "r_cases": 36,
+   "passed": 36,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": null
+  },
+  "RSparse": {
+   "record_id": "w2rc_rsparse_fresh",
+   "r_function": "Matrix sparse matrix (dgCMatrix / dsCMatrix)",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 44,
+   "r_cases": 44,
+   "passed": 38,
+   "failed": 6,
+   "skipped": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "RSparse/sp_blsplit_ties/blocks_names",
+    "RSparse/sp_blsplit_ties/blocks_shape",
+    "RSparse/sp_blsplit_ties/blocks_toarray",
+    "RSparse/sp_blsplit_ties/blocks_cls",
+    "RSparse/sp_blsplit_ties/blocks_dimnames",
+    "RSparse/sp_blsplit_ties/bldiag_back"
+   ],
+   "failing_by_class": {
+    "R fault": 6
+   },
+   "causes": [
+    {
+     "klass": "R fault",
+     "group": "G18",
+     "n": 6,
+     "cause": "R's blsplit() stops ('Argument x must be a matrix.') on the ddiMatrix that R's own vcalc(sparse = TRUE) returns when rho = 0; the dense and dgCMatrix versions work. The port returns the blocks"
+    }
+   ],
+   "note": null
+  },
+  "NamedVector": {
+   "record_id": "w2rc_namedvector_fresh",
+   "r_function": "named atomic vector",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 21,
+   "r_cases": 21,
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": "no public method beyond len(): storage round trip, one error case, one short-names case"
+  },
+  "NamedVec": {
+   "record_id": "w2rc_namedvec_fresh",
+   "r_function": "named numeric vector",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 92,
+   "r_cases": 92,
+   "passed": 87,
+   "failed": 5,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "NamedVec/v_nan/format",
+    "NamedVec/v_fit/getitem_slice",
+    "NamedVec/v_fit/arith:gt0",
+    "NamedVec/v_na/getitem_slice",
+    "NamedVec/v_na/arith:gt0"
+   ],
+   "failing_by_class": {
+    "port bug": 5
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G20",
+     "n": 5,
+     "cause": "NaN prints as 'NaN' in R; NamedVec.format prints 'NA'"
+    }
+   ],
+   "note": null
+  },
+  "AttrArray": {
+   "record_id": "w2rc_attrarray_fresh",
+   "r_function": "attributes(dat$yi)",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 62,
+   "r_cases": 62,
+   "passed": 48,
+   "failed": 14,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "AttrArray/e_or/round2",
+    "AttrArray/e_or/gt0",
+    "AttrArray/e_or/sum",
+    "AttrArray/e_or/mean",
+    "AttrArray/e_or/sort",
+    "AttrArray/e_smd/round2",
+    "AttrArray/e_smd/gt0",
+    "AttrArray/e_smd/sum",
+    "AttrArray/e_smd/mean",
+    "AttrArray/e_smd/sort",
+    "AttrArray/e_gen/sum",
+    "AttrArray/e_na/sum",
+    "AttrArray/e_k1/sum",
+    "AttrArray/e_ties/sum"
+   ],
+   "failing_by_class": {
+    "port bug": 14
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G21",
+     "n": 14,
+     "cause": "np.round(x, 2) drops ni / slab / measure; R round() keeps them"
+    }
+   ],
+   "note": null
+  },
+  "NA": {
+   "record_id": "w2rc_na_fresh",
+   "r_function": "NA_real_",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 43,
+   "r_cases": 43,
+   "passed": 36,
+   "failed": 7,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "NA/na/compare:eq1",
+    "NA/na/compare:eq_na",
+    "NA/na/compare:ne1",
+    "NA/na/compare:lt1",
+    "NA/na/compare:gt1",
+    "NA/na/compare:le1",
+    "NA/na/compare:ge1"
+   ],
+   "failing_by_class": {
+    "port bug": 7
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G22",
+     "n": 7,
+     "cause": "by construction: NA is a float NaN, comparisons give False / True (IEEE); R gives NA"
+    }
+   ],
+   "note": null
+  },
+  "new_escalc": {
+   "record_id": "w2rc_new_escalc_fresh",
+   "r_function": "structure() / escalc() by hand",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 65,
+   "r_cases": 65,
+   "passed": 64,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "new_escalc/ne_dfonly/print"
+   ],
+   "failing_by_class": {
+    "port bug": 1
+   },
+   "causes": [
+    {
+     "klass": "port bug",
+     "group": "G23",
+     "n": 1,
+     "cause": "new_escalc(cls=('data.frame',)) builds an object that format_escalc refuses; R prints it as a data frame"
+    }
+   ],
+   "note": null
+  },
+  "copy_escalc": {
+   "record_id": "w2rc_copy_escalc_fresh",
+   "r_function": "R value semantics (dat2 <- dat)",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 48,
+   "r_cases": 48,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": null
+  },
+  "escalc_info": {
+   "record_id": "w2rc_escalc_info_fresh",
+   "r_function": "attributes(dat), attributes(dat$yi)",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 86,
+   "r_cases": 86,
+   "passed": 86,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": null
+  },
+  "register_escalc_methods": {
+   "record_id": "w2rc_register_escalc_methods_fresh",
+   "r_function": "S3 dispatch on class escalc",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 67,
+   "r_cases": 67,
+   "passed": 63,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 0,
+   "failing_ids": [
+    "register_escalc_methods/g_gen/present:head",
+    "register_escalc_methods/g_or/result:sub_col_yi",
+    "register_escalc_methods/g_smd/result:sub_col_yi",
+    "register_escalc_methods/g_gen/result:sub_col_yi"
+   ],
+   "failing_by_class": {
+    "harness fault": 1,
+    "port bug": 3
+   },
+   "causes": [
+    {
+     "klass": "harness fault",
+     "group": "G26",
+     "n": 1,
+     "cause": "spec error: metafor has no head.escalc (head() reaches [.escalc through head.data.frame); the three head result cases match R"
+    },
+    {
+     "klass": "port bug",
+     "group": "G27",
+     "n": 3,
+     "cause": "dat[:, 'yi'] drops ni / slab / measure; R dat[, 'yi'] keeps them (dat['yi'] keeps them)"
+    }
+   ],
+   "note": "the 8 present:* cases are an introspection check; the 59 result cases carry the content"
+  },
+  "unregister_escalc_methods": {
+   "record_id": "w2rc_unregister_escalc_methods_fresh",
+   "r_function": "S3 dispatch without class escalc",
+   "r_counterpart_is": "base R / Matrix behaviour, not a metafor function",
+   "cases": 11,
+   "r_cases": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "failing_ids": [],
+   "failing_by_class": {},
+   "causes": [],
+   "note": "8 of 11 cases (absent:*) compare with a constant TRUE on the R side"
+  }
+ },
+ "r_faults_found": 1,
+ "r_fault_note": "blsplit() stops on the ddiMatrix that vcalc(sparse = TRUE) returns for a diagonal V (rho = 0): 6 cases (repro G18)",
+ "harness_faults_found": 2,
+ "harness_fault_note": "not fixed here (a fix belongs in py-w2-r-containers-r2): (1) present:head asserts an S3 method metafor does not have (1 case); (2) the adapter passes reshape.Factor in escalc(data=), which escalc does not accept (2 of the 4 ei_factor cases; the other 2 fail under every input type)",
+ "label_note": "every R counterpart in this lane is base R or Matrix, not metafor; whether such a record may change a label is the label owner's decision"
+}

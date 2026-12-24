@@ -1,0 +1,5 @@
+record	case id	rule	gap at worst element	R max move at that element	seeds	seeds with R NA at a failing element	verdict
+asdfse_as_matrix_list_rma	ls16_ML/predict/default/as.matrix	R1	9.269e-08	4.796e-07	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 5.17)
+asdfse_as_matrix_list_rma	sel_beta/predict/default/as.matrix	R1	1.073e-05	5.896e-05	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 5.5)
+asdfse_as_matrix_list_rma	sel_power_m1/predict/default/as.matrix	R1	5.537e-05	0.000333	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 6.01)
+asdfse_as_matrix_list_rma	selNA_logistic/predict/default/as.matrix	R1	0.006106	0.02681	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 4.39)

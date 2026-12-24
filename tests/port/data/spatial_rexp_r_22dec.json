@@ -1,0 +1,66 @@
+{
+  "R": "R version 4.6.0 (2026-04-24)",
+  "platform": "aarch64-apple-darwin23",
+  "metafor": "5.3.4",
+  "exp": {
+    "x": ["0x1p-26", "-0x1p-26", "0x1.0000000000001p-26", "-0x1.0000000000001p-26", "0x1p-27", "-0x1p-27", "0x1.12e0be826d695p-30", "-0x1.12e0be826d695p-30", "-0x1.96b11f3ab497bp-27", "-0x1.9edaf8f864003p-27", "0x0p+0", "0x1.56e1fc2f8f355p-997", "-0x1.01b2b29a4692bp-25", "0x1.01b2b29a4692bp-25"],
+    "value": ["0x1.0000004p+0", "0x1.ffffff8p-1", "0x1.0000004000001p+0", "0x1.ffffff8000001p-1", "0x1.0000002p+0", "0x1.ffffffcp-1", "0x1.000000044b83p+0", "0x1.fffffff768fa1p-1", "0x1.ffffff9a53b83p-1", "0x1.ffffff984941cp-1", "0x1p+0", "0x1p+0", "0x1.fffffefe4d4dap-1", "0x1.00000080d9597p+0"],
+    "one_plus_x": ["0x1.0000004p+0", "0x1.ffffff8p-1", "0x1.0000004p+0", "0x1.ffffff8p-1", "0x1.0000002p+0", "0x1.ffffffcp-1", "0x1.000000044b83p+0", "0x1.fffffff768fa1p-1", "0x1.ffffff9a53b83p-1", "0x1.ffffff984941cp-1", "0x1p+0", "0x1p+0", "0x1.fffffefe4d4d6p-1", "0x1.00000080d9595p+0"]
+  },
+  "G": {
+    "SPEXP/all_small": {
+      "struct": "SPEXP",
+      "tau2": 1.5,
+      "rho": 10000000000,
+      "G": ["0x1.8p+0", "0x1.7fffffff5b12cp+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffc3e51fp+0", "0x1.7ffffffd6c4bp+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffa888cep+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffb71cabp+0", "0x1.7fffffface517p+0", "0x1.7fffffff5b12cp+0", "0x1.8p+0", "0x1.7fffffff16c22p+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffd57fd6p+0", "0x1.7ffffffd1e6cep+0", "0x1.7ffffffaf7e18p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffc14ca3p+0", "0x1.7ffffffb17f49p+0", "0x1.7ffffffe8f367p+0", "0x1.7fffffff16c22p+0", "0x1.8p+0", "0x1.7ffffffd57fd6p+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffbdff42p+0", "0x1.7ffffffeb6258p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffbece96p+0", "0x1.7ffffffc3e51fp+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffd57fd6p+0", "0x1.8p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffc5b089p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffd6c4bp+0", "0x1.7ffffffd57fd6p+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffdf674cp+0", "0x1.8p+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffbece96p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffb17f49p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffd1e6cep+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffc87d7ap+0", "0x1.8p+0", "0x1.7ffffffd57fd6p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffcb7091p+0", "0x1.7ffffffa888cep+0", "0x1.7ffffffaf7e18p+0", "0x1.7ffffffbdff42p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffbece96p+0", "0x1.7ffffffd57fd6p+0", "0x1.8p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffcb7091p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffdad592p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffeb6258p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffdf674cp+0", "0x1.7ffffffcc75dcp+0", "0x1.8p+0", "0x1.7ffffffc87d7ap+0", "0x1.7ffffffd1e6cep+0", "0x1.7ffffffb71cabp+0", "0x1.7ffffffc14ca3p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffc5b089p+0", "0x1.7ffffffb17f49p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffcb7091p+0", "0x1.7ffffffc87d7ap+0", "0x1.8p+0", "0x1.7ffffffbada34p+0", "0x1.7fffffface517p+0", "0x1.7ffffffb17f49p+0", "0x1.7ffffffbece96p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffcb7091p+0", "0x1.7ffffffe8f367p+0", "0x1.7ffffffd1e6cep+0", "0x1.7ffffffbada34p+0", "0x1.8p+0"],
+      "small": 90,
+      "large": 0,
+      "logLik": "-0x1.ca80da4e7e376p+5"
+    },
+    "SPEXP/mixed": {
+      "struct": "SPEXP",
+      "tau2": 1.5,
+      "rho": 300000000,
+      "G": ["0x1.8p+0", "0x1.7fffffea86712p+0", "0x1.7fffffcffb162p+0", "0x1.7fffff82c800dp+0", "0x1.7fffffaa19c48p+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffff49c7ac5p+0", "0x1.7fffffb29245bp+0", "0x1.7fffff682664ep+0", "0x1.7fffff52dd452p+0", "0x1.7fffffea86712p+0", "0x1.8p+0", "0x1.7fffffe1a1476p+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffffa774fcbp+0", "0x1.7fffff9ff62c4p+0", "0x1.7fffff5846b2ep+0", "0x1.7fffffbc1731dp+0", "0x1.7fffff7d5fa8ep+0", "0x1.7fffff5c73d86p+0", "0x1.7fffffcffb162p+0", "0x1.7fffffe1a1476p+0", "0x1.8p+0", "0x1.7fffffa774fcbp+0", "0x1.7fffffb29245bp+0", "0x1.7fffffbc1731dp+0", "0x1.7fffff767e73ep+0", "0x1.7fffffd50ce24p+0", "0x1.7fffff94a035ap+0", "0x1.7fffff782e63dp+0", "0x1.7fffff82c800dp+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffffa774fcbp+0", "0x1.8p+0", "0x1.7fffffbc1731dp+0", "0x1.7fffffb29245bp+0", "0x1.7fffffbc1731dp+0", "0x1.7fffffcffb162p+0", "0x1.7fffff86851d8p+0", "0x1.7fffffcffb162p+0", "0x1.7fffffaa19c48p+0", "0x1.7fffffa774fcbp+0", "0x1.7fffffb29245bp+0", "0x1.7fffffbc1731dp+0", "0x1.8p+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffff782e63dp+0", "0x1.7fffffcffb162p+0", "0x1.7fffff5c73d86p+0", "0x1.7fffff94a035ap+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffff9ff62c4p+0", "0x1.7fffffbc1731dp+0", "0x1.7fffffb29245bp+0", "0x1.7fffff8c5abe6p+0", "0x1.8p+0", "0x1.7fffffa774fcbp+0", "0x1.7fffffbc1731dp+0", "0x1.7fffffcffb162p+0", "0x1.7fffff927fd81p+0", "0x1.7fffff49c7ac5p+0", "0x1.7fffff5846b2ep+0", "0x1.7fffff767e73ep+0", "0x1.7fffffbc1731dp+0", "0x1.7fffff782e63dp+0", "0x1.7fffffa774fcbp+0", "0x1.8p+0", "0x1.7fffff94a035ap+0", "0x1.7fffff927fd81p+0", "0x1.7fffffcffb162p+0", "0x1.7fffffb29245bp+0", "0x1.7fffffbc1731dp+0", "0x1.7fffffd50ce24p+0", "0x1.7fffffcffb162p+0", "0x1.7fffffcffb162p+0", "0x1.7fffffbc1731dp+0", "0x1.7fffff94a035ap+0", "0x1.8p+0", "0x1.7fffff8c5abe6p+0", "0x1.7fffff9ff62c4p+0", "0x1.7fffff682664ep+0", "0x1.7fffff7d5fa8ep+0", "0x1.7fffff94a035ap+0", "0x1.7fffff86851d8p+0", "0x1.7fffff5c73d86p+0", "0x1.7fffffcffb162p+0", "0x1.7fffff927fd81p+0", "0x1.7fffff8c5abe6p+0", "0x1.8p+0", "0x1.7fffff6ff1426p+0", "0x1.7fffff52dd452p+0", "0x1.7fffff5c73d86p+0", "0x1.7fffff782e63dp+0", "0x1.7fffffcffb162p+0", "0x1.7fffff94a035ap+0", "0x1.7fffff927fd81p+0", "0x1.7fffffcffb162p+0", "0x1.7fffff9ff62c4p+0", "0x1.7fffff6ff1426p+0", "0x1.8p+0"],
+      "small": 42,
+      "large": 48,
+      "logLik": "-0x1.ca80d719182c7p+5"
+    },
+    "SPGAU/all_small": {
+      "struct": "SPGAU",
+      "tau2": 1.5,
+      "rho": 100000,
+      "G": ["0x1.8p+0", "0x1.7fffffff5b12cp+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffea187dap+0", "0x1.7ffffff5b12c1p+0", "0x1.7fffffed511fep+0", "0x1.7fffffd19d464p+0", "0x1.7ffffff79ff3dp+0", "0x1.7fffffdfc9a9bp+0", "0x1.7fffffd61fc3p+0", "0x1.7fffffff5b12cp+0", "0x1.8p+0", "0x1.7ffffffeb6258p+0", "0x1.7fffffed511fep+0", "0x1.7ffffff50c3edp+0", "0x1.7ffffff31d771p+0", "0x1.7fffffd8b378p+0", "0x1.7ffffff98ebb9p+0", "0x1.7fffffe829b5ep+0", "0x1.7fffffdaa23fbp+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffeb6258p+0", "0x1.8p+0", "0x1.7ffffff50c3edp+0", "0x1.7ffffff79ff3dp+0", "0x1.7ffffff98ebb9p+0", "0x1.7fffffe59600ep+0", "0x1.7ffffffd6c4bp+0", "0x1.7fffffefe4d4ep+0", "0x1.7fffffe63aee2p+0", "0x1.7fffffea187dap+0", "0x1.7fffffed511fep+0", "0x1.7ffffff50c3edp+0", "0x1.8p+0", "0x1.7ffffff98ebb9p+0", "0x1.7ffffff79ff3dp+0", "0x1.7ffffff98ebb9p+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffeb62582p+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffff5b12c1p+0", "0x1.7ffffff50c3edp+0", "0x1.7ffffff79ff3dp+0", "0x1.7ffffff98ebb9p+0", "0x1.8p+0", "0x1.7fffffed511fep+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffdaa23fbp+0", "0x1.7fffffefe4d4ep+0", "0x1.7fffffed511fep+0", "0x1.7ffffff31d771p+0", "0x1.7ffffff98ebb9p+0", "0x1.7ffffff79ff3dp+0", "0x1.7fffffed511fep+0", "0x1.8p+0", "0x1.7ffffff50c3edp+0", "0x1.7ffffff98ebb9p+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffef3fe7ap+0", "0x1.7fffffd19d464p+0", "0x1.7fffffd8b378p+0", "0x1.7fffffe59600ep+0", "0x1.7ffffff98ebb9p+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffff50c3edp+0", "0x1.8p+0", "0x1.7fffffefe4d4ep+0", "0x1.7fffffef3fe7ap+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffff79ff3dp+0", "0x1.7ffffff98ebb9p+0", "0x1.7ffffffd6c4bp+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffff98ebb9p+0", "0x1.7fffffefe4d4ep+0", "0x1.8p+0", "0x1.7fffffed511fep+0", "0x1.7ffffff31d771p+0", "0x1.7fffffdfc9a9bp+0", "0x1.7fffffe829b5ep+0", "0x1.7fffffefe4d4ep+0", "0x1.7fffffeb62582p+0", "0x1.7fffffdaa23fbp+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffef3fe7ap+0", "0x1.7fffffed511fep+0", "0x1.8p+0", "0x1.7fffffe3024bep+0", "0x1.7fffffd61fc3p+0", "0x1.7fffffdaa23fbp+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffffcc75dcp+0", "0x1.7fffffefe4d4ep+0", "0x1.7fffffef3fe7ap+0", "0x1.7ffffffcc75dcp+0", "0x1.7ffffff31d771p+0", "0x1.7fffffe3024bep+0", "0x1.8p+0"],
+      "small": 90,
+      "large": 0,
+      "logLik": "-0x1.ca80da7b7f05ep+5"
+    },
+    "SPGAU/mixed": {
+      "struct": "SPGAU",
+      "tau2": 1.5,
+      "rho": 50000,
+      "G": ["0x1.8p+0", "0x1.7ffffffd6c4bp+0", "0x1.7ffffff31d771p+0", "0x1.7fffffa861f68p+0", "0x1.7fffffd6c4b04p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffff4675193p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffff7f26a6dp+0", "0x1.7fffff587f0cp+0", "0x1.7ffffffd6c4bp+0", "0x1.8p+0", "0x1.7ffffffad8961p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffffd430fb4p+0", "0x1.7fffffcc75dc4p+0", "0x1.7fffff62cdep+0", "0x1.7fffffe63aee2p+0", "0x1.7fffffa0a6d78p+0", "0x1.7fffff6a88fefp+0", "0x1.7ffffff31d771p+0", "0x1.7ffffffad8961p+0", "0x1.8p+0", "0x1.7fffffd430fb4p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffffe63aee2p+0", "0x1.7fffff965803ap+0", "0x1.7ffffff5b12c1p+0", "0x1.7fffffbf93535p+0", "0x1.7fffff98ebb8ap+0", "0x1.7fffffa861f68p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffffd430fb4p+0", "0x1.8p+0", "0x1.7fffffe63aee2p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffad89608p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffd6c4b04p+0", "0x1.7fffffd430fb4p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffffe63aee2p+0", "0x1.8p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffff98ebb8ap+0", "0x1.7ffffff31d771p+0", "0x1.7fffff6a88fefp+0", "0x1.7fffffbf93535p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffffcc75dc4p+0", "0x1.7fffffe63aee2p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffffb5447f7p+0", "0x1.8p+0", "0x1.7fffffd430fb4p+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffbcff9e6p+0", "0x1.7fffff4675193p+0", "0x1.7fffff62cdep+0", "0x1.7fffff965803ap+0", "0x1.7fffffe63aee2p+0", "0x1.7fffff98ebb8ap+0", "0x1.7fffffd430fb4p+0", "0x1.8p+0", "0x1.7fffffbf93535p+0", "0x1.7fffffbcff9e6p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffde7fcf3p+0", "0x1.7fffffe63aee2p+0", "0x1.7ffffff5b12c1p+0", "0x1.7ffffff31d771p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffe63aee2p+0", "0x1.7fffffbf93535p+0", "0x1.8p+0", "0x1.7fffffb5447f7p+0", "0x1.7fffffcc75dc4p+0", "0x1.7fffff7f26a6dp+0", "0x1.7fffffa0a6d78p+0", "0x1.7fffffbf93535p+0", "0x1.7fffffad89608p+0", "0x1.7fffff6a88fefp+0", "0x1.7ffffff31d771p+0", "0x1.7fffffbcff9e6p+0", "0x1.7fffffb5447f7p+0", "0x1.8p+0", "0x1.7fffff8c092fbp+0", "0x1.7fffff587f0cp+0", "0x1.7fffff6a88fefp+0", "0x1.7fffff98ebb8ap+0", "0x1.7ffffff31d771p+0", "0x1.7fffffbf93535p+0", "0x1.7fffffbcff9e6p+0", "0x1.7ffffff31d771p+0", "0x1.7fffffcc75dc4p+0", "0x1.7fffff8c092fbp+0", "0x1.8p+0"],
+      "small": 70,
+      "large": 20,
+      "logLik": "-0x1.ca80dab64b165p+5"
+    }
+  },
+  "fits": {
+    "SPEXP-15": {
+      "evaluations": 236,
+      "logLik": "-0x1.5e62685e21e9p+0",
+      "tau2": "0x1.cfd9eb2c89b44p+9",
+      "rho": "0x1.165db712b0bcfp+22",
+      "beta": "0x1.e77a7cdd1d875p-2",
+      "se": "0x1.e754d9606d4p+4"
+    },
+    "SPGAU-15": {
+      "evaluations": 230,
+      "logLik": "-0x1.3ffbf3fc2dbp+0",
+      "tau2": "0x1.67f7709340165p+11",
+      "rho": "0x1.9603cd950a70bp+12",
+      "beta": "0x1.e43d52c2cc3afp-2",
+      "se": "0x1.ad4e166fdc8cep+5"
+    }
+  }
+}

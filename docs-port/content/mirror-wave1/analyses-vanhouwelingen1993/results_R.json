@@ -1,0 +1,261 @@
+{
+  "language": "R",
+  "version": "5.3.4",
+  "rows": [
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: estimate (log odds ratio)",
+      "v": -0.104749201786523
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: standard error",
+      "v": 0.102531880246195
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: CI lower",
+      "v": -0.30570799433624
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: CI upper",
+      "v": 0.0962095907631939
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: odds ratio",
+      "v": 0.900550350685538
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: log-likelihood",
+      "v": -29.8085350898701
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, equal effects: trials used",
+      "v": 25
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): estimate (log odds ratio)",
+      "v": -0.135031059926571
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): standard error",
+      "v": 0.118688764533504
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): CI lower",
+      "v": -0.367656763781793
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): CI upper",
+      "v": 0.097594643928651
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): odds ratio",
+      "v": 0.873688774557414
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): tau^2",
+      "v": 0.0463352252186377
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): log-likelihood",
+      "v": -29.684765029106
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Normal model, random effects (ML): trials used",
+      "v": 25
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: estimate (log odds ratio)",
+      "v": -0.121113229707955
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: standard error",
+      "v": 0.0993562747067072
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: CI lower",
+      "v": -0.315847949771169
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: CI upper",
+      "v": 0.0736214903552591
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: odds ratio",
+      "v": 0.885933639906084
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: log-likelihood",
+      "v": -28.1904621532064
+    },
+    {
+      "s": "Approximate methods",
+      "l": "Mantel-Haenszel: trials used",
+      "v": 25
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: estimate (log odds ratio)",
+      "v": -0.12158741804139
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: standard error",
+      "v": 0.0993722504983248
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: CI lower",
+      "v": -0.316353450080799
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: CI upper",
+      "v": 0.0731786139980186
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: odds ratio",
+      "v": 0.885513640097218
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: log-likelihood",
+      "v": -53.6789278122868
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Common odds ratio: trials used",
+      "v": 24
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): estimate (log odds ratio)",
+      "v": -0.174406656263755
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): standard error",
+      "v": 0.136370352412622
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): CI lower",
+      "v": -0.441687635551529
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): CI upper",
+      "v": 0.0928743230240192
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): odds ratio",
+      "v": 0.83995525513183
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): tau^2",
+      "v": 0.119210431974069
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): log-likelihood",
+      "v": -52.9900861470901
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): trials used",
+      "v": 24
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): prediction interval lower (odds ratio)",
+      "v": 0.405760396479146
+    },
+    {
+      "s": "Exact conditional likelihood",
+      "l": "Normal random effects (ML): prediction interval upper (odds ratio)",
+      "v": 1.73877203577663
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Log-likelihood at the common odds ratio, recomputed",
+      "v": -53.6789278122868
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Mixture log-likelihood",
+      "v": -51.76751098132
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Mixture mean (log odds ratio)",
+      "v": -0.213802146065073
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Mixture variance",
+      "v": 0.220899559857056
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Grid point with the largest weight",
+      "v": 0.0500000000000003
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Largest single weight",
+      "v": 0.479011141975589
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Total weight on grid points below 0",
+      "v": 0.213182787792595
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Weight within 0.1 of a log odds ratio of 0",
+      "v": 0.786817929189223
+    },
+    {
+      "s": "Grid mixture (own code)",
+      "l": "Weight within 0.2 of a log odds ratio of -1.1",
+      "v": 0.213182070808049
+    }
+  ]
+}

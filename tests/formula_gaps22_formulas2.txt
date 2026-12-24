@@ -1,0 +1,4 @@
+droplevels(g,exclude='a')
+droplevels(g,exclude=NA)
+droplevels(g,exclude=NULL)
+droplevels(g,x)

@@ -1,0 +1,30 @@
+case	item	value
+meta	R	R version 4.6.0 (2026-04-24)
+meta	metafor	5.3.4
+meta	emmeans	2.0.3
+emm/slots/e_mh	class of the fit	rma.mh
+emm/slots/e_mh	coef(fit)	-0.084116264069191135
+emm/slots/e_mh	length of emmprep(fit)@bhat	1
+emm/slots/e_mh	emmprep(fit)@bhat	NA
+emm/slots/e_mh	length of emmprep(fit)@bhat names	1
+emm/slots/e_mh	dim of emmprep(fit)@V	0 0
+emm/slots/e_peto	class of the fit	rma.peto
+emm/slots/e_peto	coef(fit)	-0.085248997956421296
+emm/slots/e_peto	length of emmprep(fit)@bhat	1
+emm/slots/e_peto	emmprep(fit)@bhat	NA
+emm/slots/e_peto	length of emmprep(fit)@bhat names	1
+emm/slots/e_peto	dim of emmprep(fit)@V	0 0
+rep/edge/const-yi/file	QE	0
+rep/edge/const-yi/file	I2	0
+rep/edge/const-yi/file	H2	1
+rep/edge/const-yi/file	tau2	0
+rep/edge/const-yi/file	reporter() result	error
+rep/edge/const-yi/file	reporter() error message	missing value where TRUE/FALSE needed
+rep/edge/const-yi/file	reporter() error call	if (ranktest$pval > 0.05 && regtest$pval > 0.05) {
+rep/edge/zero-vi/file	QE	NA
+rep/edge/zero-vi/file	I2	NA
+rep/edge/zero-vi/file	H2	NA
+rep/edge/zero-vi/file	tau2	0.043779607501407122
+rep/edge/zero-vi/file	reporter() result	error
+rep/edge/zero-vi/file	reporter() error message	missing value where TRUE/FALSE needed
+rep/edge/zero-vi/file	reporter() error call	if (x$QEp > 0.1) results <- paste0(results, "According to the $Q$-test, there was no significant amount of heterogeneity in the true outcomes ")

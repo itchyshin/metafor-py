@@ -5,7 +5,7 @@ log risk ratio, log odds ratio, and risk difference. Each function returns an
 effect estimate and its sampling variance for every row.
 
 ```python
-from metafor import escalc_or, escalc_rd, escalc_rr
+from metafor_pilot import escalc_or, escalc_rd, escalc_rr
 
 yi_rr, vi_rr = escalc_rr(ai, bi, ci, di)
 yi_or, vi_or = escalc_or(ai, bi, ci, di)

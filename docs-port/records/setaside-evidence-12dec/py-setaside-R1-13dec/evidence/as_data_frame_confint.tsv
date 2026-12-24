@@ -1,0 +1,10 @@
+record	case id	rule	gap at worst element	R max move at that element	seeds	seeds with R NA at a failing element	verdict
+asdfse_as_data_frame_confint	ls16_a/confint/alpha=1/as.data.frame	R1	1.067	1.081	20	1	R1 (R turns NA in some seeds; smallest move/gap 1.01)
+asdfse_as_data_frame_confint	ls16_ML/confint/alpha=1/as.data.frame	R1	0.9849	2.036	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 2.07)
+asdfse_as_data_frame_confint	ls16NA/confint/alpha=1/as.data.frame	R1			20	4	R1 (NA flip of R at the failing element(s))
+asdfse_as_data_frame_confint	ls16NA_excl/confint/alpha=1/as.data.frame	R1			20	4	R1 (NA flip of R at the failing element(s))
+asdfse_as_data_frame_confint	lsk3/confint/alpha=1/as.data.frame	R1	0.4403	0.9875	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 2.24)
+asdfse_as_data_frame_confint	lszh/confint/alpha=1/as.data.frame	R1	4.167e-05	0.0002123	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 5.09)
+asdfse_as_data_frame_confint	sel_beta/confint/fixed=True/as.data.frame	R1	1.073e-05	5.896e-05	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 5.5)
+asdfse_as_data_frame_confint	sel_power_m1/confint/fixed=True/as.data.frame	R1	2.487e-05	0.0001496	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 6.02)
+asdfse_as_data_frame_confint	selNA_logistic/confint/fixed=True/as.data.frame	R1	0.006106	0.02681	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 4.39)

@@ -1,0 +1,20 @@
+Tracing function "nloptr" in package "nloptr"
+[1] "nloptr"
+OPTS:
+List of 2
+ $ algorithm: chr "NLOPT_LN_BOBYQA"
+ $ ftol_rel : num 1e-08
+x0
+[1] -3.674494 -3.674494  0.000000  0.000000  0.000000  0.000000
+status 3 NLOPT_FTOL_REACHED: Optimization stopped because ftol_rel or ftol_abs (above) was reached. iter 51 
+[1] -2.7334227458927951 -3.4207429164086283  0.0669248515671880
+[4]  0.0837662873709429  0.0214750168763793  0.0466401568152223
+[1] 7.9587363777577
+Tracing function "nlm" in package "stats"
+[1] "nlm"
+NLM code 1 iter 7 
+[1] -2.73241589023955 -3.41926582138089  0.00000000000000  0.00000000000000
+[5]  0.00000000000000  0.00000000000000
+[1] 7.95872403372504
+[1]  2.211657e-06 -5.371776e-07  0.000000e+00  0.000000e+00  0.000000e+00
+[6]  0.000000e+00

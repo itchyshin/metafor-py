@@ -1,0 +1,25 @@
+models: 210  built: 186  cases: 59  R-error cases: 8  fit errors: 24 
+  U_two_m : Number of parameters to be estimated is larger than the number of observations. 
+  U_zerov_FE : Division by zero when computing the inverse variance weights. 
+  U_zerov_DL : DL estimator cannot be used when there are non-positive sampling variances in the data. 
+  E_method : Unknown 'method' specified. 
+  E_test : Unknown option specified for the 'test' argument. 
+  E_negvi : Division by zero when computing the inverse variance weights. 
+  E_badlen : Length of 'yi' and 'vi' (or 'sei') are not the same. 
+  E_allna : The object/variable specified for the 'yi' argument is not numeric. 
+  E_tau2neg : Some marginal variances are negative. 
+  E_wtlen : Length of 'yi' and 'weights' are not the same. 
+  E_GENQnow : Must specify the 'weights' argument when method='GENQ'. 
+  E_level : Argument 'level' must be between 0 and 100. 
+  E_btt : Non-existent coefficient(s) specified via 'btt'. 
+  E_noyi : argument "vi" is missing, with no default 
+  L_FE : Location-scale models can only be fitted with ML or REML estimation. 
+  V_bcg_one : Processing terminated since k <= 1. 
+  E_mv_nov : Unknown 'method' specified. 
+  E_mv_struct : Unknown 'struct' specified. 
+  E_mv_test : Unknown option specified for the 'test' argument. 
+  E_glmm_model : Unknown 'model' specified. 
+  S_halfnorm_two : Optimizer (optim) did not achieve convergence (convergence = 1). 
+  E_sel_type : Unknown 'type' specified (see 'help(selmodel)' for options). 
+  E_rob_len : Length of the variable specified via 'cluster' (3) does not correspond to the size of the original dataset (13). 
+  E_rob_ls : Method not available for objects of class "rma.ls". 

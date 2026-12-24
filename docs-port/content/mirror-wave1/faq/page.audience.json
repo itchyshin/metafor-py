@@ -1,0 +1,65 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "The Python and Julia copies keep the name because they follow the same functions.",
+   "span": true,
+   "python": "The Python copy keeps the name because it follows the same functions.",
+   "julia": "The Julia copy keeps the name because it follows the same functions."
+  },
+  {
+   "match": "R 5.3-4 and the Python or Julia copy\nthat matches it",
+   "span": true,
+   "python": "R 5.3-4 and the Python copy\nthat matches it",
+   "julia": "R 5.3-4 and the Julia copy\nthat matches it"
+  },
+  {
+   "match": "For the Python and Julia copies the test is agreement with R metafor 5.3-4: the same inputs are run in all three and the outputs",
+   "span": true,
+   "python": "For the Python copy the test is agreement with R metafor 5.3-4: the same inputs are run in both and the outputs",
+   "julia": "For the Julia copy the test is agreement with R metafor 5.3-4: the same inputs are run in both and the outputs"
+  },
+  {
+   "match": "and some in Python and Julia. This site",
+   "span": true,
+   "python": "and some in Python. This site",
+   "julia": "and some in Julia. This site"
+  },
+  {
+   "match": "(R: metafor and metadat; Python: metafor and the companion metadat package; Julia: Metafor and Metadat)",
+   "span": true,
+   "python": "(R: metafor and metadat; Python: metafor and the companion metadat package)",
+   "julia": "(R: metafor and metadat; Julia: Metafor and Metadat)"
+  },
+  {
+   "match": "The Mantel-Haenszel estimate of an odds ratio is a ratio of two sums",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "The largest absolute difference from R is 2.2e-12;",
+   "span": true,
+   "python": "The largest absolute difference from R is 2.2e-12;",
+   "julia": "The largest absolute difference from R is 5.7e-14;"
+  },
+  {
+   "match": "The Python and Julia numbers are computed with plain matrix algebra",
+   "span": true,
+   "python": "The Python numbers are computed with plain matrix algebra",
+   "julia": "The Julia numbers are computed with plain matrix algebra"
+  },
+  {
+   "match": "is missing from the Python or Julia copy.",
+   "span": true,
+   "python": "is missing from the Python copy.",
+   "julia": "is missing from the Julia copy."
+  },
+  {
+   "match": "are reached in Python and Julia through",
+   "span": true,
+   "python": "are reached in Python through",
+   "julia": "are reached in Julia through"
+  }
+ ]
+}

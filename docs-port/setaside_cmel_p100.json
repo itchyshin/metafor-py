@@ -1,0 +1,108 @@
+{
+ "summary": {
+  "cases": {
+   "pc_summary_fresh": [
+    {
+     "case": "g_cmel/summary",
+     "rule": "R2",
+     "note": "Data pcT, OR, CM.EL, ML, at source commit 4465222c: 7 values and 1 printed lines differ from R's default. se[1]: R default 0.20958698, this package 0.20958089, R's other settings 0.20958086 to 0.20958089 (matches r = 4, r = 8, pracma, calculus); zval[1]: R default 1.6159999, this package 1.6160469, R's other settings 1.6160468 to 1.616047 (matches r = 4, r = 8, pracma, calculus); pval[1]: R default 0.10609433, this package 0.10608418, R's other settings 0.10608414 to 0.10608419 (matches r = 4, r = 8, pracma, calculus); ci.lb[1]: R default -0.072090391, this package -0.072078453, R's other settings -0.072078461 to -0.072078411 (matches r = 4, r = 8, pracma, calculus); ci.ub[1]: R default 0.74947546, this package 0.74946352, R's other settings 0.74946348 to 0.74946353 (matches r = 4, r = 8, pracma, calculus); QE.Wld[1]: R default 10.789798, this package 10.790133, R's other settings 10.790132 to 10.790132 (matches r = 4, r = 8, pracma, calculus); QEp.Wld[1]: R default 0.14805437, this package 0.14803889, R's other settings 0.14803895 to 0.14803895 (matches r = 4, r = 8, pracma, calculus); printed line 13: R default 'Wld(df = 7) = 10.7898, p-val = 0.1481', this package 'Wld(df = 7) = 10.7901, p-val = 0.1480' (the same line as R with r = 4, r = 8, pracma, calculus). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model: R's default numerical Hessian (numDeriv, r = 16) is noise limited on this likelihood and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\" and \"calculus\") contradict it; this package takes an accurate Hessian and does not copy R's default.",
+     "evidence": "p100:cmel-pcT:g_cmel/summary; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/pcT/, made by make_pcT_R.py) and the package values at commit 4465222c (port-pcT.json)"
+    }
+   ]
+  }
+ },
+ "vcov": {
+  "cases": {
+   "pc_vcov_fresh": [
+    {
+     "case": "g_cmel/vcov",
+     "rule": "R2",
+     "note": "Data pcT, OR, CM.EL, ML, at source commit 4465222c: 1 values and 0 printed lines differ from R's default. vcov[1]: R default 0.043926701, this package 0.043924148, R's other settings 0.043924139 to 0.04392415 (matches r = 4, r = 8, pracma, calculus). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model: R's default numerical Hessian (numDeriv, r = 16) is noise limited on this likelihood and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\" and \"calculus\") contradict it; this package takes an accurate Hessian and does not copy R's default.",
+     "evidence": "p100:cmel-pcT:g_cmel/vcov; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/pcT/, made by make_pcT_R.py) and the package values at commit 4465222c (port-pcT.json)"
+    }
+   ]
+  }
+ },
+ "predict": {
+  "cases": {
+   "pc_predict_fresh": [
+    {
+     "case": "g_cmel/predict/plain",
+     "rule": "R2",
+     "note": "Data pcT, OR, CM.EL, ML, at source commit 4465222c: 7 values and 0 printed lines differ from R's default. se[1]: R default 0.20958698, this package 0.20958089, R's other settings 0.20958086 to 0.20958089 (matches r = 4, r = 8, pracma, calculus); ci.lb[1]: R default -0.072090391, this package -0.072078453, R's other settings -0.072078461 to -0.072078411 (matches r = 4, r = 8, pracma, calculus); ci.ub[1]: R default 0.74947546, this package 0.74946352, R's other settings 0.74946348 to 0.74946353 (matches r = 4, r = 8, pracma, calculus); pi.lb[1]: R default -0.3745222, this package -0.37451533, R's other settings -0.37451533 to -0.3745153 (matches r = 4, r = 8, pracma, calculus); pi.ub[1]: R default 1.0519073, this package 1.0519004, R's other settings 1.0519004 to 1.0519004 (matches r = 4, r = 8, pracma, calculus); cr.lb[1]: R default -0.3745222, this package -0.37451533, R's other settings -0.37451533 to -0.3745153 (matches r = 4, r = 8, pracma, calculus); cr.ub[1]: R default 1.0519073, this package 1.0519004, R's other settings 1.0519004 to 1.0519004 (matches r = 4, r = 8, pracma, calculus). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model: R's default numerical Hessian (numDeriv, r = 16) is noise limited on this likelihood and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\" and \"calculus\") contradict it; this package takes an accurate Hessian and does not copy R's default.",
+     "evidence": "p100:cmel-pcT:g_cmel/predict/plain; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/pcT/, made by make_pcT_R.py) and the package values at commit 4465222c (port-pcT.json)"
+    },
+    {
+     "case": "g_cmel/predict/transf",
+     "rule": "R2",
+     "note": "Data pcT, OR, CM.EL, ML, at source commit 4465222c: 6 values and 1 printed lines differ from R's default. ci.lb[1]: R default 0.93044679, this package 0.9304579, R's other settings 0.93045789 to 0.93045793 (matches r = 4, r = 8, pracma, calculus); ci.ub[1]: R default 2.1158899, this package 2.1158646, R's other settings 2.1158645 to 2.1158646 (matches r = 4, r = 8, pracma, calculus); pi.lb[1]: R default 0.68761774, this package 0.68762247, R's other settings 0.68762247 to 0.68762249 (matches r = 4, r = 8, pracma, calculus); pi.ub[1]: R default 2.8631066, this package 2.863087, R's other settings 2.8630869 to 2.863087 (matches r = 4, r = 8, pracma, calculus); cr.lb[1]: R default 0.68761774, this package 0.68762247, R's other settings 0.68762247 to 0.68762249 (matches r = 4, r = 8, pracma, calculus); cr.ub[1]: R default 2.8631066, this package 2.863087, R's other settings 2.8630869 to 2.863087 (matches r = 4, r = 8, pracma, calculus); printed line 2: R default '1.4031 0.9304 2.1159 0.6876 2.8631', this package '1.4031 0.9305 2.1159 0.6876 2.8631' (the same line as R with r = 4, r = 8, pracma, calculus). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model: R's default numerical Hessian (numDeriv, r = 16) is noise limited on this likelihood and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\" and \"calculus\") contradict it; this package takes an accurate Hessian and does not copy R's default.",
+     "evidence": "p100:cmel-pcT:g_cmel/predict/transf; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/pcT/, made by make_pcT_R.py) and the package values at commit 4465222c (port-pcT.json)"
+    },
+    {
+     "case": "g_cmel/predict/level90",
+     "rule": "R2",
+     "note": "Data pcT, OR, CM.EL, ML, at source commit 4465222c: 7 values and 0 printed lines differ from R's default. se[1]: R default 0.20958698, this package 0.20958089, R's other settings 0.20958086 to 0.20958089 (matches r = 4, r = 8, pracma, calculus); ci.lb[1]: R default -0.0060473636, this package -0.0060373454, R's other settings -0.0060373517 to -0.0060373096 (matches r = 8, pracma, calculus); ci.ub[1]: R default 0.68343243, this package 0.68342242, R's other settings 0.68342238 to 0.68342242 (matches r = 4, r = 8, pracma, calculus); pi.lb[1]: R default -0.25985614, this package -0.25985037, R's other settings -0.25985037 to -0.25985035 (matches r = 4, r = 8, pracma, calculus); pi.ub[1]: R default 0.93724121, this package 0.93723544, R's other settings 0.93723542 to 0.93723544 (matches r = 4, r = 8, pracma, calculus); cr.lb[1]: R default -0.25985614, this package -0.25985037, R's other settings -0.25985037 to -0.25985035 (matches r = 4, r = 8, pracma, calculus); cr.ub[1]: R default 0.93724121, this package 0.93723544, R's other settings 0.93723542 to 0.93723544 (matches r = 4, r = 8, pracma, calculus). R2 (R fault, not copied) as read by the owner ruling of 16 December 2026 for the CM.EL model: R's default numerical Hessian (numDeriv, r = 16) is noise limited on this likelihood and R's own other settings (hessianCtrl r = 4 and r = 8, hesspack = \"pracma\" and \"calculus\") contradict it; this package takes an accurate Hessian and does not copy R's default.",
+     "evidence": "p100:cmel-pcT:g_cmel/predict/level90; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/pcT/, made by make_pcT_R.py) and the package values at commit 4465222c (port-pcT.json)"
+    }
+   ]
+  }
+ },
+ "rma_glmm": {
+  "cases": {
+   "fits_glmm": [
+    {
+     "case": "glmm/OR/CM.EL/ML",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 10 values and 0 printed lines differ from R's default. se[1]: R default 0.18006604, this package 0.18007215, R pracma 0.18007216, R calculus 0.18007216; zval[1]: R default -4.1863003, this package -4.1861581, R pracma -4.1861581, R calculus -4.186158; pval[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05; ci.lb[1]: R default -1.1067335, this package -1.1067454, R pracma -1.1067454, R calculus -1.1067455; ci.ub[1]: R default -0.40088756, this package -0.40087557, R pracma -0.40087557, R calculus -0.40087556; vb[1]: R default 0.032423779, this package 0.032425981, R pracma 0.032425981, R calculus 0.032425982; se.tau2[1]: R default 0.16121168, this package 0.16121198, R pracma 0.16121195, R calculus 0.16121196; QE.Wld: R default 268.4537, this package 163.08948, exact value 163.08948 (R pracma 163.09322, calculus 163.1074); QM[1]: R default 17.52511, this package 17.52392, R pracma 17.52392, R calculus 17.523919; QMp[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmm/OR/CM.EL/ML; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    },
+    {
+     "case": "glmm/OR/CM.EL/FE",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 7 values and 0 printed lines differ from R's default. se[1]: R default 0.041268337, this package 0.041229015, R pracma 0.041229014, R calculus 0.041229015; zval[1]: R default -11.563015, this package -11.574052, R pracma -11.574043, R calculus -11.574043; ci.lb[1]: R default -0.55807085, this package -0.55799416, R pracma -0.55799378, R calculus -0.55799378; ci.ub[1]: R default -0.39630194, this package -0.39637939, R pracma -0.39637901, R calculus -0.39637901; vb[1]: R default 0.0017030756, this package 0.0016998317, R pracma 0.0016998316, R calculus 0.0016998317; QE.Wld: R default 268.4537, this package 163.08948, exact value 163.08948 (R pracma 163.09322, calculus 163.1074); QM[1]: R default 133.70331, this package 133.95869, R pracma 133.95848, R calculus 133.95847. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmm/OR/CM.EL/FE; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    },
+    {
+     "case": "glmm/OR/CM.EL/control",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 10 values and 0 printed lines differ from R's default. se[1]: R default 0.18006604, this package 0.18007215, R pracma 0.18007216, R calculus 0.18007216; zval[1]: R default -4.1863003, this package -4.1861581, R pracma -4.1861581, R calculus -4.186158; pval[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05; ci.lb[1]: R default -1.1067335, this package -1.1067454, R pracma -1.1067454, R calculus -1.1067455; ci.ub[1]: R default -0.40088756, this package -0.40087557, R pracma -0.40087557, R calculus -0.40087556; vb[1]: R default 0.032423779, this package 0.032425981, R pracma 0.032425981, R calculus 0.032425982; se.tau2[1]: R default 0.16121168, this package 0.16121198, R pracma 0.16121195, R calculus 0.16121196; QE.Wld: R default 268.4537, this package 163.08948, exact value 163.08948 (R pracma 163.09322, calculus 163.1074); QM[1]: R default 17.52511, this package 17.52392, R pracma 17.52392, R calculus 17.523919; QMp[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmm/OR/CM.EL/control; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    },
+    {
+     "case": "glmm/OR/CM.EL/drop00",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 10 values and 0 printed lines differ from R's default. se[1]: R default 0.18006604, this package 0.18007215, R pracma 0.18007216, R calculus 0.18007216; zval[1]: R default -4.1863003, this package -4.1861581, R pracma -4.1861581, R calculus -4.186158; pval[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05; ci.lb[1]: R default -1.1067335, this package -1.1067454, R pracma -1.1067454, R calculus -1.1067455; ci.ub[1]: R default -0.40088756, this package -0.40087557, R pracma -0.40087557, R calculus -0.40087556; vb[1]: R default 0.032423779, this package 0.032425981, R pracma 0.032425981, R calculus 0.032425982; se.tau2[1]: R default 0.16121168, this package 0.16121198, R pracma 0.16121195, R calculus 0.16121196; QE.Wld: R default 268.4537, this package 163.08948, exact value 163.08948 (R pracma 163.09322, calculus 163.1074); QM[1]: R default 17.52511, this package 17.52392, R pracma 17.52392, R calculus 17.523919; QMp[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmm/OR/CM.EL/drop00; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    },
+    {
+     "case": "glmm/OR/CM.EL/level90",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 10 values and 0 printed lines differ from R's default. se[1]: R default 0.18006604, this package 0.18007215, R pracma 0.18007216, R calculus 0.18007216; zval[1]: R default -4.1863003, this package -4.1861581, R pracma -4.1861581, R calculus -4.186158; pval[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05; ci.lb[1]: R default -1.0499928, this package -1.0500028, R pracma -1.0500028, R calculus -1.0500029; ci.ub[1]: R default -0.45762823, this package -0.45761817, R pracma -0.45761817, R calculus -0.45761817; vb[1]: R default 0.032423779, this package 0.032425981, R pracma 0.032425981, R calculus 0.032425982; se.tau2[1]: R default 0.16121168, this package 0.16121198, R pracma 0.16121195, R calculus 0.16121196; QE.Wld: R default 268.4537, this package 163.08948, exact value 163.08948 (R pracma 163.09322, calculus 163.1074); QM[1]: R default 17.52511, this package 17.52392, R pracma 17.52392, R calculus 17.523919; QMp[1]: R default 2.8353821e-05, this package 2.8371574e-05, R pracma 2.8371579e-05, R calculus 2.8371587e-05. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmm/OR/CM.EL/level90; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    }
+   ],
+   "fits_glmm_print": [
+    {
+     "case": "glmmprint/CM.EL-nomod",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 0 values and 2 printed lines differ from R's default. printed line 10: R default 'Wld(df = 12) = 268.4537, p-val < .0001', this package 'Wld(df = 12) = 163.0895, p-val < .0001'; printed line 16: R default '-0.7538  0.1801  -4.1863  <.0001  -1.1067  -0.4009  ***', this package '-0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  ***'. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:glmmprint/CM.EL-nomod; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    }
+   ],
+   "glmm_methods_print": [
+    {
+     "case": "g-bcg-CMEL-ML|print",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 0 values and 2 printed lines differ from R's default. printed line 10: R default 'Wld(df = 12) = 268.4537, p-val < .0001', this package 'Wld(df = 12) = 163.0895, p-val < .0001'; printed line 16: R default '-0.7538  0.1801  -4.1863  <.0001  -1.1067  -0.4009  ***', this package '-0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  ***'. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:g-bcg-CMEL-ML|print; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    },
+    {
+     "case": "g-bcg-CMEL-ML|summary",
+     "rule": "R2",
+     "note": "BCG data, OR, CM.EL, at source commit 4465222c: 0 values and 2 printed lines differ from R's default. printed line 13: R default 'Wld(df = 12) = 268.4537, p-val < .0001', this package 'Wld(df = 12) = 163.0895, p-val < .0001'; printed line 19: R default '-0.7538  0.1801  -4.1863  <.0001  -1.1067  -0.4009  ***', this package '-0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  ***'. R2 (R fault, not copied) under the owner ruling of 19 December 2026 (Q5): the package is accepted where it matches R's pracma and calculus Hessian settings (2e-6 relative for the fixed-effects fit) and, for QE.Wld, the exact value 163.0895, which was computed independently of R and of this package; R's default is stable and wrong.",
+     "evidence": "p100:cmel-bcg:g-bcg-CMEL-ML|summary; live R 5.3-4 run by the comparison's own runner under the default and four non-default Hessian settings (records/setaside-evidence-p100/cmel/bcg-fits/ and bcg-mh/, made by make_bcg_R.py), the exact QE.Wld (exact_qewld.py) and the package values at commit 4465222c (port-bcg.json)"
+    }
+   ]
+  }
+ }
+}

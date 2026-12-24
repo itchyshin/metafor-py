@@ -28,7 +28,7 @@ with each variance component `theta_j` constrained to be nonnegative. The nested
 The matrix-first API keeps sampling and random-effect covariance separate. Missing outcomes or design/group labels use one common row mask, and the matching rows and columns are removed from `V`.
 
 ```python
-from metafor import fit_meta_cov, fit_meta_nested, fit_meta_un
+from metafor_pilot import fit_meta_cov, fit_meta_nested, fit_meta_un
 
 # Full sampling covariance, fixed effects, and a supplied design matrix.
 fit = fit_meta_cov(yi, V, X=X, method="FE")

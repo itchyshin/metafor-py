@@ -1,0 +1,26 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The snippets run on their own once the packages are installed and `nonlinear-sim.csv` is in the working directory (the Julia figure needs CairoMakie). The scripts that",
+   "python": "The snippets run on their own once the packages are installed and `nonlinear-sim.csv` is in the working directory . The scripts that\nproduced the saved results (`nonlinear.R`, `nonlinear.py`) run these snippets and write the numbers to a results file; `build_page.py` turns the\nresults files into this page.",
+   "julia": "The snippets run on their own once the packages are installed and `nonlinear-sim.csv` is in the working directory  (the Julia figure needs CairoMakie). The scripts that\nproduced the saved results (`nonlinear.R`, `nonlinear.jl`) run these snippets and write the numbers to a results file; `build_page.py` turns the\nresults files into this page."
+  },
+  {
+   "match": "- **Which curve.** AIC and AICc prefer all three curves to the line and rank the quadratic model first. BIC, which charges more for each coefficient, also ranks the quadratic first but puts the two",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "- Nothing is missing for the figure. Passing a `predict` result to `pred` of `regplot` together with `xvals` was run for this page in R, Python and Julia, and works in all three.",
+   "python": "- Nothing is missing for the figure. Passing a `predict` result to `pred` of `regplot` together with `xvals` was run for this page in R and Python, and works in both.",
+   "julia": "- Nothing is missing for the figure. Passing a `predict` result to `pred` of `regplot` together with `xvals` was run for this page in R and Julia, and works in both."
+  },
+  {
+   "match": "- **Other spline bases.** A natural cubic spline with the same knots (inner knots at the two middle positions, boundary knots at the outer two) spans the same family of curves, so it",
+   "python": "- **Other spline bases.** A natural cubic spline with the same knots (inner knots at the two middle positions, boundary knots at the outer two) spans the same family of curves, so it\n  gives the same fitted values and fit statistics with different coefficients. Any basis-building tool can be used in place of the function on this page (for example `rms::rcs` or\n  `splines::ns` in R, patsy in Python); pass its columns as `mods`.",
+   "julia": "- **Other spline bases.** A natural cubic spline with the same knots (inner knots at the two middle positions, boundary knots at the outer two) spans the same family of curves, so it\n  gives the same fitted values and fit statistics with different coefficients. Any basis-building tool can be used in place of the function on this page (for example `rms::rcs` or\n  `splines::ns` in R); pass its columns as `mods`."
+  }
+ ]
+}

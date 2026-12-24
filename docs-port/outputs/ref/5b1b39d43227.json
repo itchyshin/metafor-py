@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_ztor",
+   "out": ""
+  },
+  {
+   "src": "z = np.array([0.2, 0.55, 1.1])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_ztor(z))",
+   "out": "[0.19737532 0.50052021 0.80049902]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

@@ -1,0 +1,52 @@
+case id	oracle reproduced by default rerun	converged R settings (of default, bobyqa_tight, NelderMead_tight, nloptwrap)	failing numeric elements	elements inside the converged R spread with spread > gap	non-numeric failures	worst element (smallest margin): path[i], R default, port, gap, converged R min, max	R4
+grid/gl13/forest	True	default,bobyqa_tight,NelderMead_tight	40000	40000		trace/3/polygon/args/x[17688] R=-0.480451817201 port=-0.480446231351 gap=5.59e-06 Rmin=-0.480451817201 Rmax=-0.480366415961 (n=3)	met
+grid/gl13/funnel	True	default,bobyqa_tight,NelderMead_tight	4010	4010		trace/4/polygon/args/x[35] R=-2.26553194571 port=-2.2655220873 gap=9.86e-06 Rmin=-2.26553194571 Rmax=-2.26546117466 (n=3)	met
+grid/gl13/radial	True	default,bobyqa_tight,NelderMead_tight	360	354		trace/12/lines/args/y[9] R=-2.17120126028 port=-2.17120427339 gap=3.01e-06 Rmin=-2.17120126028 Rmax=-2.17084506141 (n=3)	NOT met
+grid/gl13/labbe	True	default,bobyqa_tight,NelderMead_tight	8123	8123		trace/2/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+grid/gl13_m/funnel	True		0	0			NOT met
+grid/glNA/forest	True	default,bobyqa_tight,NelderMead_tight	38198	19078		trace/3/polygon/args/x[19999] R=-0.307613918836 port=-0.30759838759 gap=1.55e-05 Rmin=-0.307650093399 Rmax=-0.307613918836 (n=3)	NOT met
+grid/glNA/radial	True	default,bobyqa_tight,NelderMead_tight	28	14		trace/13/segments/args/y1[2] R=-0.827561770405 port=-0.827520198074 gap=4.16e-05 Rmin=-0.827631560434 Rmax=-0.827561770405 (n=3)	NOT met
+grid/glZ/forest	True	bobyqa_tight	39510	0		trace/3/polygon/args/x[39999] R=-1.47913609615 port=-1.47918195379 gap=4.59e-05 Rmin=NA Rmax=NA (n=1)	NOT met
+grid/glZ/funnel	True	bobyqa_tight	4002	0		trace/7/segments/args/x1[0] R=-0.491190967527 port=-0.491178413892 gap=1.26e-05 Rmin=NA Rmax=NA (n=1)	NOT met
+grid/glZ/radial	True	bobyqa_tight	367	0		ret/y[11] R=0.235622697749 port=0.235623098235 gap=4e-07 Rmin=NA Rmax=NA (n=1)	NOT met
+grid/glZ/labbe	True	bobyqa_tight	9245	0		trace/2/lines/args/y[9999] R=3.14017315947 port=3.1401857131 gap=1.26e-05 Rmin=NA Rmax=NA (n=1)	NOT met
+grid/glZZ/forest	True	default,bobyqa_tight,NelderMead_tight	39482	39482		trace/3/polygon/args/x[9733] R=-0.795570640279 port=-0.795591514109 gap=2.09e-05 Rmin=-0.79559327609 Rmax=-0.795570640279 (n=3)	met
+grid/glZZ/funnel	True	default,bobyqa_tight,NelderMead_tight	4006	4006		trace/4/polygon/args/x[68] R=-3.69306249346 port=-3.69308391851 gap=2.14e-05 Rmin=-3.69308594271 Rmax=-3.69306249346 (n=3)	met
+grid/glZZ/radial	True	default,bobyqa_tight,NelderMead_tight	368	13		trace/13/segments/args/y1[0] R=-2.48558100455 port=-2.48550156637 gap=7.94e-05 Rmin=-2.48558100455 Rmax=-2.48554213653 (n=3)	NOT met
+grid/glZZ/labbe	True	default,bobyqa_tight,NelderMead_tight	10000	10000		trace/2/lines/args/y[68] R=-16.6302742349 port=-16.6302956599 gap=2.14e-05 Rmin=-16.6302976841 Rmax=-16.6302742349 (n=3)	met
+grid/gl13/funnel-vi	True	default,bobyqa_tight,NelderMead_tight	4010	4010		trace/4/polygon/args/x[2] R=-2.24590285195 port=-2.24589299354 gap=9.86e-06 Rmin=-2.24590285195 Rmax=-2.2458320809 (n=3)	met
+grid/gl13/funnel-seinv-level3	True	default,bobyqa_tight,NelderMead_tight	12010	12010		trace/4/polygon/args/x[21] R=-2.25852859666 port=-2.25851873824 gap=9.86e-06 Rmin=-2.25852859666 Rmax=-2.25845782561 (n=3)	met
+grid/gl13/forest-transf	True	default,bobyqa_tight,NelderMead_tight	40000	40000		trace/3/polygon/args/x[17021] R=0.611631692641 port=0.611635109271 gap=3.42e-06 Rmin=0.611631692641 Rmax=0.61168392853 (n=3)	met
+grid/gl13/forest-addpred	True	default,bobyqa_tight,NelderMead_tight	40006	40006		trace/6/polygon/args/x[17688] R=-0.480451817201 port=-0.480446231351 gap=5.59e-06 Rmin=-0.480451817201 Rmax=-0.480366415961 (n=3)	met
+grid/gl13/forest-order-prec	True	default,bobyqa_tight,NelderMead_tight	40000	40000		trace/3/polygon/args/x[17688] R=-0.480451817201 port=-0.480446231351 gap=5.59e-06 Rmin=-0.480451817201 Rmax=-0.480366415961 (n=3)	met
+grid/gl13/radial-center	True	default,bobyqa_tight,NelderMead_tight	357	357		trace/12/lines/args/y[13] R=0.0763635989752 port=0.0763635094192 gap=8.96e-08 Rmin=0.0763604273392 Rmax=0.0763635989752 (n=3)	met
+grid/gl13/radial-transf	True	default,bobyqa_tight,NelderMead_tight	360	354		trace/12/lines/args/y[9] R=-2.17120126028 port=-2.17120427339 gap=3.01e-06 Rmin=-2.17120126028 Rmax=-2.17084506141 (n=3)	NOT met
+grid/gl13/labbe-ci-pi	True	default,bobyqa_tight,NelderMead_tight	40360	40360		trace/4/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+grid/gl13/labbe-flip-grid	True	default,bobyqa_tight,NelderMead_tight	8123	8123		trace/4/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+grid/glZ/labbe-ci-pi	True	bobyqa_tight	40729	0		trace/4/lines/args/y[9999] R=3.14017315947 port=3.1401857131 gap=1.26e-05 Rmin=NA Rmax=NA (n=1)	NOT met
+grid/glZ/labbe-flip-grid	True	bobyqa_tight	9245	0		trace/4/lines/args/y[9999] R=3.14017315947 port=3.1401857131 gap=1.26e-05 Rmin=NA Rmax=NA (n=1)	NOT met
+na/glNA/exclude/forest	True	default,bobyqa_tight,NelderMead_tight	38198	19078		trace/3/polygon/args/x[19999] R=-0.307613918836 port=-0.30759838759 gap=1.55e-05 Rmin=-0.307650093399 Rmax=-0.307613918836 (n=3)	NOT met
+na/glNA/exclude/radial	True	default,bobyqa_tight,NelderMead_tight	28	14		trace/13/segments/args/y1[2] R=-0.827561770405 port=-0.827520198074 gap=4.16e-05 Rmin=-0.827631560434 Rmax=-0.827561770405 (n=3)	NOT met
+na/glNA/pass/forest	True	default,bobyqa_tight,NelderMead_tight	38198	19078		trace/3/polygon/args/x[19999] R=-0.307613918836 port=-0.30759838759 gap=1.55e-05 Rmin=-0.307650093399 Rmax=-0.307613918836 (n=3)	NOT met
+na/glNA/pass/radial	True	default,bobyqa_tight,NelderMead_tight	28	14		trace/13/segments/args/y1[2] R=-0.827561770405 port=-0.827520198074 gap=4.16e-05 Rmin=-0.827631560434 Rmax=-0.827561770405 (n=3)	NOT met
+named/forest/unknown-arg/gl13	True	default,bobyqa_tight,NelderMead_tight	40000	40000		trace/3/polygon/args/x[17688] R=-0.480451817201 port=-0.480446231351 gap=5.59e-06 Rmin=-0.480451817201 Rmax=-0.480366415961 (n=3)	met
+named/forest/unknown-arg-chr/gl13	True	default,bobyqa_tight,NelderMead_tight	40000	40000		trace/3/polygon/args/x[17688] R=-0.480451817201 port=-0.480446231351 gap=5.59e-06 Rmin=-0.480451817201 Rmax=-0.480366415961 (n=3)	met
+named/radial/level99-digits2-arcres50/gl13	True	default,bobyqa_tight,NelderMead_tight	238	235		trace/12/lines/args/y[4] R=-2.24316100215 port=-2.24316391914 gap=2.92e-06 Rmin=-2.24316100215 Rmax=-2.24280364127 (n=3)	NOT met
+named/radial/level99-digits2L-arcres50L/gl13	True	default,bobyqa_tight,NelderMead_tight	238	235		trace/12/lines/args/y[4] R=-2.24316100215 port=-2.24316391914 gap=2.92e-06 Rmin=-2.24316100215 Rmax=-2.24280364127 (n=3)	NOT met
+named/labbe/legend-pi-ci/gl13	True	default,bobyqa_tight,NelderMead_tight	40360	40360		trace/4/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+named/labbe/legend-pi/gl13	True	default,bobyqa_tight,NelderMead_tight	25343	25343		trace/3/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+named/labbe/legend-ci/gl13	True	default,bobyqa_tight,NelderMead_tight	23140	23140		trace/3/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+named/labbe/legend-only/gl13	True	default,bobyqa_tight,NelderMead_tight	8123	8123		trace/2/lines/args/y[1878] R=-9.8452877685 port=-9.84527791008 gap=9.86e-06 Rmin=-9.8452877685 Rmax=-9.84521699745 (n=3)	met
+addpoly/gl13/rma-default	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/gl13/rma-mlab	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/gl13/rma-addpred	True	default,bobyqa_tight,NelderMead_tight	7803	7803		trace/62/segments/args/x1[0] R=-0.169528082531 port=-0.169528678834 gap=5.96e-07 Rmin=-0.169544489863 Rmax=-0.169528082531 (n=3)	met
+addpoly/gl13/rma-transf	True	default,bobyqa_tight,NelderMead_tight	9268	6202		trace/63/polygon/args/x[785] R=0.242030929579 port=0.242031213461 gap=2.84e-07 Rmin=0.242030076924 Rmax=0.242030929579 (n=3)	NOT met
+addpoly/gl13/rma-level90	True	default,bobyqa_tight,NelderMead_tight	5464	5464		trace/63/polygon/args/x[17268] R=-0.799132741689 port=-0.799133550852 gap=8.09e-07 Rmin=-0.799141010824 Rmax=-0.799132741689 (n=3)	met
+addpoly/gl13/rma-annotate-off	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/62/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/gl13/rma-two	True	default,bobyqa_tight,NelderMead_tight	47800	47800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/gl13/predict-default	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/gl13/predict-addpred	True	default,bobyqa_tight,NelderMead_tight	7803	7803		trace/62/segments/args/x1[0] R=-0.169528082531 port=-0.169528678834 gap=5.96e-07 Rmin=-0.169544489863 Rmax=-0.169528082531 (n=3)	met
+addpoly/gl13/predict-level90	True	default,bobyqa_tight,NelderMead_tight	5464	5464		trace/63/polygon/args/x[17268] R=-0.799132741689 port=-0.799133550852 gap=8.09e-07 Rmin=-0.799141010824 Rmax=-0.799132741689 (n=3)	met
+addpoly/gl13/predict-digits-mlab	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/u13_DL/rma-glmm	True	default,bobyqa_tight,NelderMead_tight	7800	7800		trace/63/polygon/args/x[23899] R=-0.799112203875 port=-0.799113013104 gap=8.09e-07 Rmin=-0.799120473169 Rmax=-0.799112203875 (n=3)	met
+addpoly/u13_DL/predict-glmm	True	default,bobyqa_tight,NelderMead_tight	7803	7803		trace/62/segments/args/x1[0] R=-0.169528082531 port=-0.169528678834 gap=5.96e-07 Rmin=-0.169544489863 Rmax=-0.169528082531 (n=3)	met

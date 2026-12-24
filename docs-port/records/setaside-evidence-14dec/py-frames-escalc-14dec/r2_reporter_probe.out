@@ -1,0 +1,29 @@
+
+===== constY 
+rma fit: tau2 = 0  I2 = 0  H2 = 1  QE = 0  QEp = 1 
+reporter() result: missing value where TRUE/FALSE needed 
+the failing call (conditionCall): if (ranktest$pval > 0.05 && regtest$pval > 0.05) {     results <- paste0(results, "Neither the rank correlation nor the regression test indicated any funnel plot asymmetry ")     results <- paste0(results, "(", fpval(ranktest$pval), " and ",          fpval(regtest$pval), ", respectively). ") } 
+innermost calls:
+ doTryCatch(return(expr), name, parentenv, handler)
+withCallingHandlers(reporter(res, dir = d, filename = "rep", 
+reporter(res, dir = d, filename = "rep", open = FALSE, verbose = FALSE)
+reporter.rma.uni(res, dir = d, filename = "rep", open = FALSE, 
+.handleSimpleError(function (e) 
+h(simpleError(msg, call)) 
+rmd on disk: rep.rmd  bytes: 0 
+
+===== zeroV 
+rma fit: tau2 = 0.04377961  I2 = NA  H2 = NA  QE = NA  QEp = NA 
+reporter() result: missing value where TRUE/FALSE needed 
+the failing call (conditionCall): if (x$QEp > 0.1) results <- paste0(results, "According to the $Q$-test, there was no significant amount of heterogeneity in the true outcomes ") 
+innermost calls:
+ doTryCatch(return(expr), name, parentenv, handler)
+withCallingHandlers(reporter(res, dir = d, filename = "rep", 
+reporter(res, dir = d, filename = "rep", open = FALSE, verbose = FALSE)
+reporter.rma.uni(res, dir = d, filename = "rep", open = FALSE, 
+.handleSimpleError(function (e) 
+h(simpleError(msg, call)) 
+rmd on disk: rep.rmd  bytes: 0 
+Warning messages:
+1: There are outcomes with non-positive sampling variances. 
+2: Cannot compute Q-test, I^2, or H^2 when there are non-positive sampling variances in the data. 

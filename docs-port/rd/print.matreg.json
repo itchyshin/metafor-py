@@ -1,0 +1,140 @@
+{
+  "topic": "print.matreg",
+  "title": "Print and Summary Methods for 'matreg' Objects",
+  "r_functions": [
+    "print.matreg",
+    "summary.matreg",
+    "print.summary.matreg"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "print_matreg",
+        "r_name": "print.matreg / print.summary.matreg",
+        "signature": "print_matreg(x, digits=None, signif_stars=True, signif_legend=None, file=None)"
+      },
+      {
+        "native_name": "summary_matreg",
+        "r_name": "summary.matreg",
+        "signature": "summary_matreg(object, digits=None)"
+      },
+      {
+        "native_name": "format_matreg",
+        "r_name": "print.matreg (text only)",
+        "signature": "format_matreg(x, digits=None, signif_stars=True, signif_legend=None)"
+      },
+      {
+        "native_name": "format_summary_matreg",
+        "r_name": "print.summary.matreg (text only)",
+        "signature": "format_summary_matreg(x, digits=None, signif_stars=True, signif_legend=None)"
+      }
+    ]
+  },
+  "description": "Functions to print the results of matreg and of its summary (R classes \"matreg\" and \"summary.matreg\").",
+  "usage": [
+    "print_matreg(x, digits=None, signif_stars=True, signif_legend=None)",
+    "summary_matreg(object, digits=None)",
+    "print_matreg(summary_matreg(object), digits=None, signif_stars=True, signif_legend=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "A matreg fit or its summary (for print).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "object",
+      "native_name": "object",
+      "default": null,
+      "description": "A matreg fit (for summary).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the object is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "signif.stars",
+      "native_name": "signif_stars",
+      "default": "True",
+      "description": "Logical: whether p-values should be encoded visually with 'significance stars'.",
+      "availability": "available",
+      "note": "R defaults to the show.signif.stars option (TRUE unless changed); Python has no such global option, so the default is True."
+    },
+    {
+      "r_name": "signif.legend",
+      "native_name": "signif_legend",
+      "default": "None",
+      "description": "Logical: whether the legend for the 'significance stars' should be printed. Defaults to the value of signif_stars.",
+      "availability": "available",
+      "note": "None means: same as signif_stars."
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "No further arguments are accepted."
+    },
+    {
+      "r_name": "",
+      "native_name": "file",
+      "default": "None",
+      "description": "Native argument: file-like object to write to (default: standard output).",
+      "availability": "available",
+      "note": "Python only."
+    }
+  ],
+  "details": [
+    "The output is a table with the estimated coefficients, corresponding standard errors, test statistics, p-values, and confidence interval bounds. When using summary_matreg, the output includes additional statistics, including $R^2$ and the omnibus test of the model coefficients (either an F- or a chi-square test)."
+  ],
+  "value": {
+    "summary": "print_matreg writes the text and returns None; summary_matreg returns a SummaryMatreg object (the fit with the digits stored) that prints with the additional statistics; the format_* functions return the text as a string.",
+    "fields": []
+  },
+  "note": null,
+  "references": [],
+  "see_also": [
+    "matreg"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "object",
+    "digits",
+    "signif.stars",
+    "signif.legend",
+    "..."
+  ]
+}

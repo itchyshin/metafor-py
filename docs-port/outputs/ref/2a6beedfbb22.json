@@ -1,0 +1,84 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma, rma_mv, robust, vcalc",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.bangertdrowns2004\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nRandom-Effects Model (k = 48; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)\ntau (square root of estimated tau^2 value):      0.2235\nI^2 (total heterogeneity / total variability):   58.37%\nH^2 (total variability / sampling variability):  2.40\n\nTest for Heterogeneity:\nQ(df = 47) = 107.1061, p-val < .0001\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(robust(res, cluster=dat[\"id\"]))",
+   "out": "\nRandom-Effects Model (k = 48; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)\ntau (square root of estimated tau^2 value):      0.2235\nI^2 (total heterogeneity / total variability):   58.37%\nH^2 (total variability / sampling variability):  2.40\n\nTest for Heterogeneity:\nQ(df = 47) = 107.1061, p-val < .0001\n\nNumber of estimates:   48\nNumber of clusters:    48\nEstimates per cluster: 1\n\nModel Results:\n\nestimate      se\u00b9    tval\u00b9  df\u00b9    pval\u00b9   ci.lb\u00b9   ci.ub\u00b9      \n  0.2219  0.0460   4.8283   47   <.0001   0.1295   0.3144   *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) results based on cluster-robust inference (var-cov estimator: CR1,\n   approx t-test and confidence interval, df: residual method)\n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ length\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 46; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)\ntau (square root of estimated tau^2 value):             0.2100\nI^2 (residual heterogeneity / unaccounted variability): 55.26%\nH^2 (unaccounted variability / sampling variability):   2.24\nR^2 (amount of heterogeneity accounted for):            5.08%\n\nTest for Residual Heterogeneity:\nQE(df = 44) = 96.2810, p-val < .0001\n\nTest of Moderators (coefficient 2):\nQM(df = 1) = 4.2266, p-val = 0.0398\n\nModel Results:\n\n         estimate      se    zval    pval    ci.lb   ci.ub    \nintrcpt    0.0692  0.0825  0.8384  0.4018  -0.0925  0.2309    \nlength     0.0149  0.0073  2.0559  0.0398   0.0007  0.0292  * \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(robust(res, cluster=dat[\"id\"]))",
+   "out": "\nMixed-Effects Model (k = 46; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)\ntau (square root of estimated tau^2 value):             0.2100\nI^2 (residual heterogeneity / unaccounted variability): 55.26%\nH^2 (unaccounted variability / sampling variability):   2.24\nR^2 (amount of heterogeneity accounted for):            5.08%\n\nTest for Residual Heterogeneity:\nQE(df = 44) = 96.2810, p-val < .0001\n\nNumber of estimates:   46\nNumber of clusters:    46\nEstimates per cluster: 1\n\nTest of Moderators (coefficient 2):\u00b9\nF(df1 = 1, df2 = 44) = 6.4843, p-val = 0.0145\n\nModel Results:\n\n         estimate      se\u00b9    tval\u00b9  df\u00b9    pval\u00b9    ci.lb\u00b9   ci.ub\u00b9    \nintrcpt    0.0692  0.0651   1.0628   44   0.2937   -0.0620   0.2004     \nlength     0.0149  0.0059   2.5464   44   0.0145    0.0031   0.0268   * \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) results based on cluster-robust inference (var-cov estimator: CR1,\n   approx t/F-tests and confidence intervals, df: residual method)\n\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.konstantopoulos2011\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | district/school\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMultivariate Meta-Analysis Model (k = 56; method: REML)\n\nVariance Components:\n\n            estim    sqrt  nlvls  fixed           factor \nsigma^2.1  0.0651  0.2551     11     no         district \nsigma^2.2  0.0327  0.1809     56     no  district/school \n\nTest for Heterogeneity:\nQ(df = 55) = 578.8640, p-val < .0001\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub    \n  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(robust(res, cluster=dat[\"district\"]))",
+   "out": "\nMultivariate Meta-Analysis Model (k = 56; method: REML)\n\nVariance Components:\n\n            estim    sqrt  nlvls  fixed           factor \nsigma^2.1  0.0651  0.2551     11     no         district \nsigma^2.2  0.0327  0.1809     56     no  district/school \n\nTest for Heterogeneity:\nQ(df = 55) = 578.8640, p-val < .0001\n\nNumber of estimates:   56\nNumber of clusters:    11\nEstimates per cluster: 3-11 (mean: 5.09, median: 4)\n\nModel Results:\n\nestimate      se\u00b9    tval\u00b9  df\u00b9    pval\u00b9    ci.lb\u00b9   ci.ub\u00b9    \n  0.1847  0.0845   2.1859   10   0.0537   -0.0036   0.3730   . \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) results based on cluster-robust inference (var-cov estimator: CR1,\n   approx t-test and confidence interval, df: residual method)\n\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.berkey1998\")",
+   "out": ""
+  },
+  {
+   "src": "V = vcalc(1, cluster=\"author\", rvars=[\"v1i\", \"v2i\"], data=dat)",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", V, mods=\"~ 0 + outcome\", random=\"~ outcome | trial\", struct=\"UN\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMultivariate Meta-Analysis Model (k = 10; method: REML)\n\nVariance Components:\n\nouter factor: trial   (nlvls = 5)\ninner factor: outcome (nlvls = 2)\n\n            estim    sqrt  k.lvl  fixed  level \ntau^2.1    0.0327  0.1807      5     no     AL \ntau^2.2    0.0117  0.1083      5     no     PD \n\n    rho.AL  rho.PD    AL  PD \nAL       1             -   5 \nPD  0.6088       1    no   - \n\nTest for Residual Heterogeneity:\nQE(df = 8) = 128.2267, p-val < .0001\n\nTest of Moderators (coefficients 1:2):\nQM(df = 2) = 108.8616, p-val < .0001\n\nModel Results:\n\n           estimate      se     zval    pval    ci.lb    ci.ub      \noutcomeAL   -0.3392  0.0879  -3.8589  0.0001  -0.5115  -0.1669  *** \noutcomePD    0.3534  0.0588   6.0057  <.0001   0.2381   0.4688  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(robust(res, cluster=dat[\"trial\"]))",
+   "out": "\nMultivariate Meta-Analysis Model (k = 10; method: REML)\n\nVariance Components:\n\nouter factor: trial   (nlvls = 5)\ninner factor: outcome (nlvls = 2)\n\n            estim    sqrt  k.lvl  fixed  level \ntau^2.1    0.0327  0.1807      5     no     AL \ntau^2.2    0.0117  0.1083      5     no     PD \n\n    rho.AL  rho.PD    AL  PD \nAL       1             -   5 \nPD  0.6088       1    no   - \n\nTest for Residual Heterogeneity:\nQE(df = 8) = 128.2267, p-val < .0001\n\nNumber of estimates:   10\nNumber of clusters:    5\nEstimates per cluster: 2\n\nTest of Moderators (coefficients 1:2):\u00b9\nF(df1 = 2, df2 = 3) = 41.6138, p-val = 0.0065\n\nModel Results:\n\n           estimate      se\u00b9     tval\u00b9  df\u00b9    pval\u00b9    ci.lb\u00b9    ci.ub\u00b9    \noutcomeAL   -0.3392  0.1010   -3.3597    3   0.0437   -0.6605   -0.0179   * \noutcomePD    0.3534  0.0675    5.2338    3   0.0136    0.1385    0.5683   * \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) results based on cluster-robust inference (var-cov estimator: CR1,\n   approx t/F-tests and confidence intervals, df: residual method)\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

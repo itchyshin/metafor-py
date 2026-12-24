@@ -1,0 +1,451 @@
+{
+ "lane": "py-glmm-links-r2 (rma.glmm measures RR, RD, PR, PLN: log and identity links; models UM.FS, UM.RS; methods ML, EE; moderators; test='t')",
+ "port": "python",
+ "date": "2026-12-15",
+ "run_type": "post-fix rerun of py-glmm-links, not blind: port side only against the frozen R results (first comparison there: 62 cases, 49 pass, 13 fail)",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 + lme4 2.0.1 (Rlib-5.3-4), BLAS libBLAS.dylib, run 2026-12-06 03:10",
+ "python": "Python 3.13.2, NumPy 2.3.3, committed source of git commit d85341f4 (git archive export, PYTHONPATH=export/src), run 2026-12-15 09:59",
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  },
+  "B": {
+   "atol": 1e-08,
+   "rtol": 1e-06
+  }
+ },
+ "tolerance_kind_rule": "every number of a case in which R fits is kind B (beta, se, tau2, logLik, QE.Wld, QE.LRT); a case in which R stops is kind T (the port must stop; message text recorded, not part of the pass rule)",
+ "quantities": [
+  "beta",
+  "se",
+  "tau2",
+  "ll",
+  "QE_Wld",
+  "QE_LRT"
+ ],
+ "total": {
+  "cases": 62,
+  "passed": 61,
+  "failed": 1,
+  "skipped": 0,
+  "r_errors": 8,
+  "r_errors_same_text": 8,
+  "kindA": 0,
+  "kindB": 54,
+  "kindS": 0,
+  "kindT": 8
+ },
+ "groups_by_measure": {
+  "RR": {
+   "cases": 21,
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 21,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "RD": {
+   "cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "kindA": 0,
+   "kindB": 11,
+   "kindS": 0,
+   "kindT": 6
+  },
+  "PR": {
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 9,
+   "kindS": 0,
+   "kindT": 2
+  },
+  "PLN": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 13,
+   "kindS": 0,
+   "kindT": 0
+  }
+ },
+ "groups_by_model": {
+  "UM.FS": {
+   "cases": 20,
+   "passed": 20,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 19,
+   "kindS": 0,
+   "kindT": 1
+  },
+  "UM.RS": {
+   "cases": 18,
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 13,
+   "kindS": 0,
+   "kindT": 5
+  },
+  "one group": {
+   "cases": 24,
+   "passed": 23,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 22,
+   "kindS": 0,
+   "kindT": 2
+  }
+ },
+ "groups_by_method": {
+  "ML": {
+   "cases": 40,
+   "passed": 40,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 0,
+   "kindB": 33,
+   "kindS": 0,
+   "kindT": 7
+  },
+  "EE": {
+   "cases": 22,
+   "passed": 21,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 21,
+   "kindS": 0,
+   "kindT": 1
+  }
+ },
+ "groups_by_data": {
+  "bcg": {
+   "cases": 30,
+   "passed": 30,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 27,
+   "kindS": 0,
+   "kindT": 3
+  },
+  "hine": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 15,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "li": {
+   "cases": 17,
+   "passed": 16,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 12,
+   "kindS": 0,
+   "kindT": 5
+  }
+ },
+ "groups_by_variant": {
+  "default": {
+   "cases": 36,
+   "passed": 35,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 31,
+   "kindS": 0,
+   "kindT": 5
+  },
+  "mods": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 11,
+   "kindS": 0,
+   "kindT": 2
+  },
+  "test=t": {
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 8,
+   "kindS": 0,
+   "kindT": 1
+  },
+  "option": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 4,
+   "kindS": 0,
+   "kindT": 0
+  }
+ },
+ "by_quantity": {
+  "beta": {
+   "cases": 54,
+   "passed": 54,
+   "failed": 0,
+   "max_rel_gap": 5.71691612356982e-09,
+   "max_rel_gap_among_passing": 5.71691612356982e-09,
+   "cases_within_kind_A": 53
+  },
+  "se": {
+   "cases": 54,
+   "passed": 54,
+   "failed": 0,
+   "max_rel_gap": 9.857848445688054e-08,
+   "max_rel_gap_among_passing": 9.857848445688054e-08,
+   "cases_within_kind_A": 53
+  },
+  "tau2": {
+   "cases": 54,
+   "passed": 54,
+   "failed": 0,
+   "max_rel_gap": 6.055443523753758e-08,
+   "max_rel_gap_among_passing": 6.055443523753758e-08,
+   "cases_within_kind_A": 53
+  },
+  "ll": {
+   "cases": 54,
+   "passed": 54,
+   "failed": 0,
+   "max_rel_gap": 2.3165369069456356e-12,
+   "max_rel_gap_among_passing": 2.3165369069456356e-12,
+   "cases_within_kind_A": 54
+  },
+  "QE_Wld": {
+   "cases": 54,
+   "passed": 53,
+   "failed": 1,
+   "max_rel_gap": 8.782820593028311e-13,
+   "max_rel_gap_among_passing": 8.782820593028311e-13,
+   "cases_within_kind_A": 53
+  },
+  "QE_LRT": {
+   "cases": 54,
+   "passed": 53,
+   "failed": 1,
+   "max_rel_gap": 3.522698629393611e-14,
+   "max_rel_gap_among_passing": 3.522698629393611e-14,
+   "cases_within_kind_A": 53
+  }
+ },
+ "failure_classes": {
+  "R numerical noise": 1
+ },
+ "failure_subclasses": {
+  "R numerical noise / NA pattern differs": 1
+ },
+ "failures": [
+  {
+   "id": "PR_li_EE",
+   "measure": "PR",
+   "model": null,
+   "method": "EE",
+   "data": "li",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "NA pattern differs (QE_LRT, QE_Wld)",
+   "reason": [
+    "QE_Wld: NA position",
+    "QE_LRT: NA position"
+   ],
+   "jitter": {
+    "QE_Wld": {
+     "gap": null,
+     "r_moves": null,
+     "r_changes_na_or_stops": true
+    },
+    "QE_LRT": {
+     "gap": null,
+     "r_moves": null,
+     "r_changes_na_or_stops": true
+    }
+   }
+  }
+ ],
+ "by_name": {
+  "rma_glmm(measure=RR)": {
+   "record_id": "glmm_links_RR_fresh_r2",
+   "r_function": "rma.glmm",
+   "measure": "RR",
+   "link": "log",
+   "cases": 21,
+   "passed": 21,
+   "failed": 0,
+   "r_errors": 0,
+   "failing_ids": [],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": []
+  },
+  "rma_glmm(measure=RD)": {
+   "record_id": "glmm_links_RD_fresh_r2",
+   "r_function": "rma.glmm",
+   "measure": "RD",
+   "link": "identity",
+   "cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "r_errors": 6,
+   "failing_ids": [],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": []
+  },
+  "rma_glmm(measure=PR)": {
+   "record_id": "glmm_links_PR_fresh_r2",
+   "r_function": "rma.glmm",
+   "measure": "PR",
+   "link": "identity",
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "r_errors": 2,
+   "failing_ids": [
+    "PR_li_EE"
+   ],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": [
+    "PR_li_EE"
+   ]
+  },
+  "rma_glmm(measure=PLN)": {
+   "record_id": "glmm_links_PLN_fresh_r2",
+   "r_function": "rma.glmm",
+   "measure": "PLN",
+   "link": "log",
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 0,
+   "failing_ids": [],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": []
+  }
+ },
+ "warnings_same_set_on_both_sides": {
+  "cases": 62,
+  "same": 36,
+  "note": "information only; warnings are not part of the pass rule"
+ },
+ "r_faults_found": 2,
+ "r_faults_note": "R stops with '$ operator is invalid for atomic vectors' (coef() of a failed glm() in the UM.RS saturated-model step); the port stops with the same text, so these cases pass (kind T)",
+ "harness_faults_found": 0,
+ "first_compare": {
+  "cases": 62,
+  "passed": 49,
+  "failed": 13
+ },
+ "flipped_to_pass": [
+  "RR_FS_bcg_ML",
+  "RR_FS_li_ML",
+  "RR_RS_bcg_EE",
+  "RD_RS_bcg_ML",
+  "RR_FS_bcg_ML_mods",
+  "RD_RS_bcg_ML_mods",
+  "RR_FS_bcg_ML_t",
+  "RD_RS_bcg_ML_t",
+  "PLN_bcg_ML",
+  "PLN_li_ML",
+  "PLN_bcg_ML_mods",
+  "PLN_bcg_ML_t"
+ ],
+ "flipped_to_fail": [],
+ "superseded_record": "record-r14-gl.json",
+ "port_commit": "d85341f4183daf0d0e6ce51cba5c86e8ea918153",
+ "run_stack": {
+  "python": "3.13.2",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2",
+  "numpy_blas_lapack": "accelerate / accelerate",
+  "scipy_blas": "Accelerate",
+  "platform": "macOS 27.2.1 arm64",
+  "rma_mv_r_order_path": true,
+  "METAFOR_MV_RLINALG": null,
+  "rma_glmm": "lme4-exact arithmetic (default)",
+  "threads": "OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1",
+  "interpreter": "miniconda Python",
+  "stated": "Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2; NumPy and SciPy BLAS and LAPACK: Apple Accelerate (numpy.show_config / scipy.show_config); macOS arm64; rma_mv R-order path on"
+ },
+ "rerun_15dec": "Post-fix rerun, not blind, Python side only, of the comparison whose record is superseded (record-r14-gl.json), on the COMMITTED source of git commit d85341f4 (branch combined-15dec-e; git archive export, no uncommitted edit used), 15 December 2026, macOS arm64 (the platform of the stored R results), one job at a time, one thread. The rma_mv R-order path was on (the default on macOS arm64; METAFOR_MV_RLINALG unset) and rma_glmm used the lme4-exact arithmetic (the default). The R results, specification, inputs, tolerances, runner and comparison scripts are the old lane's files (SOURCE-LANE.txt); the only script edits are listed in planning/w5/docs-wire-py-15dec-c/SCRIPT-EDITS.txt.",
+ "rerun_15dec_flips": {
+  "cases": 62,
+  "compared_new": 62,
+  "compared_prev": 62,
+  "passed_new": 61,
+  "passed_prev": 49,
+  "to_matched": [
+   "PLN_bcg_ML",
+   "PLN_bcg_ML_mods",
+   "PLN_bcg_ML_t",
+   "PLN_li_ML",
+   "RD_RS_bcg_ML",
+   "RD_RS_bcg_ML_mods",
+   "RD_RS_bcg_ML_t",
+   "RR_FS_bcg_ML",
+   "RR_FS_bcg_ML_mods",
+   "RR_FS_bcg_ML_t",
+   "RR_FS_li_ML",
+   "RR_RS_bcg_EE"
+  ],
+  "to_not_matched": [],
+  "rule": "outcome of every case in this run (15 December 2026, commit d85341f4) against the run whose record is superseded (its compare file, kept in planning/w5/docs-wire-py-15dec-c/<key>/prev/)"
+ }
+}

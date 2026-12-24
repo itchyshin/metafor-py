@@ -1,0 +1,25 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "In Python the column names are given as strings and in Julia as symbols, both with `data`; plain vectors work as well.",
+   "python": "In Python the column names are given as strings with `data`; plain vectors work as well.",
+   "julia": "In Julia the column names are given as symbols with `data`; plain vectors work as well."
+  },
+  {
+   "match": "Within each language, the correct forms (variances by position, variances by name, `sei`, squared standard errors) were compared on the",
+   "python": "Within each language, the correct forms (variances by position, variances by name, `sei`, squared standard errors) were compared on the\ntwelve quantities of the tables above. The largest difference between any two correct forms is 1.1e-14 in R and 2.3e-14 in Python.",
+   "julia": "Within each language, the correct forms (variances by position, variances by name, `sei`, squared standard errors) were compared on the\ntwelve quantities of the tables above. The largest difference between any two correct forms is 1.1e-14 in R and 2.0e-14 in Julia (three forms in Julia, see the note below)."
+  },
+  {
+   "match": "- **Julia: `yi` and `vi` by keyword.** In Julia the effect sizes and the variances are the first and second positional arguments of",
+   "python": "drop",
+   "julia": "- **Julia: `yi` and `vi` by keyword.** In Julia the effect sizes and the variances are the first and second positional arguments of\n  `rma`; `rma(; yi = ..., vi = ...)` is not accepted, so the named form of step 3 is shown for R only. `sei` is a keyword in Julia as in R."
+  },
+  {
+   "match": "- **Julia: the warning about the name.** R and Python warn when the name of the variable given as `vi` starts or ends with `se` or `std`",
+   "python": "- **The warning about the name.** R and Python warn when the name of the variable given as `vi` starts or ends with `se` or `std`\n  (here: \"'se' sounds like this variable may contain standard errors\"). ",
+   "julia": "- **Julia: the warning about the name.** R warns when the name of the variable given as `vi` starts or ends with `se` or `std`\n  (here: \"'se' sounds like this variable may contain standard errors\"). Julia `rma` does not give this warning yet, so the wrong fit\n  passes silently there."
+  }
+ ]
+}

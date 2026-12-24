@@ -1,0 +1,129 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "package,\n`metadat` for Python and `Metadat.jl` for Julia)",
+   "python": "package\nand `metadat` for Python)",
+   "julia": "package\nand `Metadat.jl` for Julia)",
+   "span": true
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, metafor for Python, Metafor for Julia. In R, `rma.glmm` uses the lme4 package for the\nunconditional models; the Python and Julia packages have their own fitting engine.",
+   "python": "Versions: R metafor 5.3-4, metafor for Python. In R, `rma.glmm` uses the lme4 package for the\nunconditional models; the Python package has its own fitting engine.",
+   "julia": "Versions: R metafor 5.3-4, Metafor for Julia. In R, `rma.glmm` uses the lme4 package for the\nunconditional models; the Julia package has its own fitting engine."
+  },
+  {
+   "match": "6. Compare the numbers across the three languages.",
+   "python": "6. Compare the numbers with R.",
+   "julia": "6. Compare the numbers with R."
+  },
+  {
+   "match": "(`rare-events-nissen2007.R`, `.py`, `.jl`)",
+   "python": "(`rare-events-nissen2007.R`, `.py`)",
+   "julia": "(`rare-events-nissen2007.R`, `.jl`)",
+   "span": true
+  },
+  {
+   "match": "- The data set has column names with a dot",
+   "python": "- The data set has column names with a dot (`treat.infarction`). R reads them with `$`. Python renames them in one `rename` call and passes the four columns as keyword arguments.",
+   "julia": "- The data set has column names with a dot (`treat.infarction`). R reads them with `$`. Julia uses `select` with `\"old\" => :new` pairs and splats a named tuple."
+  },
+  {
+   "match": "This is the same model. Python and Julia need no such setting.",
+   "python": "This is the same model. Python needs no such setting.",
+   "julia": "This is the same model. Julia needs no such setting.",
+   "span": true
+  },
+  {
+   "match": "The three figures are drawn with the plotting tools of each language (base graphics, matplotlib, CairoMakie) from the fitted models.",
+   "python": "The two figures are drawn with base graphics (R) and matplotlib (Python) from the fitted models.",
+   "julia": "The figures are drawn with base graphics (R) and CairoMakie (Julia) from the fitted models."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 143 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 143 quantities. 133 of them agree with R to within 1e-6. 10 differ by more than 1e-6 (the odds ratio for infarction only just, by 1.0e-06); the largest difference is 1.0e+00. The quantities that differ:",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 143 quantities. 133 of them agree with R to within 1e-6. 10 differ by more than 1e-6 (the odds ratio for infarction only just, by 1.0e-06); the largest difference is 1.0e+00. The quantities that differ:"
+  },
+  {
+   "match": "| Section | Quantity | Python minus R | Julia minus R |",
+   "python": "| Section | Quantity | Python minus R |\n|---|---|---|\n| Exact likelihood models | CM.EL, no heterogeneity: standard error | 1.6e-05 |\n| Exact likelihood models | CM.EL, no heterogeneity: odds ratio | -1.0e-06 |\n| Exact likelihood models | CM.EL, no heterogeneity: CI lower | -3.4e-05 |\n| Exact likelihood models | CM.EL, no heterogeneity: CI upper | 6.2e-05 |\n| Exact likelihood models | CM.EL, no heterogeneity: p value | 1.7e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: standard error | -2.0e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: CI lower | 3.9e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: CI upper | -1.1e-04 |\n| Cardiovascular death | CM.EL, no heterogeneity: p value | -2.0e-05 |\n| CM.EL with heterogeneity | Default optimizer stops with an error (1 = yes) | -1.0e+00 |",
+   "julia": "| Section | Quantity | Julia minus R |\n|---|---|---|\n| Exact likelihood models | CM.EL, no heterogeneity: standard error | -4.4e-05 |\n| Exact likelihood models | CM.EL, no heterogeneity: odds ratio | -1.0e-06 |\n| Exact likelihood models | CM.EL, no heterogeneity: CI lower | 8.8e-05 |\n| Exact likelihood models | CM.EL, no heterogeneity: CI upper | -1.7e-04 |\n| Exact likelihood models | CM.EL, no heterogeneity: p value | -4.6e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: standard error | 2.0e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: CI lower | -3.8e-05 |\n| Cardiovascular death | CM.EL, no heterogeneity: CI upper | 1.1e-04 |\n| Cardiovascular death | CM.EL, no heterogeneity: p value | 1.9e-05 |\n| CM.EL with heterogeneity | Nelder-Mead stops with an error (1 = yes) | 1.0e+00 |"
+  },
+  {
+   "match": "4 quantities could not be compared because at least one language did not produce them:",
+   "python": "drop",
+   "julia": "4 quantities could not be compared because Julia did not produce them: CM.EL with heterogeneity, First fit that runs: log odds ratio; CM.EL with heterogeneity, First fit that runs: standard error; CM.EL with heterogeneity, First fit that runs: tau^2; CM.EL with heterogeneity, First fit that runs: log-likelihood."
+  },
+  {
+   "match": "| Quantity | R | Python | Julia | Largest difference from R | Check |\n|---|---|---|---|---|---|\n| Default optimizer stops",
+   "python": "| Quantity | Python | R | Python minus R | Check |\n|---|---|---|---|---|\n| Default optimizer stops with an error (1 = yes) | 0 | 1 | 1.0e+00 | DIFFERENCE over 1e-6 |\n| Nelder-Mead stops with an error (1 = yes) | 0 | 0 | 0 | ok |\n| First fit that runs: log odds ratio | 0.35484 | 0.354814 | | not compared |\n| First fit that runs: standard error | 0.166261 | 0.166249 | | not compared |\n| First fit that runs: tau^2 | 1.0555e-06 | 3.09751e-05 | | not compared |\n| First fit that runs: log-likelihood | -18.878 | -32.0782 | | not compared |",
+   "julia": "| Quantity | Julia | R | Julia minus R | Check |\n|---|---|---|---|---|\n| Default optimizer stops with an error (1 = yes) | 1 | 1 | 0 | ok |\n| Nelder-Mead stops with an error (1 = yes) | 1 | 0 | 1.0e+00 | DIFFERENCE over 1e-6 |\n| First fit that runs: log odds ratio | not available | 0.354814 | | not compared |\n| First fit that runs: standard error | not available | 0.166249 | | not compared |\n| First fit that runs: tau^2 | not available | 3.09751e-05 | | not compared |\n| First fit that runs: log-likelihood | not available | -32.0782 | | not compared |"
+  },
+  {
+   "match": "- **Closed-form methods agree.**",
+   "python": "- **Closed-form methods agree.** `escalc` with `add`, `to` and `drop00`, the inverse-variance fits, `rma.mh` (odds ratio and risk difference, with the Cochran-Mantel-Haenszel and Tarone statistics) and `rma.peto` agree with R to 1e-6 or better in Python.",
+   "julia": "- **Closed-form methods agree.** `escalc` with `add`, `to` and `drop00`, the inverse-variance fits, `rma.mh` (odds ratio and risk difference, with the Cochran-Mantel-Haenszel and Tarone statistics) and `rma.peto` agree with R to 1e-6 or better in Julia."
+  },
+  {
+   "match": "- **`UM.FS`, `UM.RS` and `CM.AL` agree**",
+   "python": "- **`UM.FS`, `UM.RS` and `CM.AL` agree** with R to 1e-6 or better for these data, although Python does not use lme4.",
+   "julia": "- **`UM.FS`, `UM.RS` and `CM.AL` agree** with R to 1e-6 or better for these data, although Julia does not use lme4."
+  },
+  {
+   "match": "- **`CM.EL` without heterogeneity: the estimate agrees to about 1e-6",
+   "python": "- **`CM.EL` without heterogeneity: the estimate agrees to about 1e-6, the standard error does not agree as closely.** The standard error differs from R by 1.6e-05 for infarction. For this model the answer can be worked out without numerical derivatives: the score is the sum of observed minus expected treated-arm counts under the noncentral hypergeometric distribution, and the information is the sum of its variances. `check_cmel_se.py` does this with numpy and scipy only:",
+   "julia": "- **`CM.EL` without heterogeneity: the estimate agrees to about 1e-6, the standard error does not agree as closely.** The standard error differs from R by -4.4e-05 for infarction. For this model the answer can be worked out without numerical derivatives: the score is the sum of observed minus expected treated-arm counts under the noncentral hypergeometric distribution, and the information is the sum of its variances. A short check script (`check_cmel_se.py`, which uses numpy and scipy only) does this:"
+  },
+  {
+   "match": "Python reproduces the analytic values.",
+   "python": "  Python reproduces the analytic values. R finds the estimate to about 7e-7 and its standard error differs from the analytic value by about 2e-5. R obtains the standard error from a numerically differentiated Hessian, which is a plausible source of such a difference, but I did not test that attribution. For R there is a second possible source: the fit here uses the non-default density setting described above, and the estimate itself is off by 7e-7, which could come from that density or from the optimizer tolerance. So the statement that R is slightly off is established only for R under this setting. The confidence limits and p values inherit these differences. None of them is visible at the precision at which results are reported.",
+   "julia": "  Julia finds the estimate to about 1e-13, and its standard errors differ from the analytic value by about 6e-5; R finds the estimate to about 7e-7 and its standard errors differ by about 2e-5. Both packages obtain the standard error from a numerically differentiated Hessian, which is a plausible source of such a difference, but I did not test that attribution. For R there is a second possible source: the fit here uses the non-default density setting described above, and the estimate itself is off by 7e-7, which could come from that density or from the optimizer tolerance. So the statement that R is slightly off is established only for R under this setting. The confidence limits and p values inherit these differences. None of them is visible at the precision at which results are reported."
+  },
+  {
+   "match": "- **`CM.EL` with heterogeneity behaves differently in each language.**",
+   "python": "- **`CM.EL` with heterogeneity behaves differently in R and Python.** The maximum likelihood estimate of tau^2 is zero, on the edge of the parameter space, and the optimizers react to that in different ways. `check_cmel_re.R` and `.py` try four optimizers each (`control = list(optimizer = \"optim\", optmethod = ...)`; in R always with the density setting described above):",
+   "julia": "- **`CM.EL` with heterogeneity behaves differently in R and Julia.** The maximum likelihood estimate of tau^2 is zero, on the edge of the parameter space, and the optimizers react to that in different ways. `check_cmel_re.R` and `.jl` try four optimizers each (`control = list(optimizer = \"optim\", optmethod = ...)`; in R always with the density setting described above):"
+  },
+  {
+   "match": "The Julia error text names `nlminb`",
+   "python": "  The rows \"stops with an error\" in the tables record the first two lines of this as 1 or 0, and they differ between R and Python for that reason. Where a fit is returned, the log odds ratio and its standard error equal those of the model without heterogeneity to about 4 decimals and tau^2 is zero for practical purposes. Two things do not line up, and I did not trace the cause of either: Python returns the same numbers whichever optimizer is requested, and the log-likelihood that Python reports for this fit (-32.078 in R, see the table for Python) differs from R by about 13, while for the model without heterogeneity R and Python report the same log-likelihood. For these data, use `method = \"EE\"` with `CM.EL`, or `CM.AL`.",
+   "julia": "  The Julia error text names `nlminb` for the default optimizer; that is the message as the package produces it, shown unchanged. The rows \"stops with an error\" in the tables record the first two lines of this as 1 or 0. In Julia the fit stops under all four optimizers, while R returns a fit with Nelder-Mead and BFGS. Where R returns a fit, its log odds ratio and its standard error equal those of the model without heterogeneity to about 4 decimals and tau^2 is zero for practical purposes. For these data, use `method = \"EE\"` with `CM.EL`, or `CM.AL`."
+  },
+  {
+   "match": "Each point below was tried in the three languages for this page.",
+   "python": "Each point below was tried in Python and R for this page.",
+   "julia": "Each point below was tried in Julia and R for this page."
+  },
+  {
+   "match": "- **Julia, `CM.EL` with heterogeneity for these data.**",
+   "python": "drop",
+   "julia": "- **`CM.EL` with heterogeneity for these data.** The fit stops with a convergence error under all four optimizers tried in Julia, where R succeeds with Nelder-Mead and BFGS (table above). `CM.EL` with `method = \"EE\"` works in Julia, as do `UM.FS`, `UM.RS` and `CM.AL`."
+  },
+  {
+   "match": "- **Python, `CM.EL` with heterogeneity for these data.**",
+   "python": "- **`CM.EL` with heterogeneity for these data.** The fit runs in Python, but the `optimizer` and `optmethod` settings have no visible effect and the reported log-likelihood does not match R (see above). The estimate and its standard error are sound (they equal the analytic values of the model without heterogeneity).",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia and R, standard error of `CM.EL`.**",
+   "python": "- **R, standard error of `CM.EL`.** Differs from the analytic value by 2e-5 (R, with the non-default density setting); the cause was not tested, and a numerical Hessian is one candidate. Python is accurate to machine precision for the model without heterogeneity.",
+   "julia": "- **Julia and R, standard error of `CM.EL`.** Differs from the analytic value by 2e-5 (R, with the non-default density setting) and 6e-5 (Julia); the cause was not tested, and a numerical Hessian is one candidate."
+  },
+  {
+   "match": "- **R, `CM.EL` for odds ratios without BiasedUrn.**",
+   "python": "- **R, `CM.EL` for odds ratios without BiasedUrn.** Needs `control = list(dnchgcalc = \"dnoncenhypergeom\")`; the default call stops and asks for the package. Not an issue in Python.",
+   "julia": "- **R, `CM.EL` for odds ratios without BiasedUrn.** Needs `control = list(dnchgcalc = \"dnoncenhypergeom\")`; the default call stops and asks for the package. Not an issue in Julia."
+  },
+  {
+   "match": "- **Python and Julia, the engine behind `rma.glmm`.**",
+   "python": "- **Python, the engine behind `rma.glmm`.** lme4 is not used. For these data this made no difference to `UM.FS` and `UM.RS` at the 1e-6 level; for other data it can (see the page on Stijnen et al., 2010).",
+   "julia": "- **Julia, the engine behind `rma.glmm`.** lme4 is not used. For these data this made no difference to `UM.FS` and `UM.RS` at the 1e-6 level; for other data it can (see the page on Stijnen et al., 2010)."
+  },
+  {
+   "match": "`predict` with a back-transformation) runs in all three languages.",
+   "python": "`predict` with a back-transformation) runs in R and in Python.",
+   "julia": "`predict` with a back-transformation) runs in R and in Julia.",
+   "span": true
+  }
+ ]
+}

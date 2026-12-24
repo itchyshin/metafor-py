@@ -1,0 +1,250 @@
+{
+  "topic": "plot.permutest.rma.uni",
+  "title": "Plot Method for 'permutest.rma.uni' Objects",
+  "r_functions": [
+    "plot.permutest.rma.uni"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "plot_permutest",
+        "r_name": "plot.permutest.rma.uni",
+        "signature": "plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks=\"Scott\", freq=False, col=None, border=None, col_out=None, col_ref=None, col_density=None, trim=0, adjust=1, lwd=(2, 0, 0, 4), legend=False, draw=True, ax=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to plot the results of permutest (R class \"permutest.rma.uni\").",
+  "usage": [
+    "plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks=\"Scott\", freq=False, col=None, border=None, col_out=None, col_ref=None, col_density=None, trim=0, adjust=1, lwd=(2, 0, 0, 4), legend=False, draw=True, ax=None, **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "The result of permutest (PermutestRmaUni or PermutestRmaLs).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "beta",
+      "native_name": "beta",
+      "default": null,
+      "description": "Optional vector of indices to specify which (location) coefficients should be plotted. None means R's missing argument (the default selection); np.nan means R's NA, which shows none.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "alpha",
+      "native_name": "alpha",
+      "default": null,
+      "description": "Optional vector of indices to specify which scale coefficients should be plotted. Only relevant for location-scale models.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "QM",
+      "native_name": "QM",
+      "default": "False",
+      "description": "Logical: whether the permutation distribution of the omnibus test of the (location) coefficients should be plotted.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "QS",
+      "native_name": "QS",
+      "default": "False",
+      "description": "Logical: whether the permutation distribution of the omnibus test of the scale coefficients should be plotted. Only relevant for location-scale models.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "breaks",
+      "native_name": "breaks",
+      "default": "\"Scott\"",
+      "description": "Argument passed on to the histogram routine to set (the method for determining) the (number of) breakpoints (a method name, a number or a sequence of breakpoints, as in R's hist).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "freq",
+      "native_name": "freq",
+      "default": "False",
+      "description": "Logical: whether frequencies or probability densities should be plotted (the default is to plot densities; with frequencies the density curves are not drawn).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": null,
+      "description": "Optional colour of the histogram bars.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "border",
+      "native_name": "border",
+      "default": null,
+      "description": "Optional colour of the borders around the bars.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col.out",
+      "native_name": "col_out",
+      "default": null,
+      "description": "Optional colour of the bars that are more extreme than the observed test statistic (the default is a semi-transparent shade of red).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col.ref",
+      "native_name": "col_ref",
+      "default": null,
+      "description": "Optional colour of the theoretical reference/null distribution that is superimposed on top of the histogram (the default is a dark shade of gray).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col.density",
+      "native_name": "col_density",
+      "default": null,
+      "description": "Optional colour of the kernel density estimate of the permutation distribution that is superimposed on top of the histogram (the default is blue).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "trim",
+      "native_name": "trim",
+      "default": "0",
+      "description": "The fraction (up to 0.5) of observations to be trimmed from the tails of each permutation distribution before its histogram is plotted.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "adjust",
+      "native_name": "adjust",
+      "default": "1",
+      "description": "Numeric value for adjusting the bandwidth of the kernel density estimate (as the adjust argument of R's density).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lwd",
+      "native_name": "lwd",
+      "default": "(2, 0, 0, 4)",
+      "description": "Numeric vector to specify the width of the vertical lines corresponding to the value of the observed test statistic, of the theoretical reference/null distribution, of the density estimate, and of the vertical line at 0 (note: by default, the theoretical reference/null distribution and the density estimate both have a line width of 0 and are therefore not plotted).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "legend",
+      "native_name": "legend",
+      "default": "False",
+      "description": "Logical: whether a legend should be added to the plot. Can also be a position keyword or a dict with elements x, y, inset and cex. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "Other arguments: alternative, p2defn and stat (override the values stored in x) and further graphical arguments (e.g., xlim).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "",
+      "native_name": "draw",
+      "default": "True",
+      "description": "Native argument: whether to render the plot with matplotlib. With False, only the recorded drawing instructions are returned.",
+      "availability": "available",
+      "note": "Python only."
+    },
+    {
+      "r_name": "",
+      "native_name": "ax",
+      "default": "None",
+      "description": "Native argument: a matplotlib Axes to draw into.",
+      "availability": "available",
+      "note": "Python only."
+    }
+  ],
+  "details": [
+    "The function plots the permutation distribution of each model coefficient as a histogram.",
+    "For models with moderators, one can choose via argument beta which coefficients to plot (by default, all permutation distributions except that of the intercept are plotted). One can also choose to plot the permutation distribution of the omnibus test of the model coefficients (by setting QM=True).",
+    "Arguments breaks, freq, col and border are used for drawing the histogram (as in R's hist function).",
+    "Argument trim can be used to trim away a certain fraction of observations from the tails of each permutation distribution before its histogram is plotted. By setting this to a value above 0, one can quickly remove some of the extreme values that might lead to the bulk of the distribution getting squished together at the center (typically, a small value such as trim=0.01 is sufficient for this purpose).",
+    "The observed test statistic is indicated as a vertical dashed line (in both tails for a two-sided test).",
+    "Argument col_out is used to specify the colour for the bars in the histogram that are more extreme than the observed test statistic. The p-value of a permutation test corresponds to the area of these bars.",
+    "One can superimpose the theoretical reference/null distribution on top of the histogram (i.e., the distribution as assumed by the model). The p-value for the standard (i.e., non-permutation) test is the area that is more extreme than the observed test statistic under this reference/null distribution.",
+    "A kernel density estimate of the permutation distribution can also be superimposed on top of the histogram (as a smoothed representation of the permutation distribution).",
+    "Note that the theoretical reference/null distribution and the kernel density estimate of the permutation distribution are only shown when setting the line width for these elements greater than 0 via the lwd argument (e.g., lwd=(2, 2, 2, 4)).",
+    "By setting the legend argument to True, a legend is added to the plot. One can also use a keyword for this argument to specify the position of the legend (e.g., legend=\"topright\"). Finally, this argument can also be a dict, with elements x, y, inset and cex, which control the position and size of the legend even more (elements not specified are set to defaults).",
+    "For location-scale models, one can also use arguments alpha and QS to specify which scale coefficients to plot and whether to also plot the permutation distribution of the omnibus test of the scale coefficients (by setting QS=True)."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "permutest",
+    "permutest_ls"
+  ],
+  "examples": {
+    "file": "examples/rd/plot.permutest.rma.uni.py",
+    "note": "The R examples of this help page, translated line by line.",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "### random-effects model",
+        "python": "### permutation test (exact)\npermres = permutest(res, exact=True)\nprint(permres)\n\n### plot of the permutation distribution\n### dashed horizontal line: the observed value of the test statistic (in both tails)\n### black curve: standard normal density (theoretical reference/null distribution)\n### blue curve: kernel density estimate of the permutation distribution\nplot(permres, lwd=[2, 3, 3, 4])\n\n### mixed-effects model with two moderators (absolute latitude and publication year)\nres = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)\nprint(res)\n\n### permutation test (approximate)\nrng = np.random.default_rng(1234)  # R: set.seed(1234)\npermres = permutest(res, iter=10000, rng=rng)\nprint(permres)\n\n### plot of the permutation distribution for absolute latitude\n### note: the tail area under the permutation distribution is larger\n### than under a standard normal density (hence, the larger p-value)\nplot(permres, beta=2, lwd=[2, 3, 3, 4], xlim=[-5, 5])"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "A PlotData object with trace (the recorded drawing instructions), usr and, when drawn, fig and ax. R draws the plot and returns nothing useful.",
+        "fields": []
+      }
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "beta",
+    "alpha",
+    "QM",
+    "QS",
+    "breaks",
+    "freq",
+    "col",
+    "border",
+    "col.out",
+    "col.ref",
+    "col.density",
+    "trim",
+    "adjust",
+    "lwd",
+    "legend",
+    "..."
+  ]
+}

@@ -1,0 +1,6 @@
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+  coefs       QM df       pval
+1   2:4 11.06053  3 0.01140301

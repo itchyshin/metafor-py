@@ -1,0 +1,5 @@
+print(res0)
+print(res1)
+print(res_fe)
+print(an)
+print(pr)

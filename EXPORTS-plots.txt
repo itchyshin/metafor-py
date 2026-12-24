@@ -1,0 +1,31 @@
+# Plots, round 1 (group A).  Public names to add to metafor_port/__init__.py (module -> names).
+radial_plot   radial
+labbe_plot    labbe
+baujat_plot   baujat
+likelihood_plot   llplot
+qqnorm_plot   qqnorm
+regression_plot  regplot
+# infrastructure (not public API, imported by the w3_* modules and later rounds)
+plot_trace    Trace NA encode rseq r_pretty_ge ax_ticks setlab fmtx coladj
+plot_render   render
+plot_common   finish (and the accessors)
+
+# Plots, round 2 (group B).  Public names to add to metafor_port/__init__.py (module -> names).
+addpoly_plot   addpoly addpoly_default addpoly_rma addpoly_predict_rma
+forest_plot    forest_rma forest_cumul
+funnel_plot    funnel_rma
+rma_plot  plot_rma                 # plot.rma.uni / plot.rma.mh / plot.rma.peto (dispatch on the fit)
+influence_plot      plot_infl                # plot.infl.rma.uni (the result of influence())
+gosh_plot      gosh plot_gosh           # gosh.rma, plot.gosh.rma
+cumul_plot     plot_cumul               # plot.cumul.rma (cumul() itself is owned by the influence_diagnostics group)
+profile_plot   plot_profile             # plot.profile.rma (plot only)
+# infrastructure / private
+cumul_plot     cumul Cumul              # private cumul() used to verify the plots (R's cumul list); do not export over w4's
+r_graphics_funs      r_hist r_density color_ramp color_ramp_palette rgb_unit rgb_255 col2rgb abbreviate
+forest_plot    getfromenv _METAFOR      # R's .metafor$forest environment read by addpoly()
+
+# round 3 (group C)
+forest_plot.forest_default      # forest.default
+forest_plot.forest_rma          # now also predstyle 'shade' / 'dist' (predlim=, predtail=)
+funnel_plot.funnel_default      # funnel.default
+funnel_plot.funnel_rma          # now also rma.mv objects, several levels, legend=

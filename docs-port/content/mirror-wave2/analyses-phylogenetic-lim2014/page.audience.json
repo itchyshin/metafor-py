@@ -1,0 +1,82 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(the companion data packages for Python and Julia carry the same data)",
+   "python": "(the companion data package for Python carries the same data)",
+   "julia": "(the companion data package for Julia carries the same data)",
+   "span": true
+  },
+  {
+   "match": "Versions: R metafor 5.3-4 (with ape for the tree), Python metafor, Julia Metafor.",
+   "python": "Versions: R metafor 5.3-4 (with ape for the tree), Python metafor.",
+   "julia": "Versions: R metafor 5.3-4 (with ape for the tree), Julia Metafor."
+  },
+  {
+   "match": "What differs between the languages, beyond names:",
+   "python": "What differs between R and Python, beyond names:",
+   "julia": "What differs between R and Julia, beyond names:",
+   "span": true
+  },
+  {
+   "match": "- **Tree handling.**",
+   "python": "- **Tree handling.** R uses the ape package (`compute.brlen`, `vcv`). Python has `vcv_phylo`, which reads a Newick text with branch lengths and returns the matrix and the tip labels, but it has no function that adds branch lengths. The snippet therefore carries a short helper, `add_branch_lengths`, written as a nested function with a recursive reader. It was checked against ape: the matrix `A` agrees with `ape::vcv` to rounding error (table below).",
+   "julia": "- **Tree handling.** R uses the ape package (`compute.brlen`, `vcv`). Julia has `vcv_phylo`, which reads a Newick text with branch lengths and returns the matrix and the tip labels, but it has no function that adds branch lengths. The snippet therefore carries a short helper, `add_branch_lengths`, written with a small `struct Node`. It was checked against ape: the matrix `A` agrees with `ape::vcv` to rounding error (table below)."
+  },
+  {
+   "match": "- **Labelled matrix.**",
+   "python": "- **Labelled matrix.** `rma.mv` matches the rows of `A` to the species names. In R the names are the dimnames of the matrix. In Python the natural carrier is a pandas DataFrame with the species as index and columns.",
+   "julia": "- **Labelled matrix.** `rma.mv` matches the rows of `A` to the species names. In R the names are the dimnames of the matrix. In Julia it is a tuple of labels and matrix, `(tips, A)`; note the order, because `vcv_phylo` returns `(A, tips)`."
+  },
+  {
+   "match": "- **Staying in pandas.**",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **confint.** See the note under",
+   "python": "- **confint.** See the note under \"Not yet available\" below: R calls `confint` directly, and Python computes the same interval with a few lines of scipy.",
+   "julia": "- **confint.** See the note under \"Not yet available\" below: R calls `confint` directly, and Julia needs the `refit` argument."
+  },
+  {
+   "match": "(base graphics in R, matplotlib in Python, CairoMakie in Julia)",
+   "python": "(base graphics in R, matplotlib in Python)",
+   "julia": "(base graphics in R, CairoMakie in Julia)",
+   "span": true
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 69 quantities. The largest absolute difference from R in any of them is 8.3e-08;",
+   "python": "The tables above set the R value beside the Python value for 69 quantities. The largest absolute difference from R in any of them is 1.6e-08;",
+   "julia": "The tables above set the R value beside the Julia value for 69 quantities. The largest absolute difference from R in any of them is 8.3e-08;",
+   "span": true
+  },
+  {
+   "match": "by our own helper plus `vcv_phylo` in Python and Julia.",
+   "python": "by our own helper plus `vcv_phylo` in Python.",
+   "julia": "by our own helper plus `vcv_phylo` in Julia.",
+   "span": true
+  },
+  {
+   "match": "(around 1e-10 in each language)",
+   "python": "(around 1e-10 in both R and Python)",
+   "julia": "(around 1e-10 in both R and Julia)",
+   "span": true
+  },
+  {
+   "match": "needs the tighter setting in all three languages.",
+   "python": "needs the tighter setting in both R and Python.",
+   "julia": "needs the tighter setting in both R and Julia.",
+   "span": true
+  },
+  {
+   "match": "- **A warning that R does not give.**",
+   "python": "- **A warning that R does not give.** For the model with `Rscale = \"cor\"` and the unit-length tree, Python warns that some values of the matrix are larger than 1 after rescaling. R gives no such warning. The cause is rounding in the last digit of the rescaled diagonal; the fitted values are the same as in R (table above).",
+   "julia": "- **A warning that R does not give.** For the model with `Rscale = \"cor\"` and the unit-length tree, Julia warns that some values of the matrix are larger than 1 after rescaling. R gives no such warning. The cause is rounding in the last digit of the rescaled diagonal; the fitted values are the same as in R (table above)."
+  },
+  {
+   "match": "*Python:* `confint` for an `rma_mv` fit that uses `R` returns",
+   "python": "- **Not yet available.**\n  - `confint` for an `rma_mv` fit that uses `R` returns the estimate without limits and warns about convergence in Python. Tested here: the limits come back missing, while the same call works for a fit without `R`. The snippet computes the same profile interval with `scipy.optimize.brentq`, and the result matches R.\n  - There is no counterpart of `ape::compute.brlen` in Python (tested: no such function, and `vcv_phylo` stops with a clear message when the tree has no branch lengths; see `test_features.txt`). The helper `add_branch_lengths` in the snippet fills the gap for Grafen's method and for unit lengths.\n  - Everything else on this page (`vcv_phylo`, `R`, `Rscale`, the likelihood ratio test, `predict` with a back-transformation) runs in R and Python.",
+   "julia": "- **Not yet available.**\n  - `confint` for a fit that uses `R` returns no limits in Julia unless a refitting function is passed through its `refit` argument (tested: missing limits without it, limits equal to R with it, as in the snippet).\n  - There is no counterpart of `ape::compute.brlen` in Julia (tested: no such function, and `vcv_phylo` stops with a clear message when the tree has no branch lengths; see `test_features.txt`). The helper `add_branch_lengths` in the snippet fills the gap for Grafen's method and for unit lengths.\n  - Everything else on this page (`vcv_phylo`, `R`, `Rscale`, the likelihood ratio test, `predict` with a back-transformation) runs in R and Julia."
+  }
+ ]
+}

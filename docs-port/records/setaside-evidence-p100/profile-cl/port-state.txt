@@ -1,0 +1,117 @@
+port state at the start of run_py.py, 2026-12-20 07:55:17
+worktree: /Users/z3437171/local-scratch/lanes/py-p100-a/head
+metafor imported from: /Users/z3437171/local-scratch/lanes/py-p100-a/head/src/metafor/__init__.py
+
+$ git rev-parse HEAD
+
+$ git status -s
+
+
+mtimes of src/metafor/*.py (newest first):
+2026-12-20 06:24:53  vcalc.py
+2026-12-20 06:24:53  uni_methods.py
+2026-12-20 06:24:53  transf.py
+2026-12-20 06:24:53  tr_selmodel_confint_plot.py
+2026-12-20 06:24:53  tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.py
+2026-12-20 06:24:53  tr_rma_model_object_utilities.py
+2026-12-20 06:24:53  tr_r_style_printing_of_bias_heterogeneity_influence_results.py
+2026-12-20 06:24:53  tr_print_rma_mv.py
+2026-12-20 06:24:53  tr_print_permutest_gosh_profile_selmodel.py
+2026-12-20 06:24:53  tr_other_rma_mv_extractor_diagnostic_methods.py
+2026-12-20 06:24:53  tr_missing_plot_methods.py
+2026-12-20 06:24:53  tr_matreg_methods.py
+2026-12-20 06:24:53  tr_list_rma_vcovmat.py
+2026-12-20 06:24:53  tr_deltamethod_and_se_generics.py
+2026-12-20 06:24:53  tr_contrast_pair_vector_matrix_helpers.py
+2026-12-20 06:24:53  tr_confint_rma_mv.py
+2026-12-20 06:24:53  tr_Selection_model_confint_and_plot.py
+2026-12-20 06:24:53  selmodel_methods.py
+2026-12-20 06:24:53  robust_methods.py
+2026-12-20 06:24:53  robust.py
+2026-12-20 06:24:53  rma_util.py
+2026-12-20 06:24:53  rma_uni.py
+2026-12-20 06:24:53  rma_plot.py
+2026-12-20 06:24:53  rma_mv.py
+2026-12-20 06:24:53  rma_mh_peto.py
+2026-12-20 06:24:53  rma_glmm.py
+2026-12-20 06:24:53  reshape.py
+2026-12-20 06:24:53  regression_plot.py
+2026-12-20 06:24:53  radial_plot.py
+2026-12-20 06:24:53  r_sample.py
+2026-12-20 06:24:53  r_rng.py
+2026-12-20 06:24:53  r_graphics_funs.py
+2026-12-20 06:24:53  qqnorm_plot.py
+2026-12-20 06:24:53  profile_sel_methods.py
+2026-12-20 06:24:53  profile_plot.py
+2026-12-20 06:24:53  profile_ls_methods.py
+2026-12-20 06:24:53  profile_likelihood.py
+2026-12-20 06:24:53  print_rma.py
+2026-12-20 06:24:53  plot_trace.py
+2026-12-20 06:24:53  plot_render.py
+2026-12-20 06:24:53  plot_common.py
+2026-12-20 06:24:53  permutest_location_scale.py
+2026-12-20 06:24:53  mf_options.py
+2026-12-20 06:24:53  matreg_fit.py
+2026-12-20 06:24:53  likelihood_plot.py
+2026-12-20 06:24:53  labbe_plot.py
+2026-12-20 06:24:53  influence_plot.py
+2026-12-20 06:24:53  influence_diagnostics.py
+2026-12-20 06:24:53  helpers.py
+2026-12-20 06:24:53  gosh_plot.py
+2026-12-20 06:24:53  glmm_methods.py
+2026-12-20 06:24:53  glmm_cm.py
+2026-12-20 06:24:53  funnel_plot.py
+2026-12-20 06:24:53  formula_utils.py
+2026-12-20 06:24:53  forest_plot.py
+2026-12-20 06:24:53  fmt.py
+2026-12-20 06:24:53  escalc_methods.py
+2026-12-20 06:24:53  escalc.py
+2026-12-20 06:24:53  datasets.py
+2026-12-20 06:24:53  cumul_plot.py
+2026-12-20 06:24:53  conv.py
+2026-12-20 06:24:53  confint_ls_methods.py
+2026-12-20 06:24:53  bias_tests.py
+2026-12-20 06:24:53  baujat_plot.py
+2026-12-20 06:24:53  addpoly_plot.py
+2026-12-20 06:24:53  _warn.py
+2026-12-20 06:24:53  _ucminf.py
+2026-12-20 06:24:53  _solnp.py
+2026-12-20 06:24:53  _selmodel.py
+2026-12-20 06:24:53  _rtet_pnorm.py
+2026-12-20 06:24:53  _rtet.py
+2026-12-20 06:24:53  _rlm.py
+2026-12-20 06:24:53  _rlinalg.py
+2026-12-20 06:24:53  _rintegrate.py
+2026-12-20 06:24:53  _rhelp.py
+2026-12-20 06:24:53  _rformat.py
+2026-12-20 06:24:53  _rcolors.py
+2026-12-20 06:24:53  _print.py
+2026-12-20 06:24:53  _plot_utils.py
+2026-12-20 06:24:53  _permutest.py
+2026-12-20 06:24:53  _optim.py
+2026-12-20 06:24:53  _numderiv.py
+2026-12-20 06:24:53  _nmath_pt.py
+2026-12-20 06:24:53  _nmath_gamma.py
+2026-12-20 06:24:53  _nmath_dt.py
+2026-12-20 06:24:53  _nlopt.py
+2026-12-20 06:24:53  _nlminb.py
+2026-12-20 06:24:53  _nlm.py
+2026-12-20 06:24:53  _mvlinalg.py
+2026-12-20 06:24:53  _mv_optim.py
+2026-12-20 06:24:53  _metablue.py
+2026-12-20 06:24:53  _lme4_ghrule.py
+2026-12-20 06:24:53  _lme4_exact.py
+2026-12-20 06:24:53  _lbfgsb.py
+2026-12-20 06:24:53  _glmm_lme4.py
+2026-12-20 06:24:53  _glmm.py
+2026-12-20 06:24:53  _funnel.py
+2026-12-20 06:24:53  _forest.py
+2026-12-20 06:24:53  _fma.py
+2026-12-20 06:24:53  _farebrother.py
+2026-12-20 06:24:53  _display.py
+2026-12-20 06:24:53  _dfoptim.py
+2026-12-20 06:24:53  _control.py
+2026-12-20 06:24:53  _chksum.py
+2026-12-20 06:24:53  _bobyqa.py
+2026-12-20 06:24:53  _alabama.py
+2026-12-20 06:24:53  __init__.py

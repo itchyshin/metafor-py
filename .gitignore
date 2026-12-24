@@ -14,3 +14,34 @@ docs/_static/comparisons/
 /examples/bcg.jl
 /examples/phylogeny.jl
 docs/_static/bcg-forest.svg
+
+# --- added 2026-12-04 for the local snapshot commits (additive) ---
+# Built sites and their dated backups (docs-port/_build/html, html-backup-*, .doctrees): regenerable.
+docs-port/_build/
+html-backup-*/
+.doctrees/
+# Logs, caches, coverage output.
+*.log
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+Rplots.pdf
+# Editor/agent backup copies of working files.
+*.bak
+*.prev[0-9]*
+# R oracle fixtures over 5 MB: kept on disk and in the 2026-12-04 backup archive, not in git
+# (regenerate with the make_*.R scripts beside them; decide later between Git LFS and leaving out).
+/tests/port/oracle_plots/oracle-cov-forest.json.gz
+/tests/port/oracle_plots/oracle-w3-c.json.gz
+/tests/port/oracle_plots/oracle-cov-addpoly.json.gz
+/tests/port/oracle_plots/oracle-cov-forest2.json.gz
+/tests/port/oracle_plots/oracle-w3-b.json.gz
+/tests/port/oracle_tr/Missing_plot_methods_and_plot_family_exports.json
+/tests/port/plots_user_path_oracle.json.gz
+/tests/port/oracle_methods/jl-w4-permutest.json

@@ -1,0 +1,58 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "its companions in Python and Julia",
+   "span": true,
+   "python": "its companion in Python",
+   "julia": "its companion in Julia"
+  },
+  {
+   "match": "comes from running it in all three.",
+   "span": true,
+   "python": "comes from running it in both.",
+   "julia": "comes from running it in both."
+  },
+  {
+   "match": "The Julia snippet loads CairoMakie only to write the figure. ",
+   "span": true,
+   "python": "",
+   "julia": "The Julia snippet loads CairoMakie only to write the figure. "
+  },
+  {
+   "match": "In the Python and Julia calls the moderator",
+   "span": true,
+   "python": "In the Python calls the moderator",
+   "julia": "In the Julia calls the moderator"
+  },
+  {
+   "match": "The R 5.3-4 values first, then the three languages side by side.",
+   "span": true,
+   "python": "The tables show the Python value, the R 5.3-4 value and their difference.",
+   "julia": "The tables show the Julia value, the R 5.3-4 value and their difference."
+  },
+  {
+   "match": "The three figures below come from `regplot` in each language,",
+   "span": true,
+   "python": "The two figures below come from `regplot` in Python and in R,",
+   "julia": "The two figures below come from `regplot` in Julia and in R,"
+  },
+  {
+   "match": "None of the options used on this page is missing in the Python or Julia copies.",
+   "python": "None of the options used on this page is missing in the Python copy. Python's `regplot` returns a plot-data object whose prediction part is only partly populated\n(the ledger lists it as partial); the line, bands and points drawn above are complete.",
+   "julia": "None of the options used on this page is missing in the Julia copy. Julia needs the CairoMakie package installed to write the PNG file."
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  },
+  {
+   "match": "each language draws with its own graphics engine",
+   "span": true,
+   "python": "R and Python draw with their own graphics engines",
+   "julia": "R and Julia draw with their own graphics engines"
+  }
+ ]
+}

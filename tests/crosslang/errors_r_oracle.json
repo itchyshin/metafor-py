@@ -1,0 +1,1041 @@
+{
+  "meta": {
+    "metafor": "5.3.4",
+    "libpath": "/Users/z3437171/metafor-work/Rlib-5.3-4",
+    "R": "R version 4.6.0 (2026-04-24)"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "call": "escalc(\"XYZ\", ai = ai, bi = bi, ci = ci, di = di)",
+      "error": "Unknown 'measure' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "measure"]
+    },
+    {
+      "id": "E02",
+      "call": "escalc(ai = ai, bi = bi, ci = ci, di = di)",
+      "error": "Must specify an effect size or outcome measure via the 'measure' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["specify", "measure"]
+    },
+    {
+      "id": "E03",
+      "call": "escalc(\"OR\", ai = ai, bi = bi, ci = ci)",
+      "error": "Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., ai, bi, ci, di or ai, n1i, ci, n2i).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["cannot compute"]
+    },
+    {
+      "id": "E04",
+      "call": "escalc(\"OR\", ai = ai, bi = bi[-1], ci = ci, di = di)",
+      "error": "Supplied data vectors are not all of the same length.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["length"]
+    },
+    {
+      "id": "E05",
+      "call": "escalc(\"OR\", ai = c(-1, ai[-1]), bi = bi, ci = ci, di = di)",
+      "error": "One or more counts are negative.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["count.*negative"]
+    },
+    {
+      "id": "E06",
+      "call": "escalc(\"SMD\", m1i = m1, m2i = m2, sd1i = c(-1, sd1[-1]), sd2i = sd2, n1i = n1, n2i = n2)",
+      "error": "One or more standard deviations are negative.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["standard deviation.*negative"]
+    },
+    {
+      "id": "E07",
+      "call": "escalc(\"SMD\", m1i = m1, m2i = m2, sd1i = sd1, sd2i = sd2, n1i = c(-5, n1[-1]), n2i = n2)",
+      "error": "One or more group sizes are <= 0.",
+      "warnings": ["NaNs produced", "NaNs produced"],
+      "kind": "error",
+      "keys": ["group size"]
+    },
+    {
+      "id": "E08",
+      "call": "escalc(\"COR\", ri = c(1.2, ri[-1]), ni = ni)",
+      "error": "One or more correlations are > 1 or < -1.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["correlation"]
+    },
+    {
+      "id": "E09",
+      "call": "escalc(\"COR\", ri = ri, ni = c(-3, ni[-1]))",
+      "error": "One or more sample sizes are <= 0.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["sample size"]
+    },
+    {
+      "id": "E10",
+      "call": "escalc(\"PR\", xi = c(40, xi[-1]), ni = ni)",
+      "error": "One or more event counts are larger than the corresponding group sizes.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["event count|larger than"]
+    },
+    {
+      "id": "E11",
+      "call": "escalc(\"PR\", xi = xi)",
+      "error": "Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., xi, mi or xi, ni).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["cannot compute"]
+    },
+    {
+      "id": "E12",
+      "call": "escalc(\"IRR\", x1i = x1, x2i = x2, t1i = c(-100, t1[-1]), t2i = t2)",
+      "error": "One or more person-times are <= 0.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["person.?time"]
+    },
+    {
+      "id": "E13",
+      "call": "escalc(\"OR\", ai = ai, bi = bi, ci = ci, di = di, to = \"foo\")",
+      "error": "Unknown 'to' argument specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown|must be", "'to'|\\bto\\b"]
+    },
+    {
+      "id": "E14",
+      "call": "escalc(\"SMD\", m1i = m1, m2i = m2, sd1i = sd1, sd2i = sd2, n1i = n1, n2i = n2, vtype = \"XYZ\")",
+      "error": "Unknown 'vtype' argument specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vtype"]
+    },
+    {
+      "id": "E17",
+      "call": "escalc(\"UCOR\", ri = ri, ni = c(4, ni[-1]))",
+      "error": null,
+      "warnings": ["Cannot compute the bias-corrected correlation coefficient when ni <= 4."],
+      "kind": "warning",
+      "keys": ["bias.corrected|ni <= 4"]
+    },
+    {
+      "id": "E18",
+      "call": "escalc(\"OR\", ai = ai, bi = bi, ci = ci, di = di, n1i = rep(10, 6))",
+      "error": "One or more 'n1i' values are not equal to 'ai + bi'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["n1i", "ai \\+ bi|not equal"]
+    },
+    {
+      "id": "E19",
+      "call": "escalc(\"PR\", xi = xi, mi = ni - xi, ni = ni + 1)",
+      "error": "One or more 'ni' values are not equal to 'xi + mi'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["ni", "xi \\+ mi|not equal"]
+    },
+    {
+      "id": "E20",
+      "call": "escalc(\"MN\", mi = m1, sdi = sd1, ni = c(0, ni[-1]))",
+      "error": "One or more sample sizes are <= 0.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["sample size"]
+    },
+    {
+      "id": "E21",
+      "call": "escalc(\"MN\", mi = m1, sdi = c(-1, sd1[-1]), ni = ni)",
+      "error": "One or more standard deviations are negative.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["standard deviation.*negative"]
+    },
+    {
+      "id": "E22",
+      "call": "escalc(1, ai = ai, bi = bi, ci = ci, di = di)",
+      "error": "The 'measure' argument must be a character string.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["measure", "character|string"]
+    },
+    {
+      "id": "E23",
+      "call": "escalc(\"OR\", ai = ai, bi = bi, ci = ci, di = di, drop00 = \"x\")",
+      "error": "Unknown 'drop00' argument specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["drop00"]
+    },
+    {
+      "id": "E24",
+      "call": "escalc(\"OR\", ai = ai, bi = bi, ci = ci, di = di, var.names = \"a\")",
+      "error": "Argument 'var.names' must be of length 2.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["var.names", "length"]
+    },
+    {
+      "id": "E25",
+      "call": "escalc(\"ROM\", m1i = c(-10.2, m1[-1]), m2i = m2, sd1i = sd1, sd2i = sd2, n1i = n1, n2i = n2)",
+      "error": null,
+      "warnings": ["NaNs produced"],
+      "kind": "warning",
+      "keys": ["nan|invalid value"]
+    },
+    {
+      "id": "E26",
+      "call": "escalc(\"ZCOR\", ri = c(-1.5, ri[-1]), ni = ni)",
+      "error": "One or more correlations are > 1 or < -1.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["correlation"]
+    },
+    {
+      "id": "E27",
+      "call": "escalc(\"SMD\", m1i = m1, m2i = m2, sd1i = sd1, sd2i = sd2, n1i = n1, n2i = n2, correct = \"yes\")",
+      "error": "Correction method must be either 'exact' or 'approx'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["correct"]
+    },
+    {
+      "id": "E28",
+      "call": "escalc(\"PR\", xi = c(-1, xi[-1]), ni = ni)",
+      "error": "One or more counts are negative.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["count.*negative"]
+    },
+    {
+      "id": "E29",
+      "call": "escalc(\"RR\", ai = ai, bi = bi, ci = ci, di = di, vtype = \"UB\")",
+      "error": "For this outcome measure, 'vtype' must be either 'LS' or 'AV'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vtype"]
+    },
+    {
+      "id": "E30",
+      "call": "escalc(\"MD\", m1i = m1, m2i = m2, sd1i = sd1, sd2i = sd2, n1i = n1)",
+      "error": "Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, n1i, n2i).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["cannot compute"]
+    },
+    {
+      "id": "E31",
+      "call": "escalc(yi = yi)",
+      "error": "Must specify the 'vi' or 'sei' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vi|sei"]
+    },
+    {
+      "id": "E32",
+      "call": "escalc(\"COR\", ri = ri, ni = ni, vtype = \"XYZ\")",
+      "error": "Unknown 'vtype' argument specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vtype"]
+    },
+    {
+      "id": "R01",
+      "call": "rma(yi)",
+      "error": "Must specify the 'vi' or 'sei' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vi|sei", "specify"]
+    },
+    {
+      "id": "R02",
+      "call": "rma(yi, vi[-1])",
+      "error": "Length of 'yi' and 'vi' (or 'sei') are not the same.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["length", "yi", "vi"]
+    },
+    {
+      "id": "R03",
+      "call": "rma(yi, c(-0.01, vi[-1]))",
+      "error": null,
+      "warnings": ["There are outcomes with non-positive sampling variances.", "Negative sampling variances constrained to 0.", "Cannot compute Q-test, I^2, or H^2 when there are non-positive sampling variances in the data."],
+      "kind": "warning",
+      "keys": ["non-positive sampling variance"]
+    },
+    {
+      "id": "R04",
+      "call": "rma(yi, vi, method = \"XYZ\")",
+      "error": "Unknown 'method' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "method"]
+    },
+    {
+      "id": "R05",
+      "call": "rma(yi, vi, test = \"xyz\")",
+      "error": "Unknown option specified for the 'test' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["test"]
+    },
+    {
+      "id": "R07",
+      "call": "rma(c(NA, yi[-1]), vi)",
+      "error": null,
+      "warnings": ["1 study with NAs omitted from model fitting."],
+      "kind": "warning",
+      "keys": ["omitted"]
+    },
+    {
+      "id": "R08",
+      "call": "rma(c(NA, yi[-1]), vi, na.action = \"na.fail\")",
+      "error": null,
+      "warnings": ["Extra argument ('na.action') disregarded.", "1 study with NAs omitted from model fitting."],
+      "kind": "warning",
+      "keys": ["na.action", "disregarded|ignored|unknown|unexpected"]
+    },
+    {
+      "id": "R09",
+      "call": "rma(yi, vi, mods = cbind(x, 2 * x))",
+      "error": null,
+      "warnings": ["Redundant predictors dropped from the model."],
+      "kind": "warning",
+      "keys": ["redundant"]
+    },
+    {
+      "id": "R10",
+      "call": "rma(yi[1:3], vi[1:3], mods = cbind(x[1:3], c(3, 1, 7), c(2, 9, 4)))",
+      "error": "Number of parameters to be estimated is larger than the number of observations.",
+      "warnings": ["Redundant predictors dropped from the model."],
+      "kind": "error",
+      "keys": ["number of parameters|larger than the number of obs"]
+    },
+    {
+      "id": "R12",
+      "call": "rma(yi, vi, weights = c(-1, 1, 1, 1, 1, 1))",
+      "error": "Negative weights are not allowed.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["negative weight"]
+    },
+    {
+      "id": "R13",
+      "call": "rma(yi, vi, weights = c(1, 1, 1, 1, 1))",
+      "error": "Length of 'yi' and 'weights' are not the same.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["length", "weights"]
+    },
+    {
+      "id": "R14",
+      "call": "rma(yi, vi, mods = ~x, btt = 5)",
+      "error": "Non-existent coefficient(s) specified via 'btt'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["btt"]
+    },
+    {
+      "id": "R15",
+      "call": "rma(yi, vi, foo = 1)",
+      "error": null,
+      "warnings": ["Extra argument ('foo') disregarded."],
+      "kind": "warning",
+      "keys": ["foo", "disregarded|ignored|unknown|unexpected"]
+    },
+    {
+      "id": "R16",
+      "call": "rma(yi, vi, measure = \"XYZ\")",
+      "error": "Unknown 'measure' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "measure"]
+    },
+    {
+      "id": "R17",
+      "call": "rma(yi, vi, subset = c(TRUE, FALSE))",
+      "error": "Length of the 'subset' argument (2) is not of length k = 6.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["subset"]
+    },
+    {
+      "id": "R18",
+      "call": "rma(rep(NA_real_, 6), vi)",
+      "error": "Processing terminated since k = 0.",
+      "warnings": ["6 studies with NAs omitted from model fitting."],
+      "kind": "error",
+      "keys": ["k = 0|k=0|terminated"]
+    },
+    {
+      "id": "R19",
+      "call": "rma(yi, vi, scale = ~x, data = D, method = \"DL\")",
+      "error": "Location-scale models can only be fitted with ML or REML estimation.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["location-scale|ML or REML", "ML"]
+    },
+    {
+      "id": "R20",
+      "call": "rma(yi, vi, slab = c(\"a\", \"b\"))",
+      "error": "Length of the 'slab' argument (2) does not correspond to the size of the dataset (6).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["slab"]
+    },
+    {
+      "id": "R21",
+      "call": "rma(yi, vi, slab = c(NA, \"b\", \"c\", \"d\", \"e\", \"f\"))",
+      "error": "NAs in study labels.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["NA", "label|slab"]
+    },
+    {
+      "id": "R22",
+      "call": "rma(c(\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"), vi)",
+      "error": "The object/variable specified for the 'yi' argument is not numeric.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["yi", "numeric"]
+    },
+    {
+      "id": "R23",
+      "call": "rma(yi, vi, mods = c(NA, x[-1]))",
+      "error": null,
+      "warnings": ["1 study with NAs omitted from model fitting."],
+      "kind": "warning",
+      "keys": ["omitted"]
+    },
+    {
+      "id": "R24",
+      "call": "rma(yi, c(0, vi[-1]), method = \"DL\")",
+      "error": "DL estimator cannot be used when there are non-positive sampling variances in the data.",
+      "warnings": ["There are outcomes with non-positive sampling variances."],
+      "kind": "error",
+      "keys": ["DL", "non-positive"]
+    },
+    {
+      "id": "R25",
+      "call": "rma(yi, vi, tau2 = c(0.1, 0.2))",
+      "error": "Argument 'tau2' must be a scalar.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["tau2", "scalar|length|single"]
+    },
+    {
+      "id": "R26",
+      "call": "rma(yi, vi, att = 2)",
+      "error": null,
+      "warnings": ["Argument 'att' only relevant for location-scale models and hence ignored."],
+      "kind": "warning",
+      "keys": ["att", "ignored|relevant"]
+    },
+    {
+      "id": "R27",
+      "call": "rma(yi, vi, intercept = FALSE)",
+      "error": null,
+      "warnings": ["Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."],
+      "kind": "warning",
+      "keys": ["intercept"]
+    },
+    {
+      "id": "R28",
+      "call": "rma(yi, c(1e-09, vi[-1] * 100))",
+      "error": null,
+      "warnings": ["Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results."],
+      "kind": "warning",
+      "keys": ["ratio|largest"]
+    },
+    {
+      "id": "R29",
+      "call": "rma(c(yi[1:5], Inf), vi)",
+      "error": "missing value where TRUE/FALSE needed",
+      "warnings": [],
+      "kind": "error",
+      "keys": [""]
+    },
+    {
+      "id": "R30",
+      "call": "rma(yi, vi, method = \"GENQ\")",
+      "error": "Must specify the 'weights' argument when method='GENQ'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["weights", "GENQ"]
+    },
+    {
+      "id": "R31",
+      "call": "rma(yi[1:2], vi[1:2], method = \"REML\", test = \"t\", mods = cbind(c(1, 2)))",
+      "error": "Number of parameters to be estimated is larger than the number of observations.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["number of parameters|larger than the number of obs"]
+    },
+    {
+      "id": "R33",
+      "call": "rma(yi[1], vi[1], test = \"t\")",
+      "error": null,
+      "warnings": ["Setting argument test=\"z\" since k=1."],
+      "kind": "warning",
+      "keys": ["test", "k ?= ?1"]
+    },
+    {
+      "id": "M01",
+      "call": "rma.mv(yi)",
+      "error": "Must specify the 'V' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["'V'|\\bV\\b", "specify"]
+    },
+    {
+      "id": "M02",
+      "call": "rma.mv(yi, Vbad)",
+      "error": "Final variance-covariance matrix is not positive definite.",
+      "warnings": ["'V' appears to be not positive definite."],
+      "kind": "error",
+      "keys": ["positive definite"]
+    },
+    {
+      "id": "M03",
+      "call": "rma.mv(yi, diag(vi)[1:5, 1:5])",
+      "error": "Length of 'yi' (6) and the length/dimensions of 'V' (5) are not the same.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["length|dimension", "V"]
+    },
+    {
+      "id": "M04",
+      "call": "rma.mv(yi, vi, random = ~factor(esid) | study, struct = \"XYZ\", data = D)",
+      "error": "Unknown 'struct' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "struct"]
+    },
+    {
+      "id": "M05",
+      "call": "rma.mv(yi, vi, method = \"DL\")",
+      "error": "Unknown 'method' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "method"]
+    },
+    {
+      "id": "M06",
+      "call": "rma.mv(yi, vi, random = ~1 | study, test = \"xyz\", data = D)",
+      "error": "Unknown option specified for the 'test' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["test"]
+    },
+    {
+      "id": "M08",
+      "call": "rma.mv(c(NA, yi[-1]), vi, random = ~1 | study, data = D)",
+      "error": null,
+      "warnings": ["1 row with NAs omitted from model fitting."],
+      "kind": "warning",
+      "keys": ["omitted"]
+    },
+    {
+      "id": "M09",
+      "call": "rma.mv(yi, Vasym)",
+      "error": "'V' must be a symmetric matrix.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["symmetric"]
+    },
+    {
+      "id": "M10",
+      "call": "rma.mv(yi, matrix(1:12, 6, 2))",
+      "error": "'V' must be a square matrix.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["square"]
+    },
+    {
+      "id": "M11",
+      "call": "rma.mv(yi, vi, mods = cbind(x, 2 * x), random = ~1 | study, data = D)",
+      "error": null,
+      "warnings": ["Redundant predictors dropped from the model."],
+      "kind": "warning",
+      "keys": ["redundant"]
+    },
+    {
+      "id": "M12",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, foo = 1)",
+      "error": null,
+      "warnings": ["Extra argument ('foo') disregarded."],
+      "kind": "warning",
+      "keys": ["foo", "disregarded|ignored|unknown|unexpected"]
+    },
+    {
+      "id": "M13",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, sigma2 = -1)",
+      "error": "Specified value(s) of 'sigma2' must be non-negative.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["sigma2", "negative"]
+    },
+    {
+      "id": "M14",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, sigma2 = c(0.1, 0.2))",
+      "error": "Length of the 'sigma2' argument (2) does not match the actual number of variance components (1).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["sigma2", "length|number"]
+    },
+    {
+      "id": "M15",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, method = \"EE\")",
+      "error": null,
+      "warnings": ["The 'random' argument is disregaded when method=\"EE\"."],
+      "kind": "warning",
+      "keys": ["random", "disregarded|disregaded|ignored"]
+    },
+    {
+      "id": "M16",
+      "call": "rma.mv(yi, c(-0.01, vi[-1]), random = ~1 | study, data = D)",
+      "error": null,
+      "warnings": ["There are outcomes with non-positive sampling variances.", "Negative sampling variances constrained to 0.", "'V' appears to be not positive definite."],
+      "kind": "warning",
+      "keys": ["non-positive sampling variance"]
+    },
+    {
+      "id": "M17",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = Dna)",
+      "error": "No NAs allowed in variables specified in the 'random' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["NA|missing", "random"]
+    },
+    {
+      "id": "M18",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, test = \"knha\")",
+      "error": null,
+      "warnings": ["Use of the Knapp and Hartung method for 'rma.mv()' models is experimental.\nNote: This warning is only issued once per session (ignore at your peril)."],
+      "kind": "warning",
+      "keys": ["knapp|knha"]
+    },
+    {
+      "id": "M19",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, struct = \"UN\")",
+      "error": null,
+      "warnings": ["Model does not contain an '~ inner | outer' term, so 'struct' argument is disregaded."],
+      "kind": "warning",
+      "keys": ["struct"]
+    },
+    {
+      "id": "M20",
+      "call": "rma.mv(yi, vi, random = ~1 | study, data = D, intercept = FALSE)",
+      "error": null,
+      "warnings": ["Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."],
+      "kind": "warning",
+      "keys": ["intercept"]
+    },
+    {
+      "id": "P01",
+      "call": "predict(fit0, newmods = 1)",
+      "error": "Cannot specify new moderator values for models without moderators.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["moderator"]
+    },
+    {
+      "id": "P03",
+      "call": "predict(fit1, newmods = \"a\")",
+      "error": "Argument 'newmods' should only contain numeric variables.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["newmods", "numeric"]
+    },
+    {
+      "id": "P04",
+      "call": "predict(fit0, adjust = \"yes\")",
+      "error": "Argument 'adjust' must be a logical.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["adjust", "logical|bool"]
+    },
+    {
+      "id": "P05",
+      "call": "predict(fit0, prob = 0.5, adjust = TRUE)",
+      "error": "Cannot use 'prob' argument when adjust=TRUE.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["prob", "adjust"]
+    },
+    {
+      "id": "P06",
+      "call": "predict(mv0, newmods = 1)",
+      "error": "Cannot specify new moderator values for models without moderators.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["moderator"]
+    },
+    {
+      "id": "P08",
+      "call": "predict(fit0, transf = exp, targs = list(a = 1))",
+      "error": "2 arguments passed to 'exp' which requires 1",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["argument"]
+    },
+    {
+      "id": "P09",
+      "call": "predict(fit0, hetvar = \"a\")",
+      "error": "Argument 'hetvar' must be a numeric vector.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["hetvar", "numeric"]
+    },
+    {
+      "id": "C01",
+      "call": "confint(fitEE)",
+      "error": "Model does not contain a random-effects component.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["random.effects|heterogeneity"]
+    },
+    {
+      "id": "C02",
+      "call": "confint(fit0, type = \"xyz\")",
+      "error": "Unknown 'type' specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["unknown", "type"]
+    },
+    {
+      "id": "C03",
+      "call": "confint(fit0, fixed = FALSE, random = FALSE)",
+      "error": "At least one of the arguments 'fixed' and 'random' must be TRUE.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["fixed", "random"]
+    },
+    {
+      "id": "C04",
+      "call": "confint(rma(yi, c(0, vi[-1])))",
+      "error": "Cannot compute CI for tau^2 when there are non-positive sampling variances in the data.",
+      "warnings": ["There are outcomes with non-positive sampling variances.", "Cannot compute Q-test, I^2, or H^2 when there are non-positive sampling variances in the data."],
+      "kind": "error",
+      "keys": ["non-positive sampling variance"]
+    },
+    {
+      "id": "C05",
+      "call": "confint(mv0, sigma2 = 2)",
+      "error": "No such 'sigma2' component in the model.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["no such|non-existent", "sigma2"]
+    },
+    {
+      "id": "C06",
+      "call": "confint(mv0, tau2 = 1)",
+      "error": "Model does not contain any (estimated) 'tau2' components.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["tau2"]
+    },
+    {
+      "id": "C07",
+      "call": "confint(mv0, sigma2 = 1, tau2 = 1)",
+      "error": "Must specify only one of the arguments 'sigma2', 'tau2', 'rho', 'gamma2', or 'phi'.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["only one"]
+    },
+    {
+      "id": "C08",
+      "call": "confint(mvfix, sigma2 = 1)",
+      "error": "Model does not contain any (estimated) 'sigma2' components.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["sigma2"]
+    },
+    {
+      "id": "C09",
+      "call": "confint(mvEE)",
+      "error": "No components for which a CI can be obtained.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["no components|CI"]
+    },
+    {
+      "id": "C10",
+      "call": "confint(fit0, level = 150)",
+      "error": "Argument 'level' must be between 0 and 100.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["level"]
+    },
+    {
+      "id": "I01",
+      "call": "influence(rma(yi[1], vi[1]))",
+      "error": "Stopped because k = 1.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["k ?= ?1|k <= 1|terminated"]
+    },
+    {
+      "id": "I02",
+      "call": "influence(fitls)",
+      "error": "Method not available for objects of class \"rma.ls\".",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["not available|no applicable|not (yet )?implemented|not ported|is ported for|location-scale|rma\\.ls"]
+    },
+    {
+      "id": "I03",
+      "call": "influence(mv0)",
+      "error": "no applicable method for 'influence' applied to an object of class \"c('rma.mv', 'rma')\"",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["not available|no applicable|not (yet )?implemented|not ported|is ported for|no method|rma\\.mv"]
+    },
+    {
+      "id": "F01",
+      "call": "forest(fit0, xlim = 1)",
+      "error": "Argument 'xlim' must be of length 2.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["xlim", "length"]
+    },
+    {
+      "id": "F02",
+      "call": "forest(fit0, alim = 1)",
+      "error": "Argument 'alim' must be of length 2.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["alim", "length"]
+    },
+    {
+      "id": "F03",
+      "call": "forest(fit0, ilab = 1:3)",
+      "error": "Length of the 'ilab' argument (3) does not correspond to the size of the original dataset (6).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["ilab"]
+    },
+    {
+      "id": "F04",
+      "call": "forest(fit0, slab = letters[1:3])",
+      "error": "Length of the 'slab' argument (3) does not correspond to the size of the original dataset (6).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["slab"]
+    },
+    {
+      "id": "F05",
+      "call": "forest(fit0, colout = c(\"red\", \"blue\"))",
+      "error": "Length of the 'colout' argument (2) does not correspond to the size of the original dataset (6).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["colout"]
+    },
+    {
+      "id": "F06",
+      "call": "forest(fit0, shade = \"xyz\")",
+      "error": "Unknown option specified for the 'shade' argument.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["shade"]
+    },
+    {
+      "id": "F07",
+      "call": "forest(fit0, transf = exp, atransf = exp)",
+      "error": "Use either 'transf' or 'atransf' to specify a transformation (not both).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["transf", "atransf"]
+    },
+    {
+      "id": "F08",
+      "call": "forest(fit0, annosym = c(\"[\", \",\"))",
+      "error": "Argument 'annosym' must be a vector of length 3 (or 4 or 5).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["annosym", "length"]
+    },
+    {
+      "id": "F09",
+      "call": "forest(fit0, showweights = \"yes\")",
+      "error": "'arg' should be one of “diagonal”, “rowsum”",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["showweights|diagonal|rowsum|logical"]
+    },
+    {
+      "id": "F10",
+      "call": "forest(fit1, addpred = TRUE, predstyle = \"dist\")",
+      "error": null,
+      "warnings": ["Argument 'predstyle' not relevant for meta-regression models."],
+      "kind": "warning",
+      "keys": ["predstyle", "meta-regression"]
+    },
+    {
+      "id": "F11",
+      "call": "forest(fit0, at = c(NA, 1))",
+      "error": "Argument 'at' cannot contain NAs.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["at", "NA"]
+    },
+    {
+      "id": "F12",
+      "call": "forest(fit0, textpos = 1)",
+      "error": "Argument 'textpos' must be of length 2.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["textpos", "length"]
+    },
+    {
+      "id": "F13",
+      "call": "forest(fit0, olim = 1)",
+      "error": "Argument 'olim' must be of length 2.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["olim", "length"]
+    },
+    {
+      "id": "F14",
+      "call": "forest(fit0, order = \"xyz\")",
+      "error": "'arg' should be one of “rev”, “est”, “obs”, “yi”, “fit”, “prec”, “vi”, “resid”, “rstandard”, “abs.resid”, “abs.rstandard”",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["order|should be one of"]
+    },
+    {
+      "id": "F15",
+      "call": "forest(fit0, header = 1)",
+      "error": "Argument 'header' must either be a logical or character vector.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["header"]
+    },
+    {
+      "id": "V01",
+      "call": "vcalc(vi)",
+      "error": "Must specify the 'cluster' variable.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["cluster"]
+    },
+    {
+      "id": "V02",
+      "call": "vcalc(cluster = study)",
+      "error": "Must specify the 'vi' variable.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["vi"]
+    },
+    {
+      "id": "V03",
+      "call": "vcalc(vi, study, obs = esid)",
+      "error": "Must specify 'rho' when 'obs' is specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["rho", "obs"]
+    },
+    {
+      "id": "V04",
+      "call": "vcalc(vi, study, obs = esid, rho = 1.5)",
+      "error": "All correlations specified via 'rho' must be in [-1,1].",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["rho", "-1"]
+    },
+    {
+      "id": "V05",
+      "call": "vcalc(vi, study[-1], obs = esid, rho = 0.5)",
+      "error": "Length of the variable specified via 'cluster' (5) does not match the length of 'vi' (6).",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["cluster", "length"]
+    },
+    {
+      "id": "V06",
+      "call": "vcalc(vi, c(NA, study[-1]), obs = esid, rho = 0.5)",
+      "error": "No missing values allowed in 'cluster' variable.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["missing|NA", "cluster"]
+    },
+    {
+      "id": "V07",
+      "call": "vcalc(vi, study, time1 = x)",
+      "error": "Must specify 'phi' when 'time1' and/or 'time2' is specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["phi"]
+    },
+    {
+      "id": "V08",
+      "call": "vcalc(vi, study, time1 = x, phi = 1.5)",
+      "error": "Value of argument 'phi' must be in [-1,1].",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["phi"]
+    },
+    {
+      "id": "V09",
+      "call": "vcalc(vi, study, time2 = x, phi = 0.5)",
+      "error": "Either specify only 'time1', both 'time1' and 'time2', or neither.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["time1", "time2"]
+    },
+    {
+      "id": "V10",
+      "call": "vcalc(vi, study, type = c(1, 2, 1, 2, 1, 2))",
+      "error": "Must specify 'rho' when 'type' is specified.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["rho", "type"]
+    },
+    {
+      "id": "V11",
+      "call": "vcalc(vi, cl3, obs = esid, rho = -0.9)",
+      "error": null,
+      "warnings": ["The var-cov matrix appears to be not positive definite in cluster 1.", "The var-cov matrix appears to be not positive definite in cluster 2."],
+      "kind": "warning",
+      "keys": ["positive definite"]
+    },
+    {
+      "id": "V12",
+      "call": "vcalc(vi, study, grp2 = c(1, 2, 1, 2, 1, 2))",
+      "error": "Either specify only 'grp1', both 'grp1' and 'grp2', or neither.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["grp1", "grp2"]
+    },
+    {
+      "id": "V13",
+      "call": "vcalc(vi, study, w2 = n1)",
+      "error": "Either specify only 'w1', both 'w1' and 'w2', or neither.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["w1", "w2"]
+    },
+    {
+      "id": "V14",
+      "call": "vcalc(vi, study, obs = c(NA, esid[-1]), rho = 0.5)",
+      "error": "No missing values allowed in 'obs' variable.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["missing|NA", "obs"]
+    },
+    {
+      "id": "V15",
+      "call": "vcalc(vi, study, time1 = c(\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"), phi = 0.5)",
+      "error": "The object/variable specified for the 'time1' argument is not numeric.",
+      "warnings": [],
+      "kind": "error",
+      "keys": ["time1", "numeric"]
+    }
+  ]
+}

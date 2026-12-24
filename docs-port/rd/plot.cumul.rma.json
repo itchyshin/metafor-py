@@ -1,0 +1,256 @@
+{
+  "topic": "plot.cumul.rma",
+  "title": "Plot Method for 'cumul.rma' Objects",
+  "r_functions": [
+    "plot.cumul.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "plot_cumul",
+        "r_name": "plot.cumul.rma",
+        "signature": "plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=None, transf=None, atransf=None, targs=None, digits=None, cols=None, grid=True, pch=19, cex=1, lwd=2, draw=True, ax=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to plot objects of class \"cumul.rma\".",
+  "usage": [
+    "plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=None, transf=None, atransf=None, targs=None, digits=None, cols=None, grid=True, pch=19, cex=1, lwd=2, draw=True, ax=None, **ddd)",
+    "plot_cumul(sav, yaxis=\"I2\", ylim=[0, 100], transf=np.exp, xlim=[0.25, 0.55], lwd=5, cex=1.5, cols=[\"green\", \"blue\", \"red\"])"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "An object of class \"cumul.rma\" obtained with cumul.",
+      "availability": "available",
+      "note": "The result of cumul(res, order=...)."
+    },
+    {
+      "r_name": "yaxis",
+      "native_name": "yaxis",
+      "default": "None",
+      "description": "Either \"tau2\", \"tau\", \"I2\", or \"H2\" to specify what values should be placed on the y-axis. See 'Details'.",
+      "availability": "available",
+      "note": "None means \"tau2\" for random-effects models and \"I2\" otherwise."
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+      "availability": "available",
+      "note": "A pair of numbers."
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.",
+      "availability": "available",
+      "note": "A pair of numbers."
+    },
+    {
+      "r_name": "xlab",
+      "native_name": "xlab",
+      "default": "None",
+      "description": "Title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylab",
+      "native_name": "ylab",
+      "default": "None",
+      "description": "Title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "at",
+      "native_name": "at",
+      "default": "None",
+      "description": "Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "transf",
+      "native_name": "transf",
+      "default": "None",
+      "description": "Optional argument to specify a function to transform the pooled estimates (e.g., transf=exp). If unspecified, no transformation is used.",
+      "availability": "available",
+      "note": "A callable, for example np.exp."
+    },
+    {
+      "r_name": "atransf",
+      "native_name": "atransf",
+      "default": "None",
+      "description": "Optional argument to specify a function to transform the x-axis labels (e.g., atransf=exp). If unspecified, no transformation is used.",
+      "availability": "available",
+      "note": "Use either transf or atransf, not both."
+    },
+    {
+      "r_name": "targs",
+      "native_name": "targs",
+      "default": "None",
+      "description": "Optional arguments needed by the function specified via transf or atransf.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a vector of two integers, the first to specify the number of decimal places for the x-axis, the second for the y-axis labels (e.g., digits=c(2,3)). If unspecified, the function tries to set the argument to some sensible values.",
+      "availability": "available",
+      "note": "An int or a pair such as (2, 3). R distinguishes 2L (an integer: trailing zeros of the axis labels are dropped) from 2 (a double: they are kept), and Python makes the same distinction. When digits is not given, R's integer defaults apply (zeros dropped). A plain Python int or float that you pass (digits=1) is read as R's double and keeps the zeros (-1.0, -0.5, 0.0); a NumPy integer such as numpy.int32(1) is read as R's 1L and drops them (-1, -0.5, 0). Only the axis labels are affected. This changes the labels of calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction."
+    },
+    {
+      "r_name": "cols",
+      "native_name": "cols",
+      "default": "None",
+      "description": "Vector with two or more colors for visualizing the order of the cumulative results.",
+      "availability": "available",
+      "note": "A list of color names."
+    },
+    {
+      "r_name": "grid",
+      "native_name": "grid",
+      "default": "True",
+      "description": "Logical to specify whether a grid should be added to the plot. Can also be a color name.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "19",
+      "description": "Plotting symbol to use. By default, a filled circle is used.",
+      "availability": "available",
+      "note": "R's symbol codes."
+    },
+    {
+      "r_name": "cex",
+      "native_name": "cex",
+      "default": "1",
+      "description": "Symbol expansion factor.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lwd",
+      "native_name": "lwd",
+      "default": "2",
+      "description": "Line width.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "",
+      "description": "Other arguments.",
+      "availability": "available",
+      "note": "Accepts addgrid (same as grid) and at_lab (labels for the at positions); other names raise an error. Further R graphics parameters are not available in Python yet."
+    },
+    {
+      "r_name": "",
+      "native_name": "draw",
+      "default": "True",
+      "description": "Draw the plot with matplotlib. With False, only the drawing instructions and the data are returned.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "",
+      "native_name": "ax",
+      "default": "None",
+      "description": "A matplotlib Axes to draw into; a new figure is used when None.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The function can be used to visualize the results from a cumulative meta-analysis as obtained with the cumul function.",
+    "The plot shows the pooled estimate on the x-axis and some measure of heterogeneity on the y-axis in the cumulative order of the results in the \"cumul.rma\" object. By default, $\\tau^2$ is shown on the y-axis for a random-effects model and $I^2$ otherwise, but one can also use argument yaxis to specify the measure of heterogeneity to place on the y-axis.",
+    "The color gradient of the points/lines indicates the order of the cumulative results (by default, light gray at the beginning, dark gray at the end). A different set of colors can be chosen via the cols argument."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "cumul"
+  ],
+  "examples": {
+    "file": "examples/rd/plot.cumul.rma.py",
+    "note": "The example uses cumul() to make the object passed to plot_cumul."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "Draws the plot (when draw=True) and returns the data that R returns invisibly (estim, yval, col) together with the drawing instructions (trace).",
+        "fields": [
+          {
+            "r_name": "estim",
+            "native_name": "estim",
+            "description": "the (possibly transformed) pooled estimates plotted on the x-axis."
+          },
+          {
+            "r_name": "yval",
+            "native_name": "yval",
+            "description": "the heterogeneity values plotted on the y-axis."
+          },
+          {
+            "r_name": "col",
+            "native_name": "col",
+            "description": "the colors used for the points."
+          },
+          {
+            "r_name": "",
+            "native_name": "trace",
+            "description": "the drawing instructions."
+          }
+        ]
+      }
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "yaxis",
+    "xlim",
+    "ylim",
+    "xlab",
+    "ylab",
+    "at",
+    "transf",
+    "atransf",
+    "targs",
+    "digits",
+    "cols",
+    "grid",
+    "pch",
+    "cex",
+    "lwd",
+    "..."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "but the three implementations follow",
+   "span": true,
+   "python": "but the two implementations follow",
+   "julia": "but the two implementations follow"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+record	case id	rule	gap at worst element	R max move at that element	seeds	seeds with R NA at a failing element	verdict
+biasall_hettest	uk2_REML/hettest/boot=False	R1			20	12	R1 (NA flip of R at the failing element(s))
+biasall_hettest	uk2_REML/hettest/boot=False,test=wald	R1			20	10	R1 (NA flip of R at the failing element(s))

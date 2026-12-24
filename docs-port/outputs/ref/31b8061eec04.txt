@@ -1,0 +1,4 @@
+{'check': True, 'silent': False, 'space': True, 'theme': 'default'}
+True
+{'check': True, 'silent': False, 'space': False, 'theme': 'default'}
+{'check': True, 'silent': False, 'space': True, 'theme': 'default'}

@@ -1,0 +1,77 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "6. Compare the numbers behind the curves",
+   "python": "6. Compare the numbers behind the curves with R.",
+   "julia": "6. Compare the numbers behind the curves with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "These snippets run on their own once the package and its metadat companion",
+   "python": "These snippets run on their own once the package and its metadat companion are installed. The scripts that produced the saved results (`plots-profile-likelihood-multilevel.R`, `plots-profile-likelihood-multilevel.py`) run these snippets and\nadditionally write the numbers to a results file. In Python the plot function is `mf.plot_profile(profile_object)` (R calls `plot` on the profile object); it\nreturns the recorded drawing, and the figure is a matplotlib figure.",
+   "julia": "These snippets run on their own once the package and its metadat companion are installed. The scripts that produced the saved results (`plots-profile-likelihood-multilevel.R`, `plots-profile-likelihood-multilevel.jl`) run these snippets and\nadditionally write the numbers to a results file. In Julia the plot function is `plot_profile(profile_object; ...)` (R calls `plot` on the profile object); it\nreturns the recorded drawing, and the figure is drawn by CairoMakie.",
+   "_by": "split2"
+  },
+  {
+   "match": "All variance components of the three-level model in one call",
+   "python": "All variance components of the three-level model in one call (R, Python). The dotted horizontal lines are the maximum and the cut-off of the 95% confidence interval; the dotted vertical line is the estimate.",
+   "julia": "All variance components of the three-level model in one call (R, Julia). The dotted horizontal lines are the maximum and the cut-off of the 95% confidence interval; the dotted vertical line is the estimate.",
+   "_by": "split2"
+  },
+  {
+   "match": "The three components of the multivariate model (R, Python, Julia):",
+   "python": "The three components of the multivariate model (R, Python):",
+   "julia": "The three components of the multivariate model (R, Julia):",
+   "_by": "split2"
+  },
+  {
+   "match": "The correlation alone, profiled from -0.5",
+   "python": "The correlation alone, profiled from -0.5 to 0.99 in 15 steps (R, Python):",
+   "julia": "The correlation alone, profiled from -0.5 to 0.99 in 15 steps (R, Julia):",
+   "_by": "split2"
+  },
+  {
+   "match": "The package figures of Python and Julia show the right points",
+   "python": "The package figure of Python shows the right points and lines but is plain (see What each language provides). The tidier version of the same profiles below is drawn in each language from the profile\nobject with that language's own plotting code (base graphics, matplotlib), one panel per component in a row, with the component named on the axis:",
+   "julia": "The package figure of Julia shows the right points and lines but is plain (see What each language provides). The tidier version of the same profiles below is drawn in each language from the profile\nobject with that language's own plotting code (base graphics, Makie), one panel per component in a row, with the component named on the axis:",
+   "_by": "split2"
+  },
+  {
+   "match": "it is the same approximation in all three languages",
+   "python": "The 95% limits of each component as reported by `confint`, and, for the components whose profile crosses the cut-off line inside the grid, the crossing found by interpolating the grid. The crossing is an approximation\n(the grid has 20 points), so it differs a little from the interval; it is the same approximation in both languages.",
+   "julia": "The 95% limits of each component as reported by `confint`, and, for the components whose profile crosses the cut-off line inside the grid, the crossing found by interpolating the grid. The crossing is an approximation\n(the grid has 20 points), so it differs a little from the interval; it is the same approximation in both languages.",
+   "_by": "split2"
+  },
+  {
+   "match": "The tables compare 99 quantities.",
+   "python": "The tables compare 99 quantities. The largest absolute difference from R in any of them is 3.1e-08; none differs by more than 1e-6. The tolerance for the check column is 1e-6.\nOne grid point of the correlation profile over the chosen range (15 steps from -0.5 to 0.99) needs a note: at a correlation of -0.39357 the model fit\ndid not give a value in R or in Python (the grid point is `NA`). All other grid points, including the other 14 of this grid, agree. The row for the sum of the log-likelihoods is left out of that table for this reason. Every value was produced by the scripts in this folder and written to\n`results_R.json` and `results_Python.json`.",
+   "julia": "The tables compare 99 quantities. The largest absolute difference from R in any of them is 1.0e+00; 1 quantity differs by more than 1e-6. The tolerance for the check column is 1e-6.\nThe quantity that differs is in this table: Profile: Correlation over a chosen range (15 steps from -0.5 to 0.99). The cause is one grid point of the correlation profile over the chosen range: at a correlation of -0.39357 the model fit\ndid not give a value in R (the grid point is `NA`), while Julia fitted it and gave a log-likelihood of 4.0785, which lies between the values at its two neighbours on the grid (3.9460 at -0.5 and 4.5810 at -0.28714).\nAll other grid points, including the other 14 of this grid, agree. The row for the sum of the log-likelihoods is left out of that table for this reason. Every value was produced by the scripts in this folder and written to\n`results_R.json` and `results_Julia.json`.",
+   "_by": "split2"
+  },
+  {
+   "match": "Profiling several components in one call",
+   "python": "Profiling several components in one call, `profile(res)` with no component named, works in R and Python, as does `profile(res, tau2 = 1)`, `profile(res, rho = 1)` and `confint` for the same components (checked by running each). An earlier\nnote of ours that said the plot of a profile with several components was missing in Python is out of date. What differs is how it is drawn, and these are differences of finish, found by looking at the figures:",
+   "julia": "Profiling several components in one call, `profile(res)` with no component named, works in R and Julia, as does `profile(res, tau2 = 1)`, `profile(res, rho = 1)` and `confint` for the same components (checked by running each). An earlier\nnote of ours that said the plot of a profile with several components was missing in Julia is out of date. What differs is how it is drawn, and these are differences of finish, found by looking at the figures:",
+   "_by": "split2"
+  },
+  {
+   "match": "- **Python.** `plot_profile` draws every component",
+   "python": "keep",
+   "julia": "drop",
+   "_by": "split2"
+  },
+  {
+   "match": "- **Julia.** `plot_profile` also draws the panels",
+   "python": "drop",
+   "julia": "- **Julia.** `plot_profile` draws the panels in one column, without a connecting line, and the panel titles and axis labels of variance components appear as the raw expression text (for example `\"Profile Plot for\" ~ sigma[1]^2`) instead of typeset symbols; the correlation panel is typeset.",
+   "_by": "split2"
+  },
+  {
+   "match": "The numbers behind the plots are the same in all three languages",
+   "python": "The numbers behind the plots are the same in R and Python, so the tidy figures above, drawn from the profile objects, are a way round these finishing differences until the package figures are improved.",
+   "julia": "The numbers behind the plots are the same in R and Julia, so the tidy figures above, drawn from the profile objects, are a way round these finishing differences until the package figures are improved.",
+   "_by": "split2"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+nlminb (default) | fits | estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960
+Nelder-Mead | fits | estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960
+BFGS | fits | estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960
+L-BFGS-B | fits | estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960

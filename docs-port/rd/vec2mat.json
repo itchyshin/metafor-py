@@ -1,0 +1,86 @@
+{
+  "topic": "vec2mat",
+  "title": "Convert a Vector into a Square Matrix",
+  "r_functions": [
+    "vec2mat"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "vec2mat",
+        "r_name": "vec2mat",
+        "signature": "vec2mat(x, diag=False, corr=None, dimnames=None)"
+      }
+    ]
+  },
+  "description": "Function to convert a vector into a square matrix by filling up the lower triangular part of the matrix.",
+  "usage": [
+    "vec2mat(x, diag=False, corr=None, dimnames=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "a vector of the correct length.",
+      "availability": "available",
+      "note": "a list or numpy array; None values become NaN."
+    },
+    {
+      "r_name": "diag",
+      "native_name": "diag",
+      "default": "False",
+      "description": "logical to specify whether the vector also contains the diagonal values of the lower triangular part of the matrix (the default is `False`).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "corr",
+      "native_name": "corr",
+      "default": "None (meaning `not diag`)",
+      "description": "logical to specify whether the diagonal of the matrix should be replaced with 1's (the default is to do this when `diag=False`).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "dimnames",
+      "native_name": "dimnames",
+      "default": "None",
+      "description": "optional vector of the correct length with the dimension names of the matrix.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The values in `x` are filled into the lower triangular part of a square matrix with the appropriate dimensions (which are determined based on the length of `x`). If `diag=True`, then `x` is assumed to also contain the diagonal values of the lower triangular part of the matrix. If `corr=True`, then the diagonal of the matrix is replaced with 1's. The values are filled column by column, as in R, and the upper triangle mirrors the lower one."
+  ],
+  "value": {
+    "summary": "A matrix (an `RArray`, which carries the row and column names given via `dimnames`).",
+    "fields": []
+  },
+  "note": "",
+  "references": [],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/vec2mat.py",
+    "note": "Each example of the R help page is run in Python, in the same order: `1:6` with `corr=False`, `0.2` to `0.7` with `corr=True`, `1:10` with `diag=True`, and `1:6` with dimension names A to D."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "diag",
+    "corr",
+    "dimnames"
+  ]
+}

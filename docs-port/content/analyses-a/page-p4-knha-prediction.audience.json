@@ -1,0 +1,23 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "agree across the three languages; the largest absolute difference from R is 2.9e-12.",
+   "span": true,
+   "python": "agree between R and Python; the largest absolute difference from R is 2.9e-12.",
+   "julia": "agree between R and Julia; the largest absolute difference from R is 2.8e-13."
+  },
+  {
+   "match": "in all three fits",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "All three languages follow the same rule, which is why the numbers agree.",
+   "span": true,
+   "python": "Python follows the same rule as R, which is why the numbers agree.",
+   "julia": "Julia follows the same rule as R, which is why the numbers agree."
+  }
+ ]
+}

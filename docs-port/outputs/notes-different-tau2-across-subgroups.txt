@@ -1,0 +1,69 @@
+
+Mixed-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0539 (SE = 0.0216)
+tau (square root of estimated tau^2 value):             0.2322
+I^2 (residual heterogeneity / unaccounted variability): 59.15%
+H^2 (unaccounted variability / sampling variability):   2.45
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 102.0036, p-val < .0001
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 5.9748, p-val = 0.1128
+
+Model Results:
+
+                estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt           0.2639  0.0898   2.9393  0.0033   0.0879   0.4399  ** 
+factor(grade)2   -0.3727  0.1705  -2.1856  0.0288  -0.7069  -0.0385   * 
+factor(grade)3    0.0248  0.1364   0.1821  0.8555  -0.2425   0.2922     
+factor(grade)4   -0.0155  0.1160  -0.1338  0.8935  -0.2429   0.2118     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+grade 1 k = 11 tau2 = 0.04117509064845165
+grade 2 k = 6 tau2 = 0.04208495924289779
+grade 3 k = 10 tau2 = 0.11501147203964793
+grade 4 k = 21 tau2 = 0.043375074505311674
+
+Multivariate Meta-Analysis Model (k = 48; method: REML)
+
+Variance Components:
+
+outer factor: id    (nlvls = 48)
+inner factor: grade (nlvls = 4)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0412  0.2029     11     no      1 
+tau^2.2    0.0421  0.2051      6     no      2 
+tau^2.3    0.1150  0.3391     10     no      3 
+tau^2.4    0.0434  0.2083     21     no      4 
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 102.0036, p-val < .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 28.0921, p-val < .0001
+
+Model Results:
+
+                estimate      se     zval    pval    ci.lb   ci.ub      
+factor(grade)1    0.2571  0.0823   3.1245  0.0018   0.0958  0.4184   ** 
+factor(grade)2   -0.0998  0.1367  -0.7302  0.4653  -0.3678  0.1682      
+factor(grade)3    0.3111  0.1300   2.3931  0.0167   0.0563  0.5660    * 
+factor(grade)4    0.2409  0.0694   3.4741  0.0005   0.1050  0.3769  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+<ListRma pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, tau2_level, slab, digits, method, transf, pred_type, pi_dist, pi_se>
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE 
+Full     8 47.0912 61.3647 51.2055 -15.5456               102.0036 
+Reduced  5 42.2069 51.1278 43.7858 -16.1034 1.1157 0.7733 102.0036 
+
+tau2 by grade (location-scale model): [0.04117552 0.04208403 0.11501077 0.04337434]
+<permutest.rma.ls pval=[0.22  0.085 0.725 0.94 ] pval_alpha=[0.015 0.81  0.185 0.905]>

@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_dtou2",
+   "out": ""
+  },
+  {
+   "src": "d = np.array([0.2, 0.5, 0.8])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_dtou2(d))",
+   "out": "[0.53982784 0.59870633 0.65542174]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

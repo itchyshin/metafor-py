@@ -1,0 +1,120 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, predict, conv_fivenum",
+   "out": ""
+  },
+  {
+   "src": "from metafor._rhelp import R_NA",
+   "out": ""
+  },
+  {
+   "src": "def na(*v):\n    return np.array([R_NA if x is None else float(x) for x in v], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "def mkdat(q3=(None, 10, 10, None), mx=(14, None, 14, None)):\n    return dict(case=na(1, 2, 3, None), min=na(2, None, 2, None), q1=na(None, 4, 4, None), median=na(6, 6, 6, None),\n                q3=na(*q3), max=na(*mx), mean=na(None, None, None, 7.0), sd=na(None, None, None, 4.2),\n                n=na(20, 20, 20, 20))",
+   "out": ""
+  },
+  {
+   "src": "def attrs_of(dat, col):\n    # R: data.frame(attributes(dat$mean)); the per-column attributes tval and crit\n    ca = getattr(dat, \"col_attrs\", None) or {}\n    return {k: np.round(np.asarray(v, float), 3) for k, v in ca.get(col, {}).items() if k in (\"tval\", \"crit\")}",
+   "out": ""
+  },
+  {
+   "src": "dat = mkdat()",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}\n"
+  },
+  {
+   "src": "dat = conv_fivenum(min=\"min\", q1=\"q1\", median=\"median\", q3=\"q3\", max=\"max\", n=\"n\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   case  min   q1  median    q3   max      mean        sd     n\n0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0\n1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0\n2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0\n3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0\n"
+  },
+  {
+   "src": "print(attrs_of(dat, \"mean\"))",
+   "out": "{'tval': array([0.333, 0.333, 0.491,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}\n"
+  },
+  {
+   "src": "dat = escalc(measure=\"CVLN\", mi=\"mean\", sdi=\"sd\", ni=\"n\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n  case min q1 median q3 max     mean       sd  n      yi     vi \n1    1   2 NA      6 NA  14 6.594468 3.211576 20 -0.6932 0.0382 \n2    2  NA  4      6 10  NA 6.719500 4.787076 20 -0.3128 0.0517 \n3    3   2  4      6 10  14 6.938841 3.679435 20 -0.6081 0.0404 \n4   NA  NA NA     NA NA  NA 7.000000 4.200000 20 -0.4845 0.0443 \n\n"
+  },
+  {
+   "src": "res = None",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nEqual-Effects Model (k = 4)\n\nI^2 (total heterogeneity / total variability):   0.00%\nH^2 (total variability / sampling variability):  0.60\n\nTest for Heterogeneity:\nQ(df = 3) = 1.7974, p-val = 0.6155\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.5405  0.1038  -5.2092  <.0001  -0.7439  -0.3372  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(predict(res, transf=np.exp, digits=2))",
+   "out": "\n   pred  ci.lb  ci.ub \n 0.5824 0.4753 0.7138 \n\n"
+  },
+  {
+   "src": "dat = mkdat()",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}\n"
+  },
+  {
+   "src": "print(conv_fivenum(min=\"min\", q1=\"q1\", median=\"median\", q3=\"q3\", max=\"max\", n=\"n\", data=dat).to_pandas())",
+   "out": "   case  min   q1  median    q3   max      mean        sd     n\n0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0\n1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0\n2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0\n3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0\n"
+  },
+  {
+   "src": "dat = mkdat(q3=(None, 10, 14, None), mx=(14, None, 20, None))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 14., nan]), 'max': array([14., nan, 20., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}\n"
+  },
+  {
+   "src": "dat = conv_fivenum(min=\"min\", q1=\"q1\", median=\"median\", q3=\"q3\", max=\"max\", n=\"n\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   case  min   q1  median    q3   max      mean        sd     n\n0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0\n1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0\n2   3.0  2.0  4.0     6.0  14.0  20.0       NaN       NaN  20.0\n3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0\n"
+  },
+  {
+   "src": "print(attrs_of(dat, \"mean\"))",
+   "out": "{'tval': array([0.333, 0.333, 0.818,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}\n"
+  },
+  {
+   "src": "dat = conv_fivenum(min=\"min\", q1=\"q1\", median=\"median\", q3=\"q3\", max=\"max\", n=\"n\", data=dat,\n                   dist=[\"norm\", \"norm\", \"lnorm\", \"norm\"], replace=\"all\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "   case  min   q1  median    q3   max      mean        sd     n\n0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0\n1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0\n2   3.0  2.0  4.0     6.0  14.0  20.0  8.758702  6.740320  20.0\n3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0\n"
+  },
+  {
+   "src": "print(attrs_of(dat, \"mean\"))",
+   "out": "{'tval': array([0.333, 0.333, 0.353,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

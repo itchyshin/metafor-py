@@ -1,0 +1,197 @@
+{
+  "topic": "methods.matreg",
+  "title": "Extractor Functions for Matreg Objects",
+  "r_functions": [
+    "coef.matreg",
+    "vcov.matreg",
+    "sigma.matreg",
+    "confint.matreg",
+    "print.confint.matreg",
+    "logLik.matreg",
+    "AIC.matreg",
+    "BIC.matreg"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "Matreg.coef",
+        "r_name": "coef.matreg",
+        "signature": "res.coef()"
+      },
+      {
+        "native_name": "Matreg.vcov",
+        "r_name": "vcov.matreg",
+        "signature": "res.vcov()"
+      },
+      {
+        "native_name": "Matreg.sigma",
+        "r_name": "sigma.matreg",
+        "signature": "res.sigma(REML=True)"
+      },
+      {
+        "native_name": "Matreg.logLik",
+        "r_name": "logLik.matreg",
+        "signature": "res.logLik(REML=False)"
+      },
+      {
+        "native_name": "Matreg.AIC",
+        "r_name": "AIC.matreg",
+        "signature": "res.AIC(REML=False)"
+      },
+      {
+        "native_name": "Matreg.BIC",
+        "r_name": "BIC.matreg",
+        "signature": "res.BIC(REML=False)"
+      },
+      {
+        "native_name": "confint_matreg",
+        "r_name": "confint.matreg",
+        "signature": "confint_matreg(object, parm=None, level=None, digits=None)"
+      },
+      {
+        "native_name": "print_confint_matreg",
+        "r_name": "print.confint.matreg",
+        "signature": "print_confint_matreg(x, digits=None, file=None)"
+      }
+    ]
+  },
+  "description": "Various extractor functions for objects of class Matreg (R class \"matreg\").",
+  "usage": [
+    "res.coef()",
+    "res.vcov()",
+    "res.sigma(REML=True)",
+    "res.logLik(REML=False)",
+    "res.AIC(REML=False)",
+    "res.BIC(REML=False)",
+    "confint_matreg(object, parm=None, level=None, digits=None)",
+    "print_confint_matreg(x, digits=None, file=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "object",
+      "native_name": "self / object",
+      "default": null,
+      "description": "a fitted model of class Matreg (from matreg()).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "REML",
+      "native_name": "REML",
+      "default": "True for sigma, False otherwise",
+      "description": "logical whether the returned value should be based on ML or REML estimation.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "k",
+      "native_name": null,
+      "default": null,
+      "description": "numeric value to specify the penalty per parameter. The default (k=2) is the classical AIC.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet; the AIC is always the classical one (k=2)."
+    },
+    {
+      "r_name": "correct",
+      "native_name": null,
+      "default": null,
+      "description": "logical to specify whether the regular (default) or corrected (i.e., AICc) should be extracted.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet."
+    },
+    {
+      "r_name": "parm",
+      "native_name": "parm",
+      "default": "None",
+      "description": "this argument is here for compatibility with the generic confint function, but is (currently) ignored.",
+      "availability": "available",
+      "note": "Accepted and ignored (with a warning), as in R."
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "None",
+      "description": "numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the results should be rounded. If unspecified, the default is to take the value from the object.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class ConfintMatreg (R class \"confint.matreg\").",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "No other arguments are accepted."
+    },
+    {
+      "r_name": null,
+      "native_name": "file",
+      "default": "None",
+      "description": "file-like object to print to (default sys.stdout).",
+      "availability": "available",
+      "note": "Native argument of print_confint_matreg."
+    }
+  ],
+  "details": [
+    "The coef method extracts the estimated (standardized) regression coefficients from Matreg objects. The vcov method extracts the corresponding variance-covariance matrix (note: the se() function can also be used to extract the standard errors). The confint_matreg() function extracts the confidence intervals.",
+    "Under the 'Regular R Matrix' case (see matreg), the sigma method extracts the square root of the estimated error variance (by default, based on the unbiased estimate of the error variance). The logLik, AIC, and BIC methods extract the corresponding values (note: for compatibility with the behavior for lm objects in R, these values are based by default on ML estimation).",
+    "In Python these are called as methods of the fitted object: res.coef(), res.vcov(), res.sigma(), res.logLik(), res.AIC(), res.BIC(); the module-level coef(), vcov(), logLik(), AIC() and BIC() functions are for fitted rma models."
+  ],
+  "value": {
+    "summary": "Depending on the function, either a vector, a matrix, or a scalar with the extracted value(s).",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "matreg",
+    "predict_matreg"
+  ],
+  "examples": {
+    "file": "examples/rd/methods.matreg.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "object",
+    "REML",
+    "k",
+    "correct",
+    "parm",
+    "level",
+    "digits",
+    "x",
+    "..."
+  ]
+}

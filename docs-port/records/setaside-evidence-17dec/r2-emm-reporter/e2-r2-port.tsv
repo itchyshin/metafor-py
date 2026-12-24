@@ -1,0 +1,27 @@
+case	item	value
+emm/slots/e_mh	class of the fit	RmaMh
+emm/slots/e_mh	coef(fit)	-0.08411626406919114
+emm/slots/e_mh	length of emmprep(fit)@bhat	1
+emm/slots/e_mh	emmprep(fit)@bhat	-0.08411626406919114
+emm/slots/e_mh	length of emmprep(fit)@bhat names	1
+emm/slots/e_mh	dim of emmprep(fit)@V	1 1
+emm/slots/e_peto	class of the fit	RmaPeto
+emm/slots/e_peto	coef(fit)	-0.0852489979564213
+emm/slots/e_peto	length of emmprep(fit)@bhat	1
+emm/slots/e_peto	emmprep(fit)@bhat	-0.0852489979564213
+emm/slots/e_peto	length of emmprep(fit)@bhat names	1
+emm/slots/e_peto	dim of emmprep(fit)@V	1 1
+rep/edge/const-yi/file	QE	0.0
+rep/edge/const-yi/file	I2	0.0
+rep/edge/const-yi/file	H2	1.0
+rep/edge/const-yi/file	tau2	0.0
+rep/edge/const-yi/file	reporter() result	no error
+rep/edge/const-yi/file	reporter() error message	
+rep/edge/const-yi/file	reporter() error call	
+rep/edge/zero-vi/file	QE	NA
+rep/edge/zero-vi/file	I2	NA
+rep/edge/zero-vi/file	H2	NA
+rep/edge/zero-vi/file	tau2	0.04377960750140712
+rep/edge/zero-vi/file	reporter() result	error
+rep/edge/zero-vi/file	reporter() error message	not enough finite observations
+rep/edge/zero-vi/file	reporter() error call	

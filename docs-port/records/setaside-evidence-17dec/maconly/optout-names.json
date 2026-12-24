@@ -1,0 +1,177 @@
+{
+ "rma_mv": [
+  "fits_mv"
+ ],
+ "RmaLs": [
+  "rtype_rma_ls_fresh"
+ ],
+ "RmaMv": [
+  "rtype_rma_mv_fresh"
+ ],
+ "RmaGlmm": [
+  "rtype_rma_glmm_fresh"
+ ],
+ "forest": [
+  "plotdat_forest"
+ ],
+ "funnel": [
+  "plotdat_funnel"
+ ],
+ "radial": [
+  "plotdat_radial"
+ ],
+ "labbe": [
+  "plotdat_labbe"
+ ],
+ "trimfill": [
+  "biasall_trimfill"
+ ],
+ "selmodel": [
+  "fits_selmodel",
+  "fits_sel_print",
+  "argsweep_selmodel_fresh"
+ ],
+ "anova": [
+  "fits_uni_m_anova",
+  "fits_ls_m_anova",
+  "pc_anova_fresh",
+  "argsweep_anova_fresh"
+ ],
+ "blup": [
+  "ri_blup_fresh"
+ ],
+ "ranef": [
+  "meth_ranef",
+  "ri_ranef_fresh"
+ ],
+ "confint": [
+  "profmat_confint",
+  "argsweep_confint_fresh",
+  "pc_confint_fresh"
+ ],
+ "permutest_ls": [
+  "fits_permutest_ls",
+  "biasall_permutest_ls"
+ ],
+ "leave1out": [
+  "biasall_leave1out"
+ ],
+ "cumul": [
+  "biasall_cumul"
+ ],
+ "rstandard": [
+  "ri_rstandard_fresh"
+ ],
+ "hatvalues": [
+  "ri_hatvalues_fresh"
+ ],
+ "hettest": [
+  "biasall_hettest"
+ ],
+ "vif": [
+  "biasall_vif"
+ ],
+ "profile_rma_ls": [
+  "profile_ls",
+  "fits_ls_m_profile",
+  "profmat_profile_rma_ls"
+ ],
+ "profile_selmodel": [
+  "profile_sel",
+  "profmat_profile_selmodel"
+ ],
+ "coef": [
+  "pc_coef_fresh"
+ ],
+ "fitstats": [
+  "pc_fitstats_fresh"
+ ],
+ "weights": [
+  "ri_weights_fresh"
+ ],
+ "fitted": [
+  "ri_fitted_fresh"
+ ],
+ "logLik": [
+  "pc_logLik_fresh"
+ ],
+ "AIC": [
+  "pc_AIC_fresh"
+ ],
+ "se": [
+  "wp5_se_rma",
+  "asdfse_se"
+ ],
+ "se_rma": [
+  "wp5_se_rma",
+  "asdfse_se_rma"
+ ],
+ "update_rma": [
+  "usa_update_fresh"
+ ],
+ "as_data_frame_list_rma": [
+  "asdfse_as_data_frame_list_rma"
+ ],
+ "as_matrix_list_rma": [
+  "asdfse_as_matrix_list_rma"
+ ],
+ "vcov_mat": [
+  "asdfse_vcov_mat"
+ ],
+ "format_vcovmat": [
+  "asdfse_format_vcovmat"
+ ],
+ "as_data_frame_anova": [
+  "asdfse_as_data_frame_anova"
+ ],
+ "as_data_frame_confint": [
+  "asdfse_as_data_frame_confint"
+ ],
+ "as_data_frame_list_confint": [
+  "asdfse_as_data_frame_list_confint"
+ ],
+ "as_data_frame": [
+  "asdfse_as_data_frame"
+ ],
+ "as_matrix": [
+  "asdfse_as_matrix"
+ ],
+ "ranef_mv": [
+  "meth_mv_ranef",
+  "ri_ranef_mv_fresh"
+ ],
+ "dfbetas_mv": [
+  "ri_dfbetas_mv_fresh"
+ ],
+ "render_fsn": [
+  "biasall_render_fsn"
+ ],
+ "render_regtest": [
+  "biasall_render_regtest"
+ ],
+ "render_hc": [
+  "biasall_render_hc"
+ ],
+ "render_hettest": [
+  "biasall_render_hettest"
+ ],
+ "render_vif": [
+  "biasall_render_vif"
+ ],
+ "render_bias_result": [
+  "biasall_render_bias_result"
+ ],
+ "render_permutest": [
+  "printers_selperm_render_permutest_fresh",
+  "biasall_render_permutest"
+ ],
+ "render_profile": [
+  "profmat_render_profile"
+ ],
+ "render_selmodel": [
+  "printers_selperm_render_selmodel_fresh"
+ ],
+ "update": [
+  "usa_update_fresh"
+ ]
+}

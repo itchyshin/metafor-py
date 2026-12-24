@@ -1,0 +1,175 @@
+Copyright (C) Wolfgang Viechtbauer (original R package metafor)
+Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python and Julia versions)
+Licensed under the GNU General Public License, version 2 only (GPL-2.0-only), as a whole.
+R metafor's own code is GPL-2.0-or-later and may be combined into a GPL-2.0-only whole. The package also contains
+translations of R packages that are GPL-2 without "or later" (numDeriv, metaBLUE, Rsolnp, listed below, and mvtnorm, listed further down), which is why
+the package as a whole is GPL-2.0-only. Source files translated from metafor keep their own "GPL-2.0-or-later"
+header; they are combined into this GPL-2.0-only whole. (Decision of the owners, 2026-12-02.)
+
+The module src/metafor/_nlminb.py is a translation of the optimization routine DRMNF and the routines it
+calls, from the PORT mathematical subroutine library by David M. Gay (AT&T Bell Laboratories). The Fortran
+text was taken from netlib (https://netlib.org/port/) as shipped in R 4.6.0 (src/library/stats/src/portsrc.f), that is,
+from R's own distribution, with no further claim made here.
+The R interface nlminb() is by Douglas Bates and Deepayan Sarkar; the C glue (src/library/stats/src/port.c)
+and nlminb.R are by the R Core Team. Reference: Gay, D. M. (1990). Usage summary for selected optimization
+routines. Computing Science Technical Report 153, AT&T Bell Laboratories, Murray Hill.
+Licence status of the original PORT code: UNRESOLVED. The netlib PORT readme calls these routines publicly
+available but states no copying or redistribution terms. See src/metafor/PROVENANCE.md, section "nlminb".
+
+The module src/metafor/_numderiv.py is a translation of hessian() and genD() (method "Richardson") from the R
+package numDeriv, version 2016.8-1.1, by Paul Gilbert and Ravi Varadhan. Copyright 2006-2011 Bank of Canada,
+2012-2016 Paul Gilbert. numDeriv is licensed under GPL-2 (its DESCRIPTION says "GPL-2", without "or later"), so
+this one module carries GPL-2.0-only. See src/metafor/PROVENANCE.md, section "numDeriv".
+
+The module src/metafor/_lbfgsb.py is a translation of R 4.6.0's src/appl/lbfgsb.c (R Core Team, GPL-2 or later; an
+f2c translation of L-BFGS-B by Zhu, Byrd, Lu-Chen and Nocedal, Netlib), of the L-BFGS-B driver in src/appl/optim.c and
+of fminfn/fmingr in src/library/stats/src/optim.c. GPL-2.0-or-later, combined into the GPL-2.0-only whole.
+
+The module src/metafor/_metablue.py is a translation of BLUE_s(), Luo.mean() and Wan.std() from the R package
+metaBLUE, version 1.0.0, by Xin Yang and co-authors. metaBLUE is licensed under GPL-2 (its DESCRIPTION says "GPL-2",
+without "or later"), so this module carries GPL-2.0-only.
+
+The module src/metafor/_solnp.py is a translation of solnp() and .subnp() from the R package Rsolnp, version 2.0.1,
+by Alexios Galanos and Stefan Theussl, based on the SOLNP Matlab code by Yinyu Ye (Stanford University). Rsolnp is
+licensed under GPL-2 (its DESCRIPTION says "GPL-2", without "or later"), so this module carries GPL-2.0-only.
+
+The module addons/estmeansd/src/metafor_estmeansd/_estmeansd.py (formerly src/metafor/_estmeansd.py) is a translation of qe.mean.sd(), bc.mean.sd(), mln.mean.sd() and their helpers
+from the R package estmeansd, version 1.0.1, by Sean McGrath and co-authors. estmeansd is licensed under GPL (>= 3),
+so the translation carries GPL-3.0-or-later.
+LICENCE DECISION, 2026-12-02: GPL-3.0 code cannot be distributed in one combined work with GPL-2.0-only code, so the
+estmeansd translation is NOT part of this package. It is the separate optional add-on metafor-estmeansd, in
+addons/estmeansd (GPL-3.0-or-later, with its own LICENSE, NOTICE and pyproject.toml). conv_fivenum methods "qe", "bc"
+and "mln" import it when it is installed and otherwise raise an error that says how to install it. The main package is
+labelled GPL-2.0-only. The owners (Shinichi Nakagawa, Yefeng Yang, Wolfgang Viechtbauer) took this decision.
+See src/metafor/PROVENANCE.md, section "estmeansd, metaBLUE, Rsolnp, L-BFGS-B".
+
+ADDITIONAL TRANSLATIONS NOT LISTED ABOVE (added 2026-12-02 after the independent check; facts only, nothing here is a decision)
+
+src/metafor/_alabama.py is a translation of constrOptim.nl() (with adpbar()) and auglag() (with auglag2()) from the R
+package alabama, version 2025.1.0, by Ravi Varadhan. alabama is licensed GPL (>= 2) (DESCRIPTION read in the R 4.4 library
+~/R/x86_64-pc-linux-gnu-library/4.4; alabama is not in the 5.3-4 oracle library Rlib-5.3-4). File label: GPL-2.0-or-later,
+combined into the GPL-2.0-only whole.
+
+The function calculus_hessian() in src/metafor/_numderiv.py and _fd_partial() in
+src/metafor/tr_deltamethod_and_se_generics.py are a translation of the finite-difference routine D.num and of
+hessian() from the R package calculus, version 1.1.0, by Emanuele Guidotti. calculus is licensed GPL-3 (DESCRIPTION:
+"License: GPL-3"). Used by deltamethod() and by selmodel(control=list(hesspack="calculus")). _fd_partial sits in a
+file labelled GPL-2.0-or-later; calculus_hessian sits in _numderiv.py, labelled GPL-2.0-only.
+
+The function pracma_hessian() in src/metafor/_numderiv.py is a statement-by-statement translation of hessian() and
+fderiv() from the R package pracma by Hans W. Borchers. pracma is licensed GPL (>= 3). Used by hesspack="pracma" in
+rma.uni location-scale models, rma.glmm and selmodel. It sits in _numderiv.py, labelled GPL-2.0-only.
+
+The module src/metafor/robust_methods.py translates, for robust(clubSandwich=TRUE), the computations of the R package
+clubSandwich (vcovCR, coef_test, conf_int, Wald_test) by James E. Pustejovsky. Its own header says clubSandwich is
+GPL-3 (the package is not installed locally, so its DESCRIPTION was not read). File label: GPL-2.0-or-later "(clubSandwich
+parts GPL-3)".
+
+src/metafor/glmm_cm.py (rma.glmm model CM.EL): the R package BiasedUrn (Agner Fog and others; licence GPL-3 per its
+DESCRIPTION) supplies dFNCHypergeo() in R. The Python code does not call or copy it: it computes the non-central
+hypergeometric mass function by its own exact summation in log space, and the objective follows metafor's own
+.dnoncenhypergeom (Liao and Rosen), which is metafor code. PROVENANCE-glmm-utilities.md nevertheless says the port used
+"the BiasedUrn C++ formulas". Whether this amounts to a translation of BiasedUrn code is UNRESOLVED (not established
+either way).
+
+OPEN QUESTION, for the owners and their adviser (NOT resolved): the three GPL-3 or GPL (>= 3) translations calculus,
+pracma and clubSandwich sit inside a package that is labelled GPL-2.0-only, and BiasedUrn may be a fourth. The decision of
+2026-12-02 split off only estmeansd. GPL-3 code and GPL-2.0-only code cannot be combined in one distributed work, so
+this remains open. See planning/overnight/LICENCE-OPTIONS.md for the options.
+
+ADDED 2026-12-02 (facts only, no relabelling, no decision): R's integrate() and the fused multiply-add helper.
+
+The module src/metafor/_rintegrate.py is a translation of the QUADPACK routines behind R's integrate(): dqagie/dqk15i
+(infinite range), dqagse/dqk21 (finite range), dqelg (epsilon algorithm) and dqpsrt (sort sorting step), taken from
+R 4.6.0, file src/appl/integrate.c. That file's header (read in the R 4.6.0 source tarball, r.tar.gz) says: Copyright
+(C) 2001-2025 The R Core Team, GNU General Public License version 2 or (at your option) any later version, and "Most of
+this file is C translations of Fortran routines in QUADPACK: the latter is part of SLATEC 'and therefore in the public
+domain'". So the QUADPACK routines are described there as public domain, and R's C translation is GPL-2.0-or-later. The
+file header of _rintegrate.py says the same and is labelled GPL-2.0-or-later (combined into the GPL-2.0-only whole).
+R's doc/COPYRIGHTS has no separate entry for integrate.c (searched for "integrate" and "QUADPACK"). The QUADPACK
+authors (Piessens, de Doncker-Kapenga, Ueberhuber, Kahaner) were not looked up here: as reported in R's header, not read
+from QUADPACK itself. Used by the selmodel likelihood integrals (src/metafor/_selmodel.py). (The rma.glmm CM.EL objective uses
+scipy's QUADPACK through scipy.integrate.quad, not this module.)
+
+The module src/metafor/_fma.py is the project's own helper (no R code is translated): a fused multiply-add that falls
+back to an exact computation with Python's fractions module on Python below 3.13, and the flag R_FUSES for the
+arm64 macOS build whose C compiler fuses multiply-add. It carries SPDX GPL-2.0-or-later. It records R's behaviour,
+not R source.
+
+ADDED 2026-12-02 (round 2 check; facts only, no relabelling, no decision): further sources.
+
+CompQuadForm 1.4.4 (Pierre Lafaye De Micheaux, Pierre Duchesne): src/metafor/_farebrother.py translates farebrother() (Ruben's
+series as coded by Farebrother, AS 204). Licence "GPL (>= 2)" (DESCRIPTION read in Rlib-5.3-4). The file has no SPDX
+header. Used by method "GENQM" and confint(type="genq").
+
+mvtnorm 1.3-7 (Alan Genz and others): src/metafor/_rtet.py translates the bivariate normal probability of mvtnorm
+(Genz's BVU, reached through pmvnorm) for the tetrachoric correlation. Licence "GPL-2" (DESCRIPTION read in
+~/R/x86_64-pc-linux-gnu-library/4.4; in R this means version 2 only, as for numDeriv). The file header says
+GPL-2.0-or-later and the file is not labelled GPL-2.0-only. Stated as a fact; not changed.
+
+lme4 (Douglas Bates, Martin Maechler, Ben Bolker, Steve Walker): src/metafor/_glmm_lme4.py follows lme4 2.0-1 code: its header
+says the simplex search follows the Nelder_Mead class of lme4 (src/optimizer.cpp, itself adapted from NLopt) and that
+deriv12() and the glmer() / optwrap() / vcov.merMod() control flow follow lme4's R code (R/deriv.R, R/modular.R,
+R/lmer.R, R/vcov.R); no lme4 code is called. Licence "GPL (>= 2)" (DESCRIPTION of lme4 2.0-1 read in the Mac user
+library ~/Library/R/arm64/4.6/library/lme4; the 4.4 library has 1.1-37, also GPL (>= 2)). For NLopt's licence see the entry
+"ADDED 2026-12-21" below; the header of NLopt's own Nelder-Mead file, from which lme4's class is adapted, was not read.
+src/metafor/_glmm.py (the earlier engine) only follows lme4's conventions (covariance of the fixed effects, step of
+deriv12); whether it contains translated lme4 code is not established: UNRESOLVED.
+
+R-core routines (R 4.6.0, files read in the source tarball r.tar.gz; each header says Copyright The R Core Team, GNU GPL
+version 2 or (at your option) any later version, unless noted):
+  _rhelp.py: src/nmath/fround.c (also Ross Ihaka); Brent_fmin (fmin) as reported in the header, file not found in the
+    tarball listing searched, not read; src/library/stats/src/zeroin.c; src/appl/optim.c (vmmin); R/formatC.R as
+    reported, not read (R's format.R was read).
+  _optim.py: src/library/stats/src/zeroin.c and src/library/stats/R/nlm.R.
+  _rtet_pnorm.py: src/nmath/pnorm.c (R Core Team, R Foundation, Ross Ihaka; Cody 1969 approximations) and qnorm.c.
+  r_rng.py: src/main/RNG.c, random.c, unique.c (R Core Team; Gentleman and Ihaka). RNG.c contains Matsumoto and Nishimura's
+    Mersenne Twister code (Copyright 1997, 1999 Makoto Matsumoto and Takuji Nishimura). The header comment of r_rng.py now says exactly that: a copyright line and a request to
+    send an email and cite the paper, no further licence text (corrected 2026-12-02).
+  _selmodel.py: vmmin() of src/appl/optim.c.
+
+Further facts added 2026-12-02 (round 3 check; facts only, no relabelling, no decision):
+  r_sample.py: R 4.6.0 src/main/random.c (FixupProb, ProbSampleReplace, walker_ProbSampleReplace, do_sample),
+    src/main/sort.c (revsort), src/nmath/dbinom.c, bd0.c, stirlerr.c; headers read: R Core Team (dbinom.c also R
+    Foundation), GPL version 2 or later. Used by gosh().
+  bias_tests.py: pkendall() translates R's src/library/stats/src/kendall.c (header read: Copyright 1999-2024 The R Core
+    Team, GPL version 2 or later). Used by ranktest().
+  tr_print_rma_mv.py: abbreviate() translates stripchars() in R 4.6.0 src/main/character.c (header read: R Core Team,
+    GPL version 2 or later).
+  tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.py: update.formula() / terms.formula(simplify=TRUE)
+    follow R's stats R/models.R and src/library/stats/src/model.c (headers read: R Core Team, GPL version 2 or later).
+  r_graphics_funs.py: hist() (graphics R/hist.R), density() (stats R/density.R), colorRamp/rgb()/col2rgb()
+    (grDevices R/colorstuff.R), abbreviate() (src/main/character.c): headers read, R Core Team, GPL version 2 or later.
+    Its supsmu() translates Friedman's super smoother as in R's src/library/stats/src/ppr.f. That Fortran file has no
+    licence header; its comment says "Modified from the SMART package by J.H. Friedman, 10/10/84", with spline changes by
+    B.D. Ripley, and R's doc/COPYRIGHTS has no entry for it. Licence of this part: UNRESOLVED (not stated in the file).
+    Used by qqnorm plots (smoothed envelopes).
+  _plot_utils.py: pretty() translates R's src/appl/pretty.c (header read: R Core Team, GPL version 2 or later).
+  datasets.py: bundles the metadat 1.6-0 data sets (licence GPL (>= 2) as stated in the file; their own licence texts are
+    discussed in docs and PROVENANCE-glmm-utilities.md).
+  Other src/metafor files that say "translated" or "Python version of" are translations of metafor's own R code
+  (GPL-2.0-or-later, Wolfgang Viechtbauer), covered by the statement at the top of this file.
+
+ADDED 2026-12-20
+
+src/metafor/_uobyqa.py is a translation of M. J. D. Powell's UOBYQA (subroutines UOBYQA, UOBYQB, TRSTEP, LAGMAX) as
+distributed in the R package minqa, version 1.2.8 (Douglas Bates, Katharine M. Mullen, John C. Nash, Ravi Varadhan), and of
+that package's interface (uobyqa and commonArgs in R/minqa.R; uobyqa_cpp, calfun and rval in src/minqa.cpp). minqa is
+licensed GPL-2 (DESCRIPTION of the CRAN source minqa_1.2.8.tar.gz read; the tarball holds no other licence file and the
+Fortran files carry no licence header). File label: GPL-2.0-only. See src/metafor/PROVENANCE.md.
+
+ADDED 2026-12-21 (facts only, no relabelling, no decision)
+
+NLopt 2.10.1 (Steven G. Johnson and contributors; https://github.com/stevengj/nlopt). Three modules are translations of
+its C code, used by selmodel() for R's nloptr "NLOPT_LN_COBYLA" optimizer:
+  src/metafor/_nlopt_cobyla_kernel.py: cobylb() and trstlp() of src/algs/cobyla/cobyla.c, that is, M. J. D. Powell's
+    COBYLA2 in the C version of Jean-Sebastien Roy as changed in NLopt. Header read in cobyla.c: Copyright (c) 1992
+    Michael J. D. Powell, Copyright (c) 2004 Jean-Sebastien Roy, with the MIT permission notice, which is kept at the
+    head of the module. The module is generated by tools/generate_nlopt_cobyla_kernel.py from that C file (SHA-256 of
+    the copy used: 7e0de84b9d9e646c1721fe9e5e02979d86c2ec5fbd95cbe6ac507da2ef8dba62; the C file is not in this repository).
+  src/metafor/_nlopt_cobyla.py and src/metafor/_nlopt_cobyla_support.py: adapted from src/api and src/util (stopping
+    rules, option handling, rescaling). Header read in optimize.c and options.c: Copyright (c) 2007-2014 Massachusetts
+    Institute of Technology, with the MIT permission notice, which is kept at the head of both modules.
+Licence: MIT (file labels "SPDX-License-Identifier: MIT" on the two adapted modules; the generated kernel carries the
+notice text). MIT-licensed code may be combined into the GPL-2.0-only whole. Johnson's name does not appear in the
+headers read; it is given here as the author named by the NLopt project.

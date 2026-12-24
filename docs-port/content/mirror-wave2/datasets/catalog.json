@@ -1,0 +1,686 @@
+[
+ {
+  "name": "dat.aloe2013",
+  "title": "Studies on the Association Between Supervision Quality and Various Outcomes in Social, Mental Health, and Child Welfare Workers",
+  "concepts": "social work, (semi-)partial correlations, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.anand1999",
+  "title": "Studies on the Effectiveness of Oral Anticoagulants in Patients with Coronary Artery Disease",
+  "concepts": "medicine, cardiology, odds ratios, Mantel-Haenszel method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.anker2025",
+  "title": "Cardiology Example Data with Subgroup and Interaction Effects",
+  "concepts": "medicine, cardiology, incidence rates",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.assink2016",
+  "title": "Studies on the Association between Recidivism and Mental Health",
+  "concepts": "psychology, criminology, standardized mean differences, multilevel\nmodels, cluster-robust inference",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.axfors2021",
+  "title": "Mortality Outcomes with Hydroxychloroquine and Chloroquine in COVID-19 from an International Collaborative Meta-Analysis of Randomized Trials",
+  "concepts": "medicine, covid-19, odds ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bakdash2021",
+  "title": "Dataset on Situation Awareness and Task Performance Associations",
+  "concepts": "psychology, human factors, engineering, correlation coefficients,\nmultilevel models, multivariate models, cluster-robust inference",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.baker2009",
+  "title": "Studies on Pharmacologic Treatments for Chronic Obstructive Pulmonary Disease",
+  "concepts": "medicine, pulmonology, odds ratios, network meta-analysis,\ncomponent network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bangertdrowns2004",
+  "title": "Studies on the Effectiveness of Writing-to-Learn Interventions",
+  "concepts": "education, standardized mean differences, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bartos2023",
+  "title": "Results of 350,757 Coin Flips to Examine Same-Side Bias",
+  "concepts": "physics, human factors, proportions, multivariate models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.baskerville2012",
+  "title": "Studies on the Effectiveness of Practice Facilitation Interventions",
+  "concepts": "medicine, primary care, standardized mean differences, publication\nbias, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bassler2004",
+  "title": "Studies on Ketotifen Alone or as Additional Medication for Long-Term Control of Asthma and Wheeze in Children",
+  "concepts": "risk ratios, medicine, subgroup analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bauer2002",
+  "title": "Studies on OM-89 (Uro-Vaxom) in Urinary Tract Infections",
+  "concepts": "medicine, common-language effect sizes, proportions",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bcg",
+  "title": "Studies on the Effectiveness of the BCG Vaccine Against Tuberculosis",
+  "concepts": "medicine, risk ratios, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.begg1989",
+  "title": "Studies on Bone-Marrow Transplantation versus Chemotherapy for the Treatment of Leukemia",
+  "concepts": "medicine, oncology, single-arm studies, multilevel models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.berkey1998",
+  "title": "Studies on Treatments for Periodontal Disease",
+  "concepts": "medicine, dentistry, raw mean differences, multivariate models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.berkey1998r",
+  "title": "Studies on Treatments for Periodontal Disease",
+  "concepts": "medicine, dentistry, raw mean differences, multivariate models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.besson2016",
+  "title": "Dataset on How Maternal Diet Impacts Copying Styles in Rodents",
+  "concepts": "ecology, evolution, standardized mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bonett2010",
+  "title": "Studies on the Reliability of the CES-D Scale",
+  "concepts": "psychology, Cronbach's alpha, reliability generalization,\nmeta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bornmann2007",
+  "title": "Studies on Gender Differences in Grant and Fellowship Awards",
+  "concepts": "sociology, odds ratios, multilevel models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.bourassa1996",
+  "title": "Studies on the Association between Handedness and Eye-Dominance",
+  "concepts": "psychology, odds ratios, multilevel models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.cannon2006",
+  "title": "Studies on the Effectiveness of Intensive Versus Moderate Statin Therapy for Preventing Coronary Death or Myocardial Infarction",
+  "concepts": "medicine, cardiology, odds ratios, Mantel-Haenszel method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.chiarito2020",
+  "title": "Studies Investigating the Efficacy of P2Y12-Inhibitors in Atherosclerosis",
+  "concepts": "medicine, cardiology, odds ratios, risk-of-bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.cohen1981",
+  "title": "Studies on the Relationship between Course Instructor Ratings and Student Achievement",
+  "concepts": "education, correlation coefficients",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.colditz1994",
+  "title": "Studies on the Effectiveness of the BCG Vaccine Against Tuberculosis",
+  "concepts": "medicine, risk ratios, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.collins1985a",
+  "title": "Studies on the Treatment of Upper Gastrointestinal Bleeding by a Histamine H2 Antagonist",
+  "concepts": "medicine, odds ratios, Peto's method, generalized linear models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.collins1985b",
+  "title": "Studies on the Effects of Diuretics in Pregnancy",
+  "concepts": "medicine, obstetrics, odds ratios, Peto's method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.craft2003",
+  "title": "Studies on the Relationship between the Competitive State Anxiety Inventory-2 and Sport Performance",
+  "concepts": "psychology, correlation coefficients, multivariate models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.crede2010",
+  "title": "Studies on the Relationship between Class Attendance and Grades in College Students",
+  "concepts": "education, correlation coefficients, multilevel models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.crisafulli2020",
+  "title": "Duchenne Muscular Dystrophy (DMD) Prevalence Data",
+  "concepts": "medicine, epidemiology, proportions",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.curtin2002",
+  "title": "Studies on Potassium Supplementation to Reduce Diastolic Blood Pressure",
+  "concepts": "raw mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.curtis1998",
+  "title": "Studies on the Effects of Elevated CO2 Levels on Woody Plant Mass",
+  "concepts": "ecology, ratios of means",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.dagostino1998",
+  "title": "Studies on the Effectiveness of Antihistamines in Reducing Symptoms of the Common Cold",
+  "concepts": "medicine, standardized mean differences, odds ratios, multivariate\nmodels",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.damico2009",
+  "title": "Studies on Topical plus Systemic Antibiotics to Prevent Respiratory Tract Infections",
+  "concepts": "medicine, pulmonology, odds ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.debruin2009",
+  "title": "Studies on Standard Care Quality and HAART-Adherence",
+  "concepts": "psychology, medicine, proportions, single-arm studies,\nmeta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.demir2022",
+  "title": "Studies on the Reliability of the MIBS Scale",
+  "concepts": "psychology, Cronbach's alpha, reliability generalization",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.dogliotti2014",
+  "title": "Studies on Antithrombotic Treatments to Prevent Strokes",
+  "concepts": "medicine, odds ratios, network meta-analysis, Mantel-Haenszel\nmethod",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.dong2013",
+  "title": "Studies on Safety of Inhaled Medications for Chronic Obstructive Pulmonary Disease",
+  "concepts": "medicine, odds ratios, network meta-analysis, Mantel-Haenszel\nmethod",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.dorn2007",
+  "title": "Studies on Complementary and Alternative Medicine for Irritable Bowel Syndrome",
+  "concepts": "medicine, alternative medicine, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.dumouchel1994",
+  "title": "Nitrogen dioxide data set",
+  "concepts": "medicine, pulmonology, odds ratios, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.egger2001",
+  "title": "Studies on the Effectiveness of Intravenous Magnesium in Acute Myocardial Infarction",
+  "concepts": "medicine, cardiology, Peto's method, publication bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.feng2019",
+  "title": "Studies on the Prevalence of Depression After Myocardial Infarction",
+  "concepts": "psychology, cardiology, prevalence",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.fine1993",
+  "title": "Studies on Radiation Therapy with or without Adjuvant Chemotherapy in Patients with Malignant Gliomas",
+  "concepts": "medicine, oncology, odds ratios, longitudinal models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.franchini2012",
+  "title": "Studies on Dopamine Agonists to Reduce Off-Time in Patients with Advanced Parkinson Disease",
+  "concepts": "medicine, raw mean differences, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.frank2008",
+  "title": "Studies on the Association Between the CASP8 -652 6N del Promoter Polymorphism and Breast Cancer Risk",
+  "concepts": "medicine, oncology, genetics, odds ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.furukawa2003",
+  "title": "Studies on Low Dosage Tricyclic Antidepressants for the Treatment of Depression",
+  "concepts": "psychology, psychiatry, standardized mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.gibson2002",
+  "title": "Studies on the Effectiveness of Self-Management Education and Regular Medical Review for Adults with Asthma",
+  "concepts": "medicine, primary care, risk ratios, standardized mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.graves2010",
+  "title": "Studies on the Effectiveness of Injected Cholera Vaccines",
+  "concepts": "medicine, risk ratios, Mantel-Haenszel method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.greb2008",
+  "title": "Trials on High-Dose Chemotherapy with Autologous Stem Cell Transplantation in Aggressive Non-Hodgkin Lymphoma",
+  "concepts": "medicine, oncology, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.greenland1992",
+  "title": "Case-Control Studies on the Impact of Alcohol Consumption on Breast Cancer Risk",
+  "concepts": "epidemiology, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.gurusamy2011",
+  "title": "Studies on Interventions to Reduce Mortality after Liver Transplantation",
+  "concepts": "medicine, odds ratios, network meta-analysis, Mantel-Haenszel\nmethod",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hackshaw1998",
+  "title": "Studies on the Risk of Lung Cancer in Women Exposed to Environmental Tobacco Smoke",
+  "concepts": "medicine, oncology, epidemiology, smoking, odds ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hahn2001",
+  "title": "Studies on the Effectiveness of Different Rehydration Solutions for the Prevention of Unscheduled Intravenous Infusion in Children with Diarrhoea",
+  "concepts": "medicine, odds ratios, Mantel-Haenszel method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hannum2020",
+  "title": "Studies Comparing Objective and Subjective Olfactory Loss in COVID-19 Patients",
+  "concepts": "medicine, covid-19, proportions",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hart1999",
+  "title": "Studies on the Effectiveness of Warfarin for Preventing Strokes",
+  "concepts": "medicine, cardiology, incidence rates",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hartmannboyce2018",
+  "title": "Studies on the Effectiveness of Nicotine Replacement Therapy for Smoking Cessation",
+  "concepts": "medicine, smoking, risk ratios, Mantel-Haenszel method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hasselblad1998",
+  "title": "Studies on the Effectiveness of Counseling for Smoking Cessation",
+  "concepts": "medicine, psychology, smoking, odds ratios, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.higgins2008",
+  "title": "Trials on Haloperidol in Schizophrenia",
+  "concepts": "psychiatry, odds ratios, missing data",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.hine1989",
+  "title": "Studies on Prophylactic Use of Lidocaine After a Heart Attack",
+  "concepts": "medicine, cardiology, risk differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.huber2000",
+  "title": "Individual Participant Data (IPD) from Five Studies on Uro-Vaxom in Urinary Tract Infections",
+  "concepts": "medicine, proportions, individual participant data)",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.ishak2007",
+  "title": "Studies on Deep-Brain Stimulation in Patients with Parkinson's disease",
+  "concepts": "medicine, raw mean differences, longitudinal models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.kalaian1996",
+  "title": "Studies on the Effectiveness of Coaching for the SAT",
+  "concepts": "education, standardized mean differences, multivariate models,\nmeta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.karner2014",
+  "title": "Studies on Tiotropium in Patients with COPD",
+  "concepts": "medicine, pulmonology, odds ratios, raw mean differences,\nmeta-regression, risk-of-bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.kearon1998",
+  "title": "Studies on the Accuracy of Venous Ultrasonography for the Diagnosis of Deep Venous Thrombosis",
+  "concepts": "medicine, odds ratios, diagnostic accuracy studies, multivariate\nmodels, publication bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.knapp2017",
+  "title": "Studies on Differences in Planning Performance in Schizophrenia Patients versus Healthy Controls",
+  "concepts": "psychology, standardized mean differences, multilevel models,\nmultivariate models, cluster-robust inference, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.konstantopoulos2011",
+  "title": "Studies on the Effects of Modified School Calendars on Student Achievement",
+  "concepts": "education, standardized mean differences, multilevel models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.landenberger2005",
+  "title": "Studies on the Effectiveness of CBT for Reducing Recidivism",
+  "concepts": "psychology, criminology, odds ratios, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.laopaiboon2015",
+  "title": "Studies on the Effectiveness of Azithromycin for Treating Lower Respiratory Tract Infections",
+  "concepts": "medicine, pulmonology, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lau1992",
+  "title": "Studies on Intravenous Streptokinase for Acute Myocardial Infarction",
+  "concepts": "medicine, cardiology, odds ratios, cumulative meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lee2004",
+  "title": "Studies on Acupoint P6 Stimulation for Preventing Nausea",
+  "concepts": "medicine, alternative medicine, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lehmann2018",
+  "title": "The Effect of Red on Perceived Attractiveness",
+  "concepts": "psychology, attraction, standardized mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.li2007",
+  "title": "Studies on the Effectiveness of Intravenous Magnesium in Acute Myocardial Infarction",
+  "concepts": "medicine, cardiology, odds ratios, publication bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lim2014",
+  "title": "Studies on the Association Between Maternal Size, Offspring Size, and Number of Offsprings",
+  "concepts": "ecology, evolution, correlation coefficients, multilevel models,\nphylogeny",
+  "kind": "list"
+ },
+ {
+  "name": "dat.linde2005",
+  "title": "Studies on the Effectiveness of St. John's Wort for Treating Depression",
+  "concepts": "medicine, psychiatry, risk ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.linde2015",
+  "title": "Studies on Classes of Antidepressants for the Primary Care Setting",
+  "concepts": "medicine, psychiatry, odds ratios, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.linde2016",
+  "title": "Studies on Antidepressants for the Primary Care Setting",
+  "concepts": "medicine, psychology, psychiatry, odds ratios, network\nmeta-analysis, component network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lloyd2010",
+  "title": "Studies on Anti-TNF-alpha Inhibitors in Rheumatoid Arthritis",
+  "concepts": "medicine, rheumatology, raw mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.lopez2019",
+  "title": "Studies on the Effectiveness of CBT for Depression",
+  "concepts": "psychiatry, standardized mean changes, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.maire2019",
+  "title": "Studies on Temporal Trends in Fish Community Structures in French Rivers",
+  "concepts": "ecology, climate change, spatial correlation",
+  "kind": "list"
+ },
+ {
+  "name": "dat.mccurdy2020",
+  "title": "Studies on the Generation Effect",
+  "concepts": "psychology, memory, proportions, raw means, multilevel models,\ncluster-robust inference",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.mcdaniel1994",
+  "title": "Studies on the Validity of Employment Interviews",
+  "concepts": "psychology, correlation coefficients, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.meeker2017",
+  "title": "Baseball Batting Averages",
+  "concepts": "sports, raw means",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.metap",
+  "title": "Example Data for the Meta-Analysis of Significance Values",
+  "concepts": "combining p-values",
+  "kind": "list"
+ },
+ {
+  "name": "dat.michael2013",
+  "title": "The Non-Persuasive Power of a Brain Image",
+  "concepts": "psychology, persuasion, raw mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.molloy2014",
+  "title": "Studies on the Relationship between Conscientiousness and Medication Adherence",
+  "concepts": "psychology, medicine, correlation coefficients",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.moore1998",
+  "title": "Trials on Non-Steroidal Anti-Inflammatory Drugs in Acute Pain",
+  "concepts": "medicine, odds ratios, publication bias",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.moura2021",
+  "title": "Studies on Assortative Mating",
+  "concepts": "ecology, evolution, correlation coefficients, multivariate models,\nphylogeny, meta-regression",
+  "kind": "list"
+ },
+ {
+  "name": "dat.nakagawa2007",
+  "title": "Assessing the Function of House Sparrows' Bib Size Using a Flexible Meta-Analysis Method",
+  "concepts": "ecology, correlation coefficients",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.nielweise2007",
+  "title": "Studies on Anti-Infective-Treated Central Venous Catheters for Prevention of Catheter-Related Bloodstream Infections",
+  "concepts": "medicine, odds ratios, generalized linear models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.nielweise2008",
+  "title": "Studies on Anti-Infective-Treated Central Venous Catheters for Prevention of Catheter-Related Bloodstream Infections",
+  "concepts": "medicine, incidence rates, generalized linear models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.nissen2007",
+  "title": "Studies on the Effect of Rosiglitazone on the Risk of Myocardial Infarction and Death from Cardiovascular Causes",
+  "concepts": "medicine, cardiology, odds ratios, Peto's method, generalized\nlinear models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.normand1999",
+  "title": "Studies on the Length of Hospital Stay of Stroke Patients",
+  "concepts": "medicine, raw mean differences, standardized mean differences",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.obrien2003",
+  "title": "Studies on the Relationship Between BMI and Risk of Preeclampsia",
+  "concepts": "medicine, obstetrics, risk ratios, proportions, multilevel models,\ndose-response models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.pagliaro1992",
+  "title": "Studies on the Effectiveness of Nonsurgical Treatments in Cirrhosis",
+  "concepts": "medicine, odds ratios, Mantel-Haenszel method, network\nmeta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.pignon2000",
+  "title": "Studies on the Effectiveness of Locoregional Treatment plus Chemotherapy for Head and Neck Squamous-Cell Carcinoma",
+  "concepts": "medicine, oncology, hazard ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.poole2003",
+  "title": "Trials on Mucolytic Agents in Chronic Bronchitis or Chronic Obstructive Pulmonary Disease",
+  "concepts": "medicine, pulmonology, raw mean differences, subgroup analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.pritz1997",
+  "title": "Studies on the Effectiveness of Hyperdynamic Therapy for Treating Cerebral Vasospasm",
+  "concepts": "medicine, cardiology, single-arm studies, proportions",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.quan2000",
+  "title": "Studies on Pharmacotherapy for Hypertension",
+  "concepts": "medicine, cardiology, Peto's method",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.raudenbush1985",
+  "title": "Studies on Assessing the Effects of Teacher Expectations on Pupil IQ",
+  "concepts": "education, standardized mean differences, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.riley2003",
+  "title": "Studies on MYC-N as a Prognostic Marker for Neuroblastoma",
+  "concepts": "medicine, oncology, hazard ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.rivera2025",
+  "title": "Comparison of Two Diagnostic Tests for the Detection of Temporomandibular Disorders",
+  "concepts": "medicine, dentistry, diagnostic accuracy studies",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.roever2022",
+  "title": "Irinotecan / S-1 Toxicity Dataset",
+  "concepts": "medicine, oncology, dose-response models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.senn2013",
+  "title": "Studies on the Effectiveness of Glucose-Lowering Agents",
+  "concepts": "medicine, raw mean differences, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.spooner2002",
+  "title": "Studies on Nedocromil Sodium for Preventing Exercise-Induced Bronchoconstriction",
+  "concepts": "medicine, pulmonology, raw mean differences, subgroup analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.steurer2006",
+  "title": "Trials on Single-Agent Purine Analogues for the Treatment of Chronic Lymphocytic Leukaemia",
+  "concepts": "medicine, oncology, hazard ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.stowe2010",
+  "title": "Studies on Adjuvant Treatments to Levodopa Therapy for Parkinson disease",
+  "concepts": "medicine, raw mean differences, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.tannersmith2016",
+  "title": "Studies on the Relationship between School Motivation and Criminal Behavior",
+  "concepts": "psychology, criminology, correlation coefficients, multilevel\nmodels, cluster-robust inference, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.thompson1999",
+  "title": "Trials on Serum Cholesterin Concentration Lowering and Risk of Ischaemic Heart Disease",
+  "concepts": "medicine, cardiology, odds ratios, meta-regression",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.tian2009",
+  "title": "Studies on the Effect of Rosiglitazone on the Risk of Myocardial Infarction and Death from Cardiovascular Causes",
+  "concepts": "medicine, cardiology, odds ratios, Peto's method, generalized\nlinear models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.ursino2021",
+  "title": "Sorafenib Toxicity Dataset",
+  "concepts": "medicine, oncology, dose-response models",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.vanhowe1999",
+  "title": "Studies on the Association between Circumcision and HIV Infection",
+  "concepts": "medicine, epidemiology, odds ratios",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.viechtbauer2021",
+  "title": "Studies to Illustrate Model Checking Methods",
+  "concepts": "medicine, odds ratios, outliers, model checks",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.white2020",
+  "title": "Studies on the Relationship between Sexual Signal Expression and Individual Quality",
+  "concepts": "ecology, evolution, correlation coefficients",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.woods2010",
+  "title": "Studies on Treatments for Chronic Obstructive Pulmonary Disease",
+  "concepts": "medicine, odds ratios, network meta-analysis",
+  "kind": "data.frame"
+ },
+ {
+  "name": "dat.yusuf1985",
+  "title": "Studies of Beta Blockers During and After Myocardial Infarction",
+  "concepts": "medicine, cardiology, odds ratios, Peto's method",
+  "kind": "data.frame"
+ }
+]

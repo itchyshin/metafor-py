@@ -21,7 +21,7 @@ estimated study-level variation.
 For example, the matrix-first form is:
 
 ```python
-from metafor import fit_meta_cov
+from metafor_pilot import fit_meta_cov
 
 fit = fit_meta_cov(yi, V, X=X, method="REML")
 ```

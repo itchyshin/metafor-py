@@ -1,0 +1,29 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "(in Python and Julia, with the package on the path)",
+   "span": true,
+   "python": "(in Python, with the package on the path)",
+   "julia": "(in Julia, with the package on the path)"
+  },
+  {
+   "match": "is 1.8e-09 for Python and 1.8e-09 for Julia",
+   "span": true,
+   "python": "is 1.8e-09 for Python",
+   "julia": "is 1.8e-09 for Julia"
+  },
+  {
+   "match": "across languages.",
+   "span": true,
+   "python": "between R and Python.",
+   "julia": "between R and Julia."
+  },
+  {
+   "match": "in any language",
+   "span": true,
+   "python": "in R or Python",
+   "julia": "in R or Julia"
+  }
+ ]
+}

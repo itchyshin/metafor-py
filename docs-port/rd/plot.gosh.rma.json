@@ -1,0 +1,251 @@
+{
+  "topic": "plot.gosh.rma",
+  "title": "Plot Method for gosh.rma Objects",
+  "r_functions": [
+    "plot.gosh.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "plot_gosh",
+        "r_name": "plot.gosh.rma",
+        "signature": "plot_gosh(x, het=\"I2\", pch=16, cex=None, out=None, col=None, alpha=None, border=None, xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None, adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to plot objects of class gosh.rma.",
+  "usage": [
+    "plot_gosh(x, het=\"I2\", pch=16, cex=None, out=None, col=None, alpha=None, border=None, xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None, adjust=None, lwd=None, labels=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class gosh.rma obtained with gosh().",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "het",
+      "native_name": "het",
+      "default": "\"I2\"",
+      "description": "string to specify the heterogeneity measure to plot. Either \"I2\", \"H2\", \"QE\", \"tau2\", or \"tau\" (the last two only for random/mixed-effects models).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "16",
+      "description": "plotting symbol to use. By default, a borderless filled circle is used (R symbol codes).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "cex",
+      "native_name": "cex",
+      "default": "None",
+      "description": "symbol expansion factor.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "out",
+      "native_name": "out",
+      "default": "None",
+      "description": "optional integer to specify the number of a study that may be a potential outlier. If specified, subsets containing the specified study are drawn in a different color than those not containing the study.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": "None",
+      "description": "optional string to specify the color of the points (if unspecified, points are drawn in black). When out is used, two colors should be specified (if unspecified, red is used for subsets containing the specified study and blue otherwise).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "alpha",
+      "native_name": "alpha",
+      "default": "None",
+      "description": "optional alpha transparency value for the points (0 means fully transparent and 1 means opaque). If unspecified, the function sets this to a sensible value.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "border",
+      "native_name": "border",
+      "default": "None",
+      "description": "optional string to specify the color of the borders of the histogram bars. Set to False to omit the borders.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "xhist",
+      "native_name": "xhist",
+      "default": "True",
+      "description": "logical to specify whether a histogram should be drawn for the x-axis (the default is True).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "yhist",
+      "native_name": "yhist",
+      "default": "True",
+      "description": "logical to specify whether a histogram should be drawn for the y-axis (the default is True).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "hh",
+      "native_name": "hh",
+      "default": "0.3",
+      "description": "numeric value (or vector of two values) to adjust the height of the histogram(s). Must be between 0 and 1, but should not be too close to 0 or 1, as otherwise the plot cannot be drawn.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "breaks",
+      "native_name": "breaks",
+      "default": "None (means \"Sturges\")",
+      "description": "optional argument for choosing the (number of) breakpoints of the histogram(s), as in R's hist().",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "adjust",
+      "native_name": "adjust",
+      "default": "None (means 1)",
+      "description": "optional argument for adjusting the bandwidth of the kernel density estimate(s) (values larger than 1 result in more smoothing), as in R's density().",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "lwd",
+      "native_name": "lwd",
+      "default": "None (means 2)",
+      "description": "optional numeric value to specify the line width of the estimated densities. Set to 0 to omit the line(s).",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "labels",
+      "native_name": "labels",
+      "default": "None",
+      "description": "optional argument to specify the x-axis and y-axis labels.",
+      "availability": "available",
+      "note": null
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "The R argument trim and other graphical parameters are not available in Python yet."
+    },
+    {
+      "r_name": null,
+      "native_name": "draw",
+      "default": "True",
+      "description": "draw the figure with matplotlib; with False only the recorded plot calls are returned.",
+      "availability": "available",
+      "note": "Native argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "ax",
+      "default": "None",
+      "description": "optional matplotlib Axes to draw into.",
+      "availability": "available",
+      "note": "Native argument."
+    }
+  ],
+  "details": [
+    "For models without moderators, the function draws a scatter plot of the pooled estimates on the x-axis against the chosen measure of heterogeneity on the y-axis for the various subsets. Histograms of the respective distributions (with kernel density estimates superimposed) are shown in the margins (when xhist=True and yhist=True).",
+    "For models with moderators, R draws a scatter plot matrix (with the pairs() function) of the chosen measure of heterogeneity and each of the model coefficients, with histograms and kernel density estimates along the diagonal. This display is not available in Python yet; plot_gosh() currently raises an error for models with moderators."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Olkin, I., Dahabreh, I. J., & Trikalinos, T. A. (2012). GOSH - a graphical display of study heterogeneity. Research Synthesis Methods, 3(3), 214-223. https://doi.org/10.1002/jrsm.1053",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+    "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219-254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403"
+  ],
+  "see_also": [
+    "gosh"
+  ],
+  "examples": {
+    "file": "examples/rd/plot.gosh.rma.py",
+    "note": "",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "### fit FE model to all possible subsets (65535 models)",
+        "python": "sav = gosh(res, progbar=False)\n\n### create GOSH plot\n### red points for subsets that include and blue points\n### for subsets that exclude study 16 (the ISIS-4 trial)\nplot(sav, out=16, breaks=100)"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "A dict with \"value\" (1, as returned by R) and \"trace\" (the recorded plot calls); the figure is drawn when draw=True.",
+        "fields": []
+      }
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "het",
+    "pch",
+    "cex",
+    "out",
+    "col",
+    "alpha",
+    "border",
+    "xlim",
+    "ylim",
+    "xhist",
+    "yhist",
+    "hh",
+    "breaks",
+    "adjust",
+    "lwd",
+    "labels",
+    "..."
+  ]
+}

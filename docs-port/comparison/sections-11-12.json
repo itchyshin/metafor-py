@@ -1,0 +1,328 @@
+[
+ {
+  "r_name": "[.escalc",
+  "native_name": "getitem_escalc",
+  "r_signature": "`[`(x, i, ...)  (usage in methods.escalc.Rd)",
+  "native_signature": "getitem_escalc(x, i=_MISSING, j=_MISSING, drop=_MISSING, list_style=False)",
+  "argument_renames": [],
+  "returns_difference": "Returns an Escalc object (or an AttrArray when a single column is picked); missing rows are shown as NA entries.",
+  "behaviour_differences": [
+   "Row numbers you pass are counted from 0 in Python (R counts from 1), so row 1 here is the second row; a row that does not exist gives an all-missing row, as in R.",
+   "Row selection accepts positions, row names, true/false vectors or a function of the columns; the effect-size attributes (sample sizes, study labels, measure) are carried to the result.",
+   "When drop=TRUE would give a single row of several columns, R returns a list; Python raises NotImplementedError instead.",
+   "After register_escalc_methods() runs (done on import), plain Python indexing e[...] calls this function.",
+   "The column-only form x[j] of R is selected with list_style=True."
+  ],
+  "match_with_R": "escalc methods suite: 240 pass, 0 fail in the recorded comparison (group result for the whole suite, not per function): measured within tolerance",
+  "where": "src/metafor/escalc_methods.py:582",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "$<-.escalc",
+  "native_name": "dollar_assign_escalc",
+  "r_signature": "`$`(x, name) <- value",
+  "native_signature": "dollar_assign_escalc(x, name, value)",
+  "argument_renames": [],
+  "returns_difference": "Changes the object in place and returns nothing useful; R returns a modified copy.",
+  "behaviour_differences": [
+   "Python changes the table you pass in place; R makes a copy.",
+   "Giving None removes the variable (R uses NULL).",
+   "A shorter value is repeated to fill the rows if its length divides the row count, otherwise an error is raised, as in R.",
+   "After registration, e['name'] = value calls this function."
+  ],
+  "match_with_R": "escalc methods suite: 240 pass, 0 fail in the recorded comparison (group result for the whole suite, not per function): measured within tolerance",
+  "where": "src/metafor/escalc_methods.py:660",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cbind.escalc",
+  "native_name": "cbind_escalc",
+  "r_signature": "cbind(..., deparse.level=1)",
+  "native_signature": "cbind_escalc(*args, **named)",
+  "argument_renames": [
+   [
+    "...",
+    "*args, **named"
+   ]
+  ],
+  "returns_difference": "Returns an Escalc object when the first argument is one.",
+  "behaviour_differences": [
+   "Python takes named items as keyword arguments; R takes them as name=value inside the dots.",
+   "The deparse.level argument has no equivalent; column names come only from the keywords or the input columns.",
+   "Also reachable as the static method Escalc.cbind."
+  ],
+  "match_with_R": "escalc methods suite: 240 pass, 0 fail in the recorded comparison (group result for the whole suite, not per function): measured within tolerance",
+  "where": "src/metafor/escalc_methods.py:726",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rbind.escalc",
+  "native_name": "rbind_escalc",
+  "r_signature": "rbind(..., deparse.level=1)",
+  "native_signature": "rbind_escalc(*args, deparse_level=1)",
+  "argument_renames": [
+   [
+    "deparse.level",
+    "deparse_level"
+   ]
+  ],
+  "returns_difference": "Returns an Escalc object; sample-size and study-label bookkeeping of the effect size columns is carried over.",
+  "behaviour_differences": [
+   "Tables must have the same column names (any order); otherwise an error is raised, as in R.",
+   "Also reachable as the static method Escalc.rbind."
+  ],
+  "match_with_R": "escalc methods suite: 240 pass, 0 fail in the recorded comparison (group result for the whole suite, not per function): measured within tolerance",
+  "where": "src/metafor/escalc_methods.py:823",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "head.escalc",
+  "native_name": "head_escalc",
+  "r_signature": "head(x, n=6L, ...) (R utils generic; no separate usage in methods.escalc.Rd)",
+  "native_signature": "head_escalc(x, n=6)",
+  "argument_renames": [],
+  "returns_difference": "Returns an Escalc object with all attributes kept.",
+  "behaviour_differences": [
+   "Row counts are the same as in R (first n rows; a negative n drops rows from the end).",
+   "Also reachable as the method Escalc.head."
+  ],
+  "match_with_R": "escalc methods suite: 240 pass, 0 fail in the recorded comparison (group result for the whole suite, not per function): measured within tolerance",
+  "where": "src/metafor/escalc_methods.py:1169",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.rma",
+  "native_name": "as_data_frame_list_rma",
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": "as_data_frame_list_rma(x)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; as_data_frame_list_rma exists and the 1 December ledger lists it as Done."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:144",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "as.matrix.list.rma",
+  "native_name": "as_matrix_list_rma",
+  "r_signature": "as.matrix(x, ...)",
+  "native_signature": "as_matrix_list_rma(x)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; as_matrix_list_rma exists and the 1 December ledger lists it as Done."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:168",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "[.list.rma",
+  "native_name": null,
+  "r_signature": "`[`(x, i, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python counterpart found.",
+  "behaviour_differences": [
+   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
+   "Key access x['name'] exists for single entries only."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "head.list.rma",
+  "native_name": "head_list_rma",
+  "r_signature": "head(x, n=6L, ...)",
+  "native_signature": "head_list_rma(x, n=6)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; head_list_rma exists and the 1 December ledger lists it as Done. There is no generic head() or tail(): call the function by name."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:119",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "tail.list.rma",
+  "native_name": "tail_list_rma",
+  "r_signature": "tail(x, n=6L, ...)",
+  "native_signature": "tail_list_rma(x, n=6)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; tail_list_rma exists and the 1 December ledger lists it as Done. There is no generic head() or tail(): call the function by name."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:126",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "$<-.list.rma",
+  "native_name": null,
+  "r_signature": "`$`(x, name) <- value",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python counterpart found.",
+  "behaviour_differences": [
+   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
+   "Not confirmed whether assignment is supported."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.confint.rma",
+  "native_name": "as_data_frame_confint",
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": "as_data_frame_confint(x, fixed=None, random=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; as_data_frame_confint exists and the 1 December ledger lists it as Done."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:436",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.confint.rma",
+  "native_name": null,
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python counterpart found.",
+  "behaviour_differences": [
+   "I found no Python function for this R method in src/metafor; the Python confint() and anova() return their own result objects.",
+   "Convert the result with its own fields instead."
+  ],
+  "match_with_R": "not verified",
+  "where": "not found in src/metafor",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.anova.rma",
+  "native_name": null,
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python counterpart found.",
+  "behaviour_differences": [
+   "I found no Python function for this R method in src/metafor; the Python confint() and anova() return their own result objects.",
+   "Convert the result with its own fields instead."
+  ],
+  "match_with_R": "not verified",
+  "where": "not found in src/metafor",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.anova.rma",
+  "native_name": "as_data_frame_list_anova",
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": "as_data_frame_list_anova(x)",
+  "argument_renames": [],
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
+  "behaviour_differences": [
+   "This row said that no Python counterpart was found; as_data_frame_list_anova exists and the 1 December ledger lists it as Done."
+  ],
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:374",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "as.data.frame.vif.rma",
+  "native_name": "as_data_frame_vif",
+  "r_signature": "as.data.frame(x, ...)",
+  "native_signature": "as_data_frame_vif(x)",
+  "argument_renames": [],
+  "returns_difference": "Returns a plain dict of columns (spec, coefs, m, vif, sif and rownames), not a data frame; for a model with location and scale parts it returns a dict with beta and alpha entries.",
+  "behaviour_differences": [
+   "It is exported as metafor.as_data_frame_vif (earlier builds did not export it).",
+   "The spec column is dropped when every specification is numeric."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/bias_tests.py:1851",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.vcovmat",
+  "native_name": null,
+  "r_signature": "print(x, digits=4, tol, zero=\".\", na=\"\", ...)",
+  "native_signature": "render_vcovmat(m, digits=4, tol=None) (internal, src/metafor/print_rma.py)",
+  "argument_renames": [
+   [
+    "x",
+    "m"
+   ]
+  ],
+  "returns_difference": "Returns text, not printed output; no Vcovmat class was found (the vcov entry of a ListRma is used).",
+  "behaviour_differences": [
+   "Only an internal function renders this matrix; it takes digits and tol but not the zero and na arguments.",
+   "It is not exported, so ordinary users reach it only through printing a ListRma result."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/print_rma.py:327",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "[.vcovmat",
+  "native_name": null,
+  "r_signature": "`[`(x, i, j, ...)",
+  "native_signature": "(none found)",
+  "argument_renames": [],
+  "returns_difference": "No Python counterpart found.",
+  "behaviour_differences": [
+   "I found no subsetting method for this matrix class in src/metafor; the API contract lists one."
+  ],
+  "match_with_R": "not verified",
+  "where": "not found in src/metafor",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "misc-models",
+  "native_name": null,
+  "r_signature": "(documentation topic, no function; aliases misc-models and misc_models)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not applicable.",
+  "behaviour_differences": [
+   "This is a help page in R, not a function. The Python site has no page for it."
+  ],
+  "match_with_R": "not applicable (no function)",
+  "where": "n/a",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "misc-recs",
+  "native_name": null,
+  "r_signature": "(documentation topic, no function; aliases misc-recs and misc_recs)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not applicable.",
+  "behaviour_differences": [
+   "This is a help page in R, not a function. The Python site has no page for it."
+  ],
+  "match_with_R": "not applicable (no function)",
+  "where": "n/a",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "misc-options",
+  "native_name": null,
+  "r_signature": "(documentation topic, no function; aliases misc-options and misc_options)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not applicable.",
+  "behaviour_differences": [
+   "This is a help page in R, not a function. The Python site has no page for it."
+  ],
+  "match_with_R": "not applicable (no function)",
+  "where": "n/a",
+  "status": "confirmed"
+ }
+]

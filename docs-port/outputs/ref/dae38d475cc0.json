@@ -1,0 +1,88 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import to_long",
+   "out": ""
+  },
+  {
+   "src": "def _cols(df):  # Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns\n    return {c: df[c].to_numpy() for c in df.columns} if hasattr(df, \"columns\") else df",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat_bcg)",
+   "out": "    trial                author  year  tpos  ...  cpos   cneg  ablat       alloc\n0       1               Aronson  1948     4  ...    11    128     44      random\n1       2      Ferguson & Simes  1949     6  ...    29    274     55      random\n2       3       Rosenthal et al  1960     3  ...    11    209     42      random\n3       4     Hart & Sutherland  1977    62  ...   248  12619     52      random\n4       5  Frimodt-Moller et al  1973    33  ...    47   5761     13   alternate\n5       6       Stein & Aronson  1953   180  ...   372   1079     44   alternate\n6       7      Vandiviere et al  1973     8  ...    10    619     19      random\n7       8            TPT Madras  1980   505  ...   499  87892     13      random\n8       9      Coetzee & Berjak  1968    29  ...    45   7232     27      random\n9      10       Rosenthal et al  1961    17  ...    65   1600     42  systematic\n10     11        Comstock et al  1974   186  ...   141  27197     18  systematic\n11     12    Comstock & Webster  1969     5  ...     3   2338     33  systematic\n12     13        Comstock et al  1976    27  ...    29  17825     33  systematic\n\n[13 rows x 9 columns]\n"
+  },
+  {
+   "src": "dat_long = to_long(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=_cols(dat_bcg))",
+   "out": ""
+  },
+  {
+   "src": "print(dat_long.format())",
+   "out": "   trial               author year tpos  tneg cpos  cneg ablat      alloc study\n1      1              Aronson 1948    4   119   11   128    44     random     1\n2      1              Aronson 1948    4   119   11   128    44     random     1\n3      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n4      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n5      3      Rosenthal et al 1960    3   228   11   209    42     random     3\n6      3      Rosenthal et al 1960    3   228   11   209    42     random     3\n7      4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n8      4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n9      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n10     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n11     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n12     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n13     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n14     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n15     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n16     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n17     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n18     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n19    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n20    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n21    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n22    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n23    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n24    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n25    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n26    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n   group out1  out2\n1      1    4   119\n2      2   11   128\n3      1    6   300\n4      2   29   274\n5      1    3   228\n6      2   11   209\n7      1   62 13536\n8      2  248 12619\n9      1   33  5036\n10     2   47  5761\n11     1  180  1361\n12     2  372  1079\n13     1    8  2537\n14     2   10   619\n15     1  505 87886\n16     2  499 87892\n17     1   29  7470\n18     2   45  7232\n19     1   17  1699\n20     2   65  1600\n21     1  186 50448\n22     2  141 27197\n23     1    5  2493\n24     2    3  2338\n25     1   27 16886\n26     2   29 17825\n"
+  },
+  {
+   "src": "dat = to_long(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=_cols(dat_bcg), vlong=True)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   trial               author year tpos  tneg cpos  cneg ablat      alloc study\n1      1              Aronson 1948    4   119   11   128    44     random     1\n2      1              Aronson 1948    4   119   11   128    44     random     1\n3      1              Aronson 1948    4   119   11   128    44     random     1\n4      1              Aronson 1948    4   119   11   128    44     random     1\n5      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n6      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n7      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n8      2     Ferguson & Simes 1949    6   300   29   274    55     random     2\n9      3      Rosenthal et al 1960    3   228   11   209    42     random     3\n10     3      Rosenthal et al 1960    3   228   11   209    42     random     3\n11     3      Rosenthal et al 1960    3   228   11   209    42     random     3\n12     3      Rosenthal et al 1960    3   228   11   209    42     random     3\n13     4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n14     4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n15     4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n16     4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4\n17     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n18     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n19     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n20     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5\n21     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n22     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n23     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n24     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6\n25     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n26     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n27     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n28     7     Vandiviere et al 1973    8  2537   10   619    19     random     7\n29     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n30     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n31     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n32     8           TPT Madras 1980  505 87886  499 87892    13     random     8\n33     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n34     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n35     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n36     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9\n37    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n38    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n39    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n40    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10\n41    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n42    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n43    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n44    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11\n45    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n46    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n47    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n48    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12\n49    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n50    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n51    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n52    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13\n   group outcome  freq\n1      1       1     4\n2      1       2   119\n3      2       1    11\n4      2       2   128\n5      1       1     6\n6      1       2   300\n7      2       1    29\n8      2       2   274\n9      1       1     3\n10     1       2   228\n11     2       1    11\n12     2       2   209\n13     1       1    62\n14     1       2 13536\n15     2       1   248\n16     2       2 12619\n17     1       1    33\n18     1       2  5036\n19     2       1    47\n20     2       2  5761\n21     1       1   180\n22     1       2  1361\n23     2       1   372\n24     2       2  1079\n25     1       1     8\n26     1       2  2537\n27     2       1    10\n28     2       2   619\n29     1       1   505\n30     1       2 87886\n31     2       1   499\n32     2       2 87892\n33     1       1    29\n34     1       2  7470\n35     2       1    45\n36     2       2  7232\n37     1       1    17\n38     1       2  1699\n39     2       1    65\n40     2       2  1600\n41     1       1   186\n42     1       2 50448\n43     2       1   141\n44     2       2 27197\n45     1       1     5\n46     1       2  2493\n47     2       1     3\n48     2       2  2338\n49     1       1    27\n50     1       2 16886\n51     2       1    29\n52     2       2 17825\n"
+  },
+  {
+   "src": "dat_long = to_long(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=_cols(dat_bcg), append=[\"author\", \"year\"])",
+   "out": ""
+  },
+  {
+   "src": "print(dat_long.format())",
+   "out": "                 author year study group out1  out2\n1               Aronson 1948     1     1    4   119\n2               Aronson 1948     1     2   11   128\n3      Ferguson & Simes 1949     2     1    6   300\n4      Ferguson & Simes 1949     2     2   29   274\n5       Rosenthal et al 1960     3     1    3   228\n6       Rosenthal et al 1960     3     2   11   209\n7     Hart & Sutherland 1977     4     1   62 13536\n8     Hart & Sutherland 1977     4     2  248 12619\n9  Frimodt-Moller et al 1973     5     1   33  5036\n10 Frimodt-Moller et al 1973     5     2   47  5761\n11      Stein & Aronson 1953     6     1  180  1361\n12      Stein & Aronson 1953     6     2  372  1079\n13     Vandiviere et al 1973     7     1    8  2537\n14     Vandiviere et al 1973     7     2   10   619\n15           TPT Madras 1980     8     1  505 87886\n16           TPT Madras 1980     8     2  499 87892\n17     Coetzee & Berjak 1968     9     1   29  7470\n18     Coetzee & Berjak 1968     9     2   45  7232\n19      Rosenthal et al 1961    10     1   17  1699\n20      Rosenthal et al 1961    10     2   65  1600\n21       Comstock et al 1974    11     1  186 50448\n22       Comstock et al 1974    11     2  141 27197\n23   Comstock & Webster 1969    12     1    5  2493\n24   Comstock & Webster 1969    12     2    3  2338\n25       Comstock et al 1976    13     1   27 16886\n26       Comstock et al 1976    13     2   29 17825\n"
+  },
+  {
+   "src": "dat_long = to_long(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=_cols(dat_bcg), append=[2, 3])",
+   "out": ""
+  },
+  {
+   "src": "print(dat_long.format())",
+   "out": "                 author year study group out1  out2\n1               Aronson 1948     1     1    4   119\n2               Aronson 1948     1     2   11   128\n3      Ferguson & Simes 1949     2     1    6   300\n4      Ferguson & Simes 1949     2     2   29   274\n5       Rosenthal et al 1960     3     1    3   228\n6       Rosenthal et al 1960     3     2   11   209\n7     Hart & Sutherland 1977     4     1   62 13536\n8     Hart & Sutherland 1977     4     2  248 12619\n9  Frimodt-Moller et al 1973     5     1   33  5036\n10 Frimodt-Moller et al 1973     5     2   47  5761\n11      Stein & Aronson 1953     6     1  180  1361\n12      Stein & Aronson 1953     6     2  372  1079\n13     Vandiviere et al 1973     7     1    8  2537\n14     Vandiviere et al 1973     7     2   10   619\n15           TPT Madras 1980     8     1  505 87886\n16           TPT Madras 1980     8     2  499 87892\n17     Coetzee & Berjak 1968     9     1   29  7470\n18     Coetzee & Berjak 1968     9     2   45  7232\n19      Rosenthal et al 1961    10     1   17  1699\n20      Rosenthal et al 1961    10     2   65  1600\n21       Comstock et al 1974    11     1  186 50448\n22       Comstock et al 1974    11     2  141 27197\n23   Comstock & Webster 1969    12     1    5  2493\n24   Comstock & Webster 1969    12     2    3  2338\n25       Comstock et al 1976    13     1   27 16886\n26       Comstock et al 1976    13     2   29 17825\n"
+  },
+  {
+   "src": "dat_hart = load_dataset(\"dat.hart1999\")",
+   "out": ""
+  },
+  {
+   "src": "dat_long = to_long(measure=\"IRR\", x1i=\"x1i\", x2i=\"x2i\", t1i=\"t1i\", t2i=\"t2i\", data=_cols(dat_hart),\n                   var_names=[\"id\", \"group\", \"events\", \"ptime\"])",
+   "out": ""
+  },
+  {
+   "src": "print(dat_long.format())",
+   "out": "   trial  study year x1i n1i t1i x2i n2i t2i compgrp  prevtype   trinr id group\n1      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     1\n2      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     2\n3      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     1\n4      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     2\n5      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     1\n6      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     2\n7      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     1\n8      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     2\n9      5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     1\n10     5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     2\n11     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     1\n12     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     2\n   events ptime\n1       9   413\n2      19   398\n3       8   263\n4      19   245\n5       3   487\n6      13   435\n7       6   237\n8       9   241\n9       7   489\n10     23   483\n11     20   507\n12     50   405\n"
+  },
+  {
+   "src": "dat_normand = load_dataset(\"dat.normand1999\")",
+   "out": ""
+  },
+  {
+   "src": "dat_long = to_long(measure=\"MD\", m1i=\"m1i\", sd1i=\"sd1i\", n1i=\"n1i\", m2i=\"m2i\", sd2i=\"sd2i\", n2i=\"n2i\",\n                   data=_cols(dat_normand), var_names=[\"id\", \"group\", \"mean\", \"sd\", \"n\"])",
+   "out": ""
+  },
+  {
+   "src": "print(dat_long.format())",
+   "out": "   study             source n1i m1i sd1i n2i m2i sd2i id group mean sd   n\n1      1          Edinburgh 155  55   47 156  75   64  1     1   55 47 155\n2      1          Edinburgh 155  55   47 156  75   64  1     2   75 64 156\n3      2     Orpington-Mild  31  27    7  32  29    4  2     1   27  7  31\n4      2     Orpington-Mild  31  27    7  32  29    4  2     2   29  4  32\n5      3 Orpington-Moderate  75  64   17  71 119   29  3     1   64 17  75\n6      3 Orpington-Moderate  75  64   17  71 119   29  3     2  119 29  71\n7      4   Orpington-Severe  18  66   20  18 137   48  4     1   66 20  18\n8      4   Orpington-Severe  18  66   20  18 137   48  4     2  137 48  18\n9      5      Montreal-Home   8  14    8  13  18   11  5     1   14  8   8\n10     5      Montreal-Home   8  14    8  13  18   11  5     2   18 11  13\n11     6  Montreal-Transfer  57  19    7  52  18    4  6     1   19  7  57\n12     6  Montreal-Transfer  57  19    7  52  18    4  6     2   18  4  52\n13     7          Newcastle  34  52   45  33  41   34  7     1   52 45  34\n14     7          Newcastle  34  52   45  33  41   34  7     2   41 34  33\n15     8               Umea 110  21   16 183  31   27  8     1   21 16 110\n16     8               Umea 110  21   16 183  31   27  8     2   31 27 183\n17     9            Uppsala  60  30   27  52  23   20  9     1   30 27  60\n18     9            Uppsala  60  30   27  52  23   20  9     2   23 20  52\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

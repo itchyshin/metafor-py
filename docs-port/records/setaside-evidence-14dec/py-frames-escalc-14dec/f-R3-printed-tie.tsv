@@ -1,0 +1,3 @@
+case id	R text (stored)	port text	R text changes in seeds	of which equal the port's text	R vcov(obs) diag	port vcov(obs) diag	numbers behind the text match R within kind A
+uk2_REML/vprint/obs/default	\n      1     2\n1 0.100     .\n2     . 0.085	\n       1      2\n1 0.0999      .\n2      . 0.0849	13 of 20	10	[1.0, 1.0, 0.09995, 0.0, 0.0, 0.08495]	[1.0, 1.0, 0.09995, 0.0, 0.0, 0.08495]	True
+uk2_REML/vprint/obs/block12	\n      1     2\n1 0.100     .\n2     . 0.085	\n       1      2\n1 0.0999      .\n2      . 0.0849	13 of 20	10	[1.0, 1.0, 0.09995, 0.0, 0.0, 0.08495]	[1.0, 1.0, 0.09995, 0.0, 0.0, 0.08495]	True

@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_r2toz",
+   "out": ""
+  },
+  {
+   "src": "r2 = np.array([0.1, 0.25, 0.6])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_r2toz(r2))",
+   "out": "[0.32745015 0.54930614 1.03171853]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.0,
+ "python": "3.13.2"
+}

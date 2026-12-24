@@ -1,0 +1,90 @@
+{
+  "topic": "print.gosh.rma",
+  "title": "Print Method for 'gosh.rma' Objects",
+  "r_functions": [
+    "print.gosh.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_gosh",
+        "r_name": "print.gosh.rma",
+        "signature": "render_gosh(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of gosh. In Python, render_gosh returns the text that R prints, as a string.",
+  "usage": [
+    "print(render_gosh(gosh(res)))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "A result obtained with gosh.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "Python does not take extra arguments here."
+    }
+  ],
+  "details": [
+    "The output shows how many model fits were attempted, how many succeeded, and summary statistics (i.e., the mean, minimum, first quartile, median, third quartile, and maximum) for the various measures of (residual) heterogeneity and the model coefficient(s) computed across all of the subsets."
+  ],
+  "value": {
+    "summary": "R prints the output and does not return an object. In Python, render_gosh returns the printed text as a string.",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "gosh",
+    "plot_gosh"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

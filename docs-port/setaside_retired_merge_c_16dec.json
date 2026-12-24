@@ -1,0 +1,26 @@
+{
+ "influence": {
+  "cases": {
+   "ri_influence_fresh": [
+    {
+     "case": "uzy_FE/influence/default/print",
+     "rule": "R3",
+     "record": "record-r7c-ri.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit 960739fd (record record-r7c-ri.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uzy_DL/influence/default/print",
+     "rule": "R3",
+     "record": "record-r7c-ri.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit 960739fd (record record-r7c-ri.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "uzy_REML/influence/default/print",
+     "rule": "R3",
+     "record": "record-r7c-ri.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit 960739fd (record record-r7c-ri.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ }
+}

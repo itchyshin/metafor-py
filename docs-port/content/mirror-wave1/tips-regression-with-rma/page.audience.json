@@ -1,0 +1,25 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "This page works through that relation on 12 effect sizes with one moderator `x`. The numbers were invented for this page, and the same steps run",
+   "python": "This page works through that relation on 12 effect sizes with one moderator `x`. The numbers were invented for this page, and the same steps run\nin R metafor 5.3-4 and metafor for Python (with `statsmodels` for the ordinary regression).",
+   "julia": "This page works through that relation on 12 effect sizes with one moderator `x`. The numbers were invented for this page, and the same steps run\nin R metafor 5.3-4 and metafor for Julia (where the weighted least squares step is written out in five lines, since no regression package is used on this page)."
+  },
+  {
+   "match": "- Not yet available: nothing needed for this page is missing from the Python or Julia versions of metafor. The Julia weighted regression is written out by hand; any regression package would give the same numbers.",
+   "python": "- Not yet available: nothing needed for this page is missing from the Python version of metafor.",
+   "julia": "- Not yet available: nothing needed for this page is missing from the Julia version of metafor. The Julia weighted regression is written out by hand; any regression package would give the same numbers."
+  },
+  {
+   "match": "These snippets run on their own once the packages are installed (`statsmodels` for the Python regression). The scripts that produced the saved results",
+   "python": "These snippets run on their own once the packages are installed  (`statsmodels` for the Python regression). The scripts that produced the saved results\n(`tips-regression-with-rma.R`, `tips-regression-with-rma.py`) run these snippets and additionally write the numbers to a results file.",
+   "julia": "These snippets run on their own once the packages are installed . The scripts that produced the saved results\n(`tips-regression-with-rma.R`, `tips-regression-with-rma.jl`) run these snippets and additionally write the numbers to a results file."
+  },
+  {
+   "match": "- `lm()` and `statsmodels` do not estimate `tau^2`, and their confidence intervals do not account for the uncertainty of the `tau^2` estimate in the weights.",
+   "python": "- `lm()` and `statsmodels` do not estimate `tau^2`, and their confidence intervals do not account for the uncertainty of the `tau^2` estimate in the weights.",
+   "julia": "- `lm()` does not estimate `tau^2`, and their confidence intervals do not account for the uncertainty of the `tau^2` estimate in the weights."
+  }
+ ]
+}

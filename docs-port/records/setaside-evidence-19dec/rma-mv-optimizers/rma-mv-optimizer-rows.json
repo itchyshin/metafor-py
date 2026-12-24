@@ -1,0 +1,139 @@
+{
+ "what": "The 14 optimiser rows of the rma_mv fits group (mv/kon/optimizer=*) of record-e2-fits.json: R side from a NEW run of live R on 17 December 2026 with an R library that has dfoptim (the stored R results of the fits comparison were made with a library without dfoptim, where R stops for hjk, nmk and mads with a missing-package message); Python side from the package at the commit of record-e2-fits.json; same comparison script, same tolerances.",
+ "r_meta": {
+  "R": "R version 4.6.0 (2026-04-24)",
+  "metafor": "5.3.4",
+  "dfoptim": "2023.1.0",
+  "nloptr": "2.2.1",
+  "ucminf": "1.2.3",
+  "library": "the R library of the other comparisons (metafor 5.3.4, nloptr, ucminf) with a second library that holds dfoptim placed first"
+ },
+ "rows": [
+  {
+   "id": "mv/kon/optimizer=nlminb",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 4.547473508864641e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=optim",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.2737367544323206e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=nlm",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 3.694822225952521e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=uobyqa",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 3.50934492660188e-08,
+   "maxabs": 1.6746873399142714e-07,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=newuoa",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 7.883086767251428e-08,
+   "maxabs": 3.761871933960492e-07,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=bobyqa",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 7.85555392232847e-08,
+   "maxabs": 3.7487330395435947e-07,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=Nelder-Mead",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.2737367544323206e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=BFGS",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.2737367544323206e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=L-BFGS-B",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 3.410605131648481e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=ucminf",
+   "outcome": "PASS",
+   "r_error": true,
+   "py_error": true,
+   "maxrel": 0.0,
+   "maxabs": 0.0,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=nloptr",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.2737367544323206e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=hjk",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.5579538487363607e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=nmk",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 2.2737367544323206e-13,
+   "fails": []
+  },
+  {
+   "id": "mv/kon/optimizer=mads",
+   "outcome": "PASS",
+   "r_error": false,
+   "py_error": false,
+   "maxrel": 0.0,
+   "maxabs": 3.410605131648481e-13,
+   "fails": []
+  }
+ ]
+}

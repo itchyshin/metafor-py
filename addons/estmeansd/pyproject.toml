@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]  # SPDX licence string and license-files need 77+
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metafor-estmeansd"
+version = "1.0.1.dev0"
+description = "Optional add-on for the metafor Python package: translation of the R package estmeansd (qe, bc and mln estimators of the mean and SD from summary statistics)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    {name = "Shinichi Nakagawa"},
+    {name = "Yefeng Yang"},
+    {name = "Wolfgang Viechtbauer"},
+]
+keywords = ["meta-analysis", "metafor", "estmeansd", "mean", "standard deviation"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["metafor", "numpy>=1.24", "scipy>=1.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

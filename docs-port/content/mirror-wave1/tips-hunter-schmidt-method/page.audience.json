@@ -1,0 +1,25 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "This page uses the validity data of a meta-analysis of employment interviews, 160 correlations between interview scores and job performance, with the",
+   "python": "This page uses the validity data of a meta-analysis of employment interviews, 160 correlations between interview scores and job performance, with the\nsample size of each correlation. The data come from the companion data package (`metadat` in R and Python), data set `dat.mcdaniel1994`; the\nrows are not shown here. We fit the model in R metafor 5.3-4 and metafor for Python and check that the two agree.",
+   "julia": "This page uses the validity data of a meta-analysis of employment interviews, 160 correlations between interview scores and job performance, with the\nsample size of each correlation. The data come from the companion data package (`metadat` in R, `Metadat` in Julia), data set `dat.mcdaniel1994`; the\nrows are not shown here. We fit the model in R metafor 5.3-4 and metafor for Julia and check that the two agree."
+  },
+  {
+   "match": "The R 5.3-4 numbers first, then the three languages side by side.",
+   "python": "The R 5.3-4 numbers first, then Python and R side by side.",
+   "julia": "The R 5.3-4 numbers first, then Julia and R side by side."
+  },
+  {
+   "match": "The same funnel plot from the three packages, with the HS mean as reference line and shaded 90, 95 and 99 percent regions. The shading and the axis ticks differ a little",
+   "python": "The same funnel plot from the two packages, with the HS mean as reference line and shaded 90, 95 and 99 percent regions. The shading and the axis ticks differ a little\nbetween the two drawing systems; the points are the same.",
+   "julia": "The same funnel plot from the two packages, with the HS mean as reference line and shaded 90, 95 and 99 percent regions. The shading and the axis ticks differ a little\nbetween the two drawing systems; the points are the same."
+  },
+  {
+   "match": "Nothing that this page needs is missing from the Python or Julia copies. The corrections for measurement error and range restriction that Hunter and Schmidt also describe are not part of `escalc` in any of the three languages and are not shown.",
+   "python": "Nothing that this page needs is missing from the Python copy. The corrections for measurement error and range restriction that Hunter and Schmidt also describe are not part of `escalc` in either R or Python and are not shown.",
+   "julia": "Nothing that this page needs is missing from the Julia copy. The corrections for measurement error and range restriction that Hunter and Schmidt also describe are not part of `escalc` in either R or Julia and are not shown."
+  }
+ ]
+}

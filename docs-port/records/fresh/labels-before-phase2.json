@@ -1,0 +1,1181 @@
+{
+"what": "label of every exported name before the Phase 2 plots and fits records were wired in (the build of 3 December 2026, 11:06, Phase 1 records only)",
+"names": {
+"escalc": [
+"partly",
+"escalc"
+],
+"Escalc": [
+"nv",
+""
+],
+"NA": [
+"nv",
+""
+],
+"IMPLEMENTED": [
+"nv",
+""
+],
+"AttrArray": [
+"nv",
+""
+],
+"new_escalc": [
+"nv",
+""
+],
+"default_digits": [
+"nv",
+""
+],
+"copy_escalc": [
+"nv",
+""
+],
+"getitem_escalc": [
+"measured",
+"escalc_methods"
+],
+"dollar_assign_escalc": [
+"measured",
+"escalc_methods"
+],
+"cbind_escalc": [
+"measured",
+"escalc_methods"
+],
+"rbind_escalc": [
+"measured",
+"escalc_methods"
+],
+"summary_escalc": [
+"measured",
+"escalc_methods"
+],
+"aggregate_escalc": [
+"measured",
+"escalc_methods"
+],
+"print_escalc": [
+"measured",
+"escalc_methods"
+],
+"format_escalc": [
+"measured",
+"escalc_methods"
+],
+"head_escalc": [
+"measured",
+"escalc_methods"
+],
+"escalc_info": [
+"nv",
+""
+],
+"register_escalc_methods": [
+"nv",
+""
+],
+"unregister_escalc_methods": [
+"nv",
+""
+],
+"transf_abt": [
+"measured",
+"helpers_transf"
+],
+"transf_ahw": [
+"measured",
+"helpers_transf"
+],
+"transf_arcsin": [
+"measured",
+"helpers_transf"
+],
+"transf_clestod": [
+"measured",
+"helpers_transf"
+],
+"transf_dtobesd": [
+"measured",
+"helpers_transf"
+],
+"transf_dtocles": [
+"measured",
+"helpers_transf"
+],
+"transf_dtocles_int": [
+"measured",
+"helpers_transf"
+],
+"transf_dtocliffd": [
+"measured",
+"helpers_transf"
+],
+"transf_dtolnor_logis": [
+"measured",
+"helpers_transf"
+],
+"transf_dtolnor_norm": [
+"measured",
+"helpers_transf"
+],
+"transf_dtomd": [
+"measured",
+"helpers_transf"
+],
+"transf_dtoovl": [
+"measured",
+"helpers_transf"
+],
+"transf_dtorbis": [
+"measured",
+"helpers_transf"
+],
+"transf_dtorpb": [
+"measured",
+"helpers_transf"
+],
+"transf_dtou1": [
+"measured",
+"helpers_transf"
+],
+"transf_dtou2": [
+"measured",
+"helpers_transf"
+],
+"transf_dtou3": [
+"measured",
+"helpers_transf"
+],
+"transf_exp_int": [
+"measured",
+"helpers_transf"
+],
+"transf_exp_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_iabt": [
+"measured",
+"helpers_transf"
+],
+"transf_iabt_int": [
+"measured",
+"helpers_transf"
+],
+"transf_iabt_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_iahw": [
+"measured",
+"helpers_transf"
+],
+"transf_iahw_int": [
+"measured",
+"helpers_transf"
+],
+"transf_iahw_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_iarcsin": [
+"measured",
+"helpers_transf"
+],
+"transf_iarcsin_int": [
+"measured",
+"helpers_transf"
+],
+"transf_iarcsin_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_iirft": [
+"measured",
+"helpers_transf"
+],
+"transf_ilogit": [
+"measured",
+"helpers_transf"
+],
+"transf_ilogit_int": [
+"measured",
+"helpers_transf"
+],
+"transf_ilogit_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_ipft": [
+"measured",
+"helpers_transf"
+],
+"transf_ipft_hm": [
+"measured",
+"helpers_transf"
+],
+"transf_iprobit": [
+"measured",
+"helpers_transf"
+],
+"transf_iprobit_int": [
+"measured",
+"helpers_transf"
+],
+"transf_iprobit_mode": [
+"measured",
+"helpers_transf"
+],
+"transf_irft": [
+"measured",
+"helpers_transf"
+],
+"transf_isqrt": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortod_logis": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortod_norm": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortord": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortorr": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortortet_digby": [
+"measured",
+"helpers_transf"
+],
+"transf_lnortortet_pearson": [
+"measured",
+"helpers_transf"
+],
+"transf_logit": [
+"measured",
+"helpers_transf"
+],
+"transf_pft": [
+"measured",
+"helpers_transf"
+],
+"transf_probit": [
+"measured",
+"helpers_transf"
+],
+"transf_r2toz": [
+"measured",
+"helpers_transf"
+],
+"transf_rpbtod": [
+"measured",
+"helpers_transf"
+],
+"transf_rpbtorbis": [
+"measured",
+"helpers_transf"
+],
+"transf_rtod": [
+"measured",
+"helpers_transf"
+],
+"transf_rtorpb": [
+"measured",
+"helpers_transf"
+],
+"transf_rtoz": [
+"measured",
+"helpers_transf"
+],
+"transf_ztor": [
+"measured",
+"helpers_transf"
+],
+"transf_ztor2": [
+"measured",
+"helpers_transf"
+],
+"transf_ztor_int": [
+"measured",
+"helpers_transf"
+],
+"transf_ztor_mode": [
+"measured",
+"helpers_transf"
+],
+"conv_2x2": [
+"measured",
+"conv_2x2"
+],
+"conv_delta": [
+"measured",
+"conv_delta"
+],
+"conv_fivenum": [
+"partly",
+"conv_fivenum"
+],
+"conv_wald": [
+"measured",
+"conv_wald"
+],
+"fmtp": [
+"measured",
+"helpers_fmt"
+],
+"fmtp2": [
+"measured",
+"helpers_fmt"
+],
+"fmtt": [
+"measured",
+"helpers_fmt"
+],
+"fmtx": [
+"measured",
+"helpers_fmt"
+],
+"replmiss": [
+"measured",
+"helpers_utils"
+],
+"dfround": [
+"measured",
+"helpers_utils"
+],
+"NamedVector": [
+"nv",
+""
+],
+"RDataFrame": [
+"nv",
+""
+],
+"RStrVec": [
+"nv",
+""
+],
+"RFactor": [
+"nv",
+""
+],
+"RMatrix": [
+"nv",
+""
+],
+"to_long": [
+"measured",
+"reshape_long"
+],
+"to_table": [
+"measured",
+"reshape_table"
+],
+"to_wide": [
+"measured",
+"reshape_wide"
+],
+"rcalc": [
+"measured",
+"rcalc"
+],
+"blsplit": [
+"measured",
+"reshape_blocks"
+],
+"bldiag": [
+"measured",
+"reshape_blocks"
+],
+"RFrame": [
+"nv",
+""
+],
+"Factor": [
+"nv",
+""
+],
+"RArray": [
+"nv",
+""
+],
+"RSparse": [
+"nv",
+""
+],
+"RList": [
+"nv",
+""
+],
+"RmaLs": [
+"nv",
+""
+],
+"RmaUni": [
+"nv",
+""
+],
+"rma": [
+"partly",
+"uni"
+],
+"rma_uni": [
+"partly",
+"uni"
+],
+"anova": [
+"partly",
+"methods"
+],
+"blup": [
+"partly",
+"methods"
+],
+"confint": [
+"partly",
+"methods"
+],
+"cooks_distance": [
+"partly",
+"influence"
+],
+"fitstats": [
+"partly",
+"methods"
+],
+"hatvalues": [
+"partly",
+"influence"
+],
+"influence": [
+"partly",
+"influence"
+],
+"leave1out": [
+"partly",
+"influence"
+],
+"predict": [
+"partly",
+"methods"
+],
+"ranef": [
+"partly",
+"methods"
+],
+"rstandard": [
+"partly",
+"influence"
+],
+"rstudent": [
+"partly",
+"influence"
+],
+"rma_mh": [
+"partly",
+"mhpeto"
+],
+"rma_peto": [
+"partly",
+"mhpeto"
+],
+"vcalc": [
+"measured",
+"vcalc"
+],
+"RmaMv": [
+"nv",
+""
+],
+"rma_mv": [
+"partly",
+"mv_ll"
+],
+"robust": [
+"partly",
+"robust"
+],
+"RmaGlmm": [
+"nv",
+""
+],
+"rma_glmm": [
+"partly",
+"glmm_fit"
+],
+"forest": [
+"partly",
+"p_forest"
+],
+"funnel": [
+"partly",
+"p_funnel"
+],
+"permutest": [
+"partly",
+"permutest"
+],
+"selmodel": [
+"partly",
+"selmodel"
+],
+"weights": [
+"partly",
+"methods"
+],
+"residuals": [
+"partly",
+"methods"
+],
+"vcov": [
+"partly",
+"methods"
+],
+"df_residual": [
+"nv",
+""
+],
+"nobs": [
+"nv",
+""
+],
+"coef": [
+"partly",
+"methods"
+],
+"fitted": [
+"nv",
+""
+],
+"logLik": [
+"nv",
+""
+],
+"deviance": [
+"nv",
+""
+],
+"AIC": [
+"nv",
+""
+],
+"BIC": [
+"nv",
+""
+],
+"dfbetas": [
+"partly",
+"influence"
+],
+"ListRma": [
+"nv",
+""
+],
+"NamedVec": [
+"nv",
+""
+],
+"RmaMh": [
+"nv",
+""
+],
+"RmaPeto": [
+"nv",
+""
+],
+"model_matrix": [
+"nv",
+""
+],
+"radial": [
+"matches",
+"p_radial"
+],
+"labbe": [
+"matches",
+"p_labbe"
+],
+"baujat": [
+"matches",
+"p_baujat"
+],
+"llplot": [
+"partly",
+"p_llplot"
+],
+"qqnorm": [
+"partly",
+"p_qqnorm"
+],
+"regplot": [
+"matches",
+"p_regplot"
+],
+"addpoly": [
+"partly",
+"p_addpoly"
+],
+"gosh": [
+"partly",
+"p_gosh"
+],
+"plot_gosh": [
+"partly",
+"p_gosh"
+],
+"plot_rma": [
+"partly",
+"p_plotrma"
+],
+"plot_infl": [
+"matches",
+"p_infl"
+],
+"plot_cumul": [
+"matches",
+"p_cumul"
+],
+"plot_profile": [
+"partly",
+"p_profile"
+],
+"cumul": [
+"partly",
+"influence"
+],
+"trimfill": [
+"partly",
+"bias"
+],
+"regtest": [
+"partly",
+"bias"
+],
+"ranktest": [
+"partly",
+"bias"
+],
+"fsn": [
+"partly",
+"bias"
+],
+"tes": [
+"partly",
+"bias"
+],
+"hc": [
+"partly",
+"bias"
+],
+"hettest": [
+"partly",
+"bias"
+],
+"vif": [
+"partly",
+"bias"
+],
+"profile": [
+"partly",
+"profile"
+],
+"permutest_ls": [
+"partly",
+"permutest_ls"
+],
+"profile_rma_ls": [
+"partly",
+"profile_ls"
+],
+"profile_selmodel": [
+"partly",
+"profile_sel"
+],
+"matreg": [
+"partly",
+"matreg"
+],
+"Matreg": [
+"nv",
+""
+],
+"getmfopt": [
+"partly",
+"util_opt"
+],
+"setmfopt": [
+"partly",
+"util_opt"
+],
+"get_digits": [
+"nv",
+""
+],
+"space_on": [
+"nv",
+""
+],
+"emmprep": [
+"partly",
+"emm"
+],
+"EmmGrid": [
+"nv",
+""
+],
+"reporter": [
+"partly",
+"reporter"
+],
+"reporter_rmd": [
+"nv",
+""
+],
+"load_metadat": [
+"nv",
+""
+],
+"list_metadat": [
+"nv",
+""
+],
+"load_dataset": [
+"nv",
+""
+],
+"list_datasets": [
+"nv",
+""
+],
+"dataset_info": [
+"nv",
+""
+],
+"vcv_phylo": [
+"nv",
+""
+],
+"MetaforWarning": [
+"nv",
+""
+],
+"contrmat": [
+"nv",
+""
+],
+"pairmat": [
+"nv",
+""
+],
+"vec2mat": [
+"measured",
+"reshape_blocks_rp"
+],
+"cmicalc": [
+"nv",
+""
+],
+"deltamethod": [
+"nv",
+""
+],
+"DeltaMethod": [
+"nv",
+""
+],
+"coef_deltamethod": [
+"nv",
+""
+],
+"vcov_deltamethod": [
+"nv",
+""
+],
+"render_deltamethod": [
+"nv",
+""
+],
+"print_deltamethod": [
+"nv",
+""
+],
+"se": [
+"nv",
+""
+],
+"se_default": [
+"nv",
+""
+],
+"se_rma": [
+"nv",
+""
+],
+"formula_rma": [
+"nv",
+""
+],
+"model_matrix_rma": [
+"nv",
+""
+],
+"update_rma": [
+"nv",
+""
+],
+"simulate_rma": [
+"nv",
+""
+],
+"update_formula": [
+"nv",
+""
+],
+"deparse_formula": [
+"nv",
+""
+],
+"fit_call": [
+"nv",
+""
+],
+"RmaCall": [
+"nv",
+""
+],
+"rnorm": [
+"nv",
+""
+],
+"subset_list_rma": [
+"nv",
+""
+],
+"set_list_rma": [
+"nv",
+""
+],
+"head_list_rma": [
+"nv",
+""
+],
+"tail_list_rma": [
+"nv",
+""
+],
+"as_data_frame_list_rma": [
+"nv",
+""
+],
+"as_matrix_list_rma": [
+"nv",
+""
+],
+"as_vcovmat": [
+"nv",
+""
+],
+"vcov_mat": [
+"nv",
+""
+],
+"subset_vcovmat": [
+"nv",
+""
+],
+"format_vcovmat": [
+"nv",
+""
+],
+"as_data_frame_anova": [
+"nv",
+""
+],
+"as_data_frame_list_anova": [
+"nv",
+""
+],
+"format_list_anova": [
+"nv",
+""
+],
+"print_list_anova": [
+"nv",
+""
+],
+"as_data_frame_confint": [
+"nv",
+""
+],
+"as_data_frame_list_confint": [
+"nv",
+""
+],
+"as_data_frame_vif": [
+"nv",
+""
+],
+"as_data_frame": [
+"nv",
+""
+],
+"as_matrix": [
+"nv",
+""
+],
+"summary_matreg": [
+"nv",
+""
+],
+"format_matreg": [
+"nv",
+""
+],
+"format_summary_matreg": [
+"nv",
+""
+],
+"print_matreg": [
+"nv",
+""
+],
+"confint_matreg": [
+"nv",
+""
+],
+"format_confint_matreg": [
+"nv",
+""
+],
+"print_confint_matreg": [
+"nv",
+""
+],
+"predict_matreg": [
+"nv",
+""
+],
+"format_predict_matreg": [
+"nv",
+""
+],
+"print_predict_matreg": [
+"nv",
+""
+],
+"SummaryMatreg": [
+"nv",
+""
+],
+"ConfintMatreg": [
+"nv",
+""
+],
+"PredictMatreg": [
+"nv",
+""
+],
+"render_rma_mv": [
+"nv",
+""
+],
+"render_summary_rma_mv": [
+"nv",
+""
+],
+"abbreviate": [
+"nv",
+""
+],
+"confint_rma_mv": [
+"nv",
+""
+],
+"ConfintMvError": [
+"nv",
+""
+],
+"ranef_mv": [
+"nv",
+""
+],
+"weights_mv": [
+"nv",
+""
+],
+"residuals_mv": [
+"nv",
+""
+],
+"anova_mv": [
+"nv",
+""
+],
+"cooks_distance_mv": [
+"nv",
+""
+],
+"dfbetas_mv": [
+"nv",
+""
+],
+"render_fsn": [
+"nv",
+""
+],
+"render_regtest": [
+"nv",
+""
+],
+"render_ranktest": [
+"nv",
+""
+],
+"render_tes": [
+"nv",
+""
+],
+"render_hc": [
+"nv",
+""
+],
+"render_hettest": [
+"nv",
+""
+],
+"render_vif": [
+"nv",
+""
+],
+"render_infl": [
+"nv",
+""
+],
+"render_bias_result": [
+"nv",
+""
+],
+"render_permutest": [
+"nv",
+""
+],
+"render_gosh": [
+"nv",
+""
+],
+"render_profile": [
+"nv",
+""
+],
+"render_selmodel": [
+"nv",
+""
+],
+"format_real": [
+"nv",
+""
+],
+"confint_selmodel": [
+"nv",
+""
+],
+"plot_selmodel": [
+"nv",
+""
+],
+"SelmodelCIError": [
+"nv",
+""
+],
+"plot_permutest": [
+"nv",
+""
+],
+"plot_vif": [
+"nv",
+""
+],
+"points_regplot": [
+"nv",
+""
+],
+"plot_rma_mv": [
+"nv",
+""
+],
+"plot_rma_glmm": [
+"nv",
+""
+],
+"qqnorm_rma_mv": [
+"nv",
+""
+],
+"qqnorm_rma_glmm": [
+"nv",
+""
+],
+"sigma": [
+"nv",
+""
+],
+"model_matrix_rhs": [
+"nv",
+""
+],
+"formula": [
+"nv",
+""
+],
+"update": [
+"nv",
+""
+],
+"summary": [
+"nv",
+""
+],
+"plot": [
+"nv",
+""
+],
+"head": [
+"nv",
+""
+],
+"tail": [
+"nv",
+""
+],
+"aggregate": [
+"nv",
+""
+],
+"cbind": [
+"nv",
+""
+],
+"rbind": [
+"nv",
+""
+],
+"points": [
+"nv",
+""
+],
+"simulate": [
+"nv",
+""
+]
+}
+}

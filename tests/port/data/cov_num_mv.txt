@@ -1,0 +1,83 @@
+# numeric oracle cases for rma_mv.py predict (predict_rma_mv) and extractors, dat.konstantopoulos2011 / dat.berkey1998, metafor 5.3-4
+@R m1 <- rma.mv(yi, vi, random=~1|school, data=kon); m2 <- rma.mv(yi, vi, mods=~year, random=~1|school, data=kon); m3 <- rma.mv(yi, vi, random=list(~1|district, ~1|school), data=kon, test="t")
+@R mD <- rma.mv(yi, vi, mods=~outcome-1, random=~outcome|trial, struct="DIAG", data=ber); mH <- rma.mv(yi, vi, mods=~outcome-1, random=list(~outcome|trial, ~outcome|id), struct=c("DIAG","DIAG"), data=ber)
+@R mG <- rma.mv(yi, vi, mods=~outcome-1, random=~outcome|trial, struct="UN", data=ber)
+@P rmv = lambda yi, vi, **k: rma_mv(yi, vi, **k)
+@P m1 = rma_mv(kon["yi"], kon["vi"], random="~ 1 | school", data=kon); m2 = rma_mv(kon["yi"], kon["vi"], mods="~ year", random="~ 1 | school", data=kon); m3 = rma_mv(kon["yi"], kon["vi"], random=["~ 1 | district", "~ 1 | school"], data=kon, test="t")
+@P mD = rma_mv(ber["yi"], ber["vi"], mods="~ outcome - 1", random="~ outcome | trial", struct="DIAG", data=ber); mH = rma_mv(ber["yi"], ber["vi"], mods="~ outcome - 1", random=["~ outcome | trial", "~ outcome | id"], struct=["DIAG", "DIAG"], data=ber)
+@P mG = rma_mv(ber["yi"], ber["vi"], mods="~ outcome - 1", random="~ outcome | trial", struct="UN", data=ber)
+@R PF <- "pred se ci.lb ci.ub pi.lb pi.ub"
+@P PF = "pred se ci.lb ci.ub pi.lb pi.ub"
+pm.basic ;; G(predict(m1), PF) ;; G(predict(m1), PF)
+pm.t ;; G(predict(m3), PF) ;; G(predict(m3), PF)
+pm.mods ;; G(predict(m2), PF) ;; G(predict(m2), PF)
+pm.newmods ;; G(predict(m2, newmods=c(1976, 1980)), PF) ;; G(predict(m2, newmods=[1976, 1980]), PF)
+pm.newmods.int ;; predict(m1, newmods=1)$pred ;; predict(m1, newmods=1).pred
+pm.newmods.cols ;; predict(m2, newmods=cbind(1,2,3))$pred ;; predict(m2, newmods=np.column_stack([[1], [2], [3]])).pred
+pm.newmods.ignored ;; predict(m2, newmods=cbind(1, 1976), intercept=TRUE)$pred ;; predict(m2, newmods=[[1, 1976]], intercept=True).pred
+pm.adjust ;; G(predict(m2, newmods=c(1976, 1978, 1980), adjust=TRUE), PF) ;; G(predict(m2, newmods=[1976, 1978, 1980], adjust=True), PF)
+pm.level ;; G(predict(m2, level=90), PF) ;; G(predict(m2, level=90), PF)
+pm.pitype.simple ;; G(predict(m3, pi.type="simple"), PF) ;; G(predict(m3, pi_type="simple"), PF)
+pm.pitype.riley ;; G(predict(m3, pi.type="Riley"), PF) ;; G(predict(m3, pi_type="Riley"), PF)
+pm.pitype.t ;; G(predict(m3, pi.type="t"), PF) ;; G(predict(m3, pi_type="t"), PF)
+pm.pitype.df ;; G(predict(m3, pi.type=6), PF) ;; G(predict(m3, pi_type=6), PF)
+pm.pitype.bad ;; predict(m3, pi.type="zzz")$pred ;; predict(m3, pi_type="zzz").pred
+pm.newvi ;; G(predict(m1, newvi=0.05), PF) ;; G(predict(m1, newvi=0.05), PF)
+pm.newvi.len ;; predict(m2, newmods=c(1976,1980), newvi=c(1,2,3))$pred ;; predict(m2, newmods=[1976, 1980], newvi=[1, 2, 3]).pred
+pm.hetvar ;; G(predict(m1, hetvar=0.3), PF) ;; G(predict(m1, hetvar=0.3), PF)
+pm.hetvar.chr ;; predict(m1, hetvar="a")$pred ;; predict(m1, hetvar="a").pred
+pm.hetvar.len ;; predict(m2, newmods=c(1976,1980), hetvar=c(1,2,3))$pred ;; predict(m2, newmods=[1976, 1980], hetvar=[1, 2, 3]).pred
+pm.hetvar.levels ;; G(predict(mD, hetvar=0.2, tau2.levels=1), PF) ;; G(predict(mD, hetvar=0.2, tau2_levels=1), PF)
+pm.prob ;; G(predict(m1, prob="<0"), "pred prob") ;; G(predict(m1, prob="<0"), "pred prob")
+pm.prob.t ;; G(predict(m3, prob=">-0.2"), "pred prob") ;; G(predict(m3, prob=">-0.2"), "pred prob")
+pm.prob.adjust ;; predict(m2, newmods=c(1976,1980), prob="<0", adjust=TRUE)$pred ;; predict(m2, newmods=[1976, 1980], prob="<0", adjust=True).pred
+pm.prob.bad ;; G(predict(m1, prob="zzz"), "pred") ;; G(predict(m1, prob="zzz"), "pred")
+pm.transf ;; G(predict(m1, transf=exp), PF) ;; G(predict(m1, transf=np.exp), PF)
+pm.G.basic ;; G(predict(mG), "pred se") ;; G(predict(mG), "pred se")
+pm.D.basic ;; G(predict(mD), "pred se pi.lb pi.ub") ;; G(predict(mD), "pred se pi.lb pi.ub")
+pm.D.levels ;; G(predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,2)), "pred se pi.lb pi.ub") ;; G(predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 2]), "pred se pi.lb pi.ub")
+pm.D.levels.bad ;; predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,5))$pred ;; predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 5]).pred
+pm.D.levels.len ;; predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,2,1))$pred ;; predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 2, 1]).pred
+pm.D.levels.chr ;; G(predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c("PD","AL")), "pred se pi.lb pi.ub") ;; G(predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=["PD", "AL"]), "pred se pi.lb pi.ub")
+pm.D.levels.chr.bad ;; predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c("PD","ZZ"))$pred ;; predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=["PD", "ZZ"]).pred
+pm.D.levels.rec ;; G(predict(mD, newmods=rbind(c(1,0), c(0,1)), tau2.levels=1), "pred se pi.lb pi.ub") ;; G(predict(mD, newmods=[[1, 0], [0, 1]], tau2_levels=1), "pred se pi.lb pi.ub")
+pm.D.gamma.err ;; predict(mD, gamma2.levels=1)$pred ;; predict(mD, gamma2_levels=1).pred
+pm.H.basic ;; G(predict(mH), "pred se pi.lb pi.ub") ;; G(predict(mH), "pred se pi.lb pi.ub")
+pm.H.levels ;; G(predict(mH, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,2), gamma2.levels=c(2,1)), "pred se pi.lb pi.ub") ;; G(predict(mH, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 2], gamma2_levels=[2, 1]), "pred se pi.lb pi.ub")
+pm.H.levels.one ;; predict(mH, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,2))$pred ;; predict(mH, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 2]).pred
+pm.H.levels.len ;; predict(mH, newmods=rbind(c(1,0), c(0,1)), tau2.levels=c(1,2), gamma2.levels=c(1,2,1))$pred ;; predict(mH, newmods=[[1, 0], [0, 1]], tau2_levels=[1, 2], gamma2_levels=[1, 2, 1]).pred
+pm.H.levels.gamma ;; predict(mH, newmods=rbind(c(1,0), c(0,1)), gamma2.levels=c(1,2))$pred ;; predict(mH, newmods=[[1, 0], [0, 1]], gamma2_levels=[1, 2]).pred
+pm.H.pitype ;; G(predict(mH, pi.type="Riley"), "pred pi.lb pi.ub") ;; G(predict(mH, pi_type="Riley"), "pred pi.lb pi.ub")
+pm.m3.vcov ;; as.vector(predict(m2, newmods=c(1976, 1980), vcov=TRUE)$vcov) ;; np.ravel(predict(m2, newmods=[1976, 1980], vcov=True).vcov)
+pm.m3.addx ;; G(predict(m2, newmods=c(1976, 1980), addx=TRUE), "X") ;; G(predict(m2, newmods=[1976, 1980], addx=True), "X")
+# extractors of rma.mv fits
+mv.coef ;; coef(m2) ;; np.asarray(coef(m2), float)
+mv.vcov ;; as.vector(vcov(m2)) ;; np.ravel(vcov(m2))
+mv.vcov.obs ;; as.vector(vcov(m1, type="obs")[1:4,1:4]) ;; np.ravel(vcov(m1, type="obs")[:4, :4])
+mv.vcov.fitted ;; as.vector(vcov(m2, type="fitted")[1:4,1:4]) ;; np.ravel(vcov(m2, type="fitted")[:4, :4])
+mv.vcov.resid ;; as.vector(vcov(m2, type="resid")[1:4,1:4]) ;; np.ravel(vcov(m2, type="resid")[:4, :4])
+mv.vcov.bad ;; as.vector(vcov(m2, type="zzz")) ;; np.ravel(vcov(m2, type="zzz"))
+mv.resid ;; as.numeric(residuals(m1)) ;; np.asarray(residuals(m1), float)
+mv.resid.rs ;; G(rstandard(m1), "resid se z") ;; G(rstandard(m1), "resid se z")
+mv.resid.rs.cond ;; G(rstandard(m1, type="conditional"), "resid se z") ;; G(rstandard(m1, type="conditional"), "resid se z")
+mv.rs.rstudent ;; G(rstudent(m1), "resid se z") ;; G(rstudent(m1), "resid se z")
+mv.hat ;; as.numeric(hatvalues(m1)) ;; np.asarray(hatvalues(m1), float)
+mv.hat.matrix ;; as.vector(t(hatvalues(m1, type="matrix")[1:3,1:3])) ;; np.ravel(hatvalues(m1, type="matrix")[:3, :3])
+mv.weights ;; as.numeric(weights(m1)) ;; np.asarray(weights(m1), float)
+mv.weights.mods ;; as.numeric(weights(m2)) ;; np.asarray(weights(m2), float)
+mv.fitted ;; as.numeric(fitted(m2)) ;; np.asarray(fitted(m2), float)
+mv.cooks ;; as.numeric(cooks.distance(m1)) ;; np.asarray(cooks_distance(m1).values, float)
+mv.cooks.cluster ;; as.numeric(cooks.distance(m1, cluster=kon$district)) ;; np.asarray(cooks_distance(m1, cluster=kon["district"]).values, float)
+mv.dfbetas ;; as.numeric(unlist(dfbetas(m2, cluster=kon$district))) ;; G(dfbetas(m2, cluster=kon["district"]), "intrcpt year")
+mv.confint.s2 ;; as.vector(t(confint(m1, sigma2=1)$random)) ;; np.ravel(confint(m1, sigma2=1).random)
+mv.confint.beta ;; as.vector(t(confint(m2, fixed=TRUE)$fixed)) ;; np.ravel(confint(m2, fixed=True).fixed)
+mv.confint.tau2s ;; as.vector(t(confint(m3, sigma2=1)$random)) ;; np.ravel(confint(m3, sigma2=1).random)
+mv.confint.rho ;; as.vector(t(confint(mG, tau2=1)$random)) ;; np.ravel(confint(mG, tau2=1).random)
+mv.confint.bad ;; confint(m1, sigma2=5)$random ;; confint(m1, sigma2=5).random
+mv.logLik ;; as.numeric(logLik(m2)) ;; np.asarray([logLik(m2)], float)
+mv.fitstats ;; as.numeric(fitstats(m2)) ;; np.array([float(v) for v in list(fitstats(m2).values())[0].values()])
+mv.aic ;; c(AIC(m2), BIC(m2)) ;; np.array([AIC(m2), BIC(m2)], float)
+mv.anova.btt ;; G(anova(m2, btt=2), "QM QMp") ;; G(anova(m2, btt=2), "QM QMp")
+mv.anova.lrt ;; G(anova(m2, m1), "LRT pval") ;; G(anova(m2, m1), "LRT pval")
+mv.anova.lrt.refit ;; G(anova(m2, m1, refit=TRUE), "LRT pval") ;; G(anova(m2, m1, refit=True), "LRT pval")
+mv.anova.X ;; G(anova(m2, X=c(1, 1976)), "QM QMp") ;; G(anova(m2, X=[1, 1976]), "QM QMp")

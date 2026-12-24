@@ -1,0 +1,2 @@
+# new public names (vcalc/matreg), Python; to be added to __init__.py
+from .matreg_fit import matreg, Matreg

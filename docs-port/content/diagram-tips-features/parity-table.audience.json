@@ -1,0 +1,39 @@
+{
+ "about": "Hand marks for audience.py: Python site keeps Python and R only, Julia site keeps Julia and R only. Written by hand next to a generated source; the builder is not edited.",
+ "entries": [
+  {
+   "match": "with the names exported by the Python and Julia versions. It was produced by a script that reads the NAMESPACE file of the R library, the `__all__` list of the Python package and `names()` of the Julia module.",
+   "python": "with the names exported by the Python version. It was produced by a script that reads the NAMESPACE file of the R library and the `__all__` list of the Python package.",
+   "julia": "with the names exported by the Julia version. It was produced by a script that reads the NAMESPACE file of the R library and `names()` of the Julia module.",
+   "span": true
+  },
+  {
+   "match": "Generator hint: function names in the three name columns",
+   "python": "drop",
+   "julia": "drop"
+  },
+  {
+   "match": "| Functions (not S3 methods) | 119 |",
+   "python": "| Group | R names | In Python | R only |\n|---|---:|---:|---:|\n| Functions (not S3 methods) | 119 | 118 | 1 |\n| Generics (predict, anova, plot, ...) | 38 | 38 | 0 |\n| Both groups | 157 | 156 | 1 |",
+   "julia": "| Group | R names | In Julia | R only |\n|---|---:|---:|---:|\n| Functions (not S3 methods) | 119 | 118 | 1 |\n| Generics (predict, anova, plot, ...) | 38 | 37 | 1 |\n| Both groups | 157 | 155 | 2 |"
+  },
+  {
+   "match": "These are reached in Python and Julia through the generic",
+   "python": "These are reached in Python through the generic",
+   "julia": "These are reached in Julia through the generic",
+   "span": true
+  },
+  {
+   "match": "Julia: methods of Base.summary",
+   "python": "",
+   "julia": "methods of Base.summary",
+   "span": true
+  },
+  {
+   "match": "Python: the built-in print() shows an object's text form; Julia: print falls back to show()",
+   "python": "the built-in print() shows an object's text form",
+   "julia": "print falls back to show()",
+   "span": true
+  }
+ ]
+}

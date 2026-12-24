@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma_mh",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "print(rma_mh(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg))",
+   "out": "\nEqual-Effects Model (k = 13)\n\nI^2 (total heterogeneity / total variability):  92.68%\nH^2 (total variability / sampling variability): 13.66\n\nTest for Heterogeneity: \nQ(df = 12) = 163.9426, p-val < .0001\n\nModel Results (log scale):\n\nestimate      se      zval    pval    ci.lb    ci.ub \n -0.4734  0.0410  -11.5444  <.0001  -0.5538  -0.3930 \n\nModel Results (OR scale):\n\nestimate   ci.lb   ci.ub \n  0.6229  0.5748  0.6750 \n\nCochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val < 0.0001\nTarone's Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val < 0.0001\n\n"
+  },
+  {
+   "src": "print(rma_mh(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg))",
+   "out": "\nEqual-Effects Model (k = 13)\n\nI^2 (total heterogeneity / total variability):  92.13%\nH^2 (total variability / sampling variability): 12.71\n\nTest for Heterogeneity: \nQ(df = 12) = 152.5676, p-val < .0001\n\nModel Results (log scale):\n\nestimate      se      zval    pval    ci.lb    ci.ub \n -0.4537  0.0393  -11.5338  <.0001  -0.5308  -0.3766 \n\nModel Results (RR scale):\n\nestimate   ci.lb   ci.ub \n  0.6353  0.5881  0.6862 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

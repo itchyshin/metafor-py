@@ -1,0 +1,26 @@
+# Oracle for tests/test_r21_frames_escalc.py: class vector of escalc() results and the UseMethod error text for them.
+# R_LIBS_SITE= R_LIBS=/Users/z3437171/metafor-work/Rlib-5.3-4 Rscript make_oracle.R
+suppressMessages(library(metafor))
+dat <- dat.bcg
+out <- list()
+es_or  <- escalc(measure="OR",  ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat)
+es_smd <- escalc(measure="SMD", m1i=c(1,2,3), sd1i=c(1,1,2), n1i=c(10,12,14), m2i=c(1.5,2.5,2.9), sd2i=c(1,1.2,2), n2i=c(11,13,15))
+es_cor <- escalc(measure="ZCOR", ri=c(.2,.4,.5), ni=c(20,30,40))
+es_mn  <- escalc(measure="MN", mi=c(4,5,6), sdi=c(1,1,1), ni=c(10,10,10))
+out$class_or  <- class(es_or)
+out$class_smd <- class(es_smd)
+out$class_cor <- class(es_cor)
+out$class_mn  <- class(es_mn)
+out$inherits_df <- inherits(es_or, "data.frame")
+out$is_df <- is.data.frame(es_or)
+out$length <- length(es_or)
+out$nrow <- nrow(es_or)
+out$ncol <- ncol(es_or)
+out$names <- names(es_or)
+msg <- tryCatch(UseMethod("zzz_not_a_generic"), error=function(e) conditionMessage(e))
+zzz <- function(x) UseMethod("zzz")
+out$usemethod_msg <- tryCatch(zzz(es_or), error=function(e) conditionMessage(e))
+# the class of the object after head() and after subsetting rows keeps both classes
+out$class_head <- class(head(es_or, 3))
+out$class_rows <- class(es_or[1:3, ])
+jsonlite::write_json(out, "oracle.json", auto_unbox=TRUE, digits=NA, null="null")

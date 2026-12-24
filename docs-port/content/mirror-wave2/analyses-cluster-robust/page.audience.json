@@ -1,0 +1,88 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "Everything is run in R metafor 5.3-4 (with the R package clubSandwich 0.7.0 for the CR2 step), metafor for Python and metafor for Julia.",
+   "span": true,
+   "python": "Everything is run in R metafor 5.3-4 (with the R package clubSandwich 0.7.0 for the CR2 step) and metafor for Python.",
+   "julia": "Everything is run in R metafor 5.3-4 (with the R package clubSandwich 0.7.0 for the CR2 step) and metafor for Julia."
+  },
+  {
+   "match": "In Python and Julia the CR2 computations are built in, so no extra package is needed.",
+   "span": true,
+   "python": "In Python the CR2 computations are built in, so no extra package is needed.",
+   "julia": "In Julia the CR2 computations are built in, so no extra package is needed."
+  },
+  {
+   "match": "The cluster variable can be given as a column name of the data (`cluster=\"studyid\"`, Python) or as the column itself.",
+   "span": true,
+   "python": "The cluster variable can be given as a column name of the data (`cluster=\"studyid\"`) or as the column itself.",
+   "julia": "The cluster variable is given as the column itself (`cluster = dat.studyid`)."
+  },
+  {
+   "match": "Each figure is drawn with the plotting tools of that language",
+   "python": "The figure is drawn with matplotlib from the fitted objects. The dotted line marks the estimate of the multilevel working model.",
+   "julia": "The figure is drawn with Makie from the fitted objects. The dotted line marks the estimate of the multilevel working model."
+  },
+  {
+   "match": "In R, `anova` and `predict` on a CR2 fit ask clubSandwich",
+   "python": "In R, `anova` and `predict` on a CR2 fit ask clubSandwich for a new Satterthwaite approximation for every test, contrast and predicted value. Python reuses degrees of freedom that are already stored in the fit\n(on this data set: for `btt` the omnibus df of the whole fit, for the contrast in `X` the df of the second coefficient, and for `newmods` the df of the intercept, one t quantile used for every row), so its statistic for the two-coefficient test, its degrees of freedom and therefore its p values and interval limits differ from R.\nEstimates and standard errors agree everywhere; only the reference distribution differs. Until this is aligned, use the R values of this table, or the CR1 versions above, which agree with R.",
+   "julia": "In R, `anova` and `predict` on a CR2 fit ask clubSandwich for a new Satterthwaite approximation for every test, contrast and predicted value. In `predict`, Julia reuses degrees of freedom that are already stored in the fit (for `newmods`, the df of the intercept, one t quantile used for every row), so its interval limits differ from R in some rows. `anova` on a CR2 fit stops with an error: with `btt` it fails while converting the non-integer degrees of freedom to a whole number, and with `X` it says that a non-integer denominator df is not available.\nIn `predict`, estimates and standard errors agree with R; only the reference distribution differs. Until this is aligned, use the R values of this table, or the CR1 versions above, which agree with R."
+  },
+  {
+   "match": "Leaving the last table aside, the tables set the R 5.3-4 value",
+   "python": "Leaving the last table aside, the tables set the R 5.3-4 value beside the Python value for 112 quantities. The largest absolute difference from R in any of them is 1.5e-08;\nno quantity differs by more than 1e-6, the tolerance of the check column. The last table has 19 quantities, of which 9 differ from R by more than 1e-6 (largest difference 4.1e+00); the reason is given under the table.",
+   "julia": "Leaving the last table aside, the tables set the R 5.3-4 value beside the Julia value for 112 quantities. The largest absolute difference from R in any of them is 9.6e-09;\nno quantity differs by more than 1e-6, the tolerance of the check column. The last table has 19 quantities, of which 7 are not available in Julia and 4 of the other 12 differ from R by more than 1e-6 (largest difference 2.8e-02); the reason is given under the table."
+  },
+  {
+   "match": "Tested in all three languages on this data set:",
+   "span": true,
+   "python": "Tested in Python and R on this data set:",
+   "julia": "Tested in Julia and R on this data set:"
+  },
+  {
+   "match": "`robust(..., clubSandwich = TRUE)` itself works in R, Python and Julia and agrees to 2.1e-10",
+   "python": "- `robust(..., clubSandwich = TRUE)` itself works in R and Python and agrees with R within the 1e-6 tolerance of the check column (coefficients, standard errors, Satterthwaite degrees of freedom, omnibus test).",
+   "julia": "- `robust(..., clubSandwich = TRUE)` itself works in R and Julia and agrees with R within the 1e-6 tolerance of the check column (coefficients, standard errors, Satterthwaite degrees of freedom, omnibus test)."
+  },
+  {
+   "match": "- Julia: `anova` on a CR2 fit (with `btt` or with `X`) stops with an error.",
+   "python": "drop",
+   "julia": "- `anova` on a CR2 fit (with `btt` or with `X`) stops with an error. `anova` on a CR0 or CR1 fit works."
+  },
+  {
+   "match": "- Python: `anova` on a CR2 fit runs but does not recompute",
+   "python": "- `anova` on a CR2 fit runs but does not recompute the Satterthwaite approximation for the chosen coefficients or contrast, so it differs from R (table above).",
+   "julia": "drop"
+  },
+  {
+   "match": "- Python and Julia: `predict` with `newmods` on a CR2 fit reuses",
+   "python": "- `predict` with `newmods` on a CR2 fit reuses the degrees of freedom of the intercept (2.97) for every row of `newmods`, with the same t quantile in all rows, instead of computing new ones for each predicted value. Interval limits therefore differ from R in the rows whose R degrees of freedom differ from the intercept's. That the rows differ because of this reuse was read off the stored limits, not tested by changing the code.",
+   "julia": "- `predict` with `newmods` on a CR2 fit reuses the degrees of freedom of the intercept (2.97) for every row of `newmods`, with the same t quantile in all rows, instead of computing new ones for each predicted value. Interval limits therefore differ from R in the rows whose R degrees of freedom differ from the intercept's. That the rows differ because of this reuse was read off the stored limits, not tested by changing the code."
+  },
+  {
+   "match": "(the three languages differ here, see the results)\nwald_cr2 <- anova",
+   "span": true,
+   "python": "(R and Python differ here, see the results)\nwald_cr2 <- anova",
+   "julia": "(R and Julia differ here, see the results)\nwald_cr2 <- anova"
+  },
+  {
+   "match": "(the three languages differ here, see the results)\nwald_cr2 = mf.anova",
+   "span": true,
+   "python": "(R and Python differ here, see the results)\nwald_cr2 = mf.anova",
+   "julia": ""
+  },
+  {
+   "match": "### Follow-up steps on the CR2 fit, where the three languages differ",
+   "span": true,
+   "python": "### Follow-up steps on the CR2 fit, where R and Python differ",
+   "julia": "### Follow-up steps on the CR2 fit, where R and Julia differ"
+  },
+  {
+   "match": "| Follow-up steps on the CR2 fit, where the three languages differ |",
+   "span": true,
+   "python": "| Follow-up steps on the CR2 fit, where R and Python differ |",
+   "julia": "| Follow-up steps on the CR2 fit, where R and Julia differ |"
+  }
+ ]
+}

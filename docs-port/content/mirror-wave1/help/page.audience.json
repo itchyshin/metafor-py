@@ -1,0 +1,73 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "for R metafor 5.3-4, metafor for\nPython and metafor for Julia. The three packages share one set",
+   "span": true,
+   "python": "for R metafor 5.3-4 and metafor for\nPython. The two packages share one set",
+   "julia": "for R metafor 5.3-4 and metafor for\nJulia. The two packages share one set"
+  },
+  {
+   "match": "are compared across the three languages.",
+   "span": true,
+   "python": "are compared across R and Python.",
+   "julia": "are compared across R and Julia."
+  },
+  {
+   "match": "The R manual pages are the full reference",
+   "python": "The R manual pages are the full reference: every argument, the formulas and the literature references. In Python each function\nhas a docstring, and these are shorter than the R pages. The first line of the Python docstring names the R function it follows\n(`R: rma() / rma.uni()`). The Python docstring says that `subset` follows R's 1-based study numbers,\nwhile results are indexed from 0 (`fit.beta[0]`), against `fit.beta[1]` in R. For the meaning of an option, read the R manual page of the matching function and then the docstring\nin Python for the argument names; the analysis pages of this site show the calls side by side.",
+   "julia": "The R manual pages are the full reference: every argument, the formulas and the literature references. In Julia each function\nhas a docstring, and these are shorter than the R pages. The Julia documentation opens with the call signature.\nResults are indexed from 1 (`fit.beta[1]`), as in R. For the meaning of an option, read the R manual page of the matching function and then the docstring\nin Julia for the argument names; the analysis pages of this site show the calls side by side."
+  },
+  {
+   "match": "In Python the version line prints a message",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "The keyword counts are not comparable between languages",
+   "python": "The keyword counts are not comparable between R and Python: R searches the manual-page titles and keywords, and Python counts docstrings in the snippet. `rma_mh_peto`, `rma_plot` and `rma_util` are modules, not functions.",
+   "julia": "The keyword counts are not comparable between R and Julia: R searches the manual-page titles and keywords, and Julia\n`apropos` searches the documentation strings."
+  },
+  {
+   "match": "from the companion metadat package in Python and from Metadat.jl in Julia). The three outputs below",
+   "span": true,
+   "python": "from the companion metadat package in Python). The two outputs below",
+   "julia": "from Metadat.jl in Julia). The two outputs below"
+  },
+  {
+   "match": "The largest absolute difference from R is 2.8e-13;",
+   "span": true,
+   "python": "The largest absolute difference from R is 2.6e-13;",
+   "julia": "The largest absolute difference from R is 2.8e-13;"
+  },
+  {
+   "match": "Python or Julia copy belongs",
+   "span": true,
+   "python": "Python copy belongs",
+   "julia": "Julia copy belongs"
+  },
+  {
+   "match": "Python or Julia copies to the maintainer",
+   "span": true,
+   "python": "Python copy to the maintainer",
+   "julia": "Julia copy to the maintainer"
+  },
+  {
+   "match": "in Python `platform.python_version()`, in Julia `versioninfo()`",
+   "span": true,
+   "python": "in Python `platform.python_version()`",
+   "julia": "in Julia `versioninfo()`"
+  },
+  {
+   "match": "error in Python or Julia for exactly",
+   "span": true,
+   "python": "error in Python for exactly",
+   "julia": "error in Julia for exactly"
+  },
+  {
+   "match": "Checked by running the snippets above: neither Python nor Julia",
+   "python": "Checked by running the snippets above: Python has no `example()` command that runs the examples attached to a function, so the analysis pages of this site take that role.\nKeyword search does exist: Python has `pydoc -k` (`pydoc.apropos`), which searches the one-line summaries of every installed module and imports each of them,\nso in a large Python environment it can be slow; here it printed its first hits but was still scanning after two minutes, and the docstring scan in the snippet above is the faster route.",
+   "julia": "Checked by running the snippets above: Julia has no `example()` command that runs the examples attached to a function, so the analysis pages of this site take that role.\nKeyword search does exist: Julia has `apropos`."
+  }
+ ]
+}

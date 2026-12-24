@@ -1,0 +1,161 @@
+---
+orphan: true
+---
+
+```{raw} html
+<p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p>
+```
+
+# `influence.rma.mv`
+
+```{raw} html
+<p class="rd-title">Model Diagnostics for &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="influence.rma.mv.html"><code>influence.rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cooks.distance.rma.mv</code>, <code>dfbetas.rma.mv</code>, <code>hatvalues.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge ok" title="Measured">Measured</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge ok" title="Measured">Measured</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge ok" title="Measured">Measured</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li></ul>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Note: the Python version</h4><ul><li>Parallel processing is not available in Python yet; the refits run one after the other.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>cooks_distance returns a numpy array (one value per case). dfbetas returns a table with one column per model coefficient (one row per case). hatvalues returns either a numpy array with the diagonal elements of the hat matrix or the entire hat matrix (a 2-D numpy array).</p><h4 class="py-notes-h">Examples</h4><p>The base-R plot() calls of the R example are left out.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Functions to compute various outlier and influential study diagnostics (some of which indicate the influence of deleting one study at a time on the model fit or the fitted/residual values) for models fitted with rma_mv.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'rma.mv'
+cooks_distance(
+    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
+)
+# S3 method for class 'rma.mv'
+dfbetas(
+    x, cluster=None, reestimate=True, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
+)
+# S3 method for class 'rma.mv'
+hatvalues(x, type="diagonal", na_action=None)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>A model fitted with rma_mv.<br><span class="small">Python: Named x in Python.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Whether a progress bar should be shown (R default FALSE).<br><span class="small">Python: Not available in Python yet: progress bars are not implemented.</span></td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector (list or numpy array) to specify a clustering variable to use for computing the Cook&#x27;s distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.</td></tr><tr data-args="reestimate" data-r="reestimate"><td><code>reestimate</code></td><td><code>reestimate</code></td><td><code>True</code></td><td>Whether variance/correlation components should be re-estimated after deletion of the $i$th case.</td></tr><tr data-args="parallel" data-r="parallel"><td><code>parallel</code></td><td><code>parallel</code></td><td><code>&quot;no&quot;</code></td><td><strong>Not available yet.</strong> Whether parallel processing should be used (R: &quot;no&quot;, &quot;snow&quot;, or &quot;multicore&quot;).<br><span class="small">Python: Not available in Python yet: the refits always run one after the other.</span></td></tr><tr data-args="ncpus" data-r="ncpus"><td><code>ncpus</code></td><td><code>ncpus</code></td><td><code>1</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="cl" data-r="cl"><td><code>cl</code></td><td><code>cl</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;diagonal&quot;</code></td><td>Whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned.<br><span class="small">Python: Hatvalues only.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Python does not take extra arguments here.</span></td></tr><tr data-args="btt" data-r="..."><td><code>btt</code></td><td><code>...</code></td><td><code>None</code></td><td><strong>In R passed through <code>...</code> (as <code>btt</code>).</strong> Which model coefficients are used in the Cook&#x27;s distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used. <span class="small">R passes it through ...</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How cases with missing values are handled in the result: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;, or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The term &#x27;case&#x27; below refers to a particular row from the dataset used in the model fitting (when argument cluster is not specified) or each level of the variable specified via cluster.</p><p>Cook&#x27;s distance for the $i$th case can be interpreted as the Mahalanobis distance between the entire set of predicted values once with the $i$th case included and once with the $i$th case excluded from the model fitting.</p><p>The DFBETAS value(s) essentially indicate(s) how many standard deviations the estimated coefficient(s) change(s) after excluding the $i$th case from the model fitting.</p>
+```
+
+## Value
+
+```{raw} html
+<p>The <code>cooks.distance</code> function returns a vector. The <code>dfbetas</code> function returns a data frame. The <code>hatvalues</code> function returns either a vector with the diagonal elements of the hat matrix or the entire hat matrix.</p>
+```
+
+## Note
+
+```{raw} html
+<p>The variable specified via cluster is assumed to be of the same length as the data originally passed to the rma_mv function. Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument.</p><p>Leave-one-out diagnostics are calculated by refitting the model $k$ times (where $k$ denotes the number of cases). Depending on how large $k$ is, it may take a few moments to finish the calculations. For complex models fitted with rma_mv, this can become computationally expensive.</p><p>One can speed things up on machines with multiple cores by setting parallel=&quot;snow&quot; or parallel=&quot;multicore&quot; and ncpus to some value larger than 1.</p><p>Alternatively, one can also set reestimate=False, in which case any variance/correlation components in the model are not re-estimated after deleting the $i$th case from the dataset. Doing so only yields an approximation to the Cook&#x27;s distances and DFBETAS values that ignores the influence of the $i$th case on the variance/correlation components, but is considerably faster (and often yields similar results).</p><p>It may not be possible to fit the model after deletion of the $i$th case from the dataset. This will result in NaN values for that case.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.</li><li>Cook, R. D., &amp; Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, &amp; I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. <a href="https://doi.org/10.1201/9781315119403">https://doi.org/10.1201/9781315119403</a></li><li>Viechtbauer, W., &amp; Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112–125. <a href="https://doi.org/10.1002/jrsm.11">https://doi.org/10.1002/jrsm.11</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="../rstudent.html"><code>rstudent</code></a>: externally standardized (leave-one-out) residuals</li><li><a href="../weights.html"><code>weights</code></a>: the weight each study gets in the model</li><li><a href="../rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/influence.rma.mv.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+import metafor as mf
+from metafor import *
+
+### copy data from Konstantopoulos (2011) into 'dat'
+dat = load_dataset("dat.konstantopoulos2011")
+### multilevel random-effects model
+res = rma_mv("yi", "vi", random="~ 1 | district/school", data=dat)
+print(res)
+# Cook's distance for each estimate
+### compute Cook's distance for each estimate
+x = cooks_distance(res)
+print(x["values"])
+# L19 plot(x, ...) is base-R plotting of a numeric vector: nothing to translate
+# Cook's distance for each district
+### compute Cook's distance for each district
+x = cooks_distance(res, cluster=dat["district"])
+print(x["values"])
+### hat values
+print(hatvalues(res))
+```
+
+```{raw} html
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (47 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x[&quot;values&quot;])</code></p><pre class="out">[1.96521220e-03 2.98976843e-03 2.63814019e-03 3.87336819e-03
+ 1.95456247e-04 2.04967166e-02 1.17282060e-03 3.91380586e-03
+ 3.64629405e-03 3.85006783e-04 4.11167328e-04 5.63693282e-03
+ 8.69746246e-03 6.05250248e-04 4.75972920e-03 1.52726133e-05
+ 9.90578819e-05 2.09598656e-03 2.97816003e-03 1.17355549e-04
+ 7.60010425e-05 7.31528875e-05 4.96602133e-04 2.02407975e-05
+ 6.44809303e-04 3.86606254e-04 1.22005403e-04 2.88648312e-04
+ 7.67650015e-08 1.39170172e-06 6.19315601e-02 2.40623932e-02
+ 6.51387926e-02 2.07537572e-05 8.76382040e-07 3.48571955e-05
+ 1.14173861e-04 6.50350469e-06 5.67180385e-05 8.32634969e-05
+ 1.04800899e-04 3.32074164e-03 6.41225069e-03 3.83109772e-05
+ 3.93714415e-03 1.78043280e-03 1.37440837e-03 2.47976698e-02
+ 2.28184628e-02 2.80363638e-04 3.45369840e-03 1.10186728e-02
+ 1.40534813e-04 1.25786933e-02 1.60617303e-03 4.73373854e-03]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x[&quot;values&quot;])</code></p><pre class="out">[6.93784140e-02 1.61880605e-02 4.19849759e-02 1.19208945e-01
+ 2.13566370e-02 1.01450698e-01 5.58517486e-01 6.56500672e-02
+ 3.74385172e-03 5.48839760e-02 3.44164653e-04]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.01824641 0.01824641 0.01556215 0.01556215 0.02430599 0.02430599
+ 0.02379682 0.02002198 0.02862871 0.02106863 0.03566806 0.01828835
+ 0.02625355 0.02625355 0.02427148 0.01870008 0.0243473  0.02563768
+ 0.02633556 0.00814959 0.00847085 0.00830712 0.00785182 0.00814959
+ 0.00799794 0.01109499 0.01081577 0.01081577 0.01081577 0.01081577
+ 0.02787575 0.03042518 0.0311371  0.0129002  0.0129002  0.0129002
+ 0.0129002  0.0129002  0.0129002  0.0129002  0.0129002  0.01683693
+ 0.01645196 0.01683693 0.01724034 0.01573254 0.01573254 0.01823172
+ 0.01823172 0.01852232 0.01852232 0.01852232 0.01748465 0.0182466
+ 0.02099082 0.02099082]</pre></details>
+```

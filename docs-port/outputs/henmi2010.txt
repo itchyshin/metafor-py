@@ -1,0 +1,29 @@
+
+Random-Effects Model (k = 16; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3526 (SE = 0.2254)
+tau (square root of estimated tau^2 value):      0.5938
+I^2 (total heterogeneity / total variability):   62.35%
+H^2 (total variability / sampling variability):  2.66
+
+Test for Heterogeneity:
+Q(df = 15) = 38.4231, p-val = 0.0008
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.6820  0.2013  -3.3877  0.0007  -1.0766  -0.2874  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+    method   tau2 estimate     se   ci.lb   ci.ub 
+rma   REML 0.3526  -0.6820 0.2013 -1.0766 -0.2874 
+hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 
+
+
+    method   tau2 estimate  ci.lb  ci.ub 
+rma   REML 0.3526   0.5056 0.3408 0.7502 
+hc      DL 0.3325   0.5978 0.3681 0.9709 
+

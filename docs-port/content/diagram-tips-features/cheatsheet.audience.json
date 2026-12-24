@@ -1,0 +1,36 @@
+{
+ "about": "Hand marks for audience.py: Python site keeps Python and R only, Julia site keeps Julia and R only. Written by hand next to a generated source; the builder is not edited.",
+ "entries": [
+  {
+   "match": "## R to Python and R to Julia: argument-renaming cheat sheet",
+   "python": "## R to Python: argument-renaming cheat sheet",
+   "julia": "## R to Julia: argument-renaming cheat sheet"
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor, Julia Metafor.",
+   "python": "Versions: R metafor 5.3-4, Python metafor. The translations follow a few rules, and the tables below were built from the real signatures of both packages (the formal arguments in R, `inspect.signature` in Python).",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor. The translations follow a few rules, and the tables below were built from the real signatures of both packages (the formal arguments in R, the method tables in Julia)."
+  },
+  {
+   "match": "Python and Julia read a dot as member access",
+   "python": "Python reads a dot as member access",
+   "julia": "Julia reads a dot as member access",
+   "span": true
+  },
+  {
+   "match": "| R argument | Python and Julia argument |",
+   "python": "| R argument | Python argument | Functions where the renamed argument is a named parameter in Python | Example functions |\n|---|---|---:|---|\n| `var.names` | `var_names` | 7 | `conv_2x2`, `conv_delta`, `conv_fivenum`, `conv_wald` ... |\n| `add.measure` | `add_measure` | 1 | `escalc` |\n| `arc.res` | `arc_res` | 1 | `radial` |\n| `cex.axis` | `cex_axis` | 1 | `radial` |\n| `cex.lab` | `cex_lab` | 1 | `radial` |\n| `ci.lb` | `ci_lb` | 1 | `conv_wald` |\n| `ci.ub` | `ci_ub` | 1 | `conv_wald` |\n| `ret.fit` | `ret_fit` | 1 | `regtest` |\n| `tes.alpha` | `tes_alpha` | 1 | `tes` |\n| `tes.alternative` | `tes_alternative` | 1 | `tes` |",
+   "julia": "| R argument | Julia argument | Functions where the renamed argument is a named parameter in Julia | Example functions |\n|---|---|---:|---|\n| `var.names` | `var_names` | 5 | `conv_2x2`, `conv_delta`, `conv_fivenum`, `conv_wald` ... |\n| `cex.axis` | `cex_axis` | 2 | `forest`, `radial` |\n| `cex.lab` | `cex_lab` | 2 | `forest`, `radial` |\n| `add.measure` | `add_measure` | 1 | `escalc` |\n| `arc.res` | `arc_res` | 1 | `radial` |\n| `ci.lb` | `ci_lb` | 1 | `conv_wald` |\n| `ci.ub` | `ci_ub` | 1 | `conv_wald` |\n| `ilab.lab` | `ilab_lab` | 1 | `forest` |\n| `ilab.pos` | `ilab_pos` | 1 | `forest` |\n| `ilab.xpos` | `ilab_xpos` | 1 | `forest` |\n| `pch.fill` | `pch_fill` | 1 | `funnel` |\n| `tes.alpha` | `tes_alpha` | 1 | `tes` |\n| `tes.alternative` | `tes_alternative` | 1 | `tes` |"
+  },
+  {
+   "match": "For twelve commonly used functions",
+   "python": "For twelve commonly used functions, this table lists R arguments that have no parameter of the same name (after the dot rule) in the Python function. Where a Python function takes extra keyword arguments (`**ddd`), an argument listed here may still be accepted.",
+   "julia": "For twelve commonly used functions, this table lists R arguments that have no parameter of the same name (after the dot rule) in the Julia function. Julia functions that collect keywords with `kwargs...` cannot be checked from the signature alone."
+  },
+  {
+   "match": "| R function | R arguments without a same-name Python parameter",
+   "python": "| R function | R arguments without a same-name Python parameter |\n|---|---|\n| `rma_uni` | `ai`, `bi`, `ci`, `di`, `n1i`, `n2i`, `x1i`, `x2i`, `t1i`, `t2i`, `m1i`, `m2i`, `sd1i`, `sd2i`, `xi`, `mi`, `ri`, `ti`, `fi`, `pi`, `sdi`, `r2i`, `mini`, `maxi`, `ni` (extra keywords accepted) |\n| `escalc` | none |\n| `predict` | `object` (extra keywords accepted) |\n| `forest` | `annotate`, `header`, `xlim`, `alim`, `olim`, `ylim`, `at`, `steps`, `refline`, `digits`, `width`, `xlab`, `ilab`, `ilab.lab`, `ilab.xpos`, `ilab.pos`, `transf`, `atransf`, `targs`, `rows`, `efac`, `pch`, `psize`, `col`, `colci`, `shade`, `colshade`, `lty`, `fonts`, `cex`, `cex.lab`, `cex.axis`, `vi`, `sei`, `ci.lb`, `ci.ub`, `showweights`, `level`, `slab`, `order`, `subset`, `plim`, `addfit`, `addpred`, `predstyle`, `preddist`, `predlim`, `mlab`, `colout`, `border` (extra keywords accepted) |\n| `funnel` | `vi`, `sei`, `ni`, `subset`, `yaxis`, `xlim`, `ylim`, `xlab`, `ylab`, `slab`, `steps`, `at`, `atransf`, `targs`, `digits`, `level`, `back`, `shade`, `hlines`, `refline`, `lty`, `pch`, `col`, `bg`, `label`, `offset`, `legend`, `addtau2`, `type`, `pch.fill` (extra keywords accepted) |\n| `regplot` | none |\n| `rma_mv` | none |\n| `trimfill` | none |\n| `regtest` | `subset` (extra keywords accepted) |\n| `leave1out` | `progbar` |\n| `robust` | none |\n| `permutest` | `att` (extra keywords accepted) |",
+   "julia": "| R function | R arguments without a same-name Julia argument |\n|---|---|\n| `rma_uni` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `escalc` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `predict` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `forest` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `funnel` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `regplot` | none |\n| `rma_mv` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `trimfill` | none |\n| `regtest` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `leave1out` | `cluster`, `progbar` |\n| `robust` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |\n| `permutest` | keywords are collected by `kwargs...`, so the signature does not list them; same names as R with dots as underscores |"
+  }
+ ]
+}

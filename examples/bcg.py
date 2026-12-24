@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from metafor import escalc_rr, fit_meta, forest_plot_data, write_forest_svg
+from metafor_pilot import escalc_rr, fit_meta, forest_plot_data, write_forest_svg
 
 ROOT = Path(__file__).parents[1]
 
@@ -27,7 +27,7 @@ def main():
     latitude = count("ablat")
     if case == "table-adapter":
         import pandas as pd
-        from metafor import fit_meta_formula
+        from metafor_pilot import fit_meta_formula
 
         trials = np.array([int(row["trial"]) for row in rows])
         table = pd.DataFrame({"yi": yi, "vi": vi, "ablat": latitude}, index=trials)

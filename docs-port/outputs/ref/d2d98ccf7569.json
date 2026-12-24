@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_clestod",
+   "out": ""
+  },
+  {
+   "src": "cles = np.array([0.56, 0.64, 0.71])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_clestod(cles))",
+   "out": "[0.21350271 0.50693729 0.78260418]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.0,
+ "python": "3.13.2"
+}

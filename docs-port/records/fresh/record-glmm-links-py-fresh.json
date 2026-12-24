@@ -1,0 +1,684 @@
+{
+ "lane": "py-glmm-links (rma.glmm measures RR, RD, PR, PLN: log and identity links; models UM.FS, UM.RS; methods ML, EE; moderators; test='t')",
+ "port": "python",
+ "date": "2026-12-06",
+ "run_type": "first run of the new code, one comparison; dat.bcg was used while the code was written, dat.hine1989 and dat.li2007 were not",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 + lme4 2.0.1 (Rlib-5.3-4), BLAS libBLAS.dylib, run 2026-12-06 03:10",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-06 03:14",
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  },
+  "B": {
+   "atol": 1e-08,
+   "rtol": 1e-06
+  }
+ },
+ "tolerance_kind_rule": "every number of a case in which R fits is kind B (beta, se, tau2, logLik, QE.Wld, QE.LRT); a case in which R stops is kind T (the port must stop; message text recorded, not part of the pass rule)",
+ "quantities": [
+  "beta",
+  "se",
+  "tau2",
+  "ll",
+  "QE_Wld",
+  "QE_LRT"
+ ],
+ "total": {
+  "cases": 62,
+  "passed": 49,
+  "failed": 13,
+  "skipped": 0,
+  "r_errors": 8,
+  "r_errors_same_text": 5,
+  "kindA": 0,
+  "kindB": 54,
+  "kindS": 0,
+  "kindT": 8
+ },
+ "groups_by_measure": {
+  "RR": {
+   "cases": 21,
+   "passed": 16,
+   "failed": 5,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 21,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "RD": {
+   "cases": 17,
+   "passed": 14,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 11,
+   "kindS": 0,
+   "kindT": 6
+  },
+  "PR": {
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 9,
+   "kindS": 0,
+   "kindT": 2
+  },
+  "PLN": {
+   "cases": 13,
+   "passed": 9,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 13,
+   "kindS": 0,
+   "kindT": 0
+  }
+ },
+ "groups_by_model": {
+  "UM.FS": {
+   "cases": 20,
+   "passed": 16,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 19,
+   "kindS": 0,
+   "kindT": 1
+  },
+  "UM.RS": {
+   "cases": 18,
+   "passed": 14,
+   "failed": 4,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 13,
+   "kindS": 0,
+   "kindT": 5
+  },
+  "one group": {
+   "cases": 24,
+   "passed": 19,
+   "failed": 5,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 22,
+   "kindS": 0,
+   "kindT": 2
+  }
+ },
+ "groups_by_method": {
+  "ML": {
+   "cases": 40,
+   "passed": 29,
+   "failed": 11,
+   "skipped": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 4,
+   "kindA": 0,
+   "kindB": 33,
+   "kindS": 0,
+   "kindT": 7
+  },
+  "EE": {
+   "cases": 22,
+   "passed": 20,
+   "failed": 2,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 21,
+   "kindS": 0,
+   "kindT": 1
+  }
+ },
+ "groups_by_data": {
+  "bcg": {
+   "cases": 30,
+   "passed": 20,
+   "failed": 10,
+   "skipped": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 27,
+   "kindS": 0,
+   "kindT": 3
+  },
+  "hine": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 15,
+   "kindS": 0,
+   "kindT": 0
+  },
+  "li": {
+   "cases": 17,
+   "passed": 14,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 12,
+   "kindS": 0,
+   "kindT": 5
+  }
+ },
+ "groups_by_variant": {
+  "default": {
+   "cases": 36,
+   "passed": 29,
+   "failed": 7,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 4,
+   "kindA": 0,
+   "kindB": 31,
+   "kindS": 0,
+   "kindT": 5
+  },
+  "mods": {
+   "cases": 13,
+   "passed": 10,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 11,
+   "kindS": 0,
+   "kindT": 2
+  },
+  "test=t": {
+   "cases": 9,
+   "passed": 6,
+   "failed": 3,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 8,
+   "kindS": 0,
+   "kindT": 1
+  },
+  "option": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 4,
+   "kindS": 0,
+   "kindT": 0
+  }
+ },
+ "by_quantity": {
+  "beta": {
+   "cases": 54,
+   "passed": 52,
+   "failed": 2,
+   "max_rel_gap": 4.716639166174665e-05,
+   "max_rel_gap_among_passing": 9.555778334663122e-08,
+   "cases_within_kind_A": 32
+  },
+  "se": {
+   "cases": 54,
+   "passed": 46,
+   "failed": 8,
+   "max_rel_gap": 6.744474069390462e-05,
+   "max_rel_gap_among_passing": 3.42015925266314e-07,
+   "cases_within_kind_A": 28
+  },
+  "tau2": {
+   "cases": 54,
+   "passed": 52,
+   "failed": 2,
+   "max_rel_gap": 0.00018234148757681004,
+   "max_rel_gap_among_passing": 2.852718170868993e-07,
+   "cases_within_kind_A": 30
+  },
+  "ll": {
+   "cases": 54,
+   "passed": 52,
+   "failed": 2,
+   "max_rel_gap": 1.0075855872395172e-05,
+   "max_rel_gap_among_passing": 7.348971682695554e-09,
+   "cases_within_kind_A": 36
+  },
+  "QE_Wld": {
+   "cases": 54,
+   "passed": 52,
+   "failed": 2,
+   "max_rel_gap": 1.0581648204453706e-05,
+   "max_rel_gap_among_passing": 7.628254131870827e-07,
+   "cases_within_kind_A": 45
+  },
+  "QE_LRT": {
+   "cases": 54,
+   "passed": 53,
+   "failed": 1,
+   "max_rel_gap": 1.261230827549271e-10,
+   "max_rel_gap_among_passing": 1.261230827549271e-10,
+   "cases_within_kind_A": 52
+  }
+ },
+ "failure_classes": {
+  "port bug": 7,
+  "R numerical noise": 6
+ },
+ "failure_subclasses": {
+  "port bug / numeric gap": 4,
+  "R numerical noise / numeric gap": 5,
+  "port bug / port fits where R stops": 3,
+  "R numerical noise / NA pattern differs": 1
+ },
+ "failures": [
+  {
+   "id": "RR_FS_bcg_ML",
+   "measure": "RR",
+   "model": "UM.FS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "port bug",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 8.8e-06, max rel gap 5.21e-05"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 8.803501217652387e-06,
+     "r_moves": 4.354349170121452e-07,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "RR_FS_li_ML",
+   "measure": "RR",
+   "model": "UM.FS",
+   "method": "ML",
+   "data": "li",
+   "kind": "B",
+   "klass": "port bug",
+   "sub": "numeric gap (beta, ll, se, tau2)",
+   "reason": [
+    "beta: max abs gap 2.5e-05, max rel gap 4.72e-05",
+    "se: max abs gap 9.02e-06, max rel gap 6.74e-05",
+    "tau2: max abs gap 2.6e-05, max rel gap 0.000182",
+    "ll: max abs gap 0.000897, max rel gap 1.01e-05"
+   ],
+   "jitter": {
+    "beta": {
+     "gap": 2.503940627140988e-05,
+     "r_moves": 4.594343199992856e-06,
+     "r_changes_na_or_stops": false
+    },
+    "se": {
+     "gap": 9.017235431868498e-06,
+     "r_moves": 3.456942131996321e-06,
+     "r_changes_na_or_stops": false
+    },
+    "tau2": {
+     "gap": 2.601423060066832e-05,
+     "r_moves": 9.800173153995395e-06,
+     "r_changes_na_or_stops": false
+    },
+    "ll": {
+     "gap": 0.0008965248176764362,
+     "r_moves": 0.00014350341039914838,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "RR_RS_bcg_EE",
+   "measure": "RR",
+   "model": "UM.RS",
+   "method": "EE",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "numeric gap (QE_Wld)",
+   "reason": [
+    "QE_Wld: max abs gap 0.00158, max rel gap 1.06e-05"
+   ],
+   "jitter": {
+    "QE_Wld": {
+     "gap": 0.0015849252290252025,
+     "r_moves": 0.0018761964969939982,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "RD_RS_bcg_ML",
+   "measure": "RD",
+   "model": "UM.RS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "T",
+   "klass": "port bug",
+   "sub": "port fits where R stops; R also stops under the jitter",
+   "reason": [
+    "port fits where R stops (R: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).)"
+   ],
+   "jitter": null
+  },
+  {
+   "id": "RR_FS_bcg_ML_mods",
+   "measure": "RR",
+   "model": "UM.FS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "port bug",
+   "sub": "numeric gap (beta, ll, se, tau2)",
+   "reason": [
+    "beta: max abs gap 7.33e-06, max rel gap 2.47e-05",
+    "se: max abs gap 3.96e-06, max rel gap 2.29e-05",
+    "tau2: max abs gap 1.78e-06, max rel gap 7.03e-05",
+    "ll: max abs gap 0.000237, max rel gap 3.09e-06"
+   ],
+   "jitter": {
+    "beta": {
+     "gap": 7.32849369566857e-06,
+     "r_moves": 1.1313100456433745e-10,
+     "r_changes_na_or_stops": false
+    },
+    "se": {
+     "gap": 3.957769961038249e-06,
+     "r_moves": 3.845277939951153e-07,
+     "r_changes_na_or_stops": false
+    },
+    "tau2": {
+     "gap": 1.7826336917714514e-06,
+     "r_moves": 1.018180990908224e-10,
+     "r_changes_na_or_stops": false
+    },
+    "ll": {
+     "gap": 0.00023698290075913064,
+     "r_moves": 1.0984706477756845e-08,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "RD_RS_bcg_ML_mods",
+   "measure": "RD",
+   "model": "UM.RS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "T",
+   "klass": "port bug",
+   "sub": "port fits where R stops; R also stops under the jitter",
+   "reason": [
+    "port fits where R stops (R: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).)"
+   ],
+   "jitter": null
+  },
+  {
+   "id": "RR_FS_bcg_ML_t",
+   "measure": "RR",
+   "model": "UM.FS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "port bug",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 8.8e-06, max rel gap 5.21e-05"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 8.803501217652387e-06,
+     "r_moves": 4.354349170121452e-07,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "RD_RS_bcg_ML_t",
+   "measure": "RD",
+   "model": "UM.RS",
+   "method": "ML",
+   "data": "bcg",
+   "kind": "T",
+   "klass": "port bug",
+   "sub": "port fits where R stops; R also stops under the jitter",
+   "reason": [
+    "port fits where R stops (R: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).)"
+   ],
+   "jitter": null
+  },
+  {
+   "id": "PR_li_EE",
+   "measure": "PR",
+   "model": null,
+   "method": "EE",
+   "data": "li",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "NA pattern differs (QE_LRT, QE_Wld)",
+   "reason": [
+    "QE_Wld: NA position",
+    "QE_LRT: NA position"
+   ],
+   "jitter": {
+    "QE_Wld": {
+     "gap": null,
+     "r_moves": null,
+     "r_changes_na_or_stops": true
+    },
+    "QE_LRT": {
+     "gap": null,
+     "r_moves": null,
+     "r_changes_na_or_stops": true
+    }
+   }
+  },
+  {
+   "id": "PLN_bcg_ML",
+   "measure": "PLN",
+   "model": null,
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 6.31e-06, max rel gap 1.95e-05"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 6.309654936309528e-06,
+     "r_moves": 1.6124521875993114e-05,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "PLN_li_ML",
+   "measure": "PLN",
+   "model": null,
+   "method": "ML",
+   "data": "li",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 2.59e-07, max rel gap 1.6e-06"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 2.5910653708716147e-07,
+     "r_moves": 4.1522657601156254e-07,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "PLN_bcg_ML_mods",
+   "measure": "PLN",
+   "model": null,
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 1.63e-05, max rel gap 2.2e-05"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 1.6299208258296893e-05,
+     "r_moves": 1.7666194864984774e-05,
+     "r_changes_na_or_stops": false
+    }
+   }
+  },
+  {
+   "id": "PLN_bcg_ML_t",
+   "measure": "PLN",
+   "model": null,
+   "method": "ML",
+   "data": "bcg",
+   "kind": "B",
+   "klass": "R numerical noise",
+   "sub": "numeric gap (se)",
+   "reason": [
+    "se: max abs gap 6.31e-06, max rel gap 1.95e-05"
+   ],
+   "jitter": {
+    "se": {
+     "gap": 6.309654936309528e-06,
+     "r_moves": 1.6124521875993114e-05,
+     "r_changes_na_or_stops": false
+    }
+   }
+  }
+ ],
+ "by_name": {
+  "rma_glmm(measure=RR)": {
+   "record_id": "glmm_links_RR_fresh",
+   "r_function": "rma.glmm",
+   "measure": "RR",
+   "link": "log",
+   "cases": 21,
+   "passed": 16,
+   "failed": 5,
+   "r_errors": 0,
+   "failing_ids": [
+    "RR_FS_bcg_ML",
+    "RR_FS_li_ML",
+    "RR_RS_bcg_EE",
+    "RR_FS_bcg_ML_mods",
+    "RR_FS_bcg_ML_t"
+   ],
+   "failing_ids_port_bug": [
+    "RR_FS_bcg_ML",
+    "RR_FS_li_ML",
+    "RR_FS_bcg_ML_mods",
+    "RR_FS_bcg_ML_t"
+   ],
+   "failing_ids_r_noise": [
+    "RR_RS_bcg_EE"
+   ]
+  },
+  "rma_glmm(measure=RD)": {
+   "record_id": "glmm_links_RD_fresh",
+   "r_function": "rma.glmm",
+   "measure": "RD",
+   "link": "identity",
+   "cases": 17,
+   "passed": 14,
+   "failed": 3,
+   "r_errors": 6,
+   "failing_ids": [
+    "RD_RS_bcg_ML",
+    "RD_RS_bcg_ML_mods",
+    "RD_RS_bcg_ML_t"
+   ],
+   "failing_ids_port_bug": [
+    "RD_RS_bcg_ML",
+    "RD_RS_bcg_ML_mods",
+    "RD_RS_bcg_ML_t"
+   ],
+   "failing_ids_r_noise": []
+  },
+  "rma_glmm(measure=PR)": {
+   "record_id": "glmm_links_PR_fresh",
+   "r_function": "rma.glmm",
+   "measure": "PR",
+   "link": "identity",
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "r_errors": 2,
+   "failing_ids": [
+    "PR_li_EE"
+   ],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": [
+    "PR_li_EE"
+   ]
+  },
+  "rma_glmm(measure=PLN)": {
+   "record_id": "glmm_links_PLN_fresh",
+   "r_function": "rma.glmm",
+   "measure": "PLN",
+   "link": "log",
+   "cases": 13,
+   "passed": 9,
+   "failed": 4,
+   "r_errors": 0,
+   "failing_ids": [
+    "PLN_bcg_ML",
+    "PLN_li_ML",
+    "PLN_bcg_ML_mods",
+    "PLN_bcg_ML_t"
+   ],
+   "failing_ids_port_bug": [],
+   "failing_ids_r_noise": [
+    "PLN_bcg_ML",
+    "PLN_li_ML",
+    "PLN_bcg_ML_mods",
+    "PLN_bcg_ML_t"
+   ]
+  }
+ },
+ "warnings_same_set_on_both_sides": {
+  "cases": 62,
+  "same": 57,
+  "note": "information only; warnings are not part of the pass rule"
+ },
+ "r_faults_found": 2,
+ "r_faults_note": "R stops with '$ operator is invalid for atomic vectors' (coef() of a failed glm() in the UM.RS saturated-model step); the port stops with the same text, so these cases pass (kind T)",
+ "harness_faults_found": 0
+}

@@ -1,0 +1,67 @@
+{
+  "z_default": {
+    "m_alpha": [1],
+    "ddf_alpha": ["NA"],
+    "att": [2],
+    "QSdf": [1, "NA"],
+    "QSp": [1],
+    "QMp": [0.14999999999999999],
+    "pval": [0.14999999999999999, 0.14999999999999999],
+    "pval_alpha": [0.90000000000000002, 1],
+    "fit_m_alpha": [1],
+    "fit_ddf_alpha": ["NA"],
+    "print": ["", "Test of Location Coefficients (coefficient 2):¹", "QM(df = 1) = 16.2778, p-val = 0.1500", "", "Model Results (Location):", "", "         estimate      se     zval    pval¹    ci.lb    ci.ub    ", "intrcpt   -0.7092  0.1074  -6.6021  0.1500   -0.9197  -0.4986    ", "ablatc    -0.0291  0.0072  -4.0346  0.1500   -0.0433  -0.0150    ", "", "Test of Scale Coefficients (coefficient 2):¹", "QS(df = 1) = 0.0001, p-val = 1.0000", "", "Model Results (Scale):", "", "         estimate      se     zval    pval¹    ci.lb    ci.ub    ", "intrcpt   -2.5666  1.2049  -2.1302  0.9000   -4.9281  -0.2051    ", "ablatc    -0.0007  0.0796  -0.0092  1.0000   -0.1567   0.1552    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "1) p-values based on permutation testing", ""]
+  },
+  "knha": {
+    "m_alpha": [1],
+    "ddf_alpha": [11],
+    "att": [2],
+    "QSdf": [1, 11],
+    "QSp": [1],
+    "QMp": [0.14999999999999999],
+    "pval": [0.14999999999999999, 0.14999999999999999],
+    "pval_alpha": [0.90000000000000002, 1],
+    "fit_m_alpha": [1],
+    "fit_ddf_alpha": [11],
+    "print": ["", "Test of Location Coefficients (coefficient 2):¹", "F(df1 = 1, df2 = 11) = 12.5617, p-val = 0.1500", "", "Model Results (Location):", "", "         estimate      se     tval  df    pval¹    ci.lb    ci.ub    ", "intrcpt   -0.7092  0.1223  -5.7998  11  0.1500   -0.9783  -0.4400    ", "ablatc    -0.0291  0.0082  -3.5442  11  0.1500   -0.0472  -0.0110    ", "", "Test of Scale Coefficients (coefficient 2):¹", "F(df1 = 1, df2 = 11) = 0.0001, p-val = 1.0000", "", "Model Results (Scale):", "", "         estimate      se     tval  df    pval¹    ci.lb   ci.ub    ", "intrcpt   -2.5666  1.2049  -2.1302  11  0.9000   -5.2185  0.0853    ", "ablatc    -0.0007  0.0796  -0.0092  11  1.0000   -0.1759  0.1744    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "1) p-values based on permutation testing", ""]
+  },
+  "two_att2": {
+    "m_alpha": [1],
+    "ddf_alpha": ["NA"],
+    "att": [2],
+    "QSdf": [1, "NA"],
+    "QSp": [0.55000000000000004],
+    "QMp": [0.34999999999999998],
+    "pval": [0.5, 0.29999999999999999, 0.29999999999999999],
+    "pval_alpha": [0.55000000000000004, 0.55000000000000004, 0.69999999999999996],
+    "fit_m_alpha": [2],
+    "fit_ddf_alpha": ["NA"],
+    "print": ["", "Test of Location Coefficients (coefficients 2:3):¹", "QM(df = 2) = 15.4365, p-val = 0.3500", "", "Model Results (Location):", "", "         estimate      se     zval    pval¹    ci.lb    ci.ub    ", "intrcpt   -0.5541  0.1577  -3.5137  0.5000   -0.8632  -0.2450    ", "ablatc    -0.0278  0.0086  -3.2234  0.3000   -0.0446  -0.0109    ", "alloc     -0.3450  0.2308  -1.4949  0.3000   -0.7973   0.1073    ", "", "Test of Scale Coefficients (coefficient 2):¹", "QS(df = 1) = 0.5648, p-val = 0.5500", "", "Model Results (Scale):", "", "         estimate      se     zval    pval¹    ci.lb   ci.ub    ", "intrcpt   -2.4211  1.4379  -1.6837  0.5500   -5.2395  0.3972    ", "ablatc    -0.0458  0.0609  -0.7515  0.5500   -0.1653  0.0737    ", "alloc      0.0627  1.8620   0.0337  0.7000   -3.5867  3.7121    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "1) p-values based on permutation testing", ""]
+  },
+  "two_default": {
+    "m_alpha": [2],
+    "ddf_alpha": ["NA"],
+    "att": [2, 3],
+    "QSdf": [2, "NA"],
+    "QSp": [0.59999999999999998],
+    "QMp": [0.34999999999999998],
+    "pval": [0.5, 0.29999999999999999, 0.29999999999999999],
+    "pval_alpha": [0.55000000000000004, 0.55000000000000004, 0.69999999999999996],
+    "fit_m_alpha": [2],
+    "fit_ddf_alpha": ["NA"],
+    "print": ["", "Test of Location Coefficients (coefficients 2:3):¹", "QM(df = 2) = 15.4365, p-val = 0.3500", "", "Model Results (Location):", "", "         estimate      se     zval    pval¹    ci.lb    ci.ub    ", "intrcpt   -0.5541  0.1577  -3.5137  0.5000   -0.8632  -0.2450    ", "ablatc    -0.0278  0.0086  -3.2234  0.3000   -0.0446  -0.0109    ", "alloc     -0.3450  0.2308  -1.4949  0.3000   -0.7973   0.1073    ", "", "Test of Scale Coefficients (coefficients 2:3):¹", "QS(df = 2) = 0.5658, p-val = 0.6000", "", "Model Results (Scale):", "", "         estimate      se     zval    pval¹    ci.lb   ci.ub    ", "intrcpt   -2.4211  1.4379  -1.6837  0.5500   -5.2395  0.3972    ", "ablatc    -0.0458  0.0609  -0.7515  0.5500   -0.1653  0.0737    ", "alloc      0.0627  1.8620   0.0337  0.7000   -3.5867  3.7121    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "1) p-values based on permutation testing", ""]
+  },
+  "t_att23": {
+    "m_alpha": [2],
+    "ddf_alpha": [10],
+    "att": [2, 3],
+    "QSdf": [2, 10],
+    "QSp": [0.59999999999999998],
+    "QMp": [0.34999999999999998],
+    "pval": [0.5, 0.29999999999999999, 0.29999999999999999],
+    "pval_alpha": [0.55000000000000004, 0.55000000000000004, 0.69999999999999996],
+    "fit_m_alpha": [2],
+    "fit_ddf_alpha": [10],
+    "print": ["", "Test of Location Coefficients (coefficients 2:3):¹", "F(df1 = 2, df2 = 10) = 7.7183, p-val = 0.3500", "", "Model Results (Location):", "", "         estimate      se     tval  df    pval¹    ci.lb    ci.ub    ", "intrcpt   -0.5541  0.1577  -3.5137  10  0.5000   -0.9055  -0.2027    ", "ablatc    -0.0278  0.0086  -3.2234  10  0.3000   -0.0469  -0.0086    ", "alloc     -0.3450  0.2308  -1.4949  10  0.3000   -0.8592   0.1692    ", "", "Test of Scale Coefficients (coefficients 2:3):¹", "F(df1 = 2, df2 = 10) = 0.2829, p-val = 0.6000", "", "Model Results (Scale):", "", "         estimate      se     tval  df    pval¹    ci.lb   ci.ub    ", "intrcpt   -2.4211  1.4379  -1.6837  10  0.5500   -5.6251  0.7828    ", "ablatc    -0.0458  0.0609  -0.7515  10  0.5500   -0.1816  0.0900    ", "alloc      0.0627  1.8620   0.0337  10  0.7000   -4.0860  4.2115    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "1) p-values based on permutation testing", ""]
+  }
+}

@@ -1,0 +1,7 @@
+print(res_har)
+print(res_ar)
+print(res_car)
+print(lrt)
+print(omni)
+print(late)
+print(pr)

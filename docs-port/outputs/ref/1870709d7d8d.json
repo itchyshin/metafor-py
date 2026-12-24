@@ -1,0 +1,68 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, permutest, render_permutest, plot",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)\ntau (square root of estimated tau^2 value):      0.5597\nI^2 (total heterogeneity / total variability):   92.22%\nH^2 (total variability / sampling variability):  12.86\n\nTest for Heterogeneity:\nQ(df = 12) = 152.2330, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "permres = permutest(res, exact=True)",
+   "out": ""
+  },
+  {
+   "src": "print(render_permutest(permres))",
+   "out": "\nModel Results:\n\nestimate      se     zval    pval\u00b9    ci.lb    ci.ub     \n -0.7145  0.1798  -3.9744  0.0015   -1.0669  -0.3622  ** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) p-value based on permutation testing\n\n\n"
+  },
+  {
+   "src": "plot(permres, lwd=[2, 3, 3, 4])",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)\ntau (square root of estimated tau^2 value):             0.3328\nI^2 (residual heterogeneity / unaccounted variability): 71.98%\nH^2 (unaccounted variability / sampling variability):   3.57\nR^2 (amount of heterogeneity accounted for):            64.63%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 28.3251, p-val = 0.0016\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 12.2043, p-val = 0.0022\n\nModel Results:\n\n         estimate       se     zval    pval     ci.lb    ci.ub     \nintrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     \nablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** \nyear       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "rng = np.random.default_rng(1234)",
+   "out": ""
+  },
+  {
+   "src": "permres = permutest(res, iter=10000, rng=rng)",
+   "out": ""
+  },
+  {
+   "src": "print(render_permutest(permres))",
+   "out": "\nTest of Moderators (coefficients 2:3):\u00b9\nQM(df = 2) = 12.2043, p-val = 0.0247\n\nModel Results:\n\n         estimate       se     zval    pval\u00b9     ci.lb    ci.ub    \nintrcpt   -3.5455  29.0959  -0.1219  0.9178   -60.5724  53.4814    \nablat     -0.0280   0.0102  -2.7371  0.0191    -0.0481  -0.0080  * \nyear       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n1) p-values based on permutation testing\n\n\n"
+  },
+  {
+   "src": "plot(permres, beta=2, lwd=[2, 3, 3, 4], xlim=[-5, 5])",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 17.6,
+ "python": "3.13.2"
+}

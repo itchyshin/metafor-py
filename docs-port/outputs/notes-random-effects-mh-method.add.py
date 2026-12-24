@@ -1,0 +1,7 @@
+print(res_dl)
+print(pred_dl)
+print(res_mh)
+print("Q from rma_mh and by hand:", Q_mh, Q_hand)
+print("tau2 from the MH-based Q:", tau2_mh)
+print(res_remh)
+print(pred_remh)

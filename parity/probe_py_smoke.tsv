@@ -1,0 +1,161 @@
+generic	class	outcome	error_type	error	print_ok	print_note	decision	other_names	seconds
+[	list.rma	error	AttributeError	'slice' object has no attribute 'replace'				getitem_escalc	0.01
+[	vcovmat	ok			yes			getitem_escalc	0.00
+$<-	list.rma	ok			yes			dollar_assign_escalc	0.00
+[	escalc	ok			yes			getitem_escalc	0.00
+$<-	escalc	ok			yes			dollar_assign_escalc	0.00
+addpoly	default	ok			yes				0.38
+addpoly	predict.rma	ok			yes				1.01
+addpoly	rma	ok			yes				1.00
+aggregate	escalc	error	AttributeError	metafor has no public 'aggregate' (R name 'aggregate')				aggregate_escalc	0.00
+AIC	matreg	ok			yes				0.00
+AIC	rma	ok			yes				0.00
+anova	rma	ok			yes			anova_mv	0.00
+as.data.frame	anova.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.00
+as.data.frame	confint.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.00
+as.data.frame	vif.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.00
+as.data.frame	list.anova.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.00
+as.data.frame	list.confint.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.10
+as.data.frame	list.rma	ok			yes			as_data_frame_anova;as_data_frame_confint;as_data_frame_list_anova;as_data_frame_list_confint;as_data_frame_list_rma;as_data_frame_vif	0.00
+as.matrix	list.rma	ok			yes			as_matrix_list_rma	0.00
+baujat	rma	ok			yes				0.02
+BIC	matreg	ok			yes				0.00
+BIC	rma	ok			yes				0.00
+blup	rma.uni	ok			yes				0.00
+cbind	escalc	error	AttributeError	metafor has no public 'cbind' (R name 'cbind')				cbind_escalc	0.00
+coef	deltamethod	error	TypeError	Argument 'object' must be an object of class "rma".				coef_deltamethod	0.00
+coef	matreg	ok			yes			coef_deltamethod	0.00
+coef	rma	ok			yes			coef_deltamethod	0.00
+coef	summary.rma	error	TypeError	Argument 'object' must be an object of class "rma".				coef_deltamethod	0.00
+coef	permutest.rma.uni	error	TypeError	Argument 'object' must be an object of class "rma".				coef_deltamethod	0.04
+confint	rma.glmm	error	ValueError	Method not available for objects of class "rma.glmm".				confint_matreg;confint_rma_mv;confint_selmodel	0.00
+confint	rma.mh	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.00
+confint	rma.mv	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.10
+confint	rma.peto	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.00
+confint	rma.uni	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.00
+confint	rma.uni.selmodel	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	80.90
+confint	rma.ls	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.23
+confint	matreg	ok			yes			confint_matreg;confint_rma_mv;confint_selmodel	0.00
+cooks.distance	rma.mv	ok			yes			cooks_distance_mv	0.01
+cooks.distance	rma.uni	ok			yes			cooks_distance_mv	0.01
+cumul	rma.mh	ok			yes				0.00
+cumul	rma.peto	ok			yes				0.00
+cumul	rma.uni	ok			yes				0.01
+deviance	rma	ok			yes				0.00
+df.residual	rma	ok			yes				0.00
+dfbetas	rma.mv	ok			yes			dfbetas_mv	0.01
+dfbetas	rma.uni	ok			yes			dfbetas_mv	0.01
+fitstats	rma	ok			yes				0.00
+fitted	rma	ok			yes				0.00
+forest	default	ok			yes				0.02
+forest	rma	ok			yes				0.34
+forest	cumul.rma	ok			yes				0.03
+formula	rma	ok			yes			formula_rma	0.00
+funnel	default	ok			yes				0.03
+funnel	rma	ok			yes				0.03
+gosh	rma	ok			yes				0.03
+hatvalues	rma.mv	ok			yes				0.00
+hatvalues	rma.uni	ok			yes				0.00
+hc	rma.uni	ok			yes				0.01
+influence	rma.uni	ok			yes				0.02
+labbe	rma	ok			yes				0.02
+leave1out	rma.mh	ok			yes				0.00
+leave1out	rma.peto	ok			yes				0.00
+leave1out	rma.uni	ok			yes				0.01
+logLik	matreg	ok			yes				0.00
+logLik	rma	ok			yes				0.00
+regplot	rma	ok			yes				0.03
+model.matrix	rma	ok			yes			model_matrix_rhs;model_matrix_rma	0.00
+nobs	rma	ok			yes				0.00
+permutest	rma.uni	ok			yes			permutest_ls	0.04
+permutest	rma.ls	ok			yes			permutest_ls	0.59
+plot	cumul.rma	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.22
+plot	gosh.rma	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.05
+plot	infl.rma.uni	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.15
+plot	permutest.rma.uni	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.02
+plot	profile.rma	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.01
+plot	vif.rma	error	NotImplementedError	vif(sim=...) is not ported (random permutations; R's sample()).				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.00
+plot	rma.glmm	error	ValueError	Method not available for objects of class "rma.glmm".				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.00
+plot	rma.mh	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.38
+plot	rma.mv	error	ValueError	Method not available for objects of class "rma.mv".				plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.00
+plot	rma.peto	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.38
+plot	rma.uni	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.45
+plot	rma.uni.selmodel	ok			yes			plot_cumul;plot_gosh;plot_infl;plot_permutest;plot_profile;plot_rma;plot_rma_glmm;plot_rma_mv;plot_selmodel;plot_vif	0.03
+points	regplot	error	AttributeError	metafor has no public 'points' (R name 'points')				points_regplot	0.05
+predict	matreg	ok			yes			predict_matreg	0.00
+predict	rma	ok			yes			predict_matreg	0.00
+predict	rma.ls	ok			yes			predict_matreg	0.00
+print	anova.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	confint.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	confint.matreg	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	deltamethod	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	list.anova.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	list.confint.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	escalc	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	fsn	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	gosh.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	hettest	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	infl.rma.uni	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	list.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+head	list.rma	error	AttributeError	metafor has no public 'head' (R name 'head')				head_escalc;head_list_rma	0.00
+tail	list.rma	error	AttributeError	metafor has no public 'tail' (R name 'tail')				tail_list_rma	0.00
+print	hc.rma.uni	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.01
+print	matreg	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	permutest.rma.uni	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	profile.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	ranktest	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	regtest	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	rma.glmm	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	rma.mh	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	rma.mv	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	rma.peto	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	rma.uni	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	summary.matreg	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	summary.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	tes	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.72
+print	vif.rma	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+print	vcovmat	ok			yes			print_confint_matreg;print_deltamethod;print_escalc;print_list_anova;print_matreg;print_predict_matreg	0.00
+profile	rma.mv	ok			yes			profile_rma_ls;profile_selmodel	0.04
+profile	rma.uni	ok			yes			profile_rma_ls;profile_selmodel	0.00
+profile	rma.uni.selmodel	ok			yes			profile_rma_ls;profile_selmodel	36.74
+profile	rma.ls	ok			yes			profile_rma_ls;profile_selmodel	0.05
+qqnorm	rma.glmm	error	ValueError	Class 'RmaGlmm' not available for this method.				qqnorm_rma_glmm;qqnorm_rma_mv	0.00
+qqnorm	rma.mh	ok			yes			qqnorm_rma_glmm;qqnorm_rma_mv	0.01
+qqnorm	rma.mv	error	ValueError	Class 'RmaMv' not available for this method.				qqnorm_rma_glmm;qqnorm_rma_mv	0.00
+qqnorm	rma.peto	ok			yes			qqnorm_rma_glmm;qqnorm_rma_mv	0.01
+qqnorm	rma.uni	ok			yes			qqnorm_rma_glmm;qqnorm_rma_mv	0.01
+radial	rma	ok			yes				0.02
+ranef	rma.mv	ok			yes			ranef_mv	0.00
+ranef	rma.uni	ok			yes			ranef_mv	0.00
+rbind	escalc	error	AttributeError	metafor has no public 'rbind' (R name 'rbind')				rbind_escalc	0.00
+reporter	rma.uni	ok			yes			reporter_rmd	0.02
+residuals	rma	ok			yes			residuals_mv	0.00
+robust	rma.mv	ok			yes				0.00
+robust	rma.uni	ok			yes				0.00
+selmodel	rma.uni	ok			yes				7.60
+rstandard	rma.mh	ok			yes				0.00
+rstandard	rma.mv	ok			yes				0.00
+rstandard	rma.peto	ok			yes				0.00
+rstandard	rma.uni	ok			yes				0.00
+rstudent	rma.mh	ok			yes				0.00
+rstudent	rma.mv	ok			yes				0.01
+rstudent	rma.peto	ok			yes				0.00
+rstudent	rma.uni	ok			yes				0.01
+se	default	ok			yes			se_default;se_rma	0.00
+se	rma	ok			yes			se_default;se_rma	0.00
+sigma	matreg	ok			yes				0.00
+simulate	rma	error	AttributeError	metafor has no public 'simulate' (R name 'simulate')				simulate_rma	0.00
+summary	escalc	ok			yes			summary_escalc;summary_matreg	0.00
+summary	matreg	ok			yes			summary_escalc;summary_matreg	0.00
+summary	rma	ok			yes			summary_escalc;summary_matreg	0.00
+trimfill	rma.uni	ok			yes				0.01
+update	rma	ok			yes			update_formula;update_rma	0.00
+vif	rma	ok			yes				0.00
+vcov	deltamethod	error	TypeError	Argument 'object' must be an object of class "rma".				vcov_deltamethod;vcov_mat	0.00
+vcov	matreg	ok			yes			vcov_deltamethod;vcov_mat	0.00
+vcov	rma	ok			yes			vcov_deltamethod;vcov_mat	0.00
+weights	rma.glmm	error	ValueError	Method not available for objects of class "rma.glmm".				weights_mv	0.00
+weights	rma.mh	ok			yes			weights_mv	0.00
+weights	rma.mv	ok			yes			weights_mv	0.00
+weights	rma.peto	ok			yes			weights_mv	0.00
+weights	rma.uni	ok			yes			weights_mv	0.00

@@ -1,0 +1,902 @@
+{
+ "lane": "ls-optimum (rma.ls scale-model end points: R's log-likelihood at R's and at the port's end point)",
+ "port": "python",
+ "date": "2026-12-06",
+ "run_type": "first comparison, blind (rules in TOLERANCE.md written and copied before any run); diagnosis lane, no source edit",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-06 03:02:55",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src)",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12,
+   "use": "R log-likelihood values at fixed alpha: d = L(aR) - L(aP)"
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08,
+   "use": "beta and alpha end points"
+  }
+ },
+ "class_rule": "TOLERANCE.md: END-POINT-EQUAL (kind B) / SAME-LIKELIHOOD (abs(d) <= 1e-12 + 1e-10 abs(L(aR))) / PORT-HIGHER (d < -tol) / PORT-WORSE (d > tol) / PORT-STOPS / NO-ENDPOINT / HARNESS / SKIP",
+ "total": {
+  "cases": 25,
+  "counted": 25,
+  "skipped": 0,
+  "end_point_equal_kindB": 18,
+  "same_likelihood": 5,
+  "port_higher": 0,
+  "port_worse": 2,
+  "port_stops": 0,
+  "no_endpoint": 0,
+  "harness": 0
+ },
+ "classes": {
+  "END-POINT-EQUAL": 18,
+  "PORT-WORSE": 2,
+  "SAME-LIKELIHOOD": 5
+ },
+ "failure_classes": {
+  "R numerical noise": 1,
+  "port bug": 1
+ },
+ "lane_classes": {
+  "no port bug shown": 23,
+  "R numerical noise": 1,
+  "port bug": 1
+ },
+ "lane_criterion": {
+  "met": false,
+  "blocking_cases": [
+   "jlpc.LS_k3/py"
+  ]
+ },
+ "largest_abs_d": 3.639417656131627e-10,
+ "port_logLik_kindA_all": true,
+ "by_name": {
+  "rma_uni (scale=)": {
+   "record_id": "ls_optimum_py_fresh",
+   "r_function": "rma (rma.ls)",
+   "cases": 25,
+   "end_point_equal": 18,
+   "same_or_higher_likelihood": 5,
+   "open_ids": [
+    "pyri.ls16_c/py",
+    "jlpc.LS_k3/py"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "pyri.ls16_a/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -3.6918170079553105,
+    0.20624375645448068
+   ],
+   "alpha_port": [
+    -3.6918170076668733,
+    0.20624375656759947
+   ],
+   "alpha_Rjit": [
+    -3.691817013058105,
+    0.20624375842548695
+   ],
+   "L_R": -2.7077334831616646,
+   "L_port": -2.707733483161662,
+   "d": -2.6645352591003757e-15,
+   "tol": 2.7177334831616645e-10,
+   "dJ": -3.552713678800501e-15,
+   "gap_alpha": 2.884372740652452e-10,
+   "gap_beta": 1.1672940392060127e-11,
+   "move_alpha": 5.102794631284269e-09,
+   "move_beta": 3.377914614688393e-11,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pyri.ls16_b/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -3.7922751703495505,
+    0.2290618844190861
+   ],
+   "alpha_port": [
+    -3.7922751703994644,
+    0.2290618845411933
+   ],
+   "alpha_Rjit": [
+    -3.792275170570097,
+    0.22906188458504526
+   ],
+   "L_R": -2.611276046233354,
+   "L_port": -2.611276046233354,
+   "d": 0.0,
+   "tol": 2.6212760462333543e-10,
+   "dJ": 0.0,
+   "gap_alpha": 1.2210721322958307e-10,
+   "gap_beta": 1.4960949146214375e-12,
+   "move_alpha": 2.2054669202020705e-10,
+   "move_beta": 8.231054726692832e-13,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 8.881784197001252e-16,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pyri.ls16_c/py",
+   "klass": "PORT-WORSE",
+   "lane_class": "R numerical noise",
+   "alpha_R": [
+    -25.778952345563784,
+    0.5415029556413936,
+    21.66433444441058
+   ],
+   "alpha_port": [
+    -23.9674703507679,
+    0.541505087032979,
+    19.852846041662147
+   ],
+   "alpha_Rjit": [
+    -23.89589358059855,
+    0.541505593046919,
+    19.781267750627553
+   ],
+   "L_R": -2.3105320892308594,
+   "L_port": -2.310532089594801,
+   "d": 3.639417656131627e-10,
+   "tol": 2.3205320892308596e-10,
+   "dJ": 3.984155227954034e-10,
+   "gap_alpha": 1.8114884027484344,
+   "gap_beta": 2.2041493463742512e-08,
+   "move_alpha": 1.8830666937830287,
+   "move_beta": 2.7265605384574343e-08,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 1.7763568394002505e-15,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pyri.ls16_ML/py",
+   "klass": "SAME-LIKELIHOOD",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -27.576177975937437,
+    24.470958351243294
+   ],
+   "alpha_port": [
+    -23.331278738662615,
+    20.22605911494952
+   ],
+   "alpha_Rjit": [
+    -24.4657059765294,
+    21.360486353160116
+   ],
+   "L_R": -1.997435946568185,
+   "L_port": -1.9974359467541465,
+   "d": 1.8596146844629402e-10,
+   "tol": 2.0074359465681852e-10,
+   "dJ": 5.7969629096987774e-11,
+   "gap_alpha": 4.244899237274822,
+   "gap_beta": 4.346539794752857e-11,
+   "move_alpha": 3.1104719994080376,
+   "move_beta": 1.8635593068694334e-11,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pyri.ls8_a/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -3.7411394503155293,
+    0.4708376578890284
+   ],
+   "alpha_port": [
+    -3.741139450601527,
+    0.4708376582381738
+   ],
+   "alpha_Rjit": [
+    -3.7411394498500075,
+    0.4708376574864144
+   ],
+   "L_R": -0.8909778984563204,
+   "L_port": -0.8909778984563177,
+   "d": -2.6645352591003757e-15,
+   "tol": 9.009778984563204e-11,
+   "dJ": -1.7763568394002505e-15,
+   "gap_alpha": 3.491453792747734e-10,
+   "gap_beta": 5.0562887210503504e-12,
+   "move_alpha": 4.6552184329584634e-10,
+   "move_beta": 3.0088986857634836e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 1.3322676295501878e-15,
+   "port_logLik_minus_L_port": -8.881784197001252e-16,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pyri.ls16NA_a/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -3.8421465904198273,
+    0.329231341063949
+   ],
+   "alpha_port": [
+    -3.8421465935567056,
+    0.3292313420816921
+   ],
+   "alpha_Rjit": [
+    -3.842146593087587,
+    0.32923134183784464
+   ],
+   "L_R": -2.807489760169857,
+   "L_port": -2.8074897601698545,
+   "d": -2.6645352591003757e-15,
+   "tol": 2.817489760169857e-10,
+   "dJ": 1.7763568394002505e-15,
+   "gap_alpha": 3.136878312659519e-09,
+   "gap_beta": 1.0026979246902101e-11,
+   "move_alpha": 2.667759790853097e-09,
+   "move_beta": 2.266686838225951e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 8.881784197001252e-16,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ],
+   "port_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ]
+  },
+  {
+   "id": "pyri.ls3_a/py",
+   "klass": "SAME-LIKELIHOOD",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    9.788989582045174,
+    -30.188858256287936
+   ],
+   "alpha_port": [
+    9.473599218060155,
+    -29.400383145936296
+   ],
+   "alpha_Rjit": [
+    8.75349807398749,
+    -27.60013283809442
+   ],
+   "L_R": 0.25743969974463543,
+   "L_port": 0.2574396997374777,
+   "d": 7.157718862060847e-12,
+   "tol": 2.6743969974463542e-11,
+   "dJ": 5.6570192974447764e-11,
+   "gap_alpha": 0.7884751103516408,
+   "gap_beta": 1.197388094231755e-08,
+   "move_alpha": 2.5887254181935155,
+   "move_beta": 5.0208333796097904e-08,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pypc.l_1/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -24.928168906412974,
+    -5.617227287874542
+   ],
+   "alpha_port": [
+    -24.928160685721053,
+    -5.617225300043103
+   ],
+   "alpha_Rjit": [
+    -24.9281669277488,
+    -5.617225466634238
+   ],
+   "L_R": 3.453410963654156,
+   "L_port": 3.45341096365415,
+   "d": 5.773159728050814e-15,
+   "tol": 3.463410963654156e-10,
+   "dJ": 5.773159728050814e-15,
+   "gap_alpha": 8.220691920968193e-06,
+   "gap_beta": 2.220446049250313e-16,
+   "move_alpha": 1.978664172952449e-06,
+   "move_beta": 5.81756864903582e-14,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": -4.440892098500626e-16,
+   "port_logLik_minus_L_port": -8.881784197001252e-16,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": [
+    "Error when trying to invert the Hessian."
+   ]
+  },
+  {
+   "id": "pypc.l_2/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -1.1414525194299894,
+    -0.6753702869575708
+   ],
+   "alpha_port": [
+    -1.141452519495438,
+    -0.6753702868851745
+   ],
+   "alpha_Rjit": [
+    -1.1414525194188434,
+    -0.6753702869379251
+   ],
+   "L_R": -5.363863588720405,
+   "L_port": -5.363863588720404,
+   "d": -8.881784197001252e-16,
+   "tol": 5.373863588720406e-10,
+   "dJ": -1.7763568394002505e-15,
+   "gap_alpha": 7.239631116817691e-11,
+   "gap_beta": 4.1093795033475544e-12,
+   "move_alpha": 1.9645729487649533e-11,
+   "move_beta": 1.420807915764044e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pypc.l_3/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -24.904106821787593,
+    -6.00315843137946
+   ],
+   "alpha_port": [
+    -24.904102737238254,
+    -6.003155482696777
+   ],
+   "alpha_Rjit": [
+    -24.904106406617224,
+    -6.00315887977537
+   ],
+   "L_R": 4.883610171757164,
+   "L_port": 4.883610171757161,
+   "d": 2.6645352591003757e-15,
+   "tol": 4.893610171757164e-10,
+   "dJ": 0.0,
+   "gap_alpha": 4.08454933875646e-06,
+   "gap_beta": 1.1102230246251565e-16,
+   "move_alpha": 4.48395909735666e-07,
+   "move_beta": 5.873079800267078e-14,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 8.881784197001252e-16,
+   "port_logLik_minus_L_port": -8.881784197001252e-16,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": [
+    "Error when trying to invert the Hessian."
+   ]
+  },
+  {
+   "id": "pypc.l_4/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -3.1686990688690577,
+    1.2484144862833877
+   ],
+   "alpha_port": [
+    -3.1686990689709402,
+    1.2484144863578677
+   ],
+   "alpha_Rjit": [
+    -3.1686990689970167,
+    1.2484144863467403
+   ],
+   "L_R": -5.240458887599759,
+   "L_port": -5.240458887599758,
+   "d": -8.881784197001252e-16,
+   "tol": 5.25045888759976e-10,
+   "dJ": 0.0,
+   "gap_alpha": 1.0188250243459152e-10,
+   "gap_beta": 1.1703249480632394e-11,
+   "move_alpha": 1.2795897674777734e-10,
+   "move_beta": 8.109499183284186e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": -8.881784197001252e-16,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pypc.l_na/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -1.211491187652786,
+    -0.6595186733722197
+   ],
+   "alpha_port": [
+    -1.2114911876513463,
+    -0.6595186733904946
+   ],
+   "alpha_Rjit": [
+    -1.211491187648344,
+    -0.6595186733886759
+   ],
+   "L_R": -4.31296773511933,
+   "L_port": -4.312967735119329,
+   "d": -8.881784197001252e-16,
+   "tol": 4.3229677351193305e-10,
+   "dJ": 0.0,
+   "gap_alpha": 1.8274937119144852e-11,
+   "gap_beta": 5.628136845459153e-13,
+   "move_alpha": 1.645616976020392e-11,
+   "move_beta": 3.9056258227532226e-13,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ],
+   "port_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ]
+  },
+  {
+   "id": "pypc.l_ties/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -5.2628586796601,
+    3.2320328081046945
+   ],
+   "alpha_port": [
+    -5.26285867705923,
+    3.2320328054990557
+   ],
+   "alpha_Rjit": [
+    -5.262858676285904,
+    3.232032804609995
+   ],
+   "L_R": -1.8475780415403258,
+   "L_port": -1.8475780415403262,
+   "d": 4.440892098500626e-16,
+   "tol": 1.8575780415403257e-10,
+   "dJ": 8.881784197001252e-16,
+   "gap_alpha": 2.605638815822431e-09,
+   "gap_beta": 1.2658041281810029e-11,
+   "move_alpha": 3.494699640782528e-09,
+   "move_beta": 2.0873913708641112e-11,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 4.440892098500626e-16,
+   "port_logLik_minus_L_port": 8.881784197001252e-16,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "pypc.l_t/py",
+   "klass": "SAME-LIKELIHOOD",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -25.40020685270676,
+    -0.19914755957350522
+   ],
+   "alpha_port": [
+    -25.40020723923639,
+    -0.19914730644000617
+   ],
+   "alpha_Rjit": [
+    -25.400207938953713,
+    -0.19914865070622562
+   ],
+   "L_R": 3.4534109636017716,
+   "L_port": 3.453410963601772,
+   "d": -4.440892098500626e-16,
+   "tol": 3.4634109636017716e-10,
+   "dJ": -3.552713678800501e-15,
+   "gap_alpha": 3.865296314131683e-07,
+   "gap_beta": 1.1102230246251565e-16,
+   "move_alpha": 1.0911327203988463e-06,
+   "move_beta": 5.939693181744587e-14,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 4.440892098500626e-16,
+   "port_logLik_minus_L_port": -4.440892098500626e-16,
+   "port_error": null,
+   "r_warnings": [
+    "Error when trying to invert the Hessian."
+   ],
+   "port_warnings": [
+    "Error when trying to invert the Hessian."
+   ]
+  },
+  {
+   "id": "jlpc.LS_bcg/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -2.5425009658349405,
+    -0.0007301455182180178
+   ],
+   "alpha_port": [
+    -2.542500965079675,
+    -0.0007301455357996413
+   ],
+   "alpha_Rjit": [
+    -2.542500966624812,
+    -0.0007301455033908552
+   ],
+   "L_R": -8.087277925238574,
+   "L_port": -8.087277925238574,
+   "d": 0.0,
+   "tol": 8.097277925238574e-10,
+   "dJ": 0.0,
+   "gap_alpha": 7.552656278164704e-10,
+   "gap_beta": 1.0928480342897728e-12,
+   "move_alpha": 7.898717235832464e-10,
+   "move_beta": 7.627787290687138e-12,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 1.7763568394002505e-15,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_bcg_s/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -1.1535861533137837,
+    -0.00021841028961647313
+   ],
+   "alpha_port": [
+    -1.153586153243212,
+    -0.00021841029151309043
+   ],
+   "alpha_Rjit": [
+    -1.1535861533506266,
+    -0.00021841028841443293
+   ],
+   "L_R": -12.202366569329996,
+   "L_port": -12.202366569329996,
+   "d": 0.0,
+   "tol": 1.2212366569329998e-09,
+   "dJ": 0.0,
+   "gap_alpha": 7.057177064950793e-11,
+   "gap_beta": 9.833911462919787e-12,
+   "move_alpha": 3.6842973116790745e-11,
+   "move_beta": 6.057487844657317e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_bcg_ml/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -4.957490690036632,
+    0.03859325857917051
+   ],
+   "alpha_port": [
+    -4.957490690497469,
+    0.03859325859133557
+   ],
+   "alpha_Rjit": [
+    -4.957490690234924,
+    0.038593258579733
+   ],
+   "L_R": -7.539290250091918,
+   "L_port": -7.539290250091916,
+   "d": -1.7763568394002505e-15,
+   "tol": 7.549290250091918e-10,
+   "dJ": 0.0,
+   "gap_alpha": 4.608367021319282e-10,
+   "gap_beta": 7.14817094404907e-12,
+   "move_alpha": 1.9829204944699086e-10,
+   "move_beta": 6.4516725295504784e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 1.7763568394002505e-15,
+   "port_logLik_minus_L_port": -3.552713678800501e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_bcg_m2/py",
+   "klass": "SAME-LIKELIHOOD",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -102.66757963442467,
+    0.051102325474139954
+   ],
+   "alpha_port": [
+    -102.6676375777903,
+    0.05110235497848434
+   ],
+   "alpha_Rjit": [
+    -102.6675376490379,
+    0.051102304449482605
+   ],
+   "L_R": -7.9306573058706595,
+   "L_port": -7.930657305899987,
+   "d": 2.9327651418498135e-11,
+   "tol": 7.940657305870659e-10,
+   "dJ": 1.1715961534264352e-11,
+   "gap_alpha": 5.794336563269553e-05,
+   "gap_beta": 4.21426348262699e-06,
+   "move_alpha": 4.198538677258057e-05,
+   "move_beta": 6.822157110342175e-06,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 8.881784197001252e-16,
+   "port_logLik_minus_L_port": 2.325251102774928e-12,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_bcg_knha/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -2.5425009658349405,
+    -0.0007301455182180178
+   ],
+   "alpha_port": [
+    -2.542500965079675,
+    -0.0007301455357996413
+   ],
+   "alpha_Rjit": [
+    -2.542500966624812,
+    -0.0007301455033908552
+   ],
+   "L_R": -8.087277925238574,
+   "L_port": -8.087277925238574,
+   "d": 0.0,
+   "tol": 8.097277925238574e-10,
+   "dJ": 0.0,
+   "gap_alpha": 7.552656278164704e-10,
+   "gap_beta": 1.0928480342897728e-12,
+   "move_alpha": 7.898717235832464e-10,
+   "move_beta": 7.627787290687138e-12,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 1.7763568394002505e-15,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_ties/py",
+   "klass": "SAME-LIKELIHOOD",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -54.37686663240354,
+    59.493360663274466
+   ],
+   "alpha_port": [
+    -54.45985111276627,
+    59.58556564163315
+   ],
+   "alpha_Rjit": [
+    -54.459851145772696,
+    59.58556567839938
+   ],
+   "L_R": 3.1482348016766135,
+   "L_port": 3.148234801691943,
+   "d": -1.532951543481431e-11,
+   "tol": 3.1582348016766134e-10,
+   "dJ": -1.532818316718476e-11,
+   "gap_alpha": 0.09220497835868713,
+   "gap_beta": 5.0009302254849786e-12,
+   "move_alpha": 0.09220501512491097,
+   "move_beta": 7.245086475204943e-12,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": -1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_k3/py",
+   "klass": "PORT-WORSE",
+   "lane_class": "port bug",
+   "alpha_R": [
+    14.521381143913597,
+    -186.11288595469452
+   ],
+   "alpha_port": [
+    11.983989966844035,
+    -163.27738163526743
+   ],
+   "alpha_Rjit": [
+    16.9507162983358,
+    -207.97683345248353
+   ],
+   "L_R": -0.09950726048182573,
+   "L_port": -0.09950726051699621,
+   "d": 3.517047764134418e-11,
+   "tol": 1.0950726048182573e-11,
+   "dJ": -4.558353694505968e-12,
+   "gap_alpha": 22.835504319427088,
+   "gap_beta": 2.0750677842684695e-09,
+   "move_alpha": 21.863947497789013,
+   "move_beta": 2.6773783190492395e-10,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": -5.551115123125783e-17,
+   "port_logLik_minus_L_port": 9.43689570931383e-16,
+   "port_error": null,
+   "r_warnings": [
+    "Error when trying to invert the Hessian."
+   ],
+   "port_warnings": []
+  },
+  {
+   "id": "jlpc.LS_na/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -2.620687607369299,
+    0.0026814117957546734
+   ],
+   "alpha_port": [
+    -2.620687607076052,
+    0.0026814117885278223
+   ],
+   "alpha_Rjit": [
+    -2.620687607872176,
+    0.0026814118058288666
+   ],
+   "L_R": -7.409239036208756,
+   "L_port": -7.4092390362087555,
+   "d": -8.881784197001252e-16,
+   "tol": 7.419239036208757e-10,
+   "dJ": -6.217248937900877e-15,
+   "gap_alpha": 2.9324720429713125e-10,
+   "gap_beta": 5.387079671237416e-13,
+   "move_alpha": 5.028768512715942e-10,
+   "move_beta": 3.853778407503228e-12,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": -8.881784197001252e-16,
+   "port_logLik_minus_L_port": 1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ],
+   "port_warnings": [
+    "1 study with NAs omitted from model fitting."
+   ]
+  },
+  {
+   "id": "jlri.L_re/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -1.1535861533137837,
+    -0.00021841028961647313
+   ],
+   "alpha_port": [
+    -1.153586153243212,
+    -0.00021841029151309043
+   ],
+   "alpha_Rjit": [
+    -1.1535861533506266,
+    -0.00021841028841443293
+   ],
+   "L_R": -12.202366569329996,
+   "L_port": -12.202366569329996,
+   "d": 0.0,
+   "tol": 1.2212366569329998e-09,
+   "dJ": 0.0,
+   "gap_alpha": 7.057177064950793e-11,
+   "gap_beta": 9.833911462919787e-12,
+   "move_alpha": 3.6842973116790745e-11,
+   "move_beta": 6.057487844657317e-12,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 1.7763568394002505e-15,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlri.L_m/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    -2.5425009658349405,
+    -0.0007301455182180178
+   ],
+   "alpha_port": [
+    -2.542500965079675,
+    -0.0007301455357996413
+   ],
+   "alpha_Rjit": [
+    -2.542500966624812,
+    -0.0007301455033908552
+   ],
+   "L_R": -8.087277925238574,
+   "L_port": -8.087277925238574,
+   "d": 0.0,
+   "tol": 8.097277925238574e-10,
+   "dJ": 0.0,
+   "gap_alpha": 7.552656278164704e-10,
+   "gap_beta": 1.0928480342897728e-12,
+   "move_alpha": 7.898717235832464e-10,
+   "move_beta": 7.627787290687138e-12,
+   "noise_rule_alpha_beta": true,
+   "beta_deficit": 1.7763568394002505e-15,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [],
+   "port_warnings": []
+  },
+  {
+   "id": "jlri.L_na/py",
+   "klass": "END-POINT-EQUAL",
+   "lane_class": "no port bug shown",
+   "alpha_R": [
+    2.4092715420591935,
+    -0.0028453089505013868
+   ],
+   "alpha_port": [
+    2.409271554408516,
+    -0.0028453089567652226
+   ],
+   "alpha_Rjit": [
+    2.4092715334635875,
+    -0.002845308946066213
+   ],
+   "L_R": -3.8424301440452746,
+   "L_port": -3.8424301440452737,
+   "d": -8.881784197001252e-16,
+   "tol": 3.8524301440452746e-10,
+   "dJ": -2.6645352591003757e-15,
+   "gap_alpha": 1.2349322453530931e-08,
+   "gap_beta": 3.375300039465401e-12,
+   "move_alpha": 8.595606004746514e-09,
+   "move_beta": 7.446265826160925e-13,
+   "noise_rule_alpha_beta": false,
+   "beta_deficit": 0.0,
+   "port_logLik_minus_L_port": 0.0,
+   "port_error": null,
+   "r_warnings": [
+    "2 studies with NAs omitted from model fitting."
+   ],
+   "port_warnings": [
+    "2 studies with NAs omitted from model fitting."
+   ]
+  }
+ ],
+ "r_faults_found": 0,
+ "harness_faults_found": 0,
+ "harness_fault_note": "none after the first compare; two script faults were found and fixed in the smoke test on a made-up model before any lane run (path with a blank in Rscript; jsonlite digits = NA writes 15 digits, changed to I(17))"
+}

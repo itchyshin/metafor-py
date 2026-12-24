@@ -1,0 +1,1017 @@
+              author  year  score design  ...  hours  tailor   smd    se
+0      Kottke et al.  1992      6    cct  ...   1.00       1  1.01  0.52
+1     McBride et al.  2000      6    rct  ...   1.00       1  0.82  0.46
+2      Stange et al.  2000      6    rct  ...   1.50       1  0.59  0.23
+3        Lobo et al.  2004      6    rct  ...   1.00       1  0.44  0.18
+4   Roetzhiem et al.  2005      6   crct  ...   1.00       0  0.84  0.29
+5        Hogg et al.  2008      6    cct  ...   1.50       1  0.73  0.29
+6        Aspy et al.  2008      6    cct  ...   6.00       1  1.12  0.36
+7        Jaen et al.  2010      6    rct  ...   6.00       1  0.04  0.37
+8    Cockburn et al.  1992      7    rct  ...   0.25       0  0.24  0.15
+9      Modell et al.  1998      7    rct  ...   1.00       0  0.32  0.40
+10     Engels et al.  2006      7    rct  ...   1.00       1  1.04  0.32
+11       Aspy et al.  2008      7    rct  ...   6.00       1  1.31  0.57
+12   Deitrich et al.  1992      8    rct  ...   1.00       1  0.59  0.29
+13       Lobo et al.  2002      8    rct  ...   1.00       1  0.66  0.19
+14      Bryce et al.  1995      9    rct  ...  15.00       0  0.62  0.31
+15  Kinsinger et al.  1998      9    rct  ...   0.75       1  0.47  0.27
+16    Solberg et al.  1998      9    rct  ...   3.00       1  1.08  0.32
+17    Lemelin et al.  2001      9    rct  ...   1.75       1  0.98  0.32
+18   Frijling et al.  2002      9   crct  ...   1.00       0  0.26  0.18
+19   Frijling et al.  2003      9   crct  ...   1.00       1  0.39  0.18
+20   Margolis et al.  2004     10    rct  ...   1.00       1  0.60  0.31
+21       Mold et al.  2008     10    rct  ...   4.00       1  0.94  0.53
+22       Hogg et al.  2008     12    rct  ...   0.75       1  0.11  0.27
+
+[23 rows x 18 columns]
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.016 (SE = 0.024)
+tau (square root of estimated tau^2 value):      0.127
+I^2 (total heterogeneity / total variability):   18.64%
+H^2 (total variability / sampling variability):  1.23
+
+Test for Heterogeneity:
+Q(df = 22) = 27.552, p-val = 0.191
+
+Model Results:
+
+estimate     se   zval   pval  ci.lb  ci.ub      
+   0.555  0.063  8.775  <.001  0.431  0.679  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0000
+tau (square root of estimated tau^2 value):      0.0016
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.0088, p-val = 0.9252
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.1148  0.1664  0.6896  0.4905  -0.2114  0.4409    
+
+Test for Selection Model Parameters:
+LRT(df = 2) = 7.8469, p-val = 0.0198
+
+Selection Model Results:
+
+         estimate      se     zval    pval   ci.lb   ci.ub    
+delta.1    0.4731  0.2352  -2.2397  0.0251  0.0120  0.9342  * 
+delta.2    4.4614  2.1843   1.5847  0.1130  0.1803  8.7424    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0000
+tau (square root of estimated tau^2 value):      0.0017
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.0000, p-val = 1.0000
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.2478  0.1349  1.8368  0.0662  -0.0166  0.5123  . 
+
+Test for Selection Model Parameters:
+LRT(df = 2) = 7.1723, p-val = 0.0277
+
+Selection Model Results (k_subset = 20):
+
+         estimate      se     zval    pval   ci.lb   ci.ub    
+delta.1    0.6299  0.2266  -1.6334  0.1024  0.1858  1.0740    
+delta.2    4.7259  2.5148   1.4816  0.1384  0.0000  9.6547    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0574 (SE = 0.1278)
+tau (square root of estimated tau^2 value):      0.2395
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.8804, p-val = 0.3481
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.1884  0.5050  0.3731  0.7091  -0.8014  1.1781    
+
+Test for Selection Model Parameters:
+LRT(df = 2) = 9.5406, p-val = 0.0085
+
+Selection Model Results:
+
+         estimate      se     zval    pval   ci.lb   ci.ub    
+delta.1    0.0000  0.5331  -1.8758  0.0607  0.0000  1.0448  . 
+delta.2    1.7412  2.1753   0.3408  0.7333  0.0000  6.0047    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.016 (SE = 0.024)
+tau (square root of estimated tau^2 value):             0.128
+I^2 (residual heterogeneity / unaccounted variability): 18.26%
+H^2 (unaccounted variability / sampling variability):   1.22
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 21) = 27.503, p-val = 0.155
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.069, p-val = 0.792
+
+Model Results:
+
+         estimate     se    zval   pval   ci.lb  ci.ub      
+intrcpt     0.573  0.093   6.192  <.001   0.392  0.754  *** 
+blind      -0.033  0.127  -0.263  0.792  -0.282  0.215      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred    se ci.lb ci.ub pi.lb pi.ub 
+1 0.573 0.093 0.392 0.754 0.264 0.882 
+2 0.540 0.087 0.370 0.710 0.237 0.842 
+
+
+Mixed-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity): 0.0000
+tau (square root of estimated tau^2 value):         0.0014
+
+Test for Residual Heterogeneity:
+LRT(df = 1) = 0.0000, p-val = 1.0000
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.2007, p-val = 0.2732
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt    0.1343  0.1707   0.7866  0.4315  -0.2003  0.4689    
+blind     -0.1364  0.1244  -1.0958  0.2732  -0.3803  0.1075    
+
+Test for Selection Model Parameters:
+LRT(df = 2) = 9.0443, p-val = 0.0109
+
+Selection Model Results:
+
+         estimate      se     zval    pval   ci.lb   ci.ub    
+delta.1    0.4201  0.2391  -2.4251  0.0153  0.0000  0.8888  * 
+delta.2    5.0960  2.4109   1.6990  0.0893  0.3707  9.8212  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1  0.1343 0.1707 -0.2003 0.4689 -0.2003 0.4689 
+2 -0.0021 0.1991 -0.3922 0.3881 -0.3922 0.3881 
+
+               study  ai  n1i  ci  n2i
+0   Banhladesh 1995a   4   19   5   19
+1   Banhladesh 1996a   0   18   0   18
+2        CHOICE 2001  34  341  50  334
+3      Colombia 2000   7   71  16   69
+4        Egypt 1886a   6   45   5   44
+5        Egypt 1996b   1   94   8   96
+6        India 1984a   0   22   0   22
+7        India 2000b  11   88  12   82
+8       Mexico 1990a   2   82   7   84
+9        Panama 1982   0   33   0   30
+10          USA 1982   0   15   1   20
+11          WHO 1995  33  221  43  218
+
+Equal-Effects Model (k = 12)
+
+I^2 (total heterogeneity / total variability):  0.00%
+H^2 (total variability / sampling variability): 0.82
+
+Test for Heterogeneity: 
+Q(df = 8) = 6.53, p-val = 0.59
+
+Model Results (log scale):
+
+estimate    se   zval  pval  ci.lb  ci.ub 
+   -0.49  0.14  -3.51  <.01  -0.77  -0.22 
+
+Model Results (OR scale):
+
+estimate  ci.lb  ci.ub 
+    0.61   0.46   0.80 
+
+Cochran-Mantel-Haenszel Test:    CMH = 12.00, df = 1, p-val < 0.01
+Tarone's Test for Heterogeneity: X^2 =  7.58, df = 8, p-val = 0.48
+
+
+              study ai n1i ci n2i      yi     vi 
+1  Banhladesh 1995a  4  19  5  19 -0.2921 0.5881 
+2  Banhladesh 1996a  0  18  0  18      NA     NA 
+3       CHOICE 2001 34 341 50 334 -0.4635 0.0562 
+4     Colombia 2000  7  71 16  69 -1.0153 0.2399 
+5       Egypt 1886a  6  45  5  44  0.1823 0.4179 
+6       Egypt 1996b  1  94  8  96 -2.1347 1.1471 
+7       India 1984a  0  22  0  22      NA     NA 
+8       India 2000b 11  88 12  82 -0.1823 0.2015 
+9      Mexico 1990a  2  82  7  84 -1.2910 0.6683 
+10      Panama 1982  0  33  0  30      NA     NA 
+11         USA 1982  0  15  1  20 -0.8690 2.7825 
+12         WHO 1995 33 221 43 218 -0.3363 0.0646 
+
+
+   pred  ci.lb  ci.ub 
+ 0.6298 0.4763 0.8328 
+
+Half-normal            delta = 3.16  se = 2.99
+Negative-exponential   delta = 2.66  se = 2.35
+Logistic               delta = 3.34  se = 2.39
+Power                  delta = 1.46  se = 1.39
+
+   pred  ci.lb  ci.ub 
+ 0.6298 0.4763 0.8328 
+
+
+   pred  ci.lb  ci.ub 
+ 0.7134 0.4878 1.0434 
+
+
+   pred  ci.lb  ci.ub 
+ 0.7573 0.4793 1.1965 
+
+
+   pred  ci.lb  ci.ub 
+ 0.7415 0.4856 1.1324 
+
+
+   pred  ci.lb  ci.ub 
+ 0.7382 0.4878 1.1169 
+
+Half-normal            delta = 3.51  se = 3.39
+Negative-exponential   delta = 2.28  se = 2.13
+Logistic               delta = 3.02  se = 2.32
+Power                  delta = 1.44  se = 1.38
+
+   pred  ci.lb  ci.ub 
+ 0.6298 0.4763 0.8328 
+
+
+   pred  ci.lb  ci.ub 
+ 0.6847 0.4949 0.9473 
+
+
+   pred  ci.lb  ci.ub 
+ 0.6871 0.4950 0.9537 
+
+
+   pred  ci.lb  ci.ub 
+ 0.6798 0.4960 0.9316 
+
+
+   pred  ci.lb  ci.ub 
+ 0.6907 0.4965 0.9610 
+
+    study        author  year    country  ...  or.lb  or.ub        yi        vi
+0       1     Garfinkel  1981        USA  ...   0.90   1.54  0.165514  0.018777
+1       2      Hirayama  1984      Japan  ...   1.02   2.08  0.371564  0.033044
+2       3        Butler  1988        USA  ...   0.48   8.56  0.703098  0.540196
+3       4      Cardenas  1997        USA  ...   0.80   1.60  0.182322  0.031268
+4       5          Chan  1982  Hong Kong  ...   0.43   1.30 -0.287682  0.079656
+5       6        Correa  1983        USA  ...   0.81   5.25  0.727549  0.227321
+6       7  Trichopolous  1983     Greece  ...   1.19   3.83  0.756122  0.088922
+7       8       Buffler  1984        USA  ...   0.34   1.90 -0.223144  0.192680
+8       9         Kabat  1984        USA  ...   0.25   2.45 -0.235722  0.339016
+9      10           Lam  1985  Hong Kong  ...   1.09   3.72  0.698135  0.098066
+10     11     Garfinkel  1985        USA  ...   0.81   1.87  0.207014  0.045556
+11     12            Wu  1985        USA  ...   0.50   3.30  0.182322  0.231750
+12     13         Akiba  1986      Japan  ...   0.87   2.63  0.418710  0.079643
+13     14           Lee  1986         UK  ...   0.41   2.55  0.029559  0.217395
+14     15           Koo  1987  Hong Kong  ...   0.90   2.67  0.438255  0.076958
+15     16     Pershagen  1987     Sweden  ...   0.61   1.74  0.029559  0.071502
+16     17        Humble  1987        USA  ...   0.81   6.75  0.850151  0.292566
+17     18           Lam  1987  Hong Kong  ...   1.16   2.35  0.500775  0.032438
+18     19           Gao  1987      China  ...   0.82   1.73  0.173953  0.036273
+19     20      Brownson  1987        USA  ...   0.39   5.96  0.418710  0.483851
+20     21          Geng  1988      China  ...   1.08   4.29  0.770108  0.123816
+21     22       Shimizu  1988      Japan  ...   0.64   1.82  0.076961  0.071085
+22     23         Inoue  1988      Japan  ...   0.74   8.78  0.936093  0.398195
+23     24     Kalandidi  1990     Greece  ...   0.90   2.91  0.482426  0.089623
+24     25         Sobue  1990      Japan  ...   0.74   1.52  0.058269  0.033720
+25     26   Wu-Williams  1990      China  ...   0.62   1.02 -0.235722  0.016129
+26     27           Liu  1991      China  ...   0.32   1.69 -0.301105  0.180233
+27     28        Jockel  1991    Germany  ...   0.75   6.82  0.819780  0.317148
+28     29      Brownson  1992        USA  ...   0.78   1.21 -0.030459  0.012547
+29     30     Stockwell  1992        USA  ...   0.80   3.00  0.470004  0.113696
+30     31            Du  1993      China  ...   0.66   2.13  0.173953  0.089337
+31     32           Liu  1993      China  ...   0.73   3.78  0.506818  0.175986
+32     33       Fontham  1994        USA  ...   1.04   1.54  0.231112  0.010029
+33     34         Kabat  1995        USA  ...   0.62   1.96  0.095310  0.086214
+34     35       Zaridze  1995     Russia  ...   1.12   2.45  0.506818  0.039875
+35     36           Sun  1996      China  ...   0.80   1.69  0.148420  0.036400
+36     37          Wang  1996      China  ...   0.67   1.84  0.104360  0.066420
+
+[37 rows x 11 columns]
+
+Random-Effects Model (k = 37; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)
+tau (square root of estimated tau^2 value):      0.1427
+I^2 (total heterogeneity / total variability):   27.62%
+H^2 (total variability / sampling variability):  1.38
+
+Test for Heterogeneity:
+Q(df = 36) = 47.4979, p-val = 0.0952
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2171  0.0486  4.4712  <.0001  0.1219  0.3123  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 37; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0096 (SE = 0.0128)
+tau (square root of estimated tau^2 value):      0.0981
+
+Test for Heterogeneity:
+LRT(df = 1) = 1.1374, p-val = 0.2862
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0020  0.0889  0.0225  0.9821  -0.1723  0.1763    
+
+Test for Selection Model Parameters:
+LRT(df = 3) = 6.4020, p-val = 0.0936
+
+Selection Model Results:
+
+                     k  estimate      se      zval    pval   ci.lb   ci.ub      
+0     < p <= 0.025   7    1.0000     ---       ---     ---     ---     ---      
+0.025 < p <= 0.1     8    0.4946  0.3152   -1.6032  0.1089  0.0000  1.1125      
+0.1   < p <= 0.5    16    0.2136  0.1687   -4.6612  <.0001  0.0000  0.5443  *** 
+0.5   < p <= 1       6    0.0618  0.0689  -13.6171  <.0001  0.0000  0.1969  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 37; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0268 (SE = 0.0206)
+tau (square root of estimated tau^2 value):      0.1636
+
+Test for Heterogeneity:
+LRT(df = 1) = 4.8734, p-val = 0.0273
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.1427  0.0741  1.9267  0.0540  -0.0025  0.2879  . 
+
+Test for Selection Model Parameters:
+LRT(df = 1) = 3.0545, p-val = 0.0805
+
+Selection Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub     
+  0.3818  0.2236  -2.7652  0.0057  0.0000  0.8200  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+{'Short_Title': array(['Roberts et al., 2010 - Exp 2',
+       'Gilston & Privitera, 2016 - Exp 1 - Healthy',
+       'Roberts et al., 2010 - Exp 1', 'Roberts et al., 2010 - Exp 3',
+       'Young, 2015 - Exp 1 - More Attractive',
+       'Young, 2015 - Exp 2 - More Attractive',
+       'Pazda et al., 2017 - Exp 1', 'Pazda et al., 2017 - Exp 2',
+       'Seibt & Klement, 2015 - Exp 1', 'Costello et al., 2017 - Exp 1',
+       "O'Mara et al., 2016 - Exp 2 - Long Shirt", 'Lin, 2014 - Exp 1',
+       "O'Mara et al., 2016 - Exp 2 - Tank Top", 'Seibt, 2015 - Exp 1',
+       'Pazda et al., 2012 - Exp 2', 'Gueguen, 2012 - Exp 1',
+       "O'Mara et al., 2016 - Exp 1 - Long Shirt",
+       "O'Mara et al., 2016 - Exp 1 - Tank Top",
+       'Pazda et al., 2014 - Exp 1', 'Sullivan et al., 2016 - Exp 1',
+       'Lehmann & Calin-Jageman, 2015 - Class Exp',
+       'Elliot & Niesta, 2008 - Exp 4', 'Elliot & Niesta, 2008 - Exp 3',
+       'Elliot & Niesta, 2008 - Exp 5', 'Elliot & Niesta, 2008 - Exp 2',
+       'Schwarz & Singer, 2013 - Exp 1 - Adults Rate Young',
+       'Williams & Neelon, 2013 - Exp 1 - All',
+       'Sullivan et al., 2016 - Exp 2',
+       'Purdy, 2009 - Exp 1 - High Arousal',
+       'Elliot & Niesta, 2008 - Exp 1', 'Bigelow et al., 2013 - Exp 1',
+       'Purdy, 2009 - Exp 1 - Low Arousal',
+       'Stefan & Gueguen, 2013 - Exp 1',
+       'Lehmann & Calin-Jageman, 2017 - Exp 2',
+       'Peperkoorn et al., 2016 - Exp 1 - Short Term',
+       'Peperkoorn et al., 2016 - Exp 2 - Short Term',
+       'Schwarz & Singer, 2013 - Exp 1 - UGrads Rate Young',
+       'Kirsch, 2015 - Exp 1 - Heterosexual', 'Kirsch, 2015 - Exp 2',
+       'Lehmann & Calin-Jageman, 2017 - Exp 1',
+       'Williams & Neelon, 2013 - Exp 2 - Positive and Neutral',
+       "O'Mara et al., 2016 - Exp 3 - Tank Top",
+       "O'Mara et al., 2016 - Exp 3 - Long Shirt",
+       'Elliot et al., 2013 - Exp 1',
+       'Wen et al., 2014 - Exp 1 - Feminine Females'], dtype=object), 'Full_Citation': array(['Roberts, S. C., Owen, R. C., & Havlicek, J. (2010). Distinguishing between Perceiver and Wearer Effects in Clothing Color-Associated Attributions. Evolutionary Psychology, 8(3), 350-364. http://doi.org/10.1177/147470491000800304',
+       "Gilston, A., & Privitera, G. J. (2015). A 'Healthy' Color: Information About Healthy Eating Attenuates the 'Red Effect.' Global Journal of Health Science, 8(1), 56-61. https://doi.org/10.5539/gjhs.v8n1p56",
+       'Roberts, S. C., Owen, R. C., & Havlicek, J. (2010). Distinguishing between Perceiver and Wearer Effects in Clothing Color-Associated Attributions. Evolutionary Psychology, 8(3), 350-364. http://doi.org/10.1177/147470491000800304',
+       'Roberts, S. C., Owen, R. C., & Havlicek, J. (2010). Distinguishing between Perceiver and Wearer Effects in Clothing Color-Associated Attributions. Evolutionary Psychology, 8(3), 350-364. http://doi.org/10.1177/147470491000800304',
+       'Young, S. G. (2015). The effect of red on male perceptions of female attractiveness: Moderation by baseline attractiveness of female faces. European Journal of Social Psychology, 45(2), 146-151. http://doi.org/10.1002/ejsp.2098',
+       'Young, S. G. (2015). The effect of red on male perceptions of female attractiveness: Moderation by baseline attractiveness of female faces. European Journal of Social Psychology, 45(2), 146-151. http://doi.org/10.1002/ejsp.2098',
+       'Pazda, A., Thorstenson & Elliot, A. (2017).  Unpublished data.',
+       'Pazda, A., Thorstenson & Elliot, A. (2017).  Unpublished data.',
+       'Seibt, T., & Klement, V. (2015). The Impact of the Colour Red on Attractiveness Perception. In 4th Advanced Research in Scientific Areas (pp. 20-24). http://doi.org/10.18638/arsa.2015.4.1.799',
+       'Costello J., Groeneboom L. & Pollet T. (2017).  Romantic red: Do red products enhance the attractiveness of the consumer?  Unpublished masters degree manuscript, University of Leiden',
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       'Lin, H. (2014). Red-colored products enhance the attractiveness of women. Displays, 35(4), 202-205. http://doi.org/10.1016/j.displa.2014.05.009',
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       'Seibt, T. (2015). Romantic Red Effect in the Attractiveness Perception. In Hassacc (pp. 31-34). http://doi.org/10.18638/hassacc.2015.3.1.186',
+       'Pazda, A. D., Elliot, A. J., & Greitemeyer, T. (2012). Sexy red: Perceived sexual receptivity mediates the red-attraction relation in men viewing woman. Journal of Experimental Social Psychology, 48(3), 787-790. http://doi.org/10.1016/j.jesp.2011.12.009',
+       'Gueguen, N. (2012). Color and Women Attractiveness: When Red Clothed Women Are Perceived to Have More Intense Sexual Intent. The Journal of Social Psychology, 152(3), 261-265. http://doi.org/10.1080/00224545.2011.605398',
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       'Pazda, A. D., Elliot, A. J., & Greitemeyer, T. (2014). Perceived sexual receptivity and fashionableness: Separate paths linking red and black to perceived attractiveness. Color Research & Application, 39(2), 208-212. http://doi.org/10.1002/col.21804',
+       'Sullivan, J., Amaral Lavoie, E., Bays, R. B., Fontana, S., Goodkind, R., Johnson, R., ... Lavoie, M. (2016, April 4). Replication of Elliot et al., 2010: Red, Rank, and Romance. Retrieved from osf.io/pm7fx ',
+       'Lehmann & Calin-Jageman (2017)  Is red really romantic? Direct replications suggest little to no effect of the color red on perceived attractiveness for men and women.  Social Psychology.',
+       "Elliot, A. J., & Niesta, D. (2008). Romantic red: red enhances men's attraction to women. Journal of Personality and Social Psychology, 95(5), 1150-1164. http://doi.org/10.1037/0022-3514.95.5.1150",
+       "Elliot, A. J., & Niesta, D. (2008). Romantic red: red enhances men's attraction to women. Journal of Personality and Social Psychology, 95(5), 1150-1164. http://doi.org/10.1037/0022-3514.95.5.1150",
+       "Elliot, A. J., & Niesta, D. (2008). Romantic red: red enhances men's attraction to women. Journal of Personality and Social Psychology, 95(5), 1150-1164. http://doi.org/10.1037/0022-3514.95.5.1150",
+       "Elliot, A. J., & Niesta, D. (2008). Romantic red: red enhances men's attraction to women. Journal of Personality and Social Psychology, 95(5), 1150-1164. http://doi.org/10.1037/0022-3514.95.5.1150",
+       "Schwarz, S., & Singer, M. (2013). Romantic red revisited: Red enhances men's attraction to young, but not menopausal women. Journal of Experimental Social Psychology, 49(1), 161-164. http://doi.org/10.1016/j.jesp.2012.08.004",
+       'Williams, C. L. & Neelon, M. (2013).  Conditional beauty: The impact of emotionally linked images on the red effect in sexual attraction.  Psi Chi Journal of Psychological Research, 18(1), 10-19.',
+       'Sullivan, J., Amaral Lavoie, E., Bays, R. B., Fontana, S., Goodkind, R., Johnson, R., ... Lavoie, M. (2016, April 4). Replication of Elliot et al., 2010: Red, Rank, and Romance. Retrieved from osf.io/pm7fx ',
+       'Purdy, M. A. (2009). The influence of the amygdala and color on judgments of attractiveness. UNC Asheville Journal, Undergraduate Research Program, Asheville, NC',
+       "Elliot, A. J., & Niesta, D. (2008). Romantic red: red enhances men's attraction to women. Journal of Personality and Social Psychology, 95(5), 1150-1164. http://doi.org/10.1037/0022-3514.95.5.1150",
+       'Bigelow, M.G., Taylor, G. & Underwood, M. (2013). Context-moderated effect of color on physiological and self-report measures of emotional response. UNC Asheville Journal, Undergraduate Research Program, Asheville, NC',
+       'Purdy, M. A. (2009). The influence of the amygdala and color on judgments of attractiveness. UNC Asheville Journal, Undergraduate Research Program, Asheville, NC',
+       'Stefan J. & Gueguen, N. (2013). Unpublished data.',
+       'Lehmann & Calin-Jageman (2017)  Is red really romantic? Direct replications suggest little to no effect of the color red on perceived attractiveness for men and women.  Social Psychology.',
+       'Peperkoorn, L. S., Roberts, S. C., & Pollet, T. V. (2016). Revisiting the Red Effect on Attractiveness and Sexual Receptivity: No Effect of the Color Red on Human Mate Preferences. Evolutionary Psychology, 14(4). http://doi.org/10.1177/1474704916673841',
+       'Peperkoorn, L. S., Roberts, S. C., & Pollet, T. V. (2016). Revisiting the Red Effect on Attractiveness and Sexual Receptivity: No Effect of the Color Red on Human Mate Preferences. Evolutionary Psychology, 14(4). http://doi.org/10.1177/1474704916673841',
+       "Schwarz, S., & Singer, M. (2013). Romantic red revisited: Red enhances men's attraction to young, but not menopausal women. Journal of Experimental Social Psychology, 49(1), 161-164. http://doi.org/10.1016/j.jesp.2012.08.004",
+       'Kirsch, F. (2015). Wahrgenommene Attraktivitaet und sexuelle Orientierung: Die Wirkung von Rot und Farbpraeferenzen (Perceived attractiveness and sexual orientation: The effects of red and color preferences). Wiesbaden: Springer. doi: 10.1007/978-3-658-08405-9',
+       'Kirsch, F. (2015). Wahrgenommene Attraktivitaet und sexuelle Orientierung: Die Wirkung von Rot und Farbpraeferenzen (Perceived attractiveness and sexual orientation: The effects of red and color preferences). Wiesbaden: Springer. doi: 10.1007/978-3-658-08405-9',
+       'Lehmann & Calin-Jageman (2017)  Is red really romantic? Direct replications suggest little to no effect of the color red on perceived attractiveness for men and women.  Social Psychology.',
+       'Williams, C. L. & Neelon, M. (2013).  Conditional beauty: The impact of emotionally linked images on the red effect in sexual attraction.  Psi Chi Journal of Psychological Research, 18(1), 10-19.',
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       "O'Mara, E. M., Kershaw, C., Receveur, A., Hunt, C., Askar, S., Ballas, T., Farmer, C., O'Koon, B., Stitzel, C., Vavro, C., & Wilhoit, S. (2016), unpublished data. ",
+       "Elliot, A. J., Tracy, J. L., Pazda, A. D., & Beall, A. T. (2013). Red enhances women's attractiveness to men: First evidence suggesting universality. Journal of Experimental Social Psychology, 49(1), 165-168. http://doi.org/10.1016/j.jesp.2012.07.017",
+       'Wen, F., Zuo, B., Wu, Y., Sun, S., & Liu, K. (2014). Red is Romantic, but Only for Feminine Females: Sexual Dimorphism Moderates Red Effect on Sexual Attraction. Evolutionary Psychology, 12(4), 719-735. http://doi.org/10.1177/147470491401200404'],
+      dtype=object), 'Year': array([2010.1, 2016. , 2010.1, 2010.1, 2015. , 2015. , 2017. , 2017. ,
+       2015. , 2017. , 2015. , 2014. , 2015. , 2015. , 2012. , 2012. ,
+       2015. , 2015. , 2014. , 2015. , 2015. , 2008. , 2008. , 2008. ,
+       2008. , 2013. , 2013. , 2016. , 2009. , 2008. , 2013. , 2009. ,
+       2013. , 2017. , 2016. , 2016. , 2013. , 2015. , 2015. , 2017. ,
+       2013. , 2016. , 2016. , 2013. , 2014. ]), 'PRPublication': array(['Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No', 'No', 'No', 'No',
+       'No', 'Yes', 'No', 'No', 'Yes', 'Yes', 'No', 'No', 'Yes', 'No',
+       'No', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No', 'Yes', 'Yes',
+       'Yes', 'Yes', 'No', 'Yes', 'Yes', 'Yes', 'Yes', 'No', 'No', 'Yes',
+       'Yes', 'No', 'No', 'Yes', 'Yes'], dtype=object), 'Source_Type': array(['Journal', 'Journal', 'Journal', 'Journal', 'Journal', 'Journal',
+       'Unpublished/Online', 'Unpublished/Online',
+       'Conference Proceedings', 'Unpublished/Online',
+       'Unpublished/Online', 'Journal', 'Unpublished/Online',
+       'Conference Proceedings', 'Journal', 'Journal',
+       'Unpublished/Online', 'Unpublished/Online', 'Journal',
+       'Unpublished/Online', 'Unpublished/Online', 'Journal', 'Journal',
+       'Journal', 'Journal', 'Journal', 'Journal', 'Unpublished/Online',
+       'Journal', 'Journal', 'Journal', 'Journal', 'Unpublished/Online',
+       'Journal', 'Journal', 'Journal', 'Journal', 'Monograph',
+       'Monograph', 'Journal', 'Journal', 'Unpublished/Online',
+       'Unpublished/Online', 'Journal', 'Journal'], dtype=object), 'Preregistered': array(['Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered',
+       'Not Pre-Registered', 'Not Pre-Registered', 'Not Pre-Registered'],
+      dtype=object), 'Moderator_Group': array(['No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No'], dtype=object), 'Context': array(['Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic',
+       'Romantic', 'Romantic', 'Romantic', 'Romantic', 'Romantic'],
+      dtype=object), 'Gender': array(['Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males', 'Males', 'Males', 'Males', 'Males',
+       'Males', 'Males', 'Males'], dtype=object), 'Color_Contrast': array(['Blue/Green/White', 'White', 'Blue/Green/White', 'White', 'Gray',
+       'Blue/Gray', 'Green', 'Green', 'Green', 'Blue', 'Blue', 'Blue',
+       'Blue', 'Green', 'Green', 'Blue/Green/White', 'White', 'White',
+       'White', 'Gray', 'White', 'Green', 'Gray', 'Blue', 'White',
+       'White', 'Blue', 'Gray', 'Gray', 'White', 'Blue', 'Gray', 'White',
+       'Gray', 'White', 'White', 'White', 'White', 'White', 'White',
+       'Blue', 'White', 'White', 'Blue', 'Blue/White'], dtype=object), 'Color_Form': array(['Clothing', 'Clothing', 'Clothing', 'Clothing', 'Background',
+       'Background', 'Clothing', 'Clothing', 'Background', 'Item',
+       'Clothing', 'Item', 'Clothing', 'Background', 'Clothing',
+       'Clothing', 'Clothing', 'Clothing', 'Clothing', 'Background',
+       'Background', 'Background', 'Background', 'Clothing', 'Background',
+       'Background', 'Background', 'Background', 'Background',
+       'Background', 'Background', 'Background', 'Clothing', 'Background',
+       'Clothing', 'Clothing', 'Background', 'Clothing', 'Clothing',
+       'Background', 'Background', 'Clothing', 'Clothing', 'Background',
+       'Clothing'], dtype=object), 'Photo_Type': array(['Bust', 'Head Shot', 'Bust', 'Bust', 'Head Shot', 'Head Shot',
+       'Full Body', 'Full Body', nan, 'Bust', 'Bust', 'Bust', 'Bust', nan,
+       'Bust', 'Bust', 'Bust', 'Bust', 'Full Body', 'Bust', 'Bust',
+       'Bust', 'Bust', 'Bust', 'Bust', 'Bust', 'Bust', 'Bust', 'Bust',
+       'Bust', 'Head Shot', 'Bust', 'Full Body', 'Bust', 'Bust', 'Bust',
+       'Bust', 'Bust', 'Bust', 'Bust', 'Bust', 'Bust', 'Bust',
+       'Head Shot', 'Bust'], dtype=object), 'Photo_Similarity': array(['Different between conditions', 'Same between conditions',
+       'Different between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Different between conditions', 'Same between conditions',
+       'Different between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Different between conditions', 'Different between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Same between conditions',
+       'Same between conditions', 'Different between conditions',
+       'Different between conditions', 'Same between conditions',
+       'Same between conditions'], dtype=object), 'DV_Type': array(['Single item rating of attractiveness', 'Perceived attractiveness',
+       'Single item rating of attractiveness',
+       'Single item rating of attractiveness', 'Single item',
+       'Single item', 'Single Item', 'Single Item',
+       'Perceived Attractiveness, subscale of Haselton und Gangestad (2006)',
+       'Single item perceived attractiveness', 'Perceived attractiveness',
+       'Single item perceived attractiveness', 'Perceived attractiveness',
+       'Perceived Attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Single item',
+       'Perceived attractiveness', 'Single item',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness', 'Perceived attractiveness',
+       'Perceived attractiveness',
+       'Perceived attractiveness, extracted factor'], dtype=object), 'DV_Items': array([ 1.,  1.,  1.,  1.,  1.,  1.,  1.,  1., nan,  1.,  2.,  1.,  2.,
+       nan,  2.,  1.,  2.,  2.,  2.,  3.,  2.,  2.,  2.,  2.,  2.,  1.,
+        2.,  3.,  3.,  2.,  1.,  3.,  1.,  2.,  2.,  2.,  1.,  2.,  2.,
+        2.,  2.,  2.,  2.,  3.,  3.]), 'DV_Scale': array(['1-10', '1-7', '1-10', '1-10', '1-7', '1-7', '1-9', '1-9', '1-9',
+       '1-5', '1-9', '1-5', '1-9', '1-5', '1-9', '1-9', '1-9', '1-9',
+       '1-9', '1-9', '1-9', '1-9', '1-9', '1-9', '1-9', '1-9', '1-9',
+       '1-9', '1-9', '1-9', '1-9', '1-9', '1-100', '1-9', '1-11', '1-11',
+       '1-9', '1-9', '1-9', '1-9', '1-9', '1-9', '1-9', '1-5', '1-7'],
+      dtype=object), 'DV_ScaleBottom': array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
+       1]), 'DV_ScaleTop': array([ 10,   7,  10,  10,   7,   7,   9,   9,   9,   5,   9,   5,   9,
+         5,   9,   9,   9,   9,   9,   9,   9,   9,   9,   9,   9,   9,
+         9,   9,   9,   9,   9,   9, 100,   9,  22,  22,   9,   9,   9,
+         9,   9,   9,   9,   5,   7]), 'Location': array(['England', 'USA', 'England', 'England', 'USA', 'USA', 'USA', 'USA',
+       'Germany', 'Netherlands', 'USA', 'Taiwan', 'USA', 'Germany',
+       'Austria', 'France', 'USA', 'USA', 'Not specified', 'USA', 'USA',
+       'USA', 'USA', 'USA', 'USA', 'Germany', 'USA', 'USA', 'USA', 'USA',
+       'USA', 'USA', 'France', 'USA', 'Netherlands', 'USA', 'Germany',
+       'Germany', 'Germany', 'USA', 'USA', 'USA', 'USA', 'Burkina Faso',
+       'China'], dtype=object), 'Continent': array(['Europe', 'North America', 'Europe', 'Europe', 'North America',
+       'North America', 'North America', 'North America', 'Europe',
+       'Europe', 'North America', 'Asia', 'North America', 'Europe',
+       'Europe', 'Europe', 'North America', 'North America', 'Unknown',
+       'North America', 'North America', 'North America', 'North America',
+       'North America', 'North America', 'Europe', 'North America',
+       'North America', 'North America', 'North America', 'North America',
+       'North America', 'Europe', 'North America', 'Europe',
+       'North America', 'Europe', 'Europe', 'Europe', 'North America',
+       'North America', 'North America', 'North America', 'Africa',
+       'Asia'], dtype=object), 'Participants': array(['Students', 'Students', 'Students', 'Students', 'Students',
+       'Students', 'Students', 'Online', 'Students', 'Students',
+       'Students', 'Students', 'Students', 'Students', 'Students',
+       'Students', 'Online', 'Online', 'Online', 'Students', 'Online',
+       'Students', 'Students', 'Students', 'Students', 'Adults',
+       'Students', 'Students', 'Students', 'Students', 'Students',
+       'Students', 'Students', 'Online', 'Students', 'Online', 'Students',
+       'Online', 'Students', 'Students', 'Students', 'Students',
+       'Students', 'Adults', 'Students'], dtype=object), 'Participant_Notes': array(['Undergrads', 'Undergrad', 'Undergrads', 'Undergrads',
+       'Undergrads', 'Undergrads', 'Lab study', 'Mturk',
+       'Undergrads and Grads', 'Undergrad', 'Undergrads', 'Undergrads',
+       'Undergrads', 'Undergrads and Grads', 'Undergrads', 'Undergrads',
+       'Mturk', 'Mturk', 'Mturk', 'Undergrads', 'Mturk', 'Undergrads',
+       'Undergrads', 'Undergrads', 'Undergrads', nan, 'Undergrads',
+       'Undergrads', 'Undergrads', 'Undergrads', 'Undergrads',
+       'Undergrads', 'Undergrads and Grads', 'Mturk', 'Undergrads',
+       'Mturk', 'Undergrads', nan, 'Undergrads', 'Undergrads',
+       'Undergrads', 'Undergrads', 'Undergrads', nan, 'Undergrads'],
+      dtype=object), 'Design': array(['Within Subjects', 'Within Subjects', 'Within Subjects',
+       'Within Subjects', 'Within Subjects', 'Within Subjects',
+       'Within Subjects', 'Within Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects',
+       'Between Subjects', 'Between Subjects', 'Between Subjects'],
+      dtype=object), 'Eth_Majority': array(['White', nan, 'White', 'White', 'Mixed', 'Mixed', nan, 'White',
+       nan, 'White', 'White', 'Asian', 'White', nan, 'White', nan,
+       'White', 'White', 'White', 'White', 'White', 'White', 'White',
+       'White', 'White', nan, 'White', 'White', nan, 'White', nan, nan,
+       'White', 'White', 'White', 'White', nan, nan, nan, 'Mixed',
+       'White', 'White', 'White', 'Black', 'Asian'], dtype=object), 'Eth_Majority_Detail': array(['Noted in manuscript all caucasian', nan,
+       'Noted in manuscript all caucasian',
+       'Noted in manuscript all caucasian', 'Mixed', 'Mixed', nan, nan,
+       nan, 'White', 'White', nan, 'White', nan, 'White', nan, 'White',
+       'White', 'White (170 white, 142 Asian)', 'White', 'White', 'White',
+       'White', 'White', 'White', nan, 'White (noted by authors)',
+       'White', nan, 'White', nan, nan, 'White', 'White', 'White',
+       'White', nan, nan, nan, 'Mixed', 'White (noted by authors)',
+       'White', 'White', 'Black', 'Asian'], dtype=object), 'Eth_Stim': array(['White', 'White', 'White', 'White', 'White', 'White', 'White',
+       'White', nan, 'Asian', 'White', 'Asian', 'White', nan, 'White',
+       nan, 'White', 'White', 'White', 'White', 'White', 'White', 'White',
+       'White', 'White', 'White', 'White', 'White', 'White', 'White', nan,
+       'White', 'White', 'White', 'White', 'White', 'White', 'White', nan,
+       'White', 'White', 'White', 'White', 'Black', 'Asian'], dtype=object), 'Eth_Match': array(['Matched', nan, 'Matched', 'Matched', 'Mis-match', 'Mis-match',
+       nan, 'Matched', nan, 'Mis-match', 'Matched', 'Matched', 'Matched',
+       nan, 'Matched', nan, 'Matched', 'Matched', 'Matched', 'Matched',
+       'Matched', 'Matched', 'Matched', 'Matched', 'Matched', nan,
+       'Matched', 'Matched', nan, 'Matched', nan, nan, 'Matched',
+       'Matched', 'Matched', 'Matched', nan, nan, nan, 'Mis-match',
+       'Matched', 'Matched', 'Matched', 'Matched', 'Matched'],
+      dtype=object), 'Red_Age': array([  nan, 19.85,   nan,   nan, 19.9 , 21.1 , 19.76, 37.43, 26.7 ,
+       22.6 , 19.26,   nan, 19.26, 25.5 , 23.5 , 19.2 , 34.56, 34.56,
+       24.5 , 19.62, 33.15, 19.97, 20.  , 19.77, 19.27, 53.47, 22.5 ,
+         nan, 21.  , 20.52,   nan, 21.  , 22.11, 35.78, 23.67, 30.13,
+       24.67, 22.45,   nan, 20.81, 21.5 , 19.54, 19.54, 26.8 , 20.95]), 'Control_Age': array([  nan, 19.85,   nan,   nan, 19.9 , 21.1 ,   nan,   nan, 26.7 ,
+         nan, 19.26,   nan, 19.26, 25.5 , 23.5 , 19.2 , 34.56, 34.56,
+       24.5 , 19.75, 33.88, 19.97, 20.  , 19.77, 19.27, 53.47, 22.5 ,
+         nan, 21.  , 20.52,   nan, 21.  , 22.11, 35.85, 23.67, 30.13,
+       24.67, 22.45,   nan, 20.45, 21.5 , 19.54, 19.54, 26.8 , 20.95]), 'Color_Red': array(['No Data', 'No Data', 'No Data', 'No Data',
+       'LCh(62.7, 84.6, 34.1)', 'LCh(62.7, 84.6, 34.1)',
+       'red LCh(42.00, 57.92, 348.89), green LCh(41.50, 56.71, 92.17)',
+       'red LCh(42.00, 57.92, 348.89), green LCh(41.50, 56.71, 92.17)',
+       'RGB(255.0.0)', nan, nan, 'No Data', nan, 'No Data',
+       'LCh(40.6, 40.4, 20.1)', 'No Data', nan, nan, 'No Data', 'No Data',
+       'No Data', 'LCh(46.1, 51.2, 29.3)', 'LCh(50.0, 58.7, 30.3)',
+       'LCh(45.9, 54.8, 32.5)', 'LCh(55.5, 78.0, 28.0)',
+       'Lum: 35.2, Chroma: 39.3, Hue no specified', 'RGB(183,70,60)',
+       'No Data', 'RGB(185, 26, 23)', 'LCh(50.3, 58.8, 29.9)',
+       'Lab(37.43/59.24/47.63)', 'RGB(185, 26, 23)', nan, 'No Data', nan,
+       nan, 'Lum: 35.2, Chroma: 39.3, Hue no specified', 'No Data',
+       'No Data', 'LCh(51.3, 58.2, 29.5)', 'RGB(183,70,60)', nan, nan,
+       'LCh(42.7, 51.5, 20.4)', 'LCh(51.1, 57.7, 27.8)'], dtype=object), 'Color_Control': array(['No Data', 'No Data', 'No Data', 'No Data', 'LCh(62.6, -, 265.5)',
+       'LCh(62.7, 84.6, 34.1)', nan, nan, 'RGB(0.139.0)', nan, nan,
+       'No Data', nan, 'No Data', 'LCh(40.3, 41.2, 146.8)', 'No Data',
+       nan, nan, 'No Data', 'No Data', 'No Data',
+       'LCh(46.1, 51.0, 147.6)', 'LCh(50.0, -, 52.6)',
+       'LCh(46.0, 54.9, 283.0)', 'No Data', 'No Data', 'RGB(76,105,200)',
+       'No Data', 'RGB(216,216,216)', 'No Data', 'Lab(36.68/34.86/87.99)',
+       'RGB(216,216,216)', nan, 'No Data', nan, nan, 'No Data', 'No Data',
+       'No Data', 'No Data', 'RGB(76,105,200)', nan, nan,
+       'LCh(43.4, 51.5, 269.8)', 'LCh(51.6, 57.6, 278.3)'], dtype=object), 'Red_Original': array(['No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'Yes',
+       'Yes', 'Yes', 'Yes', 'No', 'No', 'No', 'No', 'Yes', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'Yes', 'No', 'No', 'No',
+       'No', 'Yes'], dtype=object), 'Color_Match': array(['No', 'No', 'No', 'No', 'Yes', 'Yes', 'Yes', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'Yes', 'No', 'No', 'No', 'No', 'No', 'No',
+       'Yes', 'Yes', 'Yes', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No', 'No',
+       'No', 'Yes', 'Yes'], dtype=object), 'Presentation_Control': array(['Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No', 'No', 'Yes',
+       'Yes', 'Yes', 'Yes', 'No', 'Yes', 'Yes', 'No', 'No', 'No', 'Yes',
+       'No', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes',
+       'Yes', 'Yes', 'Yes', 'Yes', 'No', 'Yes', 'No', 'Yes', 'No', 'No',
+       'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'], dtype=object), 'Stimuli_Presentation': array(['Screen', 'Screen', 'Screen', 'Screen', 'Screen', 'Screen',
+       'Screen', 'Screen', 'Screen', 'Paper', 'Screen', 'Paper', 'Screen',
+       'Screen', 'Paper', 'Paper', 'Screen', 'Screen', 'Screen', 'Screen',
+       'Screen', 'Paper', 'Paper', 'Paper', 'Paper', 'Paper', 'Screen',
+       'Screen', 'Screen', 'Paper', 'Screen', 'Screen', 'Paper', 'Screen',
+       'Paper', 'Screen', 'Paper', 'Screen', nan, 'Paper', 'Screen',
+       'Screen', 'Screen', 'Paper', 'Paper'], dtype=object), 'Red_N': array([ 15,  54,  30,  25,  19,  46, 115, 228,  12,  65,  20,  20,  17,
+        46,  27,  30,  28,  34, 109,  45,  56,  16,  20,  12,  16,  30,
+        16,  21,  13,  15,   4,  13,  18, 104,  34,  33,  30,  57,  28,
+        21,  26,  51,  63,  21,  22]), 'Red_M': array([ 3.6533    ,  5.65      ,  4.59655172,  4.816     ,  4.29      ,
+        4.301     ,  7.81      ,  8.0811    ,  3.4       ,  2.25      ,
+        4.425     ,  3.5       ,  3.911     ,  2.8       ,  6.07      ,
+        5.95      ,  6.07      ,  5.529     ,  6.03      ,  6.20740741,
+        5.24      ,  6.29      ,  6.65      ,  7.208     ,  7.07      ,
+        6.53      ,  6.8125    ,  6.23809524,  7.26196474,  7.333     ,
+        4.65      ,  6.36775819, 81.33      ,  6.51      , 14.26      ,
+       15.06      ,  6.2       ,  6.851     ,  6.554     ,  6.52      ,
+        6.4038    ,  6.696     ,  6.968     ,  4.62      ,  0.2395    ]), 'Red_SD': array([ 0.4486    ,  1.51      ,  1.09544512,  0.9008    ,  0.86      ,
+        1.106     ,  1.21      ,  1.28293   ,  0.43      ,  1.03892   ,
+        1.369     ,  0.69      ,  1.09      ,  0.49      ,  1.17      ,
+        1.24      ,  2.14      ,  1.957     ,  1.78      ,  1.38222644,
+        1.59      ,  0.891     ,  1.098     ,  1.049     ,  0.776     ,
+        1.96      ,  1.0289    ,  1.29160906,  3.26951753,  0.9       ,
+        2.048     ,  3.3149275 , 16.3       ,  1.32      ,  3.306     ,
+        4.14      ,  1.42      ,  1.442     ,  1.173     ,  1.16      ,
+        1.2787    ,  1.136     ,  1.269     ,  0.59      ,  0.9298    ]), 'Control_N': array([ 15,  54,  30,  25,  19,  46, 115, 228,  14,  64,  12,  20,  12,
+        41,  22,  90,  35,  35, 125,  48,  46,  15,  17,  11,  16,  30,
+        15,  14,  13,  12,   4,  13,  16, 106,  34,  36,  30,  48,  28,
+        11,  26,  55,  57,  21,  44]), 'Control_M': array([ 3.45556667,  3.09      ,  4.4045977 ,  4.884     ,  4.17      ,
+        4.19      ,  7.58      ,  7.9474    ,  3.3       ,  2.375     ,
+        3.79      ,  2.55      ,  4.33      ,  2.7       ,  5.        ,
+        5.04      ,  5.12      ,  5.3285    ,  5.46      ,  5.57638889,
+        5.59      ,  5.66      ,  5.9118    ,  6.0909    ,  6.13      ,
+        6.13      ,  6.15      ,  6.21428571,  6.2418136 ,  6.25      ,
+        6.28      ,  6.32997481, 67.5       ,  6.38      , 15.47      ,
+       15.47      ,  6.4       ,  6.417     ,  6.518     ,  6.52      ,
+        6.5577    ,  6.827     ,  7.122     ,  4.14      ,  0.10257909]), 'Control_SD': array([ 0.48208958,  1.09      ,  0.9151259 ,  0.8494    ,  0.81      ,
+        1.068     ,  1.41      ,  1.39381   ,  0.54      ,  0.95119   ,
+        1.405     ,  0.51      ,  1.512     ,  0.52      ,  2.13      ,
+        1.21920739,  1.89      ,  2.11      ,  1.77      ,  1.55701658,
+        1.34      ,  1.088     ,  1.071     ,  1.489     ,  1.533     ,
+        2.17      ,  1.1965    ,  1.45359644,  3.26951753,  1.055     ,
+        1.81      ,  3.26951753, 26.87      ,  1.32      ,  2.178     ,
+        3.61      ,  1.18      ,  1.222     ,  1.357     ,  1.56      ,
+        1.0385    ,  1.005     ,  0.93      ,  0.85      ,  0.81119782]), 'SD_diff': array([    nan,     nan,     nan, 0.3614 , 0.22637, 0.24711,     nan,
+           nan,     nan,     nan,     nan,     nan,     nan,     nan,
+           nan,     nan,     nan,     nan,     nan,     nan,     nan,
+           nan,     nan,     nan,     nan,     nan,     nan,     nan,
+           nan,     nan,     nan,     nan,     nan,     nan,     nan,
+           nan,     nan,     nan,     nan,     nan,     nan,     nan,
+           nan,     nan,     nan]), 'RM_r': array([0.92 , 0.893, 0.92 , 0.92 , 0.965, 0.975, 0.84 , 0.803,   nan,
+         nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,
+         nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,
+         nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,
+         nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan,   nan]), 'Control_Attractiveness': array([0.27284074, 0.34833333, 0.37828863, 0.43155556, 0.52833333,
+       0.53166667, 0.8225    , 0.868425  , 0.2875    , 0.34375   ,
+       0.34875   , 0.3875    , 0.41625   , 0.425     , 0.5       ,
+       0.505     , 0.515     , 0.5410625 , 0.5575    , 0.57204861,
+       0.57375   , 0.5825    , 0.613975  , 0.6363625 , 0.64125   ,
+       0.64125   , 0.64375   , 0.65178571, 0.6552267 , 0.65625   ,
+       0.66      , 0.66624685, 0.67171717, 0.6725    , 0.6735    ,
+       0.6735    , 0.675     , 0.677125  , 0.68975   , 0.69      ,
+       0.6947125 , 0.728375  , 0.76525   , 0.785     ,        nan]), 'Notes': array(['Age range includes both male and female participants.', nan,
+       'Age range includes both male and female participants.',
+       'Age range includes both male and female participants.', nan,
+       'Blue and Gray ratings averaged, then compared to red; original data provided',
+       nan, nan, nan, nan, nan,
+       'Control condition is blue; silver condition is dropped as it is not an original control color',
+       nan, nan, nan, 'Control is average of  blue, white, and green',
+       nan, nan, nan, nan, nan, nan, nan, nan,
+       'Age includes both male and female participants.', nan,
+       'Data provided by Elliot',
+       'Age recorded as dichotomy (younger then 20, older than 20) so not included',
+       nan, nan, nan, nan, 'Data provided by Elliot', nan, nan, nan, nan,
+       'Cross-gender rating (males rating females). Age includes participants in all conditions.',
+       'Means are only for cross-gender rating (males rating females)',
+       nan, 'Data provided by Elliot', nan, nan, nan,
+       'Control is average of blue and white conditions; only normalized scores provided. Age range includes participants in all conditions.'],
+      dtype=object), 'Total.SampleSize': array([ 15,  54,  30,  25,  19,  46, 115, 228,  26, 129,  32,  40,  29,
+        87,  49, 120,  63,  69, 234,  93, 102,  31,  37,  23,  32,  60,
+        31,  35,  26,  27,   8,  26,  34, 210,  68,  69,  60, 105,  56,
+        32,  52, 106, 120,  42,  66]), 'pooled': array([0.46564596, 1.31685231, 1.00932042, 0.8754773 , 0.83537417,
+       1.08716604, 1.31381125, 1.33951777,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan,
+              nan,        nan,        nan,        nan,        nan]), 'yi': array([ 0.40140989,  1.91636755,  0.18521296, -0.07521478,  0.13756419,
+        0.10038754,  0.17390851,  0.09948184,  0.19656583, -0.12471327,
+        0.44777911,  1.53467244, -0.31843818,  0.1965234 ,  0.63094089,
+        0.73851566,  0.46807729,  0.09736644,  0.32014826,  0.42424573,
+       -0.23427621,  0.61911019,  0.66521276,  0.84272904,  0.75415459,
+        0.19094046,  0.57970525,  0.01713415,  0.30214822,  1.08120844,
+       -0.73259462,  0.01111323,  0.61658647,  0.09812924, -0.42730137,
+       -0.10469267, -0.15120389,  0.32006349,  0.02798718,  0.        ,
+       -0.13013126, -0.12154628, -0.13650517,  0.64366707,  0.15882531]), 'vi': array([0.01603766, 0.03796726, 0.00590506, 0.00651315, 0.00418221,
+       0.0011965 , 0.00291411, 0.00174977, 0.15550495, 0.0310699 ,
+       0.13646624, 0.12944024, 0.14390519, 0.04635134, 0.08655369,
+       0.04671697, 0.06602457, 0.05805189, 0.01739332, 0.04402321,
+       0.03986532, 0.13534888, 0.11480337, 0.18968139, 0.13388671,
+       0.06697049, 0.13458696, 0.11905181, 0.1556018 , 0.17164836,
+       0.53354343, 0.15384853, 0.12364642, 0.01907227, 0.06016608,
+       0.05816023, 0.06685719, 0.03886501, 0.07143557, 0.13852814,
+       0.07708591, 0.03785935, 0.03349452, 0.10017032, 0.06837292])}
+
+Random-Effects Model (k = 45; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1334 (SE = 0.0405)
+tau (square root of estimated tau^2 value):      0.3652
+I^2 (total heterogeneity / total variability):   88.58%
+H^2 (total variability / sampling variability):  8.76
+
+Test for Heterogeneity:
+Q(df = 44) = 172.4651, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2604  0.0665  3.9139  <.0001  0.1300  0.3908  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 45; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1235 (SE = 0.0417)
+tau (square root of estimated tau^2 value):      0.3515
+
+Test for Heterogeneity:
+LRT(df = 1) = 45.8737, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.2074  0.1001  2.0724  0.0382  0.0113  0.4036  * 
+
+Test for Selection Model Parameters:
+LRT(df = 1) = 0.4455, p-val = 0.5045
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     < p <= 0.025  16    1.0000     ---      ---     ---     ---     ---    
+0.025 < p <= 1      29    0.6974  0.3764  -0.8039  0.4214  0.0000  1.4352    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 45; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1212 (SE = 0.0409)
+tau (square root of estimated tau^2 value):      0.3481
+
+Test for Heterogeneity:
+LRT(df = 1) = 45.2965, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1992  0.0941  2.1162  0.0343  0.0147  0.3837  * 
+
+Test for Selection Model Parameters:
+LRT(df = 1) = 0.7203, p-val = 0.3960
+
+Selection Model Results (k_subset = 42):
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     < p <= 0.025  15    1.0000     ---      ---     ---     ---     ---    
+0.025 < p <= 1      27    0.6371  0.3381  -1.0735  0.2830  0.0000  1.2997    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+{'study': 0         Bolton et al. 1979
+1                Bryson 1974
+2                Centra 1977
+3                Centra 1977
+4        Crooks & Smock 1974
+5      Doyle & Crichton 1978
+6       Doyle & Whitely 1974
+7               Elliott 1950
+8       Ellis & Rickard 1977
+9           Frey et al. 1975
+10     Greenwood et al. 1976
+11              Hoffman 1978
+12     McKeachie et al. 1971
+13         Morsh et al. 1956
+14       Remmers et al. 1949
+15    Sullivan & Skanes 1974
+16    Sullivan & Skanes 1974
+17    Sullivan & Skanes 1974
+18    Sullivan & Skanes 1974
+19               Wherry 1952
+Name: study, dtype: str, 'ni': 0      10
+1      20
+2      13
+3      22
+4      28
+5      12
+6      12
+7      36
+8      19
+9      12
+10     36
+11     75
+12     33
+13    121
+14     37
+15     14
+16     40
+17     16
+18     14
+19     20
+Name: ni, dtype: int64, 'ri': 0     0.68
+1     0.56
+2     0.23
+3     0.64
+4     0.49
+5    -0.04
+6     0.49
+7     0.33
+8     0.58
+9     0.18
+10   -0.11
+11    0.27
+12    0.26
+13    0.40
+14    0.49
+15    0.51
+16    0.40
+17    0.34
+18    0.42
+19    0.16
+Name: ri, dtype: float64}
+
+                    study  ni    ri      yi     vi 
+1      Bolton et al. 1979  10  0.68  0.8291 0.1429 
+2             Bryson 1974  20  0.56  0.6328 0.0588 
+3             Centra 1977  13  0.23  0.2342 0.1000 
+4             Centra 1977  22  0.64  0.7582 0.0526 
+5     Crooks & Smock 1974  28  0.49  0.5361 0.0400 
+6   Doyle & Crichton 1978  12 -0.04 -0.0400 0.1111 
+7    Doyle & Whitely 1974  12  0.49  0.5361 0.1111 
+8            Elliott 1950  36  0.33  0.3428 0.0303 
+9    Ellis & Rickard 1977  19  0.58  0.6625 0.0625 
+10       Frey et al. 1975  12  0.18  0.1820 0.1111 
+11  Greenwood et al. 1976  36 -0.11 -0.1104 0.0303 
+12           Hoffman 1978  75  0.27  0.2769 0.0139 
+13  McKeachie et al. 1971  33  0.26  0.2661 0.0333 
+14      Morsh et al. 1956 121  0.40  0.4236 0.0085 
+15    Remmers et al. 1949  37  0.49  0.5361 0.0294 
+16 Sullivan & Skanes 1974  14  0.51  0.5627 0.0909 
+17 Sullivan & Skanes 1974  40  0.40  0.4236 0.0270 
+18 Sullivan & Skanes 1974  16  0.34  0.3541 0.0769 
+19 Sullivan & Skanes 1974  14  0.42  0.4477 0.0909 
+20            Wherry 1952  20  0.16  0.1614 0.0588 
+
+
+Random-Effects Model (k = 20; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.001 (SE = 0.009)
+tau (square root of estimated tau^2 value):      0.034
+I^2 (total heterogeneity / total variability):   2.86%
+H^2 (total variability / sampling variability):  1.03
+
+Test for Heterogeneity:
+Q(df = 19) = 20.974, p-val = 0.338
+
+Model Results:
+
+estimate     se   zval   pval  ci.lb  ci.ub      
+   0.380  0.045  8.505  <.001  0.292  0.468  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+  pred ci.lb ci.ub pi.lb pi.ub 
+ 0.363 0.284 0.436 0.263 0.455 
+
+res          estimate = 0.38  varcomp = 0.001
+delta.mod.1  estimate = 0.35  varcomp = 0.005
+delta.sev.1  estimate = 0.32  varcomp = 0.010
+delta.mod.2  estimate = 0.36  varcomp = 0.003
+delta.sev.2  estimate = 0.33  varcomp = 0.006

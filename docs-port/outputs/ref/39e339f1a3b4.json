@@ -1,0 +1,44 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, blup",
+   "out": ""
+  },
+  {
+   "src": "dat0 = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat0)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(blup(res, transf=np.exp))",
+   "out": "\n     pred  pi.lb  pi.ub \n1  0.4492 0.2012 1.0032 \n2  0.2860 0.1431 0.5716 \n3  0.3727 0.1590 0.8740 \n4  0.2471 0.1887 0.3236 \n5  0.7502 0.4958 1.1352 \n6  0.4563 0.3883 0.5362 \n7  0.2882 0.1400 0.5936 \n8  1.0029 0.8871 1.1338 \n9  0.6024 0.3911 0.9279 \n10 0.2873 0.1775 0.4651 \n11 0.7021 0.5665 0.8702 \n12 0.7522 0.3064 1.8469 \n13 0.8635 0.5359 1.3915 \n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "blups = np.asarray(blup(res)[\"pred\"], float)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.5,
+ "python": "3.13.2"
+}

@@ -1,0 +1,293 @@
+{
+ "_about": "Measured gaps of rma_glmm() against R on x86-64 Linux, for the UM.FS cases of test_glmm.py whose gap there is above the bound that holds on arm64 macOS (1e-4, or 1.5 times the entry in glmm_known_gaps.json). Read by test_glmm.py on x86-64 Linux only; on every other platform the file is not used. Each field lists the gap measured on Linux (the bound is 1.5 times that), the gap of the same field on arm64 macOS and the macOS table entry if there is one. Measured 2026-12-01: AMD EPYC 9655, glibc 2.39, Python 3.12.3, numpy 2.3.3, scipy 1.16.2, one thread; macOS values: Apple arm64, Python 3.13.2, same numpy and scipy. Cause: the second stage of the fit follows lme4's simplex search step by step, and a difference in the last digits of the deviance (mathematical library, start of the search) sends the search along another path, which ends up to about 1e-5 (relative) away in the coefficients; the p-value of a z-value near 4 enlarges that about 18 times. PYFIX20 (2026-12-02) added three CM.EL ML cases (fitted since PYFIX19 by the nlminb translation on R's integrate() objective), measured on the same machine: OR.bcg.k2.CM.EL.ML, where the port raises R's nlminb convergence error on Linux although R (arm64) and the port on arm64 macOS fit (key 'port_error': the exact message is accepted, any other outcome fails), and OR.bcg00.drop00-TRUE.CM.EL and ctrl.dnchgprec-1e-6.CM.EL.ML, whose numDeriv (r = 16) standard-error fields are further from R on Linux than on macOS. Cause: whether nlminb converges on a likelihood flat in log(tau2), and the last Richardson levels of numDeriv (steps down to 0.1 |x| / 2^15), are decided by the last bits of the objective; R's own se.tau2 moves by 1e-4 (dat.bcg) to 5e-2 (bcg, mods = ablat + year) when only dnchgprec or the density routine changes (PYFIX20).",
+ "OR.bcg.UM.FS.ML": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.tdist-TRUE.UM.FS": {
+  "gaps": {
+   "pval": 0.000171,
+   "QMp": 0.000171
+  },
+  "macos_arm64": {
+   "pval": 2.19e-05,
+   "QMp": 2.19e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.tdist-FALSE-over-test-t.UM.FS": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.level-0.99.UM.FS": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.digits-2.UM.FS": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-2": {
+  "gaps": {
+   "pval": 0.00082,
+   "QMp": 0.00082
+  },
+  "macos_arm64": {
+   "pval": 0.000318,
+   "QMp": 0.000318
+  },
+  "macos_table": {
+   "pval": 0.000318,
+   "QMp": 0.000318
+  }
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-3": {
+  "gaps": {
+   "beta": 0.000166,
+   "se": 0.00014,
+   "zval": 0.000306,
+   "pval": 0.00577,
+   "ci.ub": 0.000429,
+   "vb": 0.00028,
+   "tau2": 0.000366,
+   "H2": 0.000333,
+   "QM": 0.000612,
+   "QMp": 0.00577,
+   "fit.stats.ML": 0.000117
+  },
+  "macos_arm64": {
+   "beta": 1.35e-09,
+   "se": 4.74e-05,
+   "zval": 4.74e-05,
+   "pval": 0.000896,
+   "ci.ub": 4.07e-05,
+   "vb": 9.48e-05,
+   "tau2": 3.83e-08,
+   "H2": 3.49e-08,
+   "QM": 9.48e-05,
+   "QMp": 0.000896,
+   "fit.stats.ML": 4.35e-08
+  },
+  "macos_table": {
+   "pval": 0.000896,
+   "QMp": 0.000896
+  }
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-5": {
+  "gaps": {
+   "pval": 0.000325,
+   "QMp": 0.000325
+  },
+  "macos_arm64": {
+   "pval": 7.66e-05,
+   "QMp": 7.66e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-7": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.UM.FS.ML.nAGQ-11": {
+  "gaps": {
+   "pval": 0.00074,
+   "vb": 0.000105,
+   "QMp": 0.00074
+  },
+  "macos_arm64": {
+   "pval": 3.02e-05,
+   "vb": 2.72e-05,
+   "QMp": 3.02e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.UM.FS.ML.coding-1": {
+  "gaps": {
+   "pval": 0.000211,
+   "QMp": 0.000211
+  },
+  "macos_arm64": {
+   "pval": 0.00013,
+   "QMp": 0.00013
+  },
+  "macos_table": {
+   "pval": 0.00013,
+   "QMp": 0.00013
+  }
+ },
+ "OR.bcg.UM.FS.ML.coding-0.5": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR-ai-n1i-n2i-ci.UM.FS": {
+  "gaps": {
+   "pval": 0.000428,
+   "QMp": 0.000428
+  },
+  "macos_arm64": {
+   "pval": 5.52e-05,
+   "QMp": 5.52e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg00.drop00-TRUE.UM.FS": {
+  "gaps": {
+   "tau2": 0.000104,
+   "fit.stats.ML": 0.000108
+  },
+  "macos_arm64": {
+   "tau2": 3.56e-08,
+   "fit.stats.ML": 2.39e-08
+  },
+  "macos_table": {}
+ },
+ "OR.bcg.NA-in-count.err.UM.FS": {
+  "gaps": {
+   "se": 0.000108,
+   "zval": 0.000106,
+   "pval": 0.00204,
+   "vb": 0.000216,
+   "H2": 0.000125,
+   "QM": 0.000211,
+   "QMp": 0.00204,
+   "fit.stats.ML": 0.000119
+  },
+  "macos_arm64": {
+   "se": 3.58e-06,
+   "zval": 4.17e-06,
+   "pval": 8.04e-05,
+   "vb": 7.17e-06,
+   "H2": 9.78e-05,
+   "QM": 8.33e-06,
+   "QMp": 8.04e-05,
+   "fit.stats.ML": 8.76e-05
+  },
+  "macos_table": {}
+ },
+ "OR.bcg00.drop00-TRUE.CM.EL": {
+  "gaps": {
+   "QE.Wld": 0.389,
+   "QM": 0.000219,
+   "QMp": 0.00159,
+   "ci.lb.tau2": 0.000588,
+   "ci.ub": 0.000124,
+   "ci.ub.tau2": 0.000589,
+   "pval": 0.00159,
+   "se": 0.000109,
+   "se.tau2": 0.000514,
+   "vb": 0.000219,
+   "zval": 0.000109
+  },
+  "macos_arm64": {
+   "QE.Wld": 0.389,
+   "QM": 0.000247,
+   "QMp": 0.00179,
+   "ci.lb.tau2": 0.000139,
+   "ci.ub": 0.000139,
+   "ci.ub.tau2": 0.000139,
+   "pval": 0.00179,
+   "se": 0.000123,
+   "se.tau2": 0.000121,
+   "vb": 0.000247,
+   "zval": 0.000123
+  },
+  "macos_table": {
+   "QE.Wld": 0.389,
+   "QM": 0.000247,
+   "QMp": 0.00179,
+   "ci.lb.tau2": 0.000139,
+   "ci.ub": 0.000139,
+   "ci.ub.tau2": 0.000139,
+   "pval": 0.00179,
+   "se": 0.000123,
+   "se.tau2": 0.000121,
+   "vb": 0.000247,
+   "zval": 0.000123
+  },
+  "reason": "CM.EL ML standard-error fields from numDeriv::hessian (r = 16) on R's integrate() objective: noise set by the last bits of the objective (R's own value moves by the same order when only dnchgprec changes; PYFIX20)"
+ },
+ "ctrl.dnchgprec-1e-6.CM.EL.ML": {
+  "gaps": {
+   "QE.Wld": 0.393,
+   "QM": 0.000227,
+   "QMp": 0.00209,
+   "ci.lb.tau2": 0.000132,
+   "ci.ub.tau2": 0.000132,
+   "pval": 0.00209,
+   "se": 0.000113,
+   "se.tau2": 0.00013,
+   "vb": 0.000227,
+   "zval": 0.000113
+  },
+  "macos_arm64": {
+   "QE.Wld": 0.393,
+   "QM": 0.000113,
+   "QMp": 0.00104,
+   "ci.lb.tau2": 0.0,
+   "ci.ub.tau2": 0.0,
+   "pval": 0.00104,
+   "se": 0.0,
+   "se.tau2": 0.0,
+   "vb": 0.000113,
+   "zval": 0.0
+  },
+  "macos_table": {
+   "QE.Wld": 0.393,
+   "QM": 0.000122,
+   "QMp": 0.00112,
+   "ci.lb.tau2": 0.000216,
+   "ci.ub.tau2": 0.000217,
+   "pval": 0.00112,
+   "se.tau2": 0.000214,
+   "vb": 0.000122
+  },
+  "reason": "CM.EL ML standard-error fields from numDeriv::hessian (r = 16) on R's integrate() objective: noise set by the last bits of the objective (R's own value moves by the same order when only dnchgprec changes; PYFIX20)"
+ },
+ "OR.bcg.k2.CM.EL.ML": {
+  "port_error": "Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).",
+  "gaps": {},
+  "reason": "k = 2, R's tau2 = 4.95e-4 on a likelihood nearly flat in log(tau2): nlminb ends with X-convergence in R and on arm64 macOS, with false convergence (8 -> convergence = 1) on x86-64 Linux; decided by the last bits of the objective and the start (PYFIX19-VERIFY 2/4)"
+ }
+}

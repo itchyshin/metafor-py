@@ -1,0 +1,27 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "This page replaces an older page about model selection in meta-regression with the `glmulti` R package; the metafor project website marks that page as outdated and superseded by a later one. `glmulti` is an R package that searches",
+   "python": "This page replaces an older page about model selection in meta-regression with the `glmulti` R package; the metafor project website marks that page as outdated and superseded by a later one. `glmulti` is an R package that searches\nthrough combinations of moderators and ranks them by an information criterion. metafor for Python has no equivalent, and this page does not call `glmulti`. It shows instead what the technique amounts to\nfor a small set of moderators and how to do it in Python and R with an ordinary loop over `rma()` fits: fit every subset of the candidate moderators by maximum likelihood, compute AICc, convert the differences to Akaike weights, and sum\nthe weights to judge how important each moderator is. The same code, apart from syntax, runs in R metafor 5.3-4 and metafor for Python.",
+   "julia": "This page replaces an older page about model selection in meta-regression with the `glmulti` R package; the metafor project website marks that page as outdated and superseded by a later one. `glmulti` is an R package that searches\nthrough combinations of moderators and ranks them by an information criterion. metafor for Julia has no equivalent, and this page does not call `glmulti`. It shows instead what the technique amounts to\nfor a small set of moderators and how to do it in Julia and R with an ordinary loop over `rma()` fits: fit every subset of the candidate moderators by maximum likelihood, compute AICc, convert the differences to Akaike weights, and sum\nthe weights to judge how important each moderator is. The same code, apart from syntax, runs in R metafor 5.3-4 and metafor for Julia."
+  },
+  {
+   "match": "The example uses the BCG vaccine trials (13 trials, log risk ratio; Python `metadat.load(\"dat.bcg\")`, Julia `Metadat.dat_bcg()`) with three candidate moderators: absolute latitude (`ablat`), publication year (`year`) and allocation method (`alloc`, three levels). With three",
+   "python": "The example uses the BCG vaccine trials (13 trials, log risk ratio; Python `metadat.load(\"dat.bcg\")`) with three candidate moderators: absolute latitude (`ablat`), publication year (`year`) and allocation method (`alloc`, three levels). With three\nterms there are eight models, including the model with no moderator. Larger searches (many terms, interactions) need a smarter search than a full enumeration, which is where `glmulti` and similar tools help; they are not available here.",
+   "julia": "The example uses the BCG vaccine trials (13 trials, log risk ratio; Julia `Metadat.dat_bcg()`) with three candidate moderators: absolute latitude (`ablat`), publication year (`year`) and allocation method (`alloc`, three levels). With three\nterms there are eight models, including the model with no moderator. Larger searches (many terms, interactions) need a smarter search than a full enumeration, which is where `glmulti` and similar tools help; they are not available here."
+  },
+  {
+   "match": "2. List all subsets of the three moderators (eight models, from none to all three).",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "- **AICc, not AIC.** With 13 trials and up to six parameters the small-sample correction is large, and it penalises the bigger models heavily; that is why the model with all three terms ranks last despite the highest likelihood.",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  }
+ ]
+}

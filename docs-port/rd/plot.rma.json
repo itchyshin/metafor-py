@@ -1,0 +1,132 @@
+{
+  "topic": "plot.rma",
+  "title": "Plot Method for Fitted Models",
+  "r_functions": [
+    "plot.rma.uni",
+    "plot.rma.mh",
+    "plot.rma.peto",
+    "plot.rma.glmm",
+    "plot.rma.mv"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "plot_rma",
+        "r_name": "plot.rma.uni / plot.rma.mh / plot.rma.peto",
+        "signature": "plot_rma(x, qqplot=False, draw=True, ax=None, **kw)"
+      },
+      {
+        "native_name": "plot_rma_mv",
+        "r_name": "plot.rma.mv",
+        "signature": "plot_rma_mv(x, qqplot=False, **kw)"
+      },
+      {
+        "native_name": "plot_rma_glmm",
+        "r_name": "plot.rma.glmm",
+        "signature": "plot_rma_glmm(x, qqplot=False, **kw)"
+      }
+    ]
+  },
+  "description": "Functions to plot fitted models of R class \"rma.uni\", \"rma.mh\", \"rma.peto\", and \"rma.glmm\".",
+  "usage": [
+    "plot_rma(res)",
+    "plot_rma(res, qqplot=True)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "required",
+      "description": "a fitted model of R class \"rma.uni\", \"rma.mh\", or \"rma.peto\". The method is not (yet) implemented for models of class \"rma.glmm\" or \"rma.mv\".",
+      "availability": "available",
+      "note": "plot_rma_mv and plot_rma_glmm exist and raise the same error as R."
+    },
+    {
+      "r_name": "qqplot",
+      "native_name": "qqplot",
+      "default": "False",
+      "description": "logical to specify whether a normal QQ plot should be drawn (the default is False).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**kw",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Passed on to forest, funnel and radial where those accept them; envelope is passed to qqnorm."
+    },
+    {
+      "r_name": "(native) draw",
+      "native_name": "draw",
+      "default": "True",
+      "description": "logical: whether to render the figure.",
+      "availability": "available",
+      "note": "Native-only argument."
+    },
+    {
+      "r_name": "(native) ax / rec, file",
+      "native_name": "ax",
+      "default": "None",
+      "description": "where to draw or record.",
+      "availability": "available",
+      "note": "Native-only argument: a matplotlib Axes."
+    }
+  ],
+  "details": [
+    "Four plots are produced. If the model does not contain any moderators, then a forest plot, funnel plot, radial plot, and a plot of the standardized residuals is provided. If qqplot=True, the last plot is replaced by a normal QQ plot of the standardized residuals.",
+    "If the model contains moderators, then a forest plot, funnel plot, plot of the standardized residuals against the fitted values, and a plot of the standardized residuals is provided. If qqplot=True, the last plot is replaced by a normal QQ plot of the standardized residuals."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "If the number of studies is large, the forest plot may become difficult to read due to the small font size. Making the figure taller should provide more space. In Python, models with moderators work for rma_uni fits; the QQ plot envelope of R's default (envelope=TRUE) is not reproduced exactly, so pass envelope=False for the QQ panel.",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "forest",
+    "funnel",
+    "radial",
+    "qqnorm"
+  ],
+  "examples": {
+    "file": "examples/rd/plot.rma.py",
+    "note": "Both R examples are translated; the QQ panel uses envelope=False."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "A PlotData object with the drawing record of the four panels (and, when drawn, the matplotlib figure). R returns nothing useful.",
+        "fields": [
+          {
+            "r_name": "",
+            "native_name": "trace",
+            "description": "the recorded drawing primitives (native-only)."
+          }
+        ]
+      }
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "qqplot",
+    "..."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "record": "record-e2-fits.json",
+ "why": "Override file of 19 December 2026 (E2b): record-e2-fits.json is not edited. Its field 'r' names one R library for the whole comparison and its field 'rerun_17dec' says the stored R results were unchanged; for the 14 optimiser rows of the group 'mv' that is not so. Those rows were taken from a new comparison with live R of 17 December 2026 (evidence: records/setaside-evidence-19dec/rma-mv-optimizers/rma-mv-optimizer-rows.json).",
+ "group": "fits_mv",
+ "rows": ["mv/kon/optimizer=nlminb", "mv/kon/optimizer=optim", "mv/kon/optimizer=nlm", "mv/kon/optimizer=uobyqa", "mv/kon/optimizer=newuoa", "mv/kon/optimizer=bobyqa", "mv/kon/optimizer=Nelder-Mead", "mv/kon/optimizer=BFGS", "mv/kon/optimizer=L-BFGS-B", "mv/kon/optimizer=ucminf", "mv/kon/optimizer=nloptr", "mv/kon/optimizer=hjk", "mv/kon/optimizer=nmk", "mv/kon/optimizer=mads"],
+ "r": "R 4.6.0 + metafor 5.3.4, live run of 17 December 2026 with an R library that also holds dfoptim 2023.1.0 (with nloptr 2.2.1 and ucminf 1.2.3)",
+ "evidence": "records/setaside-evidence-19dec/rma-mv-optimizers/rma-mv-optimizer-rows.json"
+}

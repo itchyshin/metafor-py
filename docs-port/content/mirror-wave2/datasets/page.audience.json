@@ -1,0 +1,147 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "# Datasets: the metadat data in R, Python and Julia",
+   "span": true,
+   "python": "# Datasets: the metadat data in R and Python",
+   "julia": "# Datasets: the metadat data in R and Julia"
+  },
+  {
+   "match": "The same 114 datasets are available in Python and Julia through two small data packages (`metadat` for Python, `Metadat` for Julia), under the names they have in R.",
+   "span": true,
+   "python": "The same 114 datasets are available in Python through a small data package (`metadat`), under the names they have in R.",
+   "julia": "The same 114 datasets are available in Julia through a small data package (`Metadat`), under the names they have in R."
+  },
+  {
+   "match": "This page shows how to list and load them in each language, counts and compares the contents of the three collections,",
+   "span": true,
+   "python": "This page shows how to list and load them in R and Python, counts and compares the contents of the two collections,",
+   "julia": "This page shows how to list and load them in R and Julia, counts and compares the contents of the two collections,"
+  },
+  {
+   "match": "Python metafor with metadat, Julia Metafor with Metadat.",
+   "span": true,
+   "python": "Python metafor with metadat.",
+   "julia": "Julia Metafor with Metadat."
+  },
+  {
+   "match": "Two details differ between Python and Julia: Python accepts `\"dat.bcg\"`, `\"dat_bcg\"` and the short name `\"bcg\"`, while Julia accepts `\"dat.bcg\"` and `\"dat_bcg\"` (and the function `dat_bcg()`) but not the short name `\"bcg\"`, which raises an error.",
+   "span": true,
+   "python": "Python accepts `\"dat.bcg\"`, `\"dat_bcg\"` and the short name `\"bcg\"`.",
+   "julia": "Julia accepts `\"dat.bcg\"` and `\"dat_bcg\"` (and the function `dat_bcg()`) but not the short name `\"bcg\"`, which raises an error."
+  },
+  {
+   "match": " The Julia figures need CairoMakie.",
+   "span": true,
+   "python": "",
+   "julia": " The Julia figures need CairoMakie."
+  },
+  {
+   "match": "All three collections hold the same 114 dataset names, in the same order.",
+   "span": true,
+   "python": "The Python collection holds the same 114 dataset names as R, in the same order.",
+   "julia": "The Julia collection holds the same 114 dataset names as R, in the same order."
+  },
+  {
+   "match": "is identical in the three languages for 114 of 114 datasets",
+   "span": true,
+   "python": "is identical in R and Python for 114 of 114 datasets",
+   "julia": "is identical in R and Julia for 114 of 114 datasets"
+  },
+  {
+   "match": "in its own file in Python and Julia:",
+   "span": true,
+   "python": "in its own file in Python:",
+   "julia": "in its own file in Julia:"
+  },
+  {
+   "match": "In Python such a dataset loads as a dict with one entry per object, in Julia as a named tuple.",
+   "span": true,
+   "python": "In Python such a dataset loads as a dict with one entry per object.",
+   "julia": "In Julia such a dataset loads as a named tuple with one entry per object."
+  },
+  {
+   "match": "its Newick text in Python and Julia; the distance matrix is a matrix in R and Julia and a square DataFrame in Python (with `as_frame=True`)",
+   "span": true,
+   "python": "its Newick text in Python; the distance matrix is a matrix in R and a square DataFrame in Python (with `as_frame=True`)",
+   "julia": "its Newick text in Julia; the distance matrix is a matrix in R and in Julia"
+  },
+  {
+   "match": "The loader inside the Python and Julia metafor packages",
+   "span": true,
+   "python": "The loader inside the Python metafor package",
+   "julia": "The loader inside the Julia metafor package"
+  },
+  {
+   "match": "four fewer than the data packages.",
+   "span": true,
+   "python": "four fewer than the data package.",
+   "julia": "four fewer than the data package."
+  },
+  {
+   "match": "We ran the call for each of the four in both languages to confirm this.",
+   "span": true,
+   "python": "We ran the call for each of the four to confirm this.",
+   "julia": "We ran the call for each of the four to confirm this."
+  },
+  {
+   "match": "do load from the data packages (`metadat.load` in Python, `Metadat.load` in Julia)",
+   "span": true,
+   "python": "do load from the data package (`metadat.load`)",
+   "julia": "do load from the data package (`Metadat.load`)"
+  },
+  {
+   "match": "whether Python and Julia give the same number",
+   "span": true,
+   "python": "whether Python gives the same number",
+   "julia": "whether Julia gives the same number"
+  },
+  {
+   "match": "Same in R, Python and Julia",
+   "span": true,
+   "python": "Same in R and Python",
+   "julia": "Same in R and Julia"
+  },
+  {
+   "match": "function of the Python and Julia metafor packages:",
+   "span": true,
+   "python": "function of the Python metafor package:",
+   "julia": "function of the Julia metafor package:"
+  },
+  {
+   "match": "(tested in both languages; each call raises an error)",
+   "span": true,
+   "python": "(tested; each call raises an error)",
+   "julia": "(tested; each call raises an error)"
+  },
+  {
+   "match": "(`metadat.info(name)`, `Metadat.info(name)`)",
+   "span": true,
+   "python": "(`metadat.info(name)`)",
+   "julia": "(`Metadat.info(name)`)"
+  },
+  {
+   "match": "`merge` in R, `DataFrame.merge` in pandas and `innerjoin` in DataFrames",
+   "span": true,
+   "python": "`merge` in R and `DataFrame.merge` in pandas",
+   "julia": "`merge` in R and `innerjoin` in DataFrames"
+  },
+  {
+   "match": "- Julia: `Metafor` and `DataFrames` both export `nrow`",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "- Julia: `forest` for plain vectors of estimates",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "| Models behind the three figures |",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  }
+ ]
+}

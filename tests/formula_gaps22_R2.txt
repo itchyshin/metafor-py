@@ -1,0 +1,4 @@
+droplevels(g,exclude='a')  ==>  ok intrcpt|droplevels(g, exclude = "a")c|droplevels(g, exclude = "a")NA -0x1.92e45610c34a9p-4;0x1.4b658b647f44bp-2;-0x1.138f6440c73e1p-5 
+droplevels(g,exclude=NA)  ==>  ok intrcpt|droplevels(g, exclude = NA)b|droplevels(g, exclude = NA)c 0x1.3fa5f6f8c9fd4p-2;-0x1.a3887786a4bf7p-2;-0x1.674237aac668fp-4 
+droplevels(g,exclude=NULL)  ==>  ok intrcpt|droplevels(g, exclude = NULL)b|droplevels(g, exclude = NULL)c|droplevels(g, exclude = NULL)NA 0x1.3fa5f6f8c9fd2p-2;-0x1.a3887786a4bf3p-2;-0x1.674237aac66a1p-4;-0x1.c6d0f90513b79p-2 
+droplevels(g,x)  ==>  ok intrcpt|droplevels(g, x)b|droplevels(g, x)c 0x1.3fa5f6f8c9fd4p-2;-0x1.a3887786a4bf7p-2;-0x1.674237aac668fp-4 

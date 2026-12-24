@@ -1,0 +1,44 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "tab = RDataFrame({\"estimate\": np.ravel(res.beta), \"se\": np.asarray(res.se), \"zval\": np.asarray(res.zval), \"pval\": np.asarray(res.pval),\n                  \"ci.lb\": np.asarray(res.ci_lb), \"ci.ub\": np.asarray(res.ci_ub)}, row_names=[\"intrcpt\", \"ablat\", \"year\"])",
+   "out": ""
+  },
+  {
+   "src": "print(tab.to_pandas())",
+   "out": "         estimate         se      zval      pval      ci.lb      ci.ub\nintrcpt -3.545505  29.095880 -0.121856  0.903013 -60.572382  53.481371\nablat   -0.028011   0.010234 -2.737069  0.006199  -0.048070  -0.007953\nyear     0.001908   0.014684  0.129909  0.896639  -0.026872   0.030687\n"
+  },
+  {
+   "src": "print(dfround(tab, digits=[2, 3, 2, 3, 2, 2]).to_pandas())",
+   "out": "         estimate      se  zval   pval  ci.lb  ci.ub\nintrcpt     -3.55  29.096 -0.12  0.903 -60.57  53.48\nablat       -0.03   0.010 -2.74  0.006  -0.05  -0.01\nyear         0.00   0.015  0.13  0.897  -0.03   0.03\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.5,
+ "python": "3.13.2"
+}

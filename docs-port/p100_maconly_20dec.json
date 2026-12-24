@@ -1,0 +1,124 @@
+{
+ "_about": "py-merge-p100-20dec, 20 December 2026: the names that became Measured in this merge and whose label rests on a macOS arm64 default. Evidence: records/setaside-evidence-p100/maconly/optout-flips-p100.tsv (opt-out rerun with METAFOR_MV_RLINALG=0, METAFOR_GLM_VECLIB=0 and METAFOR_GLMM_EXACT=0 set together; fits at the merge head 45768da2, the other nine comparisons at the source of 4465222c plus the _fma fallback, which the UOBYQA commit does not change outside rma.ls with optimizer uobyqa). paths: which defaults the failing cases run through, read from the case ids (ls/uni: rma_uni; mv: rma_mv; glmm: rma_glmm and glm; rma.ls with nlm and uobyqa: nlm_ls, uobyqa_ls); the rerun does not separate the three switches.",
+ "names": {
+  "addpoly": {
+   "paths": [
+    "rma_uni",
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "plotdat_addpoly"
+   ]
+  },
+  "permutest": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "argsweep_permutest_fresh"
+   ]
+  },
+  "predict": {
+   "paths": [
+    "rma_uni",
+    "rma_mv",
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "pc_predict_fresh",
+    "meth_mv_predict",
+    "argsweep_predict_fresh"
+   ]
+  },
+  "profile": {
+   "paths": [
+    "rma_uni",
+    "rma_mv"
+   ],
+   "groups": [
+    "profmat_profile",
+    "profile",
+    "argsweep_profile_fresh"
+   ]
+  },
+  "rma": {
+   "paths": [
+    "rma_uni",
+    "nlm_ls",
+    "uobyqa_ls"
+   ],
+   "groups": [
+    "fits_ls",
+    "fits_uni",
+    "fits_ls_print",
+    "methods_print",
+    "meth_fit",
+    "argsweep_rma_uni_fresh"
+   ]
+  },
+  "rma_glmm": {
+   "paths": [
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "fits_glmm",
+    "fits_glmm_print",
+    "glmm_methods_print",
+    "glmmlink_RR_fresh_r2",
+    "glmmlink_RD_fresh_r2",
+    "glmmlink_PR_fresh_r2",
+    "glmmlink_PLN_fresh_r2",
+    "argsweep_rma_glmm_fresh"
+   ]
+  },
+  "rma_uni": {
+   "paths": [
+    "rma_uni",
+    "nlm_ls",
+    "uobyqa_ls"
+   ],
+   "groups": [
+    "fits_ls",
+    "fits_uni",
+    "fits_ls_print",
+    "methods_print",
+    "meth_fit",
+    "argsweep_rma_uni_fresh"
+   ]
+  },
+  "robust": {
+   "paths": [
+    "rma_uni"
+   ],
+   "groups": [
+    "biasall_robust"
+   ]
+  },
+  "summary": {
+   "paths": [
+    "rma_uni",
+    "rma_mv",
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "pc_summary_fresh"
+   ]
+  },
+  "vcov": {
+   "paths": [
+    "rma_uni",
+    "rma_glmm",
+    "glm"
+   ],
+   "groups": [
+    "pc_vcov_fresh",
+    "meth_vcov",
+    "fits_ls_m_vcov"
+   ]
+  }
+ }
+}

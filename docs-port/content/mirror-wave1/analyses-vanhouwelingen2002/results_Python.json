@@ -1,0 +1,315 @@
+{
+ "language": "Python",
+ "rows": [
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Equal effects: estimate",
+   "v": -0.4361390761364099
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Equal effects: standard error",
+   "v": 0.04226545699299603
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Random effects (ML): estimate",
+   "v": -0.7419668313603554
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Random effects (ML): standard error",
+   "v": 0.17795337307437925
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Random effects (ML): CI lower",
+   "v": -1.0907490335135586
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Random effects (ML): CI upper",
+   "v": -0.39318462920715214
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "tau^2 (ML)",
+   "v": 0.3024565827274611
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "tau^2: profile likelihood CI lower",
+   "v": 0.11510333278125767
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "tau^2: profile likelihood CI upper",
+   "v": 0.8937065322061112
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Log-likelihood (ML)",
+   "v": -13.072759555231341
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Q statistic",
+   "v": 163.1649151807998
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Pooled odds ratio",
+   "v": 0.4761764351446421
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Odds ratio: CI lower",
+   "v": 0.33596475057892566
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Odds ratio: CI upper",
+   "v": 0.6749041290681246
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Odds ratio: prediction interval lower",
+   "v": 0.15337125293348902
+  },
+  {
+   "s": "Log odds ratio, univariate",
+   "l": "Odds ratio: prediction interval upper",
+   "v": 1.4783995895592594
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Mean log odds, control arm: estimate",
+   "v": -4.095974592753066
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Mean log odds, control arm: standard error",
+   "v": 0.4346975436871134
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Mean log odds, vaccinated arm: estimate",
+   "v": -4.833743662078384
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Mean log odds, vaccinated arm: standard error",
+   "v": 0.33961686724309265
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Between-trial variance, control arm",
+   "v": 2.4073327428962457
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Between-trial variance, vaccinated arm",
+   "v": 1.4313707781119651
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Between-trial correlation of the two arms",
+   "v": 0.9466912033521707
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Log-likelihood",
+   "v": -33.087934155683996
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Difference of the two means (log odds ratio)",
+   "v": -0.737769069325318
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Difference: standard error",
+   "v": 0.1797386806035993
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Difference: CI lower",
+   "v": -1.0900504099371207
+  },
+  {
+   "s": "Bivariate model",
+   "l": "Difference: CI upper",
+   "v": -0.3854877287135154
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Intercept",
+   "v": -1.8437270055681267
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Intercept: standard error",
+   "v": 0.3264576541393105
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Slope",
+   "v": 0.7299890633600218
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Slope: standard error",
+   "v": 0.07489617562258345
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Slope: CI lower",
+   "v": 0.5651436922677493
+  },
+  {
+   "s": "Regression of vaccinated on control arm",
+   "l": "Slope: CI upper",
+   "v": 0.8948344344522943
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Intercept",
+   "v": 0.3709544833444155
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Slope per degree",
+   "v": -0.032720701813492695
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Intercept: standard error (z test)",
+   "v": 0.10609979192350438
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Slope: standard error (z test)",
+   "v": 0.003374706914722529
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Slope: p value (z test)",
+   "v": 3.139666129885071e-22
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Intercept: standard error (Knapp-Hartung)",
+   "v": 0.15416423174782085
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Slope: standard error (Knapp-Hartung)",
+   "v": 0.004903488399462205
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Slope: p value (Knapp-Hartung)",
+   "v": 3.501206044571106e-05
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Residual tau^2 (ML)",
+   "v": 0.004025313115520156
+  },
+  {
+   "s": "Latitude, univariate",
+   "l": "Log-likelihood",
+   "v": -6.963434715418774
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Intercept, control arm: estimate",
+   "v": -6.508656599498494
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Intercept, control arm: standard error",
+   "v": 0.7935642649093496
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Intercept, vaccinated arm: estimate",
+   "v": -6.117120192139922
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Intercept, vaccinated arm: standard error",
+   "v": 0.8090428889926616
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Slope per degree, control arm: estimate",
+   "v": 0.07246318057156342
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Slope per degree, control arm: standard error",
+   "v": 0.021920745998993466
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Slope per degree, vaccinated arm: estimate",
+   "v": 0.03913367997604489
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Slope per degree, vaccinated arm: standard error",
+   "v": 0.02239955195297566
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Between-trial variance, control arm",
+   "v": 1.1819166459997053
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Between-trial variance, vaccinated arm",
+   "v": 1.226175523822074
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Between-trial correlation of the two arms",
+   "v": 0.999999999999998
+  },
+  {
+   "s": "Latitude, bivariate",
+   "l": "Log-likelihood",
+   "v": -26.72644110951254
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "Estimate (log odds ratio)",
+   "v": -0.761584037622734
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "Standard error",
+   "v": 0.18146477328593527
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "CI lower",
+   "v": -1.1172484577258932
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "CI upper",
+   "v": -0.4059196175195746
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "tau^2",
+   "v": 0.319835498431602
+  },
+  {
+   "s": "Binomial likelihood (UM.RS)",
+   "l": "Log-likelihood",
+   "v": -126.29628834803925
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+---
+orphan: true
+---
+
+```{raw} html
+<p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p>
+```
+
+# `blsplit`
+
+```{raw} html
+<p class="rd-title">Split Block Diagonal Matrix</p><p class="small">R help page <a href="blsplit.html"><code>blsplit</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/blsplit.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>blsplit</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../blsplit.html"><code>blsplit</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>A dict of one or more sub-matrices (or the results of fun), keyed by the cluster value as a string (the key None stands for a missing cluster value).</p><h4 class="py-notes-h">Examples</h4><p>All R examples are translated.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Function to split a block diagonal matrix into a list of sub-matrices.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+blsplit(x, cluster=None, fun=None, args=None, sort=False)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a block diagonal matrix.<br><span class="small">Python: A numpy array; sparse matrices are accepted.</span></td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>vector to specify the clustering variable to use for splitting.<br><span class="small">Python: Must be given.</span></td></tr><tr data-args="fun" data-r="fun"><td><code>fun</code></td><td><code>fun</code></td><td><code>None</code></td><td>optional argument to specify a function to apply to each sub-matrix.<br><span class="small">Python: A callable or the name of a numpy function.</span></td></tr><tr data-args="args" data-r="args"><td><code>args</code></td><td><code>args</code></td><td><code>None</code></td><td>optional argument to specify any additional argument(s) for the function specified via fun.<br><span class="small">Python: A dict gives named arguments; a list or tuple gives positional arguments.</span></td></tr><tr data-args="sort" data-r="sort"><td><code>sort</code></td><td><code>sort</code></td><td><code>False</code></td><td>logical to specify whether to sort the list by the unique cluster values (the default is False).<br><span class="small">Python: If False, blocks are in order of first appearance.</span></td></tr></tbody></table>
+```
+
+## Value
+
+```{raw} html
+<p>A list of one or more sub-matrices.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="../bldiag.html"><code>bldiag</code></a>: build a block-diagonal matrix</li><li><a href="../vcalc.html"><code>vcalc</code></a>: build a covariance matrix for dependent effect sizes</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/blsplit.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import vcalc, blsplit
+
+def cov2cor(m):
+    m = np.asarray(m, float)
+    d = np.sqrt(np.diag(m))
+    return m / np.outer(d, d)
+
+def first2(d):
+    # R: x[1:2]; R names are the cluster values ("1", "2"); relabel in case the package keys them as "1.0"
+    return {str(int(float(k))): v for k, v in list(d.items())[:2]}
+
+### copy data into 'dat'
+dat = load_dataset("dat.assink2016")
+
+### assume that the effect sizes within studies are correlated with rho=0.6
+V = vcalc("vi", cluster="study", obs="esid", data=dat, rho=0.6)
+
+### split V matrix into list of sub-matrices
+Vs = blsplit(V, cluster=np.asarray(dat["study"], float))
+print(first2(Vs))
+print({k: cov2cor(v) for k, v in first2(Vs).items()})
+
+### illustrate the use of the fun and args arguments
+print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=cov2cor)))
+print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=np.round, args=[3])))
+```
+
+```{raw} html
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (38 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(Vs))</code></p><pre class="out">{&#x27;1&#x27;: array([[0.074     , 0.03256182, 0.03579642, 0.02523284, 0.02969485,
+        0.04858296],
+       [0.03256182, 0.0398    , 0.02625218, 0.01850511, 0.02177744,
+        0.03562949],
+       [0.03579642, 0.02625218, 0.0481    , 0.02034336, 0.02394075,
+        0.03916883],
+       [0.02523284, 0.01850511, 0.02034336, 0.0239    , 0.01687579,
+        0.02761004],
+       [0.02969485, 0.02177744, 0.02394075, 0.01687579, 0.0331    ,
+        0.03249242],
+       [0.04858296, 0.03562949, 0.03916883, 0.02761004, 0.03249242,
+        0.0886    ]]), &#x27;2&#x27;: array([[0.0115    , 0.00560928, 0.00518748],
+       [0.00560928, 0.0076    , 0.00421711],
+       [0.00518748, 0.00421711, 0.0065    ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: cov2cor(v) for k, v in first2(Vs).items()})</code></p><pre class="out">{&#x27;1&#x27;: array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
+       [0.6, 1. , 0.6, 0.6, 0.6, 0.6],
+       [0.6, 0.6, 1. , 0.6, 0.6, 0.6],
+       [0.6, 0.6, 0.6, 1. , 0.6, 0.6],
+       [0.6, 0.6, 0.6, 0.6, 1. , 0.6],
+       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), &#x27;2&#x27;: array([[1. , 0.6, 0.6],
+       [0.6, 1. , 0.6],
+       [0.6, 0.6, 1. ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(blsplit(V, cluster=np.asarray(dat[&quot;study&quot;], float), fun=cov2cor)))</code></p><pre class="out">{&#x27;1&#x27;: array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
+       [0.6, 1. , 0.6, 0.6, 0.6, 0.6],
+       [0.6, 0.6, 1. , 0.6, 0.6, 0.6],
+       [0.6, 0.6, 0.6, 1. , 0.6, 0.6],
+       [0.6, 0.6, 0.6, 0.6, 1. , 0.6],
+       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), &#x27;2&#x27;: array([[1. , 0.6, 0.6],
+       [0.6, 1. , 0.6],
+       [0.6, 0.6, 1. ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(blsplit(V, cluster=np.asarray(dat[&quot;study&quot;], float), fun=np.round, args=[3])))</code></p><pre class="out">{&#x27;1&#x27;: array([[0.074, 0.033, 0.036, 0.025, 0.03 , 0.049],
+       [0.033, 0.04 , 0.026, 0.019, 0.022, 0.036],
+       [0.036, 0.026, 0.048, 0.02 , 0.024, 0.039],
+       [0.025, 0.019, 0.02 , 0.024, 0.017, 0.028],
+       [0.03 , 0.022, 0.024, 0.017, 0.033, 0.032],
+       [0.049, 0.036, 0.039, 0.028, 0.032, 0.089]]), &#x27;2&#x27;: array([[0.012, 0.006, 0.005],
+       [0.006, 0.008, 0.004],
+       [0.005, 0.004, 0.006]])}</pre></details>
+```

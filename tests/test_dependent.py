@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from metafor import fit_meta_cov, fit_meta_cov_formula, fit_meta_nested, fit_meta_un
+from metafor_pilot import fit_meta_cov, fit_meta_cov_formula, fit_meta_nested, fit_meta_un
 
 
 ROOT = Path(__file__).parents[1] / "reference" / "dependent" / "v1"

@@ -1,0 +1,391 @@
+{
+ "group": "influence diagnostics and bias tests, fresh comparison (hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul; trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif; printed output of both)",
+ "oracle": {
+  "influence": "oracle-influence-fresh.json (make_influence.R)",
+  "bias": "oracle-bias-fresh.json (make_bias.R)",
+  "print": "out-r-print.json (run_print_r.R, spec print_spec.json)",
+  "producer": "R 4.6.0, metafor 5.3.4 from ~/metafor-work/Rlib-5.3-4 (scripts assert packageVersion == 5.3.4); R was run in this job; the input specifications are those of the W4 oracle scripts (same case lists), the R numbers are new; on 8 December 2026 four na.fail matrix cases were run again with the repaired R wrapper (rerun_4_cases.R)",
+  "inputs": "bundled data sets (dat.bcg, dat.egger2001, dat.hackshaw1998, dat.bangertdrowns2004, dat.raudenbush1985, dat.hine1989, dat.molloy2014, dat.konstantopoulos2011, dat.berkey1998) plus edge cases (NA in yi, zero cells, tied values, k = 1, k = 2, zero variances, rma.mh/rma.peto, rma.mv, rma.ls)"
+ },
+ "python": {
+  "run": "metafor-py worktree <export of 4465222c>, PYTHONPATH=src, MPLBACKEND=Agg, OPENBLAS_NUM_THREADS=1; run_influence.py, run_bias.py, run_print_py.py"
+ },
+ "tolerance": {
+  "numeric": "|py - R| <= atol + rtol*|R| with rtol 1e-10 and atol 1e-12 for every quantity, no per-case overrides (the old suites had overrides up to 1e-4; they are removed here)",
+  "missing values": "positions exact",
+  "strings, flags, ids, names": "exact (case-insensitive for TRUE/True flags in the bias comparer)",
+  "errors": "both must stop; text equal after whitespace normalisation and unification of quote characters",
+  "printed text": "identical line by line after removing trailing blanks and leading/trailing empty lines",
+  "warnings": "recorded, not in the pass count"
+ },
+ "families": {
+  "influence": {
+   "hatvalues": {
+    "r_cases": 40,
+    "passed": 40,
+    "failed": 0,
+    "r_errors": 4,
+    "r_errors_same_text": 4,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "weights": {
+    "r_cases": 30,
+    "passed": 30,
+    "failed": 0,
+    "r_errors": 4,
+    "r_errors_same_text": 4,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "rstandard": {
+    "r_cases": 56,
+    "passed": 56,
+    "failed": 0,
+    "r_errors": 10,
+    "r_errors_same_text": 10,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "rstudent": {
+    "r_cases": 43,
+    "passed": 43,
+    "failed": 0,
+    "r_errors": 6,
+    "r_errors_same_text": 6,
+    "max_rel_gap_in_passing_cases": 1.226659477790976e-13,
+    "failing_ids": []
+   },
+   "influence": {
+    "r_cases": 23,
+    "passed": 23,
+    "failed": 0,
+    "r_errors": 3,
+    "r_errors_same_text": 3,
+    "max_rel_gap_in_passing_cases": 1.30521178839679e-11,
+    "failing_ids": []
+   },
+   "cooks.distance": {
+    "r_cases": 29,
+    "passed": 29,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "max_rel_gap_in_passing_cases": 8.848778654034473e-12,
+    "failing_ids": []
+   },
+   "dfbetas": {
+    "r_cases": 27,
+    "passed": 27,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "leave1out": {
+    "r_cases": 84,
+    "passed": 84,
+    "failed": 0,
+    "r_errors": 8,
+    "r_errors_same_text": 8,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "cumul": {
+    "r_cases": 114,
+    "passed": 114,
+    "failed": 0,
+    "r_errors": 22,
+    "r_errors_same_text": 22,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   }
+  },
+  "bias": {
+   "trimfill": {
+    "r_cases": 103,
+    "passed": 103,
+    "failed": 0,
+    "r_errors": 10,
+    "r_errors_same_text": 10,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "regtest": {
+    "r_cases": 101,
+    "passed": 101,
+    "failed": 0,
+    "r_errors": 6,
+    "r_errors_same_text": 6,
+    "max_rel_gap_in_passing_cases": 1.6373546221416642e-14,
+    "failing_ids": []
+   },
+   "ranktest": {
+    "r_cases": 37,
+    "passed": 37,
+    "failed": 0,
+    "r_errors": 3,
+    "r_errors_same_text": 3,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "fsn": {
+    "r_cases": 116,
+    "passed": 116,
+    "failed": 0,
+    "r_errors": 12,
+    "r_errors_same_text": 12,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "tes": {
+    "r_cases": 97,
+    "passed": 97,
+    "failed": 0,
+    "r_errors": 3,
+    "r_errors_same_text": 3,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "hc": {
+    "r_cases": 41,
+    "passed": 41,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "hettest": {
+    "r_cases": 52,
+    "passed": 52,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "max_rel_gap_in_passing_cases": 3.352132482983488e-11,
+    "failing_ids": []
+   },
+   "vif": {
+    "r_cases": 56,
+    "passed": 48,
+    "failed": 8,
+    "r_errors": 7,
+    "r_errors_same_text": 7,
+    "max_rel_gap_in_passing_cases": 2.98697922531084e-11,
+    "failing_ids": [
+     "vif-bcg2DL-table",
+     "vif-ls1-",
+     "vif-ls1-table=TRUE",
+     "vif-ls1-reestimate=TRUE",
+     "vif-ls2-",
+     "vif-ls2-table=TRUE",
+     "vif-ls2-reestimate=TRUE",
+     "vif-ls2-att=L2"
+    ]
+   }
+  },
+  "print": {
+   "leave1out": {
+    "r_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "cumul": {
+    "r_cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "influence": {
+    "r_cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "rstandard": {
+    "r_cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "rstudent": {
+    "r_cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "dfbetas": {
+    "r_cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "trimfill": {
+    "r_cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "regtest": {
+    "r_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "ranktest": {
+    "r_cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "fsn": {
+    "r_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "tes": {
+    "r_cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "hc": {
+    "r_cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "hettest": {
+    "r_cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   },
+   "vif": {
+    "r_cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "max_rel_gap_in_passing_cases": 0.0,
+    "failing_ids": []
+   }
+  }
+ },
+ "totals": {
+  "influence": {
+   "r_cases": 446,
+   "passed": 446,
+   "failed": 0,
+   "r_errors": 61,
+   "r_errors_same_text": 61
+  },
+  "bias": {
+   "r_cases": 603,
+   "passed": 595,
+   "failed": 8,
+   "r_errors": 51,
+   "r_errors_same_text": 51
+  },
+  "print": {
+   "r_cases": 47,
+   "passed": 47,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1
+  },
+  "all": {
+   "r_cases": 1096,
+   "passed": 1088,
+   "failed": 8,
+   "r_errors": 113,
+   "r_errors_same_text": 113
+  }
+ },
+ "max_rel_gap_in_passing_cases": {
+  "influence": 1.30521178839679e-11,
+  "bias": 3.352132482983488e-11,
+  "print": "text (exact)"
+ },
+ "struct_proposal_for_gen_py": {
+  "influence": {
+   "cases": 446,
+   "passes": 446,
+   "tol": "1e-10",
+   "gaps": true,
+   "unrec": false
+  },
+  "bias": {
+   "cases": 603,
+   "passes": 595,
+   "tol": "1e-10",
+   "gaps": true,
+   "unrec": false
+  },
+  "note": "print group (47 cases, all matched) is a separate comparison of printed text; fold into influence/bias or add as its own key"
+ },
+ "repair": "comparison script repaired after the results were seen (not blind)",
+ "lane": "py-influence-bias-fix1: comparison script repaired after the results were seen (not blind), see REPAIRS.md",
+ "date": "2026-12-16",
+ "harness_exact_inputs": {
+  "ruling": "User ruling of 16 December 2026: the influence comparison reads the R model inputs at full precision (17 significant digits, exact-influence.json, jsonlite digits = I(17)) from a NEW copy of the harness (run_influence_exactinputs.py); the existing harness, oracles and records are untouched. Same comparator (compare against the stored R results oracle-influence-fresh.json) and same tolerances (rtol 1e-10, atol 1e-12, no per-case overrides).",
+  "why": "The stored oracle text carries the data and model values at 15 digits. The models with an uncentred moderator (REML_mods: year near 1970) have an ill-conditioned X'WX, so a change of 1e-15 in an input moves rstudent, cooks.distance, dfbetas and rstandard by up to 1e-9. The exact-input copy removes this input effect; it does not change the R results compared against.",
+  "this_record_rests_on_exact_inputs": true,
+  "cases_exact_inputs": 446,
+  "passed_exact_inputs": 446,
+  "cases_15_digit_vc_mode": 446,
+  "passed_15_digit_vc_mode": 440,
+  "ids_pass_only_with_exact_inputs": [
+   "REML_mods/na.omit/cooks",
+   "REML_mods/na.omit/dfbetas",
+   "REML_mods/na.omit/influence",
+   "REML_mods/na.omit/influence-btt2",
+   "REML_mods/na.omit/rstandard-cond",
+   "REML_mods/na.omit/rstandard-marg"
+  ],
+  "ids_pass_only_in_15_digit_vc_mode": [],
+  "note": "The 15-digit vc mode (HARNESS_EXACT=vc: only the fixed variance components of the rma.mv models at exact bits) is still run and recorded here for transparency (out-py-influence-vc15.json); it is not the comparison this record's counts come from."
+ }
+}

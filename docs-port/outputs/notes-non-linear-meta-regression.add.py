@@ -1,0 +1,5 @@
+print(fs)
+print(wald_rcs)
+print(lrt_rcs)
+print(lrt_cub)
+print("prediction at 25 weeks (linear, cubic, spline):", out_lin.pred, out_cub.pred, out_rcs.pred)

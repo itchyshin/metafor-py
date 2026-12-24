@@ -1,0 +1,45 @@
+R session record for ls-methods-identical.json (generator: generate-ls-methods-identical.R) and
+ls-print-identical.json (generator: generate-ls-print-identical.R), all in this folder.
+
+What this is: the record of a RE-RUN on 21 Dec 2026 (Mac, arm64). No session record of the original runs (commits
+3c2780cb and e73791be, 20 Dec 2026) was stored, so this file does not describe those runs.
+
+Re-run: copies of the two generators and of their inputs oracle-w2-methods.json and oracle-w2-print.json were run in a
+scratch folder with
+  R_LIBS=/Users/z3437171/metafor-work/Rlib-5.3-4 R_LIBS_SITE= Rscript --vanilla generate-ls-methods-identical.R
+  R_LIBS=/Users/z3437171/metafor-work/Rlib-5.3-4 R_LIBS_SITE= Rscript --vanilla generate-ls-print-identical.R
+Result: both outputs are byte-identical to the stored files.
+
+sessionInfo() of the re-run (Rsolnp is attached here but is not used by these two generators):
+
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.3
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_AU/en_AU/en_AU/C/en_AU/en_AU
+
+time zone: America/Edmonton
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] jsonlite_2.0.0      Rsolnp_2.0.1        metafor_5.3-4      
+[4] numDeriv_2016.8-1.1 metadat_1.6-0       Matrix_1.7-5       
+
+loaded via a namespace (and not attached):
+ [1] digest_0.6.39       codetools_0.2-20    lattice_0.22-9     
+ [4] truncnorm_1.0-9     parallel_4.6.0      mathjaxr_2.0-0     
+ [7] parallelly_1.48.0   future_1.70.0       grid_4.6.0         
+[10] compiler_4.6.0      globals_0.19.1      tools_4.6.0        
+[13] listenv_1.0.0       nlme_3.1-169        future.apply_1.20.2
+[16] Rcpp_1.1.1-1.1     
+[1] "/Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib"
+                                                                                                             BLAS 
+"/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib" 

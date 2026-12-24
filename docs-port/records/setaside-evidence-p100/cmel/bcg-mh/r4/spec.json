@@ -1,0 +1,44 @@
+{
+ "models": [
+  {
+   "id": "g-bcg-CMEL-ML",
+   "group": "glmmmethods",
+   "fn": "rma.glmm",
+   "data": "bcg",
+   "args": {
+    "ai": "@tpos",
+    "bi": "@tneg",
+    "ci": "@cpos",
+    "di": "@cneg",
+    "measure": "OR",
+    "model": "CM.EL",
+    "method": "ML",
+    "control": {
+     "hessianCtrl": {
+      "r": 4
+     }
+    }
+   },
+   "kind": "glmm",
+   "na_action": null
+  }
+ ],
+ "cases": [
+  {
+   "id": "g-bcg-CMEL-ML|print",
+   "model": "g-bcg-CMEL-ML",
+   "group": "glmmmethods",
+   "kind": "glmm",
+   "op": "print",
+   "args": {}
+  },
+  {
+   "id": "g-bcg-CMEL-ML|summary",
+   "model": "g-bcg-CMEL-ML",
+   "group": "glmmmethods",
+   "kind": "glmm",
+   "op": "summary",
+   "args": {}
+  }
+ ]
+}

@@ -1,0 +1,7965 @@
+[
+ {
+  "id": "RR_FS_bcg_ML",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Model failed to converge with max|grad| = 0.00461405 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Model failed to converge with max|grad| = 0.00461405 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5550005727504868e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.713901502741003
+    ],
+    "py": [
+     -0.713901502741003
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 1.641603580049747e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.354349170121452e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.169075993455057
+    ],
+    "py": [
+     0.16907599345505697
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5690798660372707e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.271136061999445
+    ],
+    "py": [
+     0.271136061999445
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.367972567502875e-12,
+    "max_rel": 4.7409830740587284e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2337011412455468e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -71.0395400045074
+    ],
+    "py": [
+     -71.03954000450403
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 1.866987310279843e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     152.233008086937
+    ],
+    "py": [
+     152.23300808693728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.115907697472721e-13,
+    "max_rel": 3.075937012315359e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     166.320301000631
+    ],
+    "py": [
+     166.32030100063048
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_bcg_EE",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 7.074354038218097e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.9984014443252818e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.470808932643468
+    ],
+    "py": [
+     -0.4708089326434677
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0392605702141017
+    ],
+    "py": [
+     0.0392605702141017
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.922195901395753e-12,
+    "max_rel": 2.5747835038423303e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -152.33109484905
+    ],
+    "py": [
+     -152.33109484904608
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 1.866987310279843e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     152.233008086937
+    ],
+    "py": [
+     152.23300808693728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.115907697472721e-13,
+    "max_rel": 3.075937012315359e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     166.320301000631
+    ],
+    "py": [
+     166.32030100063048
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_hine_ML",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-16,
+    "max_rel": 8.131510727285679e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.708944180085382e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.546133707184201
+    ],
+    "py": [
+     0.5461337071842005
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 4.1727509687059854e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.992007221626409e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.26606500913939
+    ],
+    "py": [
+     0.26606500913939013
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.8829382497642655e-13,
+    "max_rel": 9.275708118439455e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0302869668521453e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -20.2996712026882
+    ],
+    "py": [
+     -20.29967120268801
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.021405182655144e-14,
+    "max_rel": 6.489488087858246e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.900701818158268e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.5739379883695
+    ],
+    "py": [
+     1.5739379883694897
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.771561172376096e-15,
+    "max_rel": 4.8433819318493935e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.60457326754915
+    ],
+    "py": [
+     1.6045732675491422
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_hine_EE",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 4.065755488219368e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.8976820942716586e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.546133690450425
+    ],
+    "py": [
+     0.5461336904504248
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.885780586188048e-16,
+    "max_rel": 1.460464222230259e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.992007221626409e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.266064757153319
+    ],
+    "py": [
+     0.2660647571533194
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.5987211554602254e-13,
+    "max_rel": 7.875601232637274e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -20.2996712026882
+    ],
+    "py": [
+     -20.29967120268804
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.021405182655144e-14,
+    "max_rel": 6.489488087858246e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.900701818158268e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.5739379883695
+    ],
+    "py": [
+     1.5739379883694897
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.771561172376096e-15,
+    "max_rel": 4.8433819318493935e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.60457326754915
+    ],
+    "py": [
+     1.6045732675491422
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_li_ML",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 6.273936383765217e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.594343199992856e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.530873899597403
+    ],
+    "py": [
+     -0.5308738995974027
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-16,
+    "max_rel": 2.0759883828587762e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.456942131996321e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.133698125889354
+    ],
+    "py": [
+     0.13369812588935373
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.718447854656915e-16,
+    "max_rel": 3.3073005851253064e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.800173153995395e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.142667644902864
+    ],
+    "py": [
+     0.14266764490286352
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0899725566559937e-11,
+    "max_rel": 1.2249974757191298e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.00014350341039914838,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -88.9775349141948
+    ],
+    "py": [
+     -88.9775349141839
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4210854715202004e-14,
+    "max_rel": 2.574404166888724e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0018652574217413e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     55.2005582417015
+    ],
+    "py": [
+     55.200558241701515
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 4.139398050715048e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     68.6614553183509
+    ],
+    "py": [
+     68.66145531835119
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_li_EE",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.5612511283791264e-17,
+    "max_rel": 1.2596596100823724e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.9949319973733282e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.0123942302815999
+    ],
+    "py": [
+     -0.012394230281599916
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 1.3949840984837525e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0248708709706774
+    ],
+    "py": [
+     0.024870870970677396
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0814460438268725e-11,
+    "max_rel": 9.197433262525981e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -117.581287404728
+    ],
+    "py": [
+     -117.58128740471719
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4210854715202004e-14,
+    "max_rel": 2.574404166888724e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0018652574217413e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     55.2005582417015
+    ],
+    "py": [
+     55.200558241701515
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 4.139398050715048e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     68.6614553183509
+    ],
+    "py": [
+     68.66145531835119
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_ML",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.1661730299206141e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.731302033001002
+    ],
+    "py": [
+     -0.731302033001002
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.551115123125783e-17,
+    "max_rel": 3.1634405252078125e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.092770540001009e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.175477145180756
+    ],
+    "py": [
+     0.17547714518075605
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.6653345369377348e-16,
+    "max_rel": 5.6039493542575535e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.484945449967359e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.297171589474218
+    ],
+    "py": [
+     0.29717158947421785
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 2.250078856061228e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.4996893444040325e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -126.314281625473
+    ],
+    "py": [
+     -126.31428162547328
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.6704833007661364e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     150.430533878728
+    ],
+    "py": [
+     150.430533878728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 2.0848071361976003e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.197886482870672e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     163.593316256052
+    ],
+    "py": [
+     163.59331625605165
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_EE",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 2.3571797611569686e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.1009027023334284e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.470996333381137
+    ],
+    "py": [
+     -0.4709963333811371
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0816681711721685e-17,
+    "max_rel": 5.306351769944733e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 7.479374180413556e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0392297431723764
+    ],
+    "py": [
+     0.03922974317237642
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.4158453015843406e-13,
+    "max_rel": 1.9818234958110094e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 8.000711204658728e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -121.900124137731
+    ],
+    "py": [
+     -121.90012413773076
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 8.526512829121202e-14,
+    "max_rel": 5.692669756037252e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0018761964969939982,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     149.780563330212
+    ],
+    "py": [
+     149.78056333021192
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-13,
+    "max_rel": 6.950229622283693e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.181000352014962e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     163.572779462013
+    ],
+    "py": [
+     163.57277946201287
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_hine_ML",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 2.0115335040424883e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.8976820942716586e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.551928676501779
+    ],
+    "py": [
+     0.5519286765017791
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.992007221626409e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.266513130792456
+    ],
+    "py": [
+     0.266513130792456
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.197442310920451e-14,
+    "max_rel": 1.4627913514982216e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -21.8584988737154
+    ],
+    "py": [
+     -21.858498873715433
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 2.6709601185230666e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.920508445138694e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.831328792164119
+    ],
+    "py": [
+     0.8313287921641188
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 2.730774131312877e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292616067
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_hine_EE",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 2.011533504037867e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.6978419498391304e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.551928676503047
+    ],
+    "py": [
+     0.5519286765030471
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.992007221626409e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.266513130792569
+    ],
+    "py": [
+     0.266513130792569
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-15,
+    "max_rel": 1.8808458741151396e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.5002222514558525e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.36111430480176
+    ],
+    "py": [
+     -2.3611143048017555
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 2.6709601185230666e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.920508445138694e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.831328792164119
+    ],
+    "py": [
+     0.8313287921641188
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 4.0961611969700705e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.879430193227563e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261457
+    ],
+    "py": [
+     0.8131196292614566
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_li_ML",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 4.1182531555757353e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.9522045979769587e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.539171820033461
+    ],
+    "py": [
+     -0.5391718200334608
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.551115123125783e-17,
+    "max_rel": 3.635134623755684e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.257886986909099e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.15270727765759
+    ],
+    "py": [
+     0.15270727765758996
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 1.721787918276749e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.9709341986539073e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.161202058168744
+    ],
+    "py": [
+     0.16120205816874403
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.547473508864641e-13,
+    "max_rel": 3.3484997127685077e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.200284481863491e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -135.806298310978
+    ],
+    "py": [
+     -135.80629831097846
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0729195309977513e-12,
+    "max_rel": 2.0201210804960346e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.2930103088801843e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     53.1116447106378
+    ],
+    "py": [
+     53.11164471063887
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4210854715202004e-14,
+    "max_rel": 2.0337375344681675e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 7.914024990895996e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     69.8755590352922
+    ],
+    "py": [
+     69.87555903529221
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_li_EE",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3877787807814457e-17,
+    "max_rel": 1.1178693598825858e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.8377005606428085e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.0124144987829992
+    ],
+    "py": [
+     -0.012414498782999186
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.42861286636753e-17,
+    "max_rel": 9.763236781726384e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.913090299706434e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0248750790405197
+    ],
+    "py": [
+     0.024875079040519724
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.5011104298755527e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -67.6767964201663
+    ],
+    "py": [
+     -67.6767964201663
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.2008172234345693e-12,
+    "max_rel": 2.264630700630911e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.78999190029117e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     53.0248584504321
+    ],
+    "py": [
+     53.0248584504309
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.842170943040401e-14,
+    "max_rel": 4.0673473301390343e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.7539036889502313e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     69.8777535417229
+    ],
+    "py": [
+     69.87775354172287
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_bcg_ML",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 1.3910697877469318e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0130065109545967e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.0249408547472874
+    ],
+    "py": [
+     -0.024940854747287404
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.214306433183765e-17,
+    "max_rel": 1.1880181620463319e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.168000138417895e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0102212783606957
+    ],
+    "py": [
+     0.010221278360695711
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.168404344971009e-18,
+    "max_rel": 1.722094666805233e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.600399500423233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00125916675010309
+    ],
+    "py": [
+     0.0012591667501030879
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.055333763768431e-12,
+    "max_rel": 4.364400772230042e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.8690116121433675e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -70.0058020154568
+    ],
+    "py": [
+     -70.00580201545374
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-13,
+    "max_rel": 4.1120306379049627e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     276.473712704481
+    ],
+    "py": [
+     276.4737127044809
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4779288903810084e-12,
+    "max_rel": 5.022876966924526e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     294.239516538653
+    ],
+    "py": [
+     294.2395165386515
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_bcg_EE",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.168404344971009e-19,
+    "max_rel": 2.1716770113243708e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 8.673617379884035e-19,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.000998493023439353
+    ],
+    "py": [
+     -0.0009984930234393527
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.607859233063394e-19,
+    "max_rel": 2.0232335701069606e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000227747270564505
+    ],
+    "py": [
+     0.00022774727056450454
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.149569576838985e-12,
+    "max_rel": 1.9185150016210092e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -216.290702618061
+    ],
+    "py": [
+     -216.29070261805686
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-13,
+    "max_rel": 4.1120306379049627e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     276.473712704481
+    ],
+    "py": [
+     276.4737127044809
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4779288903810084e-12,
+    "max_rel": 5.022876966924526e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     294.239516538653
+    ],
+    "py": [
+     294.2395165386515
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_hine_ML",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 9.345532065216427e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.4980018054066022e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0296992995390104
+    ],
+    "py": [
+     0.02969929953901043
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0816681711721685e-17,
+    "max_rel": 1.5937638260115222e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0061396160665481e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0130613340395713
+    ],
+    "py": [
+     0.01306133403957128
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.6342482922482304e-13,
+    "max_rel": 8.200489655193916e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0302869668521453e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -19.9286672011488
+    ],
+    "py": [
+     -19.928667201148638
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.2914184959827466e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.9968028886505635e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.859692677531536
+    ],
+    "py": [
+     0.8596926775315359
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.772360450213455e-15,
+    "max_rel": 7.851418007730269e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.862565264458674
+    ],
+    "py": [
+     0.8625652644586808
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_hine_EE",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 1.1681915985387582e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.501471252358556e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.029699297241081
+    ],
+    "py": [
+     0.029699297241080995
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.204170427930421e-18,
+    "max_rel": 3.984410719510122e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.0122792321330962e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0130613302550553
+    ],
+    "py": [
+     0.013061330255055304
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.9895196601282805e-13,
+    "max_rel": 9.983204797630283e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -19.928667201143
+    ],
+    "py": [
+     -19.9286672011428
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.2914184959827466e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.9968028886505635e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.859692677531536
+    ],
+    "py": [
+     0.8596926775315359
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.772360450213455e-15,
+    "max_rel": 7.851418007730269e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.862565264458674
+    ],
+    "py": [
+     0.8625652644586808
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_li_ML",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RD_FS_li_EE",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0842021724855044e-18,
+    "max_rel": 1.0832469086158143e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.006480035569695e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.0010008818523848
+    ],
+    "py": [
+     -0.001000881852384799
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.336808689942018e-18,
+    "max_rel": 2.2121885228080364e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00196041550945084
+    ],
+    "py": [
+     0.0019604155094508358
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1468159755168017e-11,
+    "max_rel": 9.753517339687991e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -117.579734118101
+    ],
+    "py": [
+     -117.57973411808953
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     null
+    ],
+    "py": [
+     null
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     null
+    ],
+    "py": [
+     null
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_bcg_ML",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.0142203 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.0142203 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RD_RS_bcg_EE",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.5459916253310908e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.000999640503928198
+    ],
+    "py": [
+     -0.000999640503928198
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.6263032587282567e-19,
+    "max_rel": 7.139678867862192e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.1497964039208775e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000227783810564468
+    ],
+    "py": [
+     0.00022778381056446815
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     "-Inf"
+    ],
+    "py": [
+     "-Inf"
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.684341886080802e-14,
+    "max_rel": 2.1057877227394955e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.196820325181761e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     269.938979351909
+    ],
+    "py": [
+     269.9389793519089
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     null
+    ],
+    "py": [
+     null
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_hine_ML",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0408340855860843e-17,
+    "max_rel": 3.6940549853020584e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.8006429680639258e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0281759229282554
+    ],
+    "py": [
+     0.02817592292825539
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.204170427930421e-18,
+    "max_rel": 3.896900003422076e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0061396160665481e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0133546419547855
+    ],
+    "py": [
+     0.013354641954785505
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.842170943040401e-14,
+    "max_rel": 1.3002589791095304e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -21.8584988737154
+    ],
+    "py": [
+     -21.85849887371543
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.4188347972239397e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.459277557269161e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.782489284021927
+    ],
+    "py": [
+     0.7824892840219271
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 2.730774131312877e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292616067
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_hine_EE",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.163336342344337e-17,
+    "max_rel": 1.4776219941208234e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.8006429680639258e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0281759229282554
+    ],
+    "py": [
+     0.028175922928255357
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 2.5979333356147173e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0061396160665481e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0133546419547855
+    ],
+    "py": [
+     0.013354641954785503
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.884981308350689e-15,
+    "max_rel": 2.068930461526627e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.099742684753437e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.36111430480179
+    ],
+    "py": [
+     -2.3611143048017853
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.4188347972239397e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.459277557269161e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.782489284021927
+    ],
+    "py": [
+     0.7824892840219271
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.490052856771399e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261617
+    ],
+    "py": [
+     0.813119629261617
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_li_ML",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": "$ operator is invalid for atomic vectors",
+  "py_error": "ValueError: $ operator is invalid for atomic vectors",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RD_RS_li_EE",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": "$ operator is invalid for atomic vectors",
+  "py_error": "ValueError: $ operator is invalid for atomic vectors",
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RR_FS_bcg_ML_mods",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 4.440892098500626e-16,
+    "max_rel": 1.6282441299119083e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.1313100456433745e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.297121672940566,
+     -0.0298310655233122
+    ],
+    "py": [
+     0.29712167294056646,
+     -0.02983106552331215
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 6.994775107315634e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.845277939951153e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.172645059664184,
+     0.00496005503926069
+    ],
+    "py": [
+     0.172645059664184,
+     0.004960055039260693
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0816681711721685e-17,
+    "max_rel": 8.211158338396366e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.018180990908224e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0253516993021318
+    ],
+    "py": [
+     0.02535169930213182
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.367972567502875e-12,
+    "max_rel": 4.3867998153493975e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0984706477756845e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -76.7751597809034
+    ],
+    "py": [
+     -76.77515978090003
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.684341886080802e-14,
+    "max_rel": 1.849583586769325e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.947598300641403e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     30.7330900141132
+    ],
+    "py": [
+     30.733090014113255
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.2026824808563106e-13,
+    "max_rel": 7.12792538680727e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     30.9021540115045
+    ],
+    "py": [
+     30.90215401150428
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_ML_mods",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.2024855650859615e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.964039734822734e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.253644005975741,
+     -0.028852296049854
+    ],
+    "py": [
+     0.2536440059757409,
+     -0.028852296049854034
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 1.6436300392712286e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.5433660172667913e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.202641044170272,
+     0.0056927676171073
+    ],
+    "py": [
+     0.20264104417027168,
+     0.005692767617107297
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0816681711721685e-17,
+    "max_rel": 5.646759199222647e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.764276985760098e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0368648298560126
+    ],
+    "py": [
+     0.036864829856012624
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.263256414560601e-14,
+    "max_rel": 3.483826942961792e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.990230864787009e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -122.372795329959
+    ],
+    "py": [
+     -122.37279532995896
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.684341886080802e-14,
+    "max_rel": 1.8886855498532635e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.293696269921156e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     30.0968146154474
+    ],
+    "py": [
+     30.096814615447457
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.263256414560601e-14,
+    "max_rel": 1.4255222690582321e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5898393712632242e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     29.9066279573248
+    ],
+    "py": [
+     29.90662795732476
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_bcg_ML_mods",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 6.938893903907228e-18,
+    "max_rel": 3.2340095504100143e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.626993233003418e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0258786303621821,
+     -0.00154215066953065
+    ],
+    "py": [
+     0.025878630362182093,
+     -0.001542150669530645
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 4.85722573273506e-17,
+    "max_rel": 2.32464603049966e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.217597633302759e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0208944745522872,
+     0.000597459059926798
+    ],
+    "py": [
+     0.020894474552287247,
+     0.0005974590599267984
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.168404344971009e-19,
+    "max_rel": 2.7158950170727647e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.7445192426052136e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000798412431754505
+    ],
+    "py": [
+     0.0007984124317545047
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.595346242946107e-12,
+    "max_rel": 5.123998091594066e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.588951358324266e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -70.1668146372709
+    ],
+    "py": [
+     -70.16681463726731
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.842170943040401e-14,
+    "max_rel": 1.1859193541948237e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.947598300641403e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     239.659714885932
+    ],
+    "py": [
+     239.65971488593203
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.263256414560601e-13,
+    "max_rel": 1.7710630484279849e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     240.717371318018
+    ],
+    "py": [
+     240.71737131801842
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_bcg_ML_mods",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.00630553 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.00630553 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RR_FS_li_ML_mods",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "li",
+  "mods": "year",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 2.842170943040401e-14,
+    "max_rel": 6.880599927991865e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.346329980833616e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -41.3070222478391,
+     0.0204480481104082
+    ],
+    "py": [
+     -41.30702224783913,
+     0.020448048110408203
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.552713678800501e-14,
+    "max_rel": 6.793043607285763e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.838689994177912e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     52.2992915133078,
+     0.0262152133700546
+    ],
+    "py": [
+     52.299291513307764,
+     0.026215213370054603
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.163336342344337e-16,
+    "max_rel": 3.2915046098020893e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.5307800299856353e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.126487331354358
+    ],
+    "py": [
+     0.1264873313543584
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0345502232667059e-11,
+    "max_rel": 1.1576686951973385e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.59629506571946e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -89.3649649125525
+    ],
+    "py": [
+     -89.36496491254215
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3805845355818747e-11,
+    "max_rel": 2.5221726887753485e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.899369964230573e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     54.7379067946463
+    ],
+    "py": [
+     54.737906794632494
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.1458390619955026e-12,
+    "max_rel": 3.1341964966940924e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     68.4653647038054
+    ],
+    "py": [
+     68.46536470380326
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_li_EE_mods",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "EE",
+  "data": "li",
+  "mods": "year",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.552713678800501e-15,
+    "max_rel": 4.12117455014474e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.3606893389805919e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     8.62063384011659,
+     -0.00432524510674689
+    ],
+    "py": [
+     8.620633840116586,
+     -0.00432524510674689
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 1.4210854715202004e-14,
+    "max_rel": 7.28958034140323e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.0816681711721685e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     19.4947501085727,
+     0.00976707934749217
+    ],
+    "py": [
+     19.494750108572713,
+     0.00976707934749217
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1169731806148775e-11,
+    "max_rel": 9.50751069406412e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -117.483242097455
+    ],
+    "py": [
+     -117.48324209744383
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3805845355818747e-11,
+    "max_rel": 2.5221726887753485e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.899369964230573e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     54.7379067946463
+    ],
+    "py": [
+     54.737906794632494
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.1458390619955026e-12,
+    "max_rel": 3.1341964966940924e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     68.4653647038054
+    ],
+    "py": [
+     68.46536470380326
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_bcg_ML_t",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Model failed to converge with max|grad| = 0.00461405 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Model failed to converge with max|grad| = 0.00461405 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5550005727504868e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.713901502741003
+    ],
+    "py": [
+     -0.713901502741003
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 1.641603580049747e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.354349170121452e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.169075993455057
+    ],
+    "py": [
+     0.16907599345505697
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5690798660372707e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.271136061999445
+    ],
+    "py": [
+     0.271136061999445
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.367972567502875e-12,
+    "max_rel": 4.7409830740587284e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2337011412455468e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -71.0395400045074
+    ],
+    "py": [
+     -71.03954000450403
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 1.866987310279843e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     152.233008086937
+    ],
+    "py": [
+     152.23300808693728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.115907697472721e-13,
+    "max_rel": 3.075937012315359e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     166.320301000631
+    ],
+    "py": [
+     166.32030100063048
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_ML_t",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.1661730299206141e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.731302033001002
+    ],
+    "py": [
+     -0.731302033001002
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.551115123125783e-17,
+    "max_rel": 3.1634405252078125e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.092770540001009e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.175477145180756
+    ],
+    "py": [
+     0.17547714518075605
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.6653345369377348e-16,
+    "max_rel": 5.6039493542575535e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.484945449967359e-06,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.297171589474218
+    ],
+    "py": [
+     0.29717158947421785
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 2.250078856061228e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.4996893444040325e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -126.314281625473
+    ],
+    "py": [
+     -126.31428162547328
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.6704833007661364e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     150.430533878728
+    ],
+    "py": [
+     150.430533878728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 2.0848071361976003e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.197886482870672e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     163.593316256052
+    ],
+    "py": [
+     163.59331625605165
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_FS_bcg_ML_t",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 1.3910697877469318e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0130065109545967e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.0249408547472874
+    ],
+    "py": [
+     -0.024940854747287404
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.214306433183765e-17,
+    "max_rel": 1.1880181620463319e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.168000138417895e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0102212783606957
+    ],
+    "py": [
+     0.010221278360695711
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.168404344971009e-18,
+    "max_rel": 1.722094666805233e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.600399500423233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00125916675010309
+    ],
+    "py": [
+     0.0012591667501030879
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.055333763768431e-12,
+    "max_rel": 4.364400772230042e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.8690116121433675e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -70.0058020154568
+    ],
+    "py": [
+     -70.00580201545374
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-13,
+    "max_rel": 4.1120306379049627e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     276.473712704481
+    ],
+    "py": [
+     276.4737127044809
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4779288903810084e-12,
+    "max_rel": 5.022876966924526e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     294.239516538653
+    ],
+    "py": [
+     294.2395165386515
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RD_RS_bcg_ML_t",
+  "measure": "RD",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.0142203 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+   "Model failed to converge with max|grad| = 0.0142203 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "RD_FS_hine_ML_t",
+  "measure": "RD",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 9.345532065216427e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.4980018054066022e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0296992995390104
+    ],
+    "py": [
+     0.02969929953901043
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0816681711721685e-17,
+    "max_rel": 1.5937638260115222e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0061396160665481e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0130613340395713
+    ],
+    "py": [
+     0.01306133403957128
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.6342482922482304e-13,
+    "max_rel": 8.200489655193916e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0302869668521453e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -19.9286672011488
+    ],
+    "py": [
+     -19.928667201148638
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 1.2914184959827466e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.9968028886505635e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.859692677531536
+    ],
+    "py": [
+     0.8596926775315359
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.772360450213455e-15,
+    "max_rel": 7.851418007730269e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.862565264458674
+    ],
+    "py": [
+     0.8625652644586808
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_bcg_ML",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.42861286636753e-17,
+    "max_rel": 1.487790013463449e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0544809816992462e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0163236266165944
+    ],
+    "py": [
+     0.016323626616594377
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.901233304100861e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00805979842285418
+    ],
+    "py": [
+     0.00805979842285418
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.421010862427522e-19,
+    "max_rel": 6.643500529742819e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2298933106755922e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000815987119765817
+    ],
+    "py": [
+     0.0008159871197658175
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.682388059038203e-11,
+    "max_rel": 2.3116116968478112e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.172584944697519e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.2339037283561
+    ],
+    "py": [
+     -33.23390372827927
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 1.0505266989211652e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     324.656682705065
+    ],
+    "py": [
+     324.65668270506467
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.958078640513122e-13,
+    "max_rel": 8.680665285328469e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755024
+    ],
+    "py": [
+     916.7590707550248
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_bcg_EE",
+  "measure": "PR",
+  "model": null,
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.734723475976807e-18,
+    "max_rel": 3.1121427813524193e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00557404848637106
+    ],
+    "py": [
+     0.005574048486371058
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.710505431213761e-20,
+    "max_rel": 1.5913588320402696e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000170326476759402
+    ],
+    "py": [
+     0.00017032647675940203
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.679545888095163e-11,
+    "max_rel": 1.5634898815936209e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -491.179762562174
+    ],
+    "py": [
+     -491.1797625620972
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 1.0505266989211652e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     324.656682705065
+    ],
+    "py": [
+     324.65668270506467
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.958078640513122e-13,
+    "max_rel": 8.680665285328469e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755024
+    ],
+    "py": [
+     916.7590707550248
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_hine_ML",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 4.1783393561906206e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.790234627208065e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.066427289048474
+    ],
+    "py": [
+     0.06642728904847398
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.734723475976807e-18,
+    "max_rel": 1.6440329395387244e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.8879238130678e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.010551634546103
+    ],
+    "py": [
+     0.010551634546103002
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0658141036401503e-13,
+    "max_rel": 9.777594397112235e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0020430585864233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067994
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.771561172376096e-16,
+    "max_rel": 9.931843580567578e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.459277557269161e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.782489284021927
+    ],
+    "py": [
+     0.7824892840219262
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.864375403532904e-14,
+    "max_rel": 3.522698629393611e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615783
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_hine_EE",
+  "measure": "PR",
+  "model": null,
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.551115123125783e-17,
+    "max_rel": 8.356678712381254e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.887379141862766e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0664272890484739
+    ],
+    "py": [
+     0.06642728904847396
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.8879238130678e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.010551634546103
+    ],
+    "py": [
+     0.010551634546103
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-13,
+    "max_rel": 1.0429434023586385e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067987
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.771561172376096e-16,
+    "max_rel": 9.931843580567578e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.459277557269161e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.782489284021927
+    ],
+    "py": [
+     0.7824892840219262
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.864375403532904e-14,
+    "max_rel": 3.522698629393611e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615783
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_li_ML",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "PR_li_EE",
+  "measure": "PR",
+  "model": null,
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0808080808080808
+    ],
+    "py": [
+     0.0808080808080808
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.686287386450715e-18,
+    "max_rel": 2.5781567854870994e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00142981505515936
+    ],
+    "py": [
+     0.0014298150551593563
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.9534597817691974e-11,
+    "max_rel": 2.409365018191904e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -164.087207704877
+    ],
+    "py": [
+     -164.08720770483745
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.001776687800884e-11,
+    "max_rel": 1.2420853683808248e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": null,
+    "jit_inf": true,
+    "noise": true,
+    "r": [
+     3221.82097114434
+    ],
+    "py": [
+     3221.82097114438
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 8.242295734817162e-13,
+    "max_rel": 3.27851870846401e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": null,
+    "jit_inf": true,
+    "noise": true,
+    "r": [
+     251.403041060537
+    ],
+    "py": [
+     251.40304106053782
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_ML",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.552713678800501e-15,
+    "max_rel": 7.172513325958419e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.057021137285119e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -4.95323398834644
+    ],
+    "py": [
+     -4.953233988346437
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-16,
+    "max_rel": 1.373921107220297e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.6124521875993114e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.323227591101311
+    ],
+    "py": [
+     0.32322759110131055
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.1086244689504383e-15,
+    "max_rel": 2.47062007386324e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.570279901893741e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.25823654629729
+    ],
+    "py": [
+     1.258236546297293
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.685940772717004e-11,
+    "max_rel": 2.3186804591867255e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.6590002966695465e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.1479085109159
+    ],
+    "py": [
+     -33.14790851083904
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0463630789890885e-12,
+    "max_rel": 1.1632718244185426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1759.14436852449
+    ],
+    "py": [
+     1759.1443685244878
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-12,
+    "max_rel": 1.2400950407612085e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755025
+    ],
+    "py": [
+     916.7590707550239
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_EE",
+  "measure": "PLN",
+  "model": null,
+  "method": "EE",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-15,
+    "max_rel": 8.557236207684678e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.769962616701378e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -5.18963365123959
+    ],
+    "py": [
+     -5.1896336512395855
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.938893903907228e-18,
+    "max_rel": 2.2708114909256805e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0305568909248325
+    ],
+    "py": [
+     0.030556890924832505
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.719336281297728e-11,
+    "max_rel": 1.571590865436075e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -491.179762562174
+    ],
+    "py": [
+     -491.1797625620968
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0463630789890885e-12,
+    "max_rel": 1.1632718244185426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1759.14436852449
+    ],
+    "py": [
+     1759.1443685244878
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-12,
+    "max_rel": 1.2400950407612085e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755025
+    ],
+    "py": [
+     916.7590707550239
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_hine_ML",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3322676295501878e-15,
+    "max_rel": 4.913130171424596e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.019806626980426e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.71164732678737
+    ],
+    "py": [
+     -2.7116473267873715
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-16,
+    "max_rel": 1.7473384209430974e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.9976021664879227e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.158844876773489
+    ],
+    "py": [
+     0.1588448767734887
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0835776720341528e-13,
+    "max_rel": 9.940554303730772e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0020430585864233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067992
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 9.992007221626409e-16,
+    "max_rel": 1.2019320500195705e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.920508445138694e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.831328794457533
+    ],
+    "py": [
+     0.831328794457532
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.327471962526033e-15,
+    "max_rel": 9.011554633332493e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615996
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_hine_EE",
+  "measure": "PLN",
+  "model": null,
+  "method": "EE",
+  "data": "hine",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-16,
+    "max_rel": 1.637710056842158e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.9753977059954195e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.71164732728306
+    ],
+    "py": [
+     -2.7116473272830595
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 2.0968061086853796e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.9984014443252818e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.158844876504279
+    ],
+    "py": [
+     0.15884487650427934
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0480505352461478e-13,
+    "max_rel": 9.614634490493699e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067996
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 9.992007221626409e-16,
+    "max_rel": 1.2019320500195705e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.920508445138694e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.831328794457533
+    ],
+    "py": [
+     0.831328794457532
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.327471962526033e-15,
+    "max_rel": 9.011554633332493e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615996
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_li_ML",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3322676295501878e-15,
+    "max_rel": 4.3941069547724536e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.503064587879635e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -3.03194174211715
+    ],
+    "py": [
+     -3.031941742117149
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.718447854656915e-16,
+    "max_rel": 2.9070331085763455e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.1522657601156254e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.162311459086466
+    ],
+    "py": [
+     0.16231145908646552
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 1.3127279819017461e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.500178421717465e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.25372119127455
+    ],
+    "py": [
+     0.25372119127455034
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.006039944215445e-11,
+    "max_rel": 9.318847583629709e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2704504115390591e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -42.9885767340245
+    ],
+    "py": [
+     -42.98857673398444
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.290789780090563e-11,
+    "max_rel": 8.653385707327904e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.035882739117369e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     264.727571099791
+    ],
+    "py": [
+     264.7275710997681
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4779288903810084e-12,
+    "max_rel": 5.878723201390172e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     251.403041060262
+    ],
+    "py": [
+     251.40304106026053
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_li_EE",
+  "measure": "PLN",
+  "model": null,
+  "method": "EE",
+  "data": "li",
+  "mods": null,
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-15,
+    "max_rel": 8.826430795177229e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.51567830845461
+    ],
+    "py": [
+     -2.5156783084546124
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.734723475976807e-17,
+    "max_rel": 9.804045285791573e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0176939561722633
+    ],
+    "py": [
+     0.017693956172263284
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.015987542516086e-11,
+    "max_rel": 2.447471438321467e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -164.087207704877
+    ],
+    "py": [
+     -164.08720770483683
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.290789780090563e-11,
+    "max_rel": 8.653385707327904e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.035882739117369e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     264.727571099791
+    ],
+    "py": [
+     264.7275710997681
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.4779288903810084e-12,
+    "max_rel": 5.878723201390172e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     251.403041060262
+    ],
+    "py": [
+     251.40304106026053
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_bcg_ML_mods",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.469446951953614e-18,
+    "max_rel": 4.4176267363670573e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2686119515992189e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.00785364440909464,
+     0.000729323575177641
+    ],
+    "py": [
+     -0.007853644409094637,
+     0.0007293235751776411
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 2.42861286636753e-17,
+    "max_rel": 1.2561893253642206e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.9993670181148744e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0193331754802436,
+     0.000540186880655203
+    ],
+    "py": [
+     0.019333175480243624,
+     0.000540186880655203
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.336808689942018e-19,
+    "max_rel": 6.152677611868405e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.94843300165451e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000704865257619933
+    ],
+    "py": [
+     0.0007048652576199326
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.649703093193239e-11,
+    "max_rel": 2.2989894805723464e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.538089998755822e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.2741978936276
+    ],
+    "py": [
+     -33.274197893551104
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.7053025658242404e-13,
+    "max_rel": 5.807882138515614e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     293.618659117639
+    ],
+    "py": [
+     293.61865911763886
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.821210263296962e-13,
+    "max_rel": 7.913893253365857e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     861.928515449186
+    ],
+    "py": [
+     861.9285154491853
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_bcg_EE_mods",
+  "measure": "PR",
+  "model": null,
+  "method": "EE",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 2.168404344971009e-18,
+    "max_rel": 1.2554903862596426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.974659986866641e-18,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00337277272682657,
+     0.000107946084688426
+    ],
+    "py": [
+     0.003372772726826572,
+     0.00010794608468842587
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 1.0842021724855044e-19,
+    "max_rel": 2.1427738595820426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0164395367051604e-19,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000363438271541536,
+     1.73930858417597e-05
+    ],
+    "py": [
+     0.0003634382715415361,
+     1.7393085841759737e-05
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.622702469234355e-11,
+    "max_rel": 1.6436580888090015e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -463.764484909254
+    ],
+    "py": [
+     -463.7644849091778
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.7053025658242404e-13,
+    "max_rel": 5.807882138515614e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     293.618659117639
+    ],
+    "py": [
+     293.61865911763886
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.821210263296962e-13,
+    "max_rel": 7.913893253365857e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     861.928515449186
+    ],
+    "py": [
+     861.9285154491853
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_ML_mods",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 1.7763568394002505e-15,
+    "max_rel": 3.6750069567388845e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.920064769630699e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -6.19778785042797,
+     0.0377626164281585
+    ],
+    "py": [
+     -6.1977878504279715,
+     0.037762616428158514
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 4.491942326679089e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.7666194864984774e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.741476366268898,
+     0.0207189246034842
+    ],
+    "py": [
+     0.7414763662688983,
+     0.0207189246034842
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-15,
+    "max_rel": 4.4346244451016765e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.5813018389442277e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.00141334479989
+    ],
+    "py": [
+     1.0014133447998945
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.665335033379961e-11,
+    "max_rel": 2.316439081856128e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2440182217687834e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.0910279204832
+    ],
+    "py": [
+     -33.091027920406546
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.092726157978177e-12,
+    "max_rel": 3.996614838084944e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.000444171950221e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1024.04818172053
+    ],
+    "py": [
+     1024.048181720534
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0231815394945443e-12,
+    "max_rel": 1.197460344712457e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     854.459643705561
+    ],
+    "py": [
+     854.45964370556
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_EE_mods",
+  "measure": "PLN",
+  "model": null,
+  "method": "EE",
+  "data": "bcg",
+  "mods": "ablat",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 8.881784197001252e-16,
+    "max_rel": 1.654084150876533e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.0122792321330962e-16,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -5.60056925763324,
+     0.0188775296293334
+    ],
+    "py": [
+     -5.600569257633239,
+     0.01887752962933343
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 7.651904901959137e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.71445146547012e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0610859518556294,
+     0.00226704787657863
+    ],
+    "py": [
+     0.06108595185562943,
+     0.002267047876578628
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.702283255639486e-11,
+    "max_rel": 1.6743000314339455e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -460.030049037442
+    ],
+    "py": [
+     -460.03004903736496
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.092726157978177e-12,
+    "max_rel": 3.996614838084944e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.000444171950221e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1024.04818172053
+    ],
+    "py": [
+     1024.048181720534
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0231815394945443e-12,
+    "max_rel": 1.197460344712457e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     854.459643705561
+    ],
+    "py": [
+     854.45964370556
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_li_ML_mods",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "li",
+  "mods": "year",
+  "test": null,
+  "extra": null,
+  "r_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "py_error": "ValueError: Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "rj_error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {},
+  "kind": "T",
+  "outcome": "PASS",
+  "same_text": true
+ },
+ {
+  "id": "PLN_li_ML_mods",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "li",
+  "mods": "year",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 3.197442310920451e-14,
+    "max_rel": 1.744919078242796e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 8.45874097876731e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -18.3243014005005,
+     0.007669136011817
+    ],
+    "py": [
+     -18.324301400500467,
+     0.007669136011817005
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 2.1316282072803006e-14,
+    "max_rel": 6.22064637422815e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0002485509920049367,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     55.610399315256,
+     0.0278865470180669
+    ],
+    "py": [
+     55.610399315255975,
+     0.027886547018066882
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.163336342344337e-16,
+    "max_rel": 1.680448993037812e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.4235172984822242e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.247751425933977
+    ],
+    "py": [
+     0.24775142593397742
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.04440925194649e-11,
+    "max_rel": 9.372541829948883e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.8496049847271934e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -43.1516799319374
+    ],
+    "py": [
+     -43.15167993189696
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.30437932361383e-12,
+    "max_rel": 4.83439222822942e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.9969806898152456e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     151.091987964101
+    ],
+    "py": [
+     151.0919879640937
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.958078640513122e-13,
+    "max_rel": 3.988622880025841e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     199.519455207597
+    ],
+    "py": [
+     199.5194552075978
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_li_EE_mods",
+  "measure": "PLN",
+  "model": null,
+  "method": "EE",
+  "data": "li",
+  "mods": "year",
+  "test": null,
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 1.7053025658242404e-13,
+    "max_rel": 1.610384494908995e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.0037305148434825e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -105.894124739484,
+     0.0517991280844115
+    ],
+    "py": [
+     -105.89412473948383,
+     0.051799128084411485
+    ]
+   },
+   "se": {
+    "n": 2,
+    "ok": true,
+    "max_abs": 4.796163466380676e-14,
+    "max_rel": 3.417212512007851e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.947598300641403e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     14.0353093333449,
+     0.00703192194217088
+    ],
+    "py": [
+     14.035309333344948,
+     0.00703192194217088
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.993250174971763e-11,
+    "max_rel": 2.8906136199838207e-13,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -138.145414778545
+    ],
+    "py": [
+     -138.14541477850506
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.30437932361383e-12,
+    "max_rel": 4.83439222822942e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.9969806898152456e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     151.091987964101
+    ],
+    "py": [
+     151.0919879640937
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.958078640513122e-13,
+    "max_rel": 3.988622880025841e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     199.519455207597
+    ],
+    "py": [
+     199.5194552075978
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_bcg_ML_t",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.42861286636753e-17,
+    "max_rel": 1.487790013463449e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.0544809816992462e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.0163236266165944
+    ],
+    "py": [
+     0.016323626616594377
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.901233304100861e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.00805979842285418
+    ],
+    "py": [
+     0.00805979842285418
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.421010862427522e-19,
+    "max_rel": 6.643500529742819e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.2298933106755922e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.000815987119765817
+    ],
+    "py": [
+     0.0008159871197658175
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.682388059038203e-11,
+    "max_rel": 2.3116116968478112e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.172584944697519e-07,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.2339037283561
+    ],
+    "py": [
+     -33.23390372827927
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 1.0505266989211652e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.663381206337363e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     324.656682705065
+    ],
+    "py": [
+     324.65668270506467
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.958078640513122e-13,
+    "max_rel": 8.680665285328469e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755024
+    ],
+    "py": [
+     916.7590707550248
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PR_hine_ML_t",
+  "measure": "PR",
+  "model": null,
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-17,
+    "max_rel": 4.1783393561906206e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.790234627208065e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.066427289048474
+    ],
+    "py": [
+     0.06642728904847398
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.734723475976807e-18,
+    "max_rel": 1.6440329395387244e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.8879238130678e-17,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.010551634546103
+    ],
+    "py": [
+     0.010551634546103002
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0658141036401503e-13,
+    "max_rel": 9.777594397112235e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0020430585864233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067994
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.771561172376096e-16,
+    "max_rel": 9.931843580567578e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.459277557269161e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.782489284021927
+    ],
+    "py": [
+     0.7824892840219262
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.864375403532904e-14,
+    "max_rel": 3.522698629393611e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615783
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_ML_t",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.552713678800501e-15,
+    "max_rel": 7.172513325958419e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.057021137285119e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -4.95323398834644
+    ],
+    "py": [
+     -4.953233988346437
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.440892098500626e-16,
+    "max_rel": 1.373921107220297e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.6124521875993114e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.323227591101311
+    ],
+    "py": [
+     0.32322759110131055
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.1086244689504383e-15,
+    "max_rel": 2.47062007386324e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.570279901893741e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.25823654629729
+    ],
+    "py": [
+     1.258236546297293
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.685940772717004e-11,
+    "max_rel": 2.3186804591867255e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.6590002966695465e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.1479085109159
+    ],
+    "py": [
+     -33.14790851083904
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0463630789890885e-12,
+    "max_rel": 1.1632718244185426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1759.14436852449
+    ],
+    "py": [
+     1759.1443685244878
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-12,
+    "max_rel": 1.2400950407612085e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755025
+    ],
+    "py": [
+     916.7590707550239
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_hine_ML_t",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "hine",
+  "mods": null,
+  "test": "t",
+  "extra": null,
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide",
+   "overflow encountered in scalar divide"
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.3322676295501878e-15,
+    "max_rel": 4.913130171424596e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.019806626980426e-14,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -2.71164732678737
+    ],
+    "py": [
+     -2.7116473267873715
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-16,
+    "max_rel": 1.7473384209430974e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.9976021664879227e-15,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.158844876773489
+    ],
+    "py": [
+     0.1588448767734887
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0
+    ],
+    "py": [
+     0.0
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.0835776720341528e-13,
+    "max_rel": 9.940554303730772e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.0020430585864233e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -10.9005759530681
+    ],
+    "py": [
+     -10.900575953067992
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 9.992007221626409e-16,
+    "max_rel": 1.2019320500195705e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.920508445138694e-13,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.831328794457533
+    ],
+    "py": [
+     0.831328794457532
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.327471962526033e-15,
+    "max_rel": 9.011554633332493e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.813119629261607
+    ],
+    "py": [
+     0.8131196292615996
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_FS_bcg_ML_nAGQ1",
+  "measure": "RR",
+  "model": "UM.FS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": {
+   "nAGQ": 1
+  },
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.537403537810178e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.713976925174319
+    ],
+    "py": [
+     -0.713976925174319
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.163336342344337e-16,
+    "max_rel": 2.459532931011515e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.419553001871023e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.16927345390867
+    ],
+    "py": [
+     0.1692734539086704
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.220446049250313e-16,
+    "max_rel": 8.168681495555185e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.5708501166500355e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.271824290181778
+    ],
+    "py": [
+     0.2718242901817782
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.339550858072471e-12,
+    "max_rel": 4.701242748709067e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.19699450351618e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -71.0354907537904
+    ],
+    "py": [
+     -71.03549075378706
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.8421709430404007e-13,
+    "max_rel": 1.866987310279843e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     152.233008086937
+    ],
+    "py": [
+     152.23300808693728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 5.115907697472721e-13,
+    "max_rel": 3.075937012315359e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     166.320301000631
+    ],
+    "py": [
+     166.32030100063048
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "PLN_bcg_ML_nAGQ1",
+  "measure": "PLN",
+  "model": null,
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": {
+   "nAGQ": 1
+  },
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.6645352591003757e-15,
+    "max_rel": 5.380108498198357e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 8.200551349091256e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -4.95256788964879
+    ],
+    "py": [
+     -4.952567889648788
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.7755575615628914e-16,
+    "max_rel": 8.630296488002425e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 1.6099393984614352e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.321606281478439
+    ],
+    "py": [
+     0.3216062814784393
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 8.881784197001252e-16,
+    "max_rel": 7.098985921914348e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 9.543229984032564e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1.25113421757655
+    ],
+    "py": [
+     1.251134217576551
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 7.683098601773963e-11,
+    "max_rel": 2.317588325843969e-12,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.728406111098593e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -33.151265546594
+    ],
+    "py": [
+     -33.151265546517166
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.0463630789890885e-12,
+    "max_rel": 1.1632718244185426e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     1759.14436852449
+    ],
+    "py": [
+     1759.1443685244878
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1368683772161603e-12,
+    "max_rel": 1.2400950407612085e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 0.0,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     916.759070755025
+    ],
+    "py": [
+     916.7590707550239
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_ML_coding1",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": {
+   "coding": 1
+  },
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.3306690738754696e-16,
+    "max_rel": 4.580425244104005e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.11317099771702e-10,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.727152807081124
+    ],
+    "py": [
+     -0.7271528070811236
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.498001805406602e-16,
+    "max_rel": 1.4813672149563738e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.218507015403162e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.168628128136356
+    ],
+    "py": [
+     0.16862812813635575
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.1102230246251565e-16,
+    "max_rel": 4.1174635183903135e-16,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 6.391305040764905e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.269637610549902
+    ],
+    "py": [
+     0.2696376105499021
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 2.1316282072803006e-13,
+    "max_rel": 1.6703707827698522e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.3002046368201263e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -127.614074028856
+    ],
+    "py": [
+     -127.61407402885621
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.6704833007661364e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     150.430533878728
+    ],
+    "py": [
+     150.430533878728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 2.0848071361976003e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.197886482870672e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     163.593316256052
+    ],
+    "py": [
+     163.59331625605165
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ },
+ {
+  "id": "RR_RS_bcg_ML_cor",
+  "measure": "RR",
+  "model": "UM.RS",
+  "method": "ML",
+  "data": "bcg",
+  "mods": null,
+  "test": null,
+  "extra": {
+   "cor": true
+  },
+  "r_error": null,
+  "py_error": null,
+  "rj_error": null,
+  "r_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "py_warnings": [
+   "The use of this 'measure' is experimental - treat results with caution.",
+   "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
+  ],
+  "fails": [],
+  "quant": {
+   "beta": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 4.079800941525491e-09,
+    "max_rel": 5.71691612356982e-09,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.515234935415947e-09,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -0.713636662379076
+    ],
+    "py": [
+     -0.7136366664588769
+    ]
+   },
+   "se": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.7588060147177842e-08,
+    "max_rel": 9.857848445688054e-08,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 2.2048900982785113e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.178416824361619
+    ],
+    "py": [
+     0.17841684194967913
+    ]
+   },
+   "tau2": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 1.91827420614743e-08,
+    "max_rel": 6.055443523753758e-08,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.511578200443566e-08,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     0.316785087437872
+    ],
+    "py": [
+     0.31678510662061404
+    ]
+   },
+   "ll": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 6.465938895416912e-12,
+    "max_rel": 5.206809341944149e-14,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 5.002220859751105e-12,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     -124.182363339669
+    ],
+    "py": [
+     -124.18236333967546
+    ]
+   },
+   "QE_Wld": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 3.6704833007661364e-05,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     150.430533878728
+    ],
+    "py": [
+     150.430533878728
+    ]
+   },
+   "QE_LRT": {
+    "n": 1,
+    "ok": true,
+    "max_abs": 3.410605131648481e-13,
+    "max_rel": 2.0848071361976003e-15,
+    "reason": null,
+    "inf_gap": false,
+    "jit_max_abs": 4.197886482870672e-11,
+    "jit_inf": false,
+    "noise": true,
+    "r": [
+     163.593316256052
+    ],
+    "py": [
+     163.59331625605165
+    ]
+   }
+  },
+  "kind": "B",
+  "outcome": "PASS"
+ }
+]

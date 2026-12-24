@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, getitem_escalc",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "print(getitem_escalc(dat, np.asarray(dat[\"alloc\"]) == \"random\"))",
+   "out": "\n  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi \n1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 \n2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 \n3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 \n4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 \n7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 \n8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 \n9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 \n\n"
+  },
+  {
+   "src": "print(getitem_escalc(dat, lambda c: np.asarray(c[\"alloc\"]) == \"random\"))",
+   "out": "\n  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi \n1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 \n2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 \n3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 \n4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 \n7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 \n8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 \n9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

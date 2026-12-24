@@ -1,0 +1,27 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "Not yet available, or different: in Julia the option of `cmicalc`",
+   "python": "Not yet available, or different: the option of `cmicalc` that chooses the exact or approximate factor is called `method` in both R and Python.",
+   "julia": "Not yet available, or different: in Julia the option of `cmicalc` that chooses the exact or approximate factor is called `correct` (it takes `\"exact\"`, `\"approx\"`, `true` or `false`), whereas\nR calls it `method`. The two give the same factors, as the first table shows, and no option of `cmicalc` that R offers is missing; the only difference is the name of the argument."
+  },
+  {
+   "match": "The same plot drawn by each language (R first",
+   "python": "The same plot drawn in Python and in R (Python first, then R).",
+   "julia": "The same plot drawn in Julia and in R (Julia first, then R)."
+  },
+  {
+   "match": "compare the numbers across languages.",
+   "span": true,
+   "python": "compare the numbers with R.",
+   "julia": "compare the numbers with R."
+  },
+  {
+   "match": "`method` in R and Python",
+   "span": true,
+   "python": "keep",
+   "julia": "`method` in R"
+  }
+ ]
+}

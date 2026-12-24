@@ -1,0 +1,5 @@
+print(res)
+print(cu)
+print(cu_year)
+print(cu_prec)
+print(l1)

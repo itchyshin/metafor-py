@@ -1,0 +1,104 @@
+{
+  "data": {
+    "ai": [10, 5, 8, 12, 3, 9],
+    "bi": [20, 30, 25, 18, 27, 21],
+    "ci": [4, 9, 12, 7, 6, 11],
+    "di": [26, 20, 22, 23, 24, 19]
+  },
+  "mh": {
+    "bhat": [
+      "NA"
+    ],
+    "bhat_names": [
+      "(Intercept)"
+    ],
+    "V_dim": [
+      0,
+      0
+    ],
+    "linfct": [
+      "0x1p+0"
+    ],
+    "linfct_colnames": [
+      "(Intercept)"
+    ],
+    "levels_names": [
+      "1"
+    ],
+    "df": [
+      "Inf"
+    ],
+    "sigma": [
+      "0x0p+0"
+    ],
+    "tran": "log",
+    "emm_cols": [
+      "1",
+      "emmean",
+      "SE",
+      "df",
+      "asymp.LCL",
+      "asymp.UCL"
+    ],
+    "emm_estimate": [
+      "0x0p+0"
+    ],
+    "emm_se": [
+      "0x0p+0"
+    ],
+    "pooled_estimate": [
+      "-0x1.588a4bb3d26f7p-4"
+    ],
+    "pooled_se": [
+      "0x1.e3fe75f354106p-3"
+    ]
+  },
+  "peto": {
+    "bhat": [
+      "NA"
+    ],
+    "bhat_names": [
+      "(Intercept)"
+    ],
+    "V_dim": [
+      0,
+      0
+    ],
+    "linfct": [
+      "0x1p+0"
+    ],
+    "linfct_colnames": [
+      "(Intercept)"
+    ],
+    "levels_names": [
+      "1"
+    ],
+    "df": [
+      "Inf"
+    ],
+    "sigma": [
+      "0x0p+0"
+    ],
+    "tran": "log",
+    "emm_cols": [
+      "1",
+      "emmean",
+      "SE",
+      "df",
+      "asymp.LCL",
+      "asymp.UCL"
+    ],
+    "emm_estimate": [
+      "0x0p+0"
+    ],
+    "emm_se": [
+      "0x0p+0"
+    ],
+    "pooled_estimate": [
+      "-0x1.5d2e0da3d5672p-4"
+    ],
+    "pooled_se": [
+      "0x1.e719b53685ab6p-3"
+    ]
+  }
+}
